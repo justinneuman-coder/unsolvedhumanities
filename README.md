@@ -28,7 +28,7 @@ No dependencies. Node 18 or later.
 
 ## Deploy (Cloudflare Pages)
 
-Connect this repository. Build command `node build.mjs`, output directory `dist`.
+Connect this repository. Build command `node build.mjs`, deploy command `npx wrangler deploy`. `wrangler.jsonc` points Cloudflare at `dist`.
 
 ## License
 
