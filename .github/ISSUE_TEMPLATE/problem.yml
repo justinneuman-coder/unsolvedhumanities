@@ -1,0 +1,14 @@
+name: Suggest or correct a problem
+description: Describe an unsolved humanities problem, or fix an entry.
+labels: [problem]
+body:
+  - type: textarea
+    attributes: { label: What is open? }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: "Corpus, Check, Chunk", description: "Is the material digitized and open? Is there a way to know a result is right? Can the work be split into pieces?" }
+  - type: textarea
+    attributes: { label: Sources, description: A link for every number and claim. }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Who already works on this? }
