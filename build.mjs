@@ -29,6 +29,7 @@ for (const p of problems) {
   for (const [k] of QUESTIONS) if (!WORD[p[k]?.rating]) throw new Error(`${p.slug}: ${k}.rating must be yes, partly or no`);
   if (!MODES[p.mode]) throw new Error(`${p.slug}: unknown mode "${p.mode}"`);
   if (!p.sources?.length) throw new Error(`${p.slug}: at least one source is required`);
+  if (p.image) for (const k of ['file', 'alt', 'credit', 'license', 'source']) if (!p.image[k]) throw new Error(`${p.slug}: image.${k} is required (no image goes up without a holder, a license and a link)`);
 }
 const modeOrder = Object.keys(MODES);
 problems.sort((a, b) => modeOrder.indexOf(a.mode) - modeOrder.indexOf(b.mode) || a.title.localeCompare(b.title));
@@ -189,6 +190,7 @@ function problemPage(p) {
   <p class="crumb"><a href="/board/">The board</a> / ${MODES[p.mode][0]}</p>
   <h1>${esc(p.title)}</h1>
   <p class="shelf">Shelf: Open${p.pack ? '. A pack is planned.' : '.'}</p>
+  ${p.image ? `<figure class="plate"><img src="/images/${esc(p.image.file)}" alt="${esc(p.image.alt)}" loading="lazy"><figcaption>${esc(p.image.credit)}. ${esc(p.image.license)}. <a href="${esc(p.image.source)}">Source record</a></figcaption></figure>` : ''}
   <h2>What is open</h2>
   <p>${esc(p.open)}</p>
   ${p.note ? `<p class="note">${esc(p.note)}</p>` : ''}

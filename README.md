@@ -13,7 +13,7 @@ The site is [unsolvedhumanities.com](https://unsolvedhumanities.com). This is ve
 ## Add or correct a problem
 
 1. Copy `problems/_template.json` to `problems/your-problem.json`.
-2. Fill it in. Every number and claim needs an entry in `sources`.
+2. Fill it in. Every number and claim needs an entry in `sources`. An image is optional; if you add one, put the file in `static/images/` and give its holder, license and source record. Remove the `image` block otherwise.
 3. Open a pull request. The build fails if a rating, mode or source is missing.
 
 Not on GitHub much? Open an issue with the "Suggest or correct a problem" form.
