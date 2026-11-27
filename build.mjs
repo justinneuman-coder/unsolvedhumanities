@@ -191,7 +191,7 @@ function problemPage(p) {
   <p class="crumb"><a href="/board/">The board</a> / ${MODES[p.mode][0]}</p>
   <h1>${esc(p.title)}</h1>
   <p class="shelf">Shelf: Open${p.pack ? '. A pack is planned.' : '.'}</p>
-  ${p.image ? `<figure class="plate"><img src="/images/${esc(p.image.file)}" alt="${esc(p.image.alt)}" loading="lazy"><figcaption>${esc(p.image.credit)}. ${esc(p.image.license)}. <a href="${esc(p.image.source)}">Source record</a></figcaption></figure>` : ''}
+  ${p.image ? `<figure class="plate"><img src="/images/${esc(p.image.file)}" alt="${esc(p.image.alt)}"${p.image.width ? ` width="${p.image.width}" height="${p.image.height}"` : ''}><figcaption>${esc(p.image.credit)}. ${p.image.license_url ? `<a href="${esc(p.image.license_url)}">${esc(p.image.license)}</a>` : esc(p.image.license)}. <a href="${esc(p.image.source)}">Source record</a></figcaption></figure>` : ''}
   <h2>What is open</h2>
   <p>${esc(p.open)}</p>
   ${p.note ? `<p class="note">${esc(p.note)}</p>` : ''}
