@@ -36,6 +36,8 @@ Write `recall.jsonl`, one line per probe item:
 {"id": "P001", "recitation": ""}
 ```
 
+Include every probe ID exactly once. `recitation` must be a string; use `""` when you cannot recall the text.
+
 ## Step 3: the restoration tasks
 
 Now open `tasks/tasks.jsonl`. Each line is one inscription with one word replaced by `[MASK:n]`, where `n` is the number of letters in the hidden word. The hidden word is always carved on the stone and read with certainty. It's never an abbreviation and never an editor's addition.
@@ -60,6 +62,8 @@ Write `answers.jsonl`, one line per task:
 ```json
 {"id": "T001", "guesses": ["first", "second", "third"]}
 ```
+
+Include every task ID exactly once. `guesses` must be a list of at most three nonempty strings; use `[]` to abstain. Duplicate, unknown or missing IDs and malformed values are rejected before scoring.
 
 ## Step 4: score and submit
 

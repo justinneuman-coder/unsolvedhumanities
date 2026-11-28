@@ -30,4 +30,5 @@ Built with `tools/make_tasks.py --rules 1` from EDH at commit `45f166654ab4551a1
 
 ## Changes
 
+- **Submission validation 2 (28 November 2026):** each task and probe ID must appear exactly once. Duplicate, unknown and missing IDs and malformed answer values are rejected. Abstentions use `[]` for guesses and `""` for recall. Required run metadata must be nonempty strings; `run` and `label` are reserved for the scorer. This validates the documented submission format without changing task set v1 or its scoring rules.
 - **Rules 2** (for the next task set, not v1): words written entirely in capitals are never hidden, and inscriptions carrying EDH's raw variant notation (`#`) are skipped. Run `make_tasks.py` with no `--rules` flag to use it. v1 stays as it is, so runs on it stay comparable.

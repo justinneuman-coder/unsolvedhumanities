@@ -33,20 +33,61 @@ def load(path):
         return [json.loads(line) for line in fh if line.strip()]
 
 
+def load_submission(path, expected_ids, field):
+    """Read a complete submission without silently overwriting or coercing rows."""
+    expected = set(expected_ids)
+    records = {}
+    with open(path, encoding='utf-8') as fh:
+        for line_number, line in enumerate(fh, 1):
+            if not line.strip():
+                continue
+            where = f'{path}:{line_number}'
+            try:
+                row = json.loads(line)
+            except json.JSONDecodeError as exc:
+                raise ValueError(f'{where}: invalid JSON ({exc.msg})') from exc
+            if not isinstance(row, dict):
+                raise ValueError(f'{where}: expected a JSON object')
+            rid = row.get('id')
+            if not isinstance(rid, str) or not rid.strip():
+                raise ValueError(f'{where}: id must be a nonempty string')
+            if rid not in expected:
+                raise ValueError(f'{where}: unknown id "{rid}"')
+            if rid in records:
+                raise ValueError(f'{where}: duplicate id "{rid}"')
+            value = row.get(field)
+            if field == 'guesses':
+                if (not isinstance(value, list) or len(value) > 3
+                        or any(not isinstance(g, str) or not g.strip() for g in value)):
+                    raise ValueError(f'{where}: guesses must be a list of at most '
+                                     'three nonempty strings; use [] to abstain')
+            elif not isinstance(value, str):
+                raise ValueError(f'{where}: recitation must be a string; use "" for no recall')
+            records[rid] = row
+    missing = expected - set(records)
+    if missing:
+        raise ValueError(f'{path}: missing ids {sorted(missing)[:5]}')
+    return records
+
+
 def score_run(d, tasks, key, probe):
-    run = json.load(open(os.path.join(d, 'run.json'), encoding='utf-8'))
+    path = os.path.join(d, 'run.json')
+    with open(path, encoding='utf-8') as fh:
+        run = json.load(fh)
+    if not isinstance(run, dict):
+        raise ValueError(f'{path}: expected a JSON object')
     for k in ('model', 'agent', 'operator', 'date'):
-        if not run.get(k):
-            raise ValueError(f'{d}: run.json needs "{k}"')
-    ans = {r['id']: r for r in load(os.path.join(d, 'answers.jsonl'))}
-    rec = {r['id']: r for r in load(os.path.join(d, 'recall.jsonl'))}
-    unknown = set(ans) - set(tasks)
-    if unknown:
-        raise ValueError(f'{d}: unknown task ids {sorted(unknown)[:5]}')
+        if not isinstance(run.get(k), str) or not run[k].strip():
+            raise ValueError(f'{path}: "{k}" must be a nonempty string')
+    if {'run', 'label'} & set(run):
+        raise ValueError(f'{path}: run and label are reserved for the scorer')
+    ans = load_submission(os.path.join(d, 'answers.jsonl'), tasks, 'guesses')
+    rec = load_submission(os.path.join(d, 'recall.jsonl'),
+                          (p['id'] for p in probe), 'recitation')
 
     rows, top1, top3 = [], 0, 0
     for tid, t in tasks.items():
-        guesses = [str(g) for g in ans.get(tid, {}).get('guesses', [])][:3]
+        guesses = ans[tid]['guesses']
         target = epidoc.norm(key[tid]['answer'])
         rank = next((i + 1 for i, g in enumerate(guesses) if epidoc.norm(g) == target), None)
         top1 += rank == 1
@@ -62,7 +103,7 @@ def score_run(d, tasks, key, probe):
     probe_rows, recalled = [], 0
     for p in probe:
         carved = set(by_hd[p['hd']]['carved'])
-        said = {epidoc.norm(w) for w in rec.get(p['id'], {}).get('recitation', '').split()}
+        said = {epidoc.norm(w) for w in rec[p['id']]['recitation'].split()}
         share = round(len(carved & said) / len(carved), 3) if carved else 0.0
         recalled += share >= 0.5
         probe_rows.append({'id': p['id'], 'hd': p['hd'], 'share': share})
