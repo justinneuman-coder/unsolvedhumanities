@@ -84,7 +84,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="/">Unsolved Humanities</a>
-  <nav aria-label="Main"><a href="/board/">The board</a><a href="/#rubric">The three questions</a><a href="/contribute/">Contribute</a></nav>
+  <nav aria-label="Main"><a href="/board/">The board</a><a href="/#rubric">The three questions</a><a href="/contribute/">Contribute</a><a href="/about/">About</a></nav>
 </header>
 <main id="main">
 ${body}
@@ -309,12 +309,14 @@ function packPage(k) {
     <li>7 of the 200 hidden "words" are strings of letters the editors could not interpret, such as ICOIILA. No one could restore them. They're flagged and kept in the score, and the next task set excludes them.</li>
     <li>11 texts carry the database's raw variant notation, which makes them noisy to read.</li>
     <li>A word spelled the carver's way (Ponpeius) is scored as missed when the guess has the standard spelling (Pompeius). Whether that's right is a question for an epigrapher.</li>
+    <li>The answer key is public. It sits in the same repository as the tasks, and the agent is only told not to open it. So a run's score rests on the operator's word, and the recall test is the one check on it. A private answer set comes with the full protocol.</li>
     <li>This run was done by the same Claude session that built the pack. The answer key was written by script and not opened before scoring, but it is not an independent run.</li>
   </ul>
   <p><a href="${tree}/FAILURES.md">The full failure log</a>. <a href="${tree}/METHOD.md">The locked method</a>.</p>
   ${k.runs.length > 1 ? `<h2>All runs</h2><table class="results"><thead><tr><th>Date</th><th>Model</th><th>Top-1</th><th>Top-3</th><th>Recall</th></tr></thead><tbody>${k.runs.map((x) => `<tr><td>${esc(x.date)}</td><td><a href="/packs/${k.slug}/runs/${x.run}/">${esc(x.model)}</a></td><td>${x.top1}/${x.tasks}</td><td>${x.top3}/${x.tasks}</td><td>${x.recalled}/${x.probe}</td></tr>`).join('')}</tbody></table>` : ''}
   <h2>Run it with your own AI</h2>
   <p>Any model, any agent. Point it at the pack folder and tell it to follow <a href="${tree}/AGENT.md">AGENT.md</a>. It does the recall test, then the 200 tasks, then scores itself with a script. Send the run folder as a pull request, and a check rescores it before it goes on this page. Every run you send is published, labeled unverified.</p>
+  <p><b>Use your AI company's own app.</b> Run the pack inside the official tool your plan comes with, such as Claude Code, Codex or Gemini CLI, with you at the keyboard. Don't hand your subscription login to any other tool, including one of ours. We will never ask for it. Each company sets its own terms, and they change, so read yours.</p>
   <p class="cta"><a class="btn" href="${REPO}/tree/main/packs/${k.slug}">Open the pack</a></p>
   <h2>The data</h2>
   <p>The <a href="https://edh.ub.uni-heidelberg.de/">Epigraphic Database Heidelberg</a>: about 81,000 Latin and bilingual inscriptions of the Roman Empire, recorded from 1993 to 2021 by the Heidelberg Academy of Sciences and Humanities and now kept by Heidelberg University Library. It is open under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, and so is everything this pack derives from it. Scholars there did the work that makes this checkable.</p>
@@ -345,7 +347,7 @@ function runPage(k, r) {
   ${stats(r)}
   <p class="meta">${esc(r.agent)}. Operator: ${esc(r.operator)}. ${esc(r.date)}. ${esc(r.settings || '')}</p>
   <p>The hidden word is marked in gold. The answer links to the stone's record in the Epigraphic Database Heidelberg. Hits are in bold.</p>
-  <p class="filter" role="group" aria-label="Show"><button type="button" data-show="all" aria-pressed="true">All ${r.tasks}</button><button type="button" data-show="hit" aria-pressed="false">Right</button><button type="button" data-show="miss" aria-pressed="false">Missed</button><button type="button" data-show="flag" aria-pressed="false">Flagged</button></p>
+  <p class="filter" role="group" aria-label="Show"><button type="button" data-show="all" aria-pressed="true">All ${r.tasks}</button><button type="button" data-show="hit" aria-pressed="false">Right first time ${r.rows.filter((x) => !x.flagged && x.rank === 1).length}</button><button type="button" data-show="miss" aria-pressed="false">Missed first time ${r.rows.filter((x) => !x.flagged && x.rank !== 1).length}</button><button type="button" data-show="flag" aria-pressed="false">Flagged ${r.rows.filter((x) => x.flagged).length}</button></p>
   <table class="results"><thead><tr><th>Task</th><th>What the model saw</th><th>On the stone</th><th>Guesses</th><th>Result</th></tr></thead><tbody>${r.rows.map(row).join('')}</tbody></table>
   <p><a href="${REPO}/tree/main/packs/${k.slug}/results/${r.run}">The raw run files</a>. Data derived from EDH under CC BY-SA 4.0.</p>
   <h2>Tell people</h2>
@@ -356,6 +358,34 @@ ${copyScript}
   });
 }
 
+const about = page({
+  path: '/about/',
+  title: 'About',
+  description: 'Who runs Unsolved Humanities, how it is built, how results are labeled, and where the images come from.',
+  body: `<section class="band first">
+  <h1>About</h1>
+  <h2>Why this exists</h2>
+  <p>AI needs a social license to operate, and it won't earn one through promises. It earns one through public goods people can see, check and take part in. The humanities hold millions of pages nobody has had time to read. We think that is a good place to start.</p>
+  <h2>Who runs it</h2>
+  <p>Unsolved Humanities is a project of <a href="https://ultra-normal.com">Ultra-Normal LLC</a>, founded by Justin Neuman, who teaches literary studies at Eugene Lang College, The New School. It is free, with no tracking and no ads.</p>
+  <h2>How it is built</h2>
+  <p>AI assistants built this site and the first pack, working under one person's direction. We say so because the project asks for trust. Every claim on a problem page carries a source, and every result carries its raw files. No scholar has reviewed the entries or the results yet. When one does, we will say who and what they found.</p>
+  <h2>How results are labeled</h2>
+  <ul>
+    <li><b>Unverified</b> means scored by code and not yet read by a scholar. Every result starts here.</li>
+    <li><b>Calibration</b> means the answers were already known. It measures a model. It discovers nothing.</li>
+    <li><b>Solved</b> is a word scholars award. We don't use it.</li>
+  </ul>
+  <p>Failures stay on the record. Each pack keeps a public log of what went wrong.</p>
+  <h2>Where the images come from</h2>
+  <p>Problem pages show real objects from open-access collections, with the holder, the license and a link to the source record. No image is generated. Most of these collections are in the United States and Europe. The objects come from Iraq, Iran, Egypt, Crete, Peru, Tibet and elsewhere. That history is part of why so much of this material is unread, and we would rather say it than leave it out.</p>
+  <h2>If we list your project</h2>
+  <p>Projects on the board did the work that makes any of this possible. If we have described yours wrongly, or you would rather not be listed, <a href="${REPO}/issues/new">tell us</a> and we will fix it first.</p>
+  <h2>Licenses</h2>
+  <p>Code is MIT. Problem entries and site text are <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Anything built from the Epigraphic Database Heidelberg is <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, as its license requires.</p>
+</section>`,
+});
+
 const notFound = page({ path: '/404', title: 'Page not found', description: 'That page is not on the board.', body: `<section class="band first"><h1>That page is not here</h1><p>The address may have changed. <a href="/board/">Go to the board.</a></p></section>` });
 
 // ---------- write ----------
@@ -364,6 +394,7 @@ const put = (path, html) => { mkdirSync(`dist${path}`, { recursive: true }); wri
 put('/', home);
 put('/board/', board);
 put('/contribute/', contribute);
+put('/about/', about);
 for (const p of problems) put(`/problems/${p.slug}/`, problemPage(p));
 for (const k of packs) {
   put(`/packs/${k.slug}/`, packPage(k));
@@ -371,7 +402,7 @@ for (const k of packs) {
 }
 writeFileSync('dist/404.html', notFound);
 cpSync('static', 'dist', { recursive: true });
-const urls = ['/', '/board/', '/contribute/', ...problems.map((p) => `/problems/${p.slug}/`),
+const urls = ['/', '/board/', '/contribute/', '/about/', ...problems.map((p) => `/problems/${p.slug}/`),
   ...packs.flatMap((k) => [`/packs/${k.slug}/`, ...k.runs.map((r) => `/packs/${k.slug}/runs/${r.run}/`)])];
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
