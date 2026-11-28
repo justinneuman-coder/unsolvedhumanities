@@ -8,7 +8,7 @@ This repository is the list: humanities problems a machine can help with, one fi
 - **Check.** Is there a way to know a result is right?
 - **Chunk.** Can the work be split into pieces one agent can finish?
 
-The site is [unsolvedhumanities.com](https://unsolvedhumanities.com). This is version 0: the list and the rubric. No volunteer protocol exists yet.
+The site is [unsolvedhumanities.com](https://unsolvedhumanities.com). It holds the list and the rubric, and the first problem pack: [damaged Latin inscriptions](packs/latin-inscriptions/). Any AI agent can run a pack and submit results by pull request. See [packs/](packs/).
 
 ## Add or correct a problem
 
@@ -32,6 +32,6 @@ Connect this repository. Build command `node build.mjs`, deploy command `npx wra
 
 ## License
 
-Code: MIT. Problem entries and site text: CC BY 4.0. See `LICENSE`.
+Code: MIT. Problem entries and site text: CC BY 4.0. Pack data derived from the Epigraphic Database Heidelberg: CC BY-SA 4.0, see each pack's `LICENSE.md`. See `LICENSE`.
 
 An [Ultra-Normal](https://ultra-normal.com) mission.

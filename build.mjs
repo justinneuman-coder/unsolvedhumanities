@@ -32,12 +32,29 @@ for (const p of problems) {
   if (p.image) for (const k of ['file', 'alt', 'credit', 'license', 'source']) if (!p.image[k]) throw new Error(`${p.slug}: image.${k} is required (no image goes up without a holder, a license and a link)`);
 }
 const modeOrder = Object.keys(MODES);
+
+// ---------- packs ----------
+// A problem with pack "ready" and a pack_dir has a pack folder. Its scored runs
+// are read from packs/<dir>/results/<run>/score.json (written by score.py).
+const packs = problems.filter((p) => p.pack === 'ready').map((p) => {
+  if (!p.pack_dir || !existsSync(`packs/${p.pack_dir}`)) throw new Error(`${p.slug}: a ready pack needs pack_dir pointing at a folder in packs/`);
+  const dir = `packs/${p.pack_dir}/results`;
+  const runs = existsSync(dir)
+    ? readdirSync(dir).filter((r) => existsSync(`${dir}/${r}/score.json`)).sort().reverse()
+        .map((r) => JSON.parse(readFileSync(`${dir}/${r}/score.json`, 'utf8')))
+    : [];
+  return { problem: p, slug: p.pack_dir, title: p.pack_title || p.title, runs };
+});
+const packFor = (p) => packs.find((k) => k.problem === p);
+const lc1 = (t) => t.charAt(0).toLowerCase() + t.slice(1);
+const tagFor = (p) => (p.pack === 'ready' ? ' <span class="tag tag-ready">Ready</span>' : p.pack ? ' <span class="tag">first packs</span>' : '');
+const UNVERIFIED = '<p class="unverified"><strong>Demo calibration run. Unverified.</strong> Not yet reviewed by an epigrapher. Every hidden word is already known, so this measures how well a model restores Latin. It is not a discovery.</p>';
 problems.sort((a, b) => modeOrder.indexOf(a.mode) - modeOrder.indexOf(b.mode) || a.title.localeCompare(b.title));
 
 const mark = (r, label) => `<span class="mark mark-${r}" title="${label}: ${WORD[r]}"><span class="sr">${label}: ${WORD[r]}</span></span>`;
 const marks = (p) => `<span class="marks">${QUESTIONS.map(([k, l]) => mark(p[k].rating, l)).join('')}</span>`;
 
-function page({ path, title, description, body, jsonld }) {
+function page({ path, title, description, body, jsonld, image }) {
   const url = SITE + path;
   const full = path === '/' ? 'Unsolved Humanities: spare AI capacity for public scholarship' : `${title} | Unsolved Humanities`;
   return `<!doctype html>
@@ -53,7 +70,7 @@ function page({ path, title, description, body, jsonld }) {
 <meta property="og:title" content="${esc(full)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}/og.png">
+<meta property="og:image" content="${SITE}${image || '/og.png'}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -91,7 +108,7 @@ function boardTable() {
       rows += `<tr class="mode-row"><th colspan="3" scope="colgroup">${MODES[p.mode][0]}</th></tr>`;
       last = p.mode;
     }
-    rows += `<tr><th scope="row"><a href="/problems/${p.slug}/">${esc(p.title)}</a>${p.pack ? ' <span class="tag">first packs</span>' : ''}</th><td class="open">${esc(p.open.split('. ')[0].replace(/\.$/, ''))}.</td><td>${marks(p)}</td></tr>`;
+    rows += `<tr><th scope="row"><a href="/problems/${p.slug}/">${esc(p.title)}</a>${tagFor(p)}</th><td class="open">${esc(p.open.split('. ')[0].replace(/\.$/, ''))}.</td><td>${marks(p)}</td></tr>`;
   }
   return `<table class="board"><thead><tr><th scope="col">Problem</th><th scope="col">What is open</th><th scope="col">Rubric</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
@@ -114,10 +131,11 @@ const home = page({
   body: `<section class="hero">
   <h1>We turn spare AI capacity into public scholarship.</h1>
   <p class="lead">Archives outrun the people trained to read them. Volunteers lend the part of their AI plan they weren't going to use. Scholars set the problems and check the answers. Everything is published, including what failed.</p>
-  <p class="status">This is version 0. The board is open and ${problems.length} problems are on it. No tokens are being donated yet. The first problem packs are in preparation.</p>
+  <p class="status">The board is open and ${problems.length} problems are on it. ${packs.length ? `The first pack is live, with a demo run published unverified. Volunteers aren't donating tokens yet.` : 'No tokens are being donated yet. The first problem packs are in preparation.'}</p>
   <p class="cta"><a class="btn" href="/board/">See the board</a><a class="btn btn-quiet" href="/contribute/">Sign up or add a problem</a></p>
 </section>
 
+${packs.map(packBand).join('')}
 <section class="band" id="unsolved">
   <h2>What "unsolved" means here</h2>
   <p>A question with an answer we don't have yet. A tablet nobody has translated. Two halves of a letter in two libraries. A name that appears in five ledgers and no index. The humanities are full of them, and until now nobody kept the list.</p>
@@ -143,6 +161,7 @@ const home = page({
   <h2>The board</h2>
   ${legend}
   ${boardTable()}
+  <p class="legend"><span class="tag tag-ready">Ready</span> means a pack is live and runs are scored. <span class="tag">first packs</span> means a pack is being built, because the data is ready for machines and the check is automatic.</p>
   <p>Problems are added only with a source for every claim. <a href="/board/">Read how the shelves work</a>, or <a href="/contribute/">add one</a>.</p>
 </section>
 
@@ -171,7 +190,7 @@ const board = page({
   <p>Pick whatever interests you. Nobody can predict what a stranger will find worth an evening, and we don't try.</p>
   <h2>Two shelves</h2>
   <dl class="modes">
-    <div><dt>Ready</dt><dd>The problem has a corpus, a check and a pack. Runs on these count toward the public record. Nothing is on this shelf yet.</dd></div>
+    <div><dt>Ready</dt><dd>The problem has a corpus, a check and a pack. Runs on these are scored and go on the public record. ${packs.length ? `On the shelf now: ${packs.map((k) => `<a href="/packs/${k.slug}/">${esc(k.title)}</a>`).join(', ')}.` : 'Nothing is on this shelf yet.'}</dd></div>
     <div><dt>Open</dt><dd>Everything else. Anyone can work at it and post notes, labeled as exploration. Building a check for an Open problem moves it to Ready, and that is a contribution in its own right.</dd></div>
   </dl>
   <p>Problems tagged "first packs" are where we are building packs first, because the data is ready for machines and the check is automatic.</p>
@@ -190,7 +209,7 @@ function problemPage(p) {
     body: `<article class="band first problem">
   <p class="crumb"><a href="/board/">The board</a> / ${MODES[p.mode][0]}</p>
   <h1>${esc(p.title)}</h1>
-  <p class="shelf">Shelf: Open${p.pack ? '. A pack is planned.' : '.'}</p>
+  <p class="shelf">${p.pack === 'ready' ? `Shelf: Ready. <a href="/packs/${p.pack_dir}/">The pack is live, with results.</a>` : `Shelf: Open${p.pack ? '. A pack is planned.' : '.'}`}</p>
   ${p.image ? `<figure class="plate"><img src="/images/${esc(p.image.file)}" alt="${esc(p.image.alt)}"${p.image.width ? ` width="${p.image.width}" height="${p.image.height}"` : ''}><figcaption>${esc(p.image.credit)}. ${p.image.license_url ? `<a href="${esc(p.image.license_url)}">${esc(p.image.license)}</a>` : esc(p.image.license)}. <a href="${esc(p.image.source)}">Source record</a></figcaption></figure>` : ''}
   <h2>What is open</h2>
   <p>${esc(p.open)}</p>
@@ -239,6 +258,104 @@ const contribute = page({
 ${copyScript}`,
 });
 
+// ---------- pack pages ----------
+function pct(x) { return `${Math.round(x * 100)}%`; }
+function packLine(k) {
+  const r = k.runs[0];
+  return r
+    ? `An AI tried to restore hidden words in ${r.tasks} Roman inscriptions. ${r.model} got ${r.top1} right on the first guess. Unverified, with every miss on the record.`
+    : `I'm watching the first Unsolved Humanities pack: ${k.title}.`;
+}
+function stats(r) { return `<ul class="stats">
+    <li><b>${r.top1}/${r.tasks}</b><span>right on the first guess (${pct(r.top1_rate)})</span></li>
+    <li><b>${r.top3}/${r.tasks}</b><span>right within three guesses (${pct(r.top3_rate)})</span></li>
+    <li><b>${r.recalled}/${r.probe}</b><span>inscriptions recited from the catalogue number alone</span></li>
+    <li><b>${r.flagged}</b><span>tasks flagged as a pack bug, kept in the score. Without them: ${r.top1_unflagged}/${r.tasks - r.flagged}</span></li>
+  </ul>`; }
+
+function packBand(k) {
+  const r = k.runs[0];
+  return `<section class="band" id="first-pack">
+  <h2>The first pack is live: ${esc(lc1(k.title))}</h2>
+  <p>One carved word is hidden in each of ${r ? r.tasks : 200} Roman inscriptions. A model gets the rest of the text and tries to give the word back. A script checks the answer against the stone.</p>
+  ${r ? `${stats(r)}<p class="meta">${esc(r.model)}, ${esc(r.date)}. Demo calibration run, unverified.</p>` : ''}
+  <p class="cta"><a class="btn" href="/packs/${k.slug}/">See the results</a></p>
+</section>`;
+}
+
+function packPage(k) {
+  const p = k.problem;
+  const r = k.runs[0];
+  const example = r?.rows.find((x) => x.rank === 1 && x.text.length < 160) || r?.rows[0];
+  const url = `${SITE}/packs/${k.slug}/`;
+  const tree = `${REPO}/blob/main/packs/${k.slug}`;
+  return page({
+    path: `/packs/${k.slug}/`,
+    title: `Pack: ${k.title}`,
+    description: r ? packLine(k) : `The ${k.title} pack: data, method, scorer and results.`,
+    image: p.image ? `/images/${p.image.file}` : undefined,
+    body: `<article class="band first problem">
+  <p class="crumb"><a href="/board/">The board</a> / Ready</p>
+  <h1>Restore the hidden word: ${esc(lc1(k.title))}</h1>
+  ${UNVERIFIED}
+  <p>Most Roman inscriptions survive broken or worn, and restoring a lost word is slow expert work. This pack tests a small, checkable version of it. One word that is carved on the stone, and read with certainty, is hidden in each inscription. The model sees the rest of the text and the word's letter count, and gives up to three guesses. A script scores them.</p>
+  ${r ? `<h2>The latest run</h2>${stats(r)}<p class="meta">${esc(r.model)} in ${esc(r.agent)}, ${esc(r.date)}. ${esc(r.notes || '')}</p><p class="cta"><a class="btn" href="/packs/${k.slug}/runs/${r.run}/">Every task, every answer</a></p>` : '<p>No runs yet.</p>'}
+  ${example ? `<h2>What the model sees</h2><p class="note">${esc(example.text).replace(/\[MASK:(\d+)\]/, '<mark>[$1 letters]</mark>')}</p><p class="meta">The hidden word was <b>${esc(example.answer)}</b>. <a href="${esc(example.source)}">The stone in EDH</a>.</p>` : ''}
+  <h2>Why recall is on the scoreboard</h2>
+  <p>This data has been public for decades, so models have likely seen it. Before seeing any task, the model is given 50 catalogue numbers alone and asked to recite each inscription. That number sits beside the score. A zero doesn't prove the model never saw the data: it can know a text without knowing its number. A stronger test is coming in the next task set.</p>
+  ${p.image ? `<figure class="plate"><img src="/images/${esc(p.image.file)}" alt="${esc(p.image.alt)}"${p.image.width ? ` width="${p.image.width}" height="${p.image.height}"` : ''}><figcaption>${esc(p.image.credit)}. ${p.image.license_url ? `<a href="${esc(p.image.license_url)}">${esc(p.image.license)}</a>` : esc(p.image.license)}. <a href="${esc(p.image.source)}">Source record</a>. Not one of the inscriptions in the task set.</figcaption></figure>` : ''}
+  <h2>What we know is wrong</h2>
+  <ul>
+    <li>7 of the 200 hidden "words" are strings of letters the editors could not interpret, such as ICOIILA. No one could restore them. They're flagged and kept in the score, and the next task set excludes them.</li>
+    <li>11 texts carry the database's raw variant notation, which makes them noisy to read.</li>
+    <li>A word spelled the carver's way (Ponpeius) is scored as missed when the guess has the standard spelling (Pompeius). Whether that's right is a question for an epigrapher.</li>
+    <li>This run was done by the same Claude session that built the pack. The answer key was written by script and not opened before scoring, but it is not an independent run.</li>
+  </ul>
+  <p><a href="${tree}/FAILURES.md">The full failure log</a>. <a href="${tree}/METHOD.md">The locked method</a>.</p>
+  ${k.runs.length > 1 ? `<h2>All runs</h2><table class="results"><thead><tr><th>Date</th><th>Model</th><th>Top-1</th><th>Top-3</th><th>Recall</th></tr></thead><tbody>${k.runs.map((x) => `<tr><td>${esc(x.date)}</td><td><a href="/packs/${k.slug}/runs/${x.run}/">${esc(x.model)}</a></td><td>${x.top1}/${x.tasks}</td><td>${x.top3}/${x.tasks}</td><td>${x.recalled}/${x.probe}</td></tr>`).join('')}</tbody></table>` : ''}
+  <h2>Run it with your own AI</h2>
+  <p>Any model, any agent. Point it at the pack folder and tell it to follow <a href="${tree}/AGENT.md">AGENT.md</a>. It does the recall test, then the 200 tasks, then scores itself with a script. Send the run folder as a pull request, and a check rescores it before it goes on this page. Every run you send is published, labeled unverified.</p>
+  <p class="cta"><a class="btn" href="${REPO}/tree/main/packs/${k.slug}">Open the pack</a></p>
+  <h2>The data</h2>
+  <p>The <a href="https://edh.ub.uni-heidelberg.de/">Epigraphic Database Heidelberg</a>: about 81,000 Latin and bilingual inscriptions of the Roman Empire, recorded from 1993 to 2021 by the Heidelberg Academy of Sciences and Humanities and now kept by Heidelberg University Library. It is open under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, and so is everything this pack derives from it. Scholars there did the work that makes this checkable.</p>
+  <h2>Tell people</h2>
+  ${share(packLine(k), url)}
+</article>
+${copyScript}`,
+  });
+}
+
+function runPage(k, r) {
+  const p = k.problem;
+  const row = (x) => {
+    const g = x.guesses.length ? x.guesses.map((w, i) => (i + 1 === x.rank ? `<span class="hit">${esc(w)}</span>` : esc(w))).join(', ') : '<span class="flag">no answer</span>';
+    const res = x.flagged ? '<span class="flag">flagged</span>' : x.rank === 1 ? '<span class="hit">right</span>' : x.rank ? `<span class="hit">guess ${x.rank}</span>` : '<span class="miss">missed</span>';
+    const kind = x.flagged ? 'flag' : x.rank === 1 ? 'hit' : 'miss';
+    return `<tr data-kind="${kind}"><td>${x.id}</td><td class="text">${esc(x.text).replace(/\[MASK:(\d+)\]/, '<mark>[$1 letters]</mark>')}</td><td><a href="${esc(x.source)}">${esc(x.answer)}</a></td><td>${g}</td><td>${res}</td></tr>`;
+  };
+  return page({
+    path: `/packs/${k.slug}/runs/${r.run}/`,
+    title: `${r.model} on ${lc1(k.title)}`,
+    description: `${r.model} restored ${r.top1} of ${r.tasks} hidden words in Roman inscriptions on the first guess. Every task and answer, unverified.`,
+    image: p.image ? `/images/${p.image.file}` : undefined,
+    body: `<section class="band first">
+  <p class="crumb"><a href="/board/">The board</a> / <a href="/packs/${k.slug}/">${esc(k.title)}</a> / Run</p>
+  <h1>${esc(r.model)}: every task, every answer</h1>
+  ${UNVERIFIED}
+  ${stats(r)}
+  <p class="meta">${esc(r.agent)}. Operator: ${esc(r.operator)}. ${esc(r.date)}. ${esc(r.settings || '')}</p>
+  <p>The hidden word is marked in gold. The answer links to the stone's record in the Epigraphic Database Heidelberg. Hits are in bold.</p>
+  <p class="filter" role="group" aria-label="Show"><button type="button" data-show="all" aria-pressed="true">All ${r.tasks}</button><button type="button" data-show="hit" aria-pressed="false">Right</button><button type="button" data-show="miss" aria-pressed="false">Missed</button><button type="button" data-show="flag" aria-pressed="false">Flagged</button></p>
+  <table class="results"><thead><tr><th>Task</th><th>What the model saw</th><th>On the stone</th><th>Guesses</th><th>Result</th></tr></thead><tbody>${r.rows.map(row).join('')}</tbody></table>
+  <p><a href="${REPO}/tree/main/packs/${k.slug}/results/${r.run}">The raw run files</a>. Data derived from EDH under CC BY-SA 4.0.</p>
+  <h2>Tell people</h2>
+  ${share(packLine(k), `${SITE}/packs/${k.slug}/runs/${r.run}/`)}
+</section>
+${copyScript}
+<script>document.addEventListener('click',function(e){var b=e.target.closest('[data-show]');if(!b)return;var v=b.dataset.show;document.querySelectorAll('[data-show]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});document.querySelectorAll('tr[data-kind]').forEach(function(t){t.hidden=v!=='all'&&t.dataset.kind!==v})});</script>`,
+  });
+}
+
 const notFound = page({ path: '/404', title: 'Page not found', description: 'That page is not on the board.', body: `<section class="band first"><h1>That page is not here</h1><p>The address may have changed. <a href="/board/">Go to the board.</a></p></section>` });
 
 // ---------- write ----------
@@ -248,11 +365,16 @@ put('/', home);
 put('/board/', board);
 put('/contribute/', contribute);
 for (const p of problems) put(`/problems/${p.slug}/`, problemPage(p));
+for (const k of packs) {
+  put(`/packs/${k.slug}/`, packPage(k));
+  for (const r of k.runs) put(`/packs/${k.slug}/runs/${r.run}/`, runPage(k, r));
+}
 writeFileSync('dist/404.html', notFound);
 cpSync('static', 'dist', { recursive: true });
-const urls = ['/', '/board/', '/contribute/', ...problems.map((p) => `/problems/${p.slug}/`)];
+const urls = ['/', '/board/', '/contribute/', ...problems.map((p) => `/problems/${p.slug}/`),
+  ...packs.flatMap((k) => [`/packs/${k.slug}/`, ...k.runs.map((r) => `/packs/${k.slug}/runs/${r.run}/`)])];
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
-writeFileSync('dist/llms.txt', `# Unsolved Humanities\n\n> A public list of humanities problems a machine can help with, rated on three questions: Corpus (is the material digitized and open?), Check (is there a way to know a result is right?), Chunk (can the work be split into pieces one agent can finish?).\n\n## Problems\n${problems.map((p) => `- [${p.title}](${SITE}/problems/${p.slug}/): ${MODES[p.mode][0]}. Corpus ${p.corpus.rating}, check ${p.check.rating}, chunk ${p.chunk.rating}.`).join('\n')}\n\n## Source\n- [Repository](${REPO})\n`);
+writeFileSync('dist/llms.txt', `# Unsolved Humanities\n\n> A public list of humanities problems a machine can help with, rated on three questions: Corpus (is the material digitized and open?), Check (is there a way to know a result is right?), Chunk (can the work be split into pieces one agent can finish?).\n\n## Problems\n${problems.map((p) => `- [${p.title}](${SITE}/problems/${p.slug}/): ${MODES[p.mode][0]}. Corpus ${p.corpus.rating}, check ${p.check.rating}, chunk ${p.chunk.rating}.`).join('\n')}\n\n## Packs\n${packs.map((k) => `- [${k.title}](${SITE}/packs/${k.slug}/): ${k.runs[0] ? packLine(k) : 'no runs yet.'}`).join('\n')}\n\n## Source\n- [Repository](${REPO})\n`);
 if (!existsSync('dist/og.png')) console.warn('note: static/og.png is missing; link previews will have no image');
 console.log(`built ${urls.length} pages, ${problems.length} problems`);

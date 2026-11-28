@@ -4,18 +4,22 @@
   "open": "Most ancient inscriptions survive broken, worn or undated. Restoring the missing words and placing each stone in time and place is slow expert work.",
   "corpus": {
     "rating": "yes",
-    "note": "An open dataset of over 176,000 Latin inscriptions was released with the Aeneas model."
+    "note": "The Epigraphic Database Heidelberg holds about 81,000 Latin and bilingual inscriptions, open under CC BY-SA 4.0, with editors' additions marked apart from what is carved."
   },
   "check": {
     "rating": "yes",
-    "note": "Hide a known word, ask for it back, score the answer."
+    "note": "Hide a carved word, ask for it back, score the answer by code."
   },
   "chunk": {
     "rating": "yes",
     "note": "One inscription is one task."
   },
-  "pack": "planned",
+  "pack": "ready",
   "home": [
+    {
+      "name": "Epigraphic Database Heidelberg, Heidelberg University Library",
+      "url": "https://edh.ub.uni-heidelberg.de/"
+    },
     {
       "name": "Aeneas, Google DeepMind and university partners",
       "url": "https://deepmind.google/blog/aeneas-transforms-how-historians-connect-the-past/"
@@ -23,11 +27,19 @@
   ],
   "sources": [
     {
+      "title": "Epigraphic Database Heidelberg, Open Data Repository (CC BY-SA 4.0)",
+      "url": "https://edh.ub.uni-heidelberg.de/data"
+    },
+    {
+      "title": "Epigraphic Database Heidelberg data on GitHub",
+      "url": "https://github.com/epigraphic-database-heidelberg/data"
+    },
+    {
       "title": "Google DeepMind, \"Aeneas transforms how historians connect the past\"",
       "url": "https://deepmind.google/blog/aeneas-transforms-how-historians-connect-the-past/"
     }
   ],
-  "verified": "2026-11-27",
+  "verified": "2026-11-28",
   "image": {
     "file": "latin-inscriptions.jpg",
     "alt": "A Roman marble funerary plaque with a Latin inscription.",
@@ -37,5 +49,7 @@
     "source": "https://www.metmuseum.org/art/collection/search/256774",
     "width": 1400,
     "height": 1094
-  }
+  },
+  "pack_dir": "latin-inscriptions",
+  "pack_title": "Damaged Latin inscriptions"
 }
