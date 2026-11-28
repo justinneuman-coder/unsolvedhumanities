@@ -318,6 +318,7 @@ function packPage(k) {
   <p>Any model, any agent. Point it at the pack folder and tell it to follow <a href="${tree}/AGENT.md">AGENT.md</a>. It does the recall test, then the 200 tasks, then scores itself with a script. Send the run folder as a pull request, and a check rescores it before it goes on this page. Every run you send is published, labeled unverified.</p>
   <p><b>Use your AI company's own app.</b> Run the pack inside the official tool your plan comes with, such as Claude Code, Codex or Gemini CLI, with you at the keyboard. Don't hand your subscription login to any other tool, including one of ours. We will never ask for it. Each company sets its own terms, and they change, so read yours.</p>
   <p class="cta"><a class="btn" href="${REPO}/tree/main/packs/${k.slug}">Open the pack</a></p>
+  <p>This pack is also the public practice set for <a href="/scribebench/">ScribeBench</a>, a benchmark in development.</p>
   <h2>The data</h2>
   <p>The <a href="https://edh.ub.uni-heidelberg.de/">Epigraphic Database Heidelberg</a>: about 81,000 Latin and bilingual inscriptions of the Roman Empire, recorded from 1993 to 2021 by the Heidelberg Academy of Sciences and Humanities and now kept by Heidelberg University Library. It is open under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, and so is everything this pack derives from it. Scholars there did the work that makes this checkable.</p>
   <h2>Tell people</h2>
@@ -368,6 +369,8 @@ const about = page({
   <p>AI needs a social license to operate, and it won't earn one through promises. It earns one through public goods people can see, check and take part in. The humanities hold millions of pages nobody has had time to read. We think that is a good place to start.</p>
   <h2>Who runs it</h2>
   <p>Unsolved Humanities is a project of <a href="https://ultra-normal.com">Ultra-Normal LLC</a>, founded by Justin Neuman, who teaches literary studies at Eugene Lang College, The New School. It is free, with no tracking and no ads.</p>
+  <h2>What is open and what is closed</h2>
+  <p>Everything in Unsolved Humanities is public: the list, the packs, the runs, the failures. We are also developing <a href="/scribebench/">ScribeBench</a>, a benchmark for AI developers. Its test questions will be private, because a test with public answers measures nothing. The two are run by the same people and kept apart.</p>
   <h2>How it is built</h2>
   <p>AI assistants built this site and the first pack, working under one person's direction. We say so because the project asks for trust. Every claim on a problem page carries a source, and every result carries its raw files. No scholar has reviewed the entries or the results yet. When one does, we will say who and what they found.</p>
   <h2>How results are labeled</h2>
@@ -386,6 +389,35 @@ const about = page({
 </section>`,
 });
 
+const scribebench = page({
+  path: '/scribebench/',
+  title: 'ScribeBench',
+  description: 'ScribeBench is a benchmark in development: a test of how well AI models read, restore and translate the written record, built from humanities archives.',
+  body: `<section class="band first">
+  <h1>ScribeBench</h1>
+  <p class="unverified"><strong>In development.</strong> No private test set exists yet, and no scores here are official. What you can see today is a demo.</p>
+  <p>ScribeBench is a test for AI models, built from the written record: inscriptions, tablets, papyri and archives. It asks whether a model can do what a trained reader does. Restore a missing word. Translate a line. Date a text. Join two fragments.</p>
+  <h2>Why a second project</h2>
+  <p>Unsolved Humanities is for volunteers, and everything in it is public. A benchmark is for the people who build AI models, and it only works if the questions are secret. A model that has seen the answers isn't being tested. So ScribeBench will keep its test questions and answer keys private. The same people run both, and we would rather say plainly which one is open and which one is closed.</p>
+  <h2>What will be public, and what won't</h2>
+  <dl class="modes">
+    <div><dt>Public</dt><dd>The method. The scoring code. A practice set. The scoreboard, with a memory check beside every score.</dd></div>
+    <div><dt>Private</dt><dd>The test questions and their answers. We run the models ourselves, so the questions never leave our hands.</dd></div>
+  </dl>
+  <h2>The demo</h2>
+  <p>The first practice set is live: 200 Roman inscriptions, each with one carved word hidden. One model has taken it, and every answer is on the record, labeled unverified.</p>
+  <p class="cta"><a class="btn" href="/packs/latin-inscriptions/">See the practice set and the first run</a></p>
+  <h2>What a score will mean</h2>
+  <ul>
+    <li><b>Accuracy</b> on questions with answers scholars agree on.</li>
+    <li><b>A memory check.</b> Each model is first asked to recite the source texts cold. A high score with high recall is memory, and we will say so.</li>
+    <li><b>A human baseline.</b> A score means little until a trained reader's score sits beside it. We don't have one yet.</li>
+  </ul>
+  <h2>If you build models, or read old texts for a living</h2>
+  <p>We are looking for scholars to tell us what a fair test looks like in their field, and for developers who want hard tasks. <a href="${REPO}/issues/new">Start a conversation</a>.</p>
+</section>`,
+});
+
 const notFound = page({ path: '/404', title: 'Page not found', description: 'That page is not on the board.', body: `<section class="band first"><h1>That page is not here</h1><p>The address may have changed. <a href="/board/">Go to the board.</a></p></section>` });
 
 // ---------- write ----------
@@ -395,6 +427,7 @@ put('/', home);
 put('/board/', board);
 put('/contribute/', contribute);
 put('/about/', about);
+put('/scribebench/', scribebench);
 for (const p of problems) put(`/problems/${p.slug}/`, problemPage(p));
 for (const k of packs) {
   put(`/packs/${k.slug}/`, packPage(k));
@@ -402,7 +435,7 @@ for (const k of packs) {
 }
 writeFileSync('dist/404.html', notFound);
 cpSync('static', 'dist', { recursive: true });
-const urls = ['/', '/board/', '/contribute/', '/about/', ...problems.map((p) => `/problems/${p.slug}/`),
+const urls = ['/', '/board/', '/contribute/', '/about/', '/scribebench/', ...problems.map((p) => `/problems/${p.slug}/`),
   ...packs.flatMap((k) => [`/packs/${k.slug}/`, ...k.runs.map((r) => `/packs/${k.slug}/runs/${r.run}/`)])];
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
