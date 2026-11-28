@@ -2,10 +2,10 @@ name: Score pack submissions
 
 on:
   pull_request:
-    paths: ['packs/**']
+    paths: ['packs/**', '.github/workflows/score.yml']
   push:
     branches: [main]
-    paths: ['packs/**']
+    paths: ['packs/**', '.github/workflows/score.yml']
 
 permissions:
   contents: read
@@ -18,9 +18,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Test submission validation
+        run: python3 -I -m unittest discover -s packs/latin-inscriptions/tests -v
       - name: Rescore every run and check committed scores
         working-directory: packs/latin-inscriptions
         run: |
+          set -o pipefail
           python3 -I score.py --check | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Site still builds
         run: node build.mjs
