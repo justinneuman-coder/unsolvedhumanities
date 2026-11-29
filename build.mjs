@@ -46,7 +46,8 @@ const packs = problems.filter((p) => p.pack === 'ready').map((p) => {
   return { problem: p, slug: p.pack_dir, title: p.pack_title || p.title, runs };
 });
 const packFor = (p) => packs.find((k) => k.problem === p);
-const lc1 = (t) => t.charAt(0).toLowerCase() + t.slice(1);
+const PROPER = /^(Sumerian|Akkadian|Latin|Greek|Roman|Egyptian|Dutch|Renaissance|Tibetan|Inka|Indus|Linear|Proto-Elamite|Cairo|Oxyrhynchus|Herculaneum)\b/;
+const lc1 = (t) => (PROPER.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1));
 const tagFor = (p) => (p.pack === 'ready' ? ' <span class="tag tag-ready">Ready</span>' : p.pack ? ' <span class="tag">first packs</span>' : '');
 // Banner photo: dual-licensed on Commons as CC BY-SA 3.0 and CC0; used under CC0, credited anyway.
 const HERO_CREDIT = '<a href="https://commons.wikimedia.org/wiki/File:Celsus_Library,_Ephesus.jpg">The Library of Celsus, Ephesus</a>, 15 May 2010. Photo: Austrian Archaeological Institute, via Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. Cropped and converted to black and white.';
