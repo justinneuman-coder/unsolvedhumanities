@@ -561,10 +561,31 @@ const findsPage = page({
     ${share(f.share, url)}
   </article>`;
   }).join('\n')}
+  <p>Finds that look like errors in someone else's database go on our <a href="/notes/">notes for editors</a>, which we send in batches.</p>
   <h2>Found something?</h2>
   <p>If a run of yours turns up something odd, or you're a specialist and one of these is wrong, <a href="${REPO}/issues/new">tell us</a>. Corrections get posted here too.</p>
 </section>
 ${copyScript}`,
+});
+
+const notes = JSON.parse(readFileSync('notes.json', 'utf8'));
+const noteCount = notes.reduce((n, b) => n + b.items.length, 0);
+const notesPage = page({
+  path: '/notes/',
+  title: 'Notes for editors',
+  description: 'Possible errors our runs have found in the scholarly databases we build on, collected and sent to their editors in batches.',
+  body: `<section class="band first">
+  <h1>Notes for editors</h1>
+  <p class="lead-small">Sometimes a run turns up what looks like an error in a database we build on. We don't correct anyone's data. We collect the notes here, check them, and send them to each database's editors in batches, so nobody gets a stream of emails from strangers.</p>
+  <p class="unverified"><strong>${noteCount} ${noteCount === 1 ? 'note' : 'notes'}, none sent yet.</strong> Each is our suggestion, not a correction. The editors decide.</p>
+  ${notes.map((b) => `<article class="find">
+    <p class="find-kind">${esc(b.status)}</p>
+    <h2><a href="${esc(b.url)}">${esc(b.source)}</a></h2>
+    <ol>${b.items.map((i) => `<li id="${esc(i.slug)}"><b>${esc(i.title)}.</b> ${esc(i.detail)} <span class="meta"><a href="/packs/${esc(i.pack)}/">From the pack</a>${i.find ? `. <a href="/finds/#${esc(i.find)}">The story</a>` : ''}.</span></li>`).join('')}</ol>
+  </article>`).join('\n')}
+  <h2>If you edit one of these databases</h2>
+  <p>You don't have to wait for the batch. <a href="${REPO}/issues/new">Tell us</a> if a note is wrong, and we'll mark it here.</p>
+</section>`,
 });
 
 const notFound = page({ path: '/404', title: 'Page not found', description: 'That page is not on the board.', body: `<section class="band first"><h1>That page is not here</h1><p>The address may have changed. <a href="/board/">Go to the board.</a></p></section>` });
@@ -577,6 +598,7 @@ put('/board/', board);
 put('/contribute/', contribute);
 put('/about/', about);
 put('/finds/', findsPage);
+put('/notes/', notesPage);
 put('/scribebench/', scribebench);
 for (const p of problems) put(`/problems/${p.slug}/`, problemPage(p));
 for (const k of packs) {
@@ -585,7 +607,7 @@ for (const k of packs) {
 }
 writeFileSync('dist/404.html', notFound);
 cpSync('static', 'dist', { recursive: true });
-const urls = ['/', '/board/', '/contribute/', '/about/', '/finds/', '/scribebench/', ...problems.map((p) => `/problems/${p.slug}/`),
+const urls = ['/', '/board/', '/contribute/', '/about/', '/finds/', '/notes/', '/scribebench/', ...problems.map((p) => `/problems/${p.slug}/`),
   ...packs.flatMap((k) => [`/packs/${k.slug}/`, ...k.runs.map((r) => `/packs/${k.slug}/runs/${r.run}/`)])];
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
