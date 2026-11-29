@@ -88,7 +88,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="/">Unsolved Humanities</a>
-  <nav aria-label="Main"><a href="/board/">The board</a><a href="/#rubric">The three questions</a><a href="/contribute/">Contribute</a><a href="/about/">About</a></nav>
+  <nav aria-label="Main"><a href="/board/">The board</a><a href="/#rubric">The three questions</a><a href="/finds/">Finds</a><a href="/contribute/">Contribute</a><a href="/about/">About</a></nav>
 </header>
 <main id="main">
 ${body}
@@ -540,6 +540,33 @@ const scribebench = page({
 </section>`,
 });
 
+const finds = JSON.parse(readFileSync('finds.json', 'utf8'));
+for (const f of finds) for (const k of ['slug', 'date', 'kind', 'pack', 'headline', 'story', 'status', 'share']) if (!f[k]) throw new Error(`finds.json: ${f.slug || '?'} is missing ${k}`);
+const findsPage = page({
+  path: '/finds/',
+  title: 'Finds',
+  description: 'Odd, surprising and useful things turned up by AI runs on humanities problems. Every one is unverified until a specialist says otherwise.',
+  body: `<section class="band first">
+  <h1>Finds</h1>
+  <p class="lead-small">Things the runs turned up: a scribe hiding in a dictionary, a stonecutter's spelling, a line about envy. Some may be useful to scholars. Some are just good stories.</p>
+  <p class="unverified"><strong>Every find is unverified</strong> until a specialist checks it. We'd rather post the interesting thing with its doubts attached than wait.</p>
+  ${finds.map((f) => {
+    const url = `${SITE}/finds/#${f.slug}`;
+    return `<article class="find" id="${esc(f.slug)}">
+    <p class="find-kind">${esc(f.kind)}</p>
+    <h2>${esc(f.headline)}</h2>
+    <p>${esc(f.story)}</p>
+    ${f.evidence ? `<p class="meta">${esc(f.evidence)} <a href="/packs/${esc(f.pack)}/">From the pack</a>. <a href="${REPO}/blob/main/packs/${esc(f.pack)}/FAILURES.md">The full log</a>.</p>` : ''}
+    <p class="meta"><b>Status:</b> ${esc(f.status)}</p>
+    ${share(f.share, url)}
+  </article>`;
+  }).join('\n')}
+  <h2>Found something?</h2>
+  <p>If a run of yours turns up something odd, or you're a specialist and one of these is wrong, <a href="${REPO}/issues/new">tell us</a>. Corrections get posted here too.</p>
+</section>
+${copyScript}`,
+});
+
 const notFound = page({ path: '/404', title: 'Page not found', description: 'That page is not on the board.', body: `<section class="band first"><h1>That page is not here</h1><p>The address may have changed. <a href="/board/">Go to the board.</a></p></section>` });
 
 // ---------- write ----------
@@ -549,6 +576,7 @@ put('/', home);
 put('/board/', board);
 put('/contribute/', contribute);
 put('/about/', about);
+put('/finds/', findsPage);
 put('/scribebench/', scribebench);
 for (const p of problems) put(`/problems/${p.slug}/`, problemPage(p));
 for (const k of packs) {
@@ -557,7 +585,7 @@ for (const k of packs) {
 }
 writeFileSync('dist/404.html', notFound);
 cpSync('static', 'dist', { recursive: true });
-const urls = ['/', '/board/', '/contribute/', '/about/', '/scribebench/', ...problems.map((p) => `/problems/${p.slug}/`),
+const urls = ['/', '/board/', '/contribute/', '/about/', '/finds/', '/scribebench/', ...problems.map((p) => `/problems/${p.slug}/`),
   ...packs.flatMap((k) => [`/packs/${k.slug}/`, ...k.runs.map((r) => `/packs/${k.slug}/runs/${r.run}/`)])];
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
