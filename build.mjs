@@ -48,6 +48,8 @@ const packs = problems.filter((p) => p.pack === 'ready').map((p) => {
 const packFor = (p) => packs.find((k) => k.problem === p);
 const lc1 = (t) => t.charAt(0).toLowerCase() + t.slice(1);
 const tagFor = (p) => (p.pack === 'ready' ? ' <span class="tag tag-ready">Ready</span>' : p.pack ? ' <span class="tag">first packs</span>' : '');
+// Banner photo credit. Fill in from the Wikimedia Commons file page before publishing.
+const HERO_CREDIT = 'The Library of Celsus, Ephesus. Photo: CREDIT NEEDED, via Wikimedia Commons, black and white.';
 const UNVERIFIED = '<p class="unverified"><strong>Demo calibration run. Unverified.</strong> Not yet reviewed by an epigrapher. Every hidden word is already known, so this measures how well a model restores Latin. It is not a discovery.</p>';
 problems.sort((a, b) => modeOrder.indexOf(a.mode) - modeOrder.indexOf(b.mode) || a.title.localeCompare(b.title));
 
@@ -129,10 +131,13 @@ const home = page({
   description: 'A public list of humanities problems a machine can help with, rated on three questions: corpus, check, chunk. Volunteers lend spare AI capacity. Scholars check the answers.',
   jsonld: { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Unsolved Humanities', url: SITE, publisher: { '@type': 'Organization', name: 'Ultra-Normal LLC', url: 'https://ultra-normal.com' } },
   body: `<section class="hero">
+  <div class="hero-text">
   <h1>We turn spare AI capacity into public scholarship.</h1>
   <p class="lead">Archives outrun the people trained to read them. Volunteers lend the part of their AI plan they weren't going to use. Scholars set the problems and check the answers. Everything is published, including what failed.</p>
   <p class="status">The board is open and ${problems.length} problems are on it. ${packs.length ? `The first pack is live, with a demo run published unverified. Volunteers aren't donating tokens yet.` : 'No tokens are being donated yet. The first problem packs are in preparation.'}</p>
   <p class="cta"><a class="btn" href="/board/">See the board</a><a class="btn btn-quiet" href="/contribute/">Sign up or add a problem</a></p>
+  </div>
+  <p class="hero-credit">${HERO_CREDIT}</p>
 </section>
 
 ${packs.map(packBand).join('')}
