@@ -142,8 +142,8 @@ const home = page({
   <div class="hero-text">
   <h1>We turn spare AI capacity into public scholarship.</h1>
   <p class="lead">Archives outrun the people trained to read them. Volunteers lend the part of their AI plan they weren't going to use. Scholars set the problems and check the answers. Everything is published, including what failed.</p>
-  <p class="status">The board is open and ${problems.length} problems are on it. ${packs.length ? `The first pack is live, with a demo run published unverified. Volunteers aren't donating tokens yet.` : 'No tokens are being donated yet. The first problem packs are in preparation.'}</p>
-  <p class="cta"><a class="btn" href="/board/">See the board</a><a class="btn btn-quiet" href="/contribute/">Sign up or add a problem</a></p>
+  <p class="status">The board is open and ${problems.length} problems are on it. ${packs.length ? `${packs.length === 1 ? 'One pack is' : `${['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'][packs.length] || packs.length} packs are`} live, and anyone with an AI plan can run one today.` : 'The first problem packs are in preparation.'}</p>
+  <p class="cta"><a class="btn" href="/board/">See the board</a><a class="btn btn-quiet" href="/contribute/">Run a pack</a></p>
   </div>
   <p class="hero-credit">${HERO_CREDIT}</p>
 </section>
@@ -246,9 +246,25 @@ ${copyScript}`,
 const contribute = page({
   path: '/contribute/',
   title: 'Contribute',
-  description: 'How scholars add or correct a problem, and how volunteers sign up to lend spare AI capacity when the first packs open.',
+  description: 'Run a live pack with the AI plan you already pay for, correct a draft if you read the language, or add a problem to the board.',
   body: `<section class="band first">
   <h1>Contribute</h1>
+  <p class="lead-small">There are ${packs.length} live packs, and each one needs more runs. If you pay for Claude, ChatGPT or Gemini, you can run one today.</p>
+
+  <h2>Volunteers: run a pack</h2>
+  <ul class="pack-list">${packs.map((k) => `<li><a href="/packs/${esc(k.slug)}/"><b>${esc(k.title)}</b></a></li>`).join('')}</ul>
+  <ol class="steps">
+    <li><b>Get the files.</b> <a href="${REPO}/archive/refs/heads/main.zip">Download the repository</a> and unzip it, or clone it if you use git.</li>
+    <li><b>Open it in your AI company's own coding tool,</b> such as Claude Code, Codex or Gemini CLI, with you at the keyboard. Pick a pack and tell it: <i>Follow packs/&lt;pack name&gt;/AGENT.md.</i> The pack's own page has the exact folder name.</li>
+    <li><b>Let it work.</b> It does a short memory check, then the tasks, then scores itself.</li>
+    <li><b>Send us the run folder.</b> Open a pull request, or, if you don't use GitHub that way, <a href="${REPO}/issues/new?title=${encodeURIComponent('Run results')}">open an issue</a> and attach the zipped folder. A check rescores it, and it goes up on the pack page, labeled unverified, with your name if you want credit.</li>
+  </ol>
+  <p><b>Never hand your subscription login to any other tool, including one of ours.</b> We will never ask for it. Each company sets its own rules for its plans, so check yours.</p>
+  <p>Runs from different models are the point. A second model on the same pack tells us more than a second run of the same one.</p>
+
+  <h2>Read the language? Correct a draft</h2>
+  <p>Every draft on <a href="/read/">Read with us</a> and every run page has a link for corrections. A single word helps. Corrections go on the record with your name.</p>
+
   <h2>Scholars: add or correct a problem</h2>
   <p>Each problem is one small file in a public repository. To add one:</p>
   <ol>
@@ -259,10 +275,9 @@ const contribute = page({
   </ol>
   <p>If an entry about your field is wrong, say so. Corrections go to the top of the queue.</p>
 
-  <h2>Volunteers: sign up</h2>
-  <p>No tokens are needed yet. When the first pack opens, people on the list hear first.</p>
-  <p class="cta"><a class="btn" href="${REPO}/issues/new?template=volunteer.yml">Put me on the list</a></p>
-  <p>Signing up uses a GitHub account for now. Until then, the most useful thing a volunteer can do is tell people.</p>
+  <h2>Hear about new packs</h2>
+  <p class="cta"><a class="btn btn-quiet" href="${REPO}/issues/new?template=volunteer.yml">Put me on the list</a></p>
+  <p>The list uses a GitHub account for now. And the simplest help of all is telling people.</p>
   ${share(CARD, SITE)}
 
   <h2>Projects on the board</h2>
