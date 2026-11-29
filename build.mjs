@@ -665,8 +665,41 @@ const notesPage = page({
 
 // Read with us: one entry per folder in read/, each with entry.json and the run's files.
 const NA_VIEW = (id) => { const [, inv] = id.match(/_(\d+)_\d+$/) || []; return `https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/${inv}/file/${id}`; };
-const reads = existsSync('read') ? readdirSync('read', { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => JSON.parse(readFileSync(`read/${d.name}/entry.json`, 'utf8'))).sort((a, b) => b.date.localeCompare(a.date)) : [];
+const reads = existsSync('read') ? readdirSync('read', { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => JSON.parse(readFileSync(`read/${d.name}/entry.json`, 'utf8'))).sort((a, b) => b.date.localeCompare(a.date) || (a.order || 99) - (b.order || 99)) : [];
+
+const objectPage = (r) => {
+  const base = `/read/${r.slug}/`;
+  const issue = `${REPO}/issues/new?title=${encodeURIComponent(`Reading: ${r.title}`)}`;
+  const one = (o) => `<section class="tablet-read">
+    <figure class="scan tablet-photo"><a href="/images/read/${esc(o.image)}"><img src="/images/read/${esc(o.image)}" alt="${esc(r.share.alt)}" loading="lazy"></a>
+      <figcaption><b>${esc(o.museum_no)}</b>, Yale Babylonian Collection. ${o.size ? esc(o.size) + ' ' : ''}<span class="meta">${esc(o.credit)} <a href="${esc(o.record)}">Museum record</a>. <a href="https://cdli.earth/${esc(o.cdli)}">CDLI ${esc(o.cdli)}</a>.</span></figcaption></figure>
+    <div class="tablet-text">
+      <p class="meta"><b>Date:</b> ${esc(o.date)}</p>
+      ${o.sides.map(([side, lines]) => `<h3>${esc(side)}</h3><table class="lines-table"><thead><tr><th scope="col">Line</th><th scope="col">Sumerian</th><th scope="col">English</th></tr></thead><tbody>${lines.map((l) => `<tr><td>${esc(l.label)}</td><td class="translit" lang="sux">${esc(l.translit)}</td><td>${esc(l.english)}${l.note ? ` <span class="meta">${esc(l.note)}</span>` : ''}</td></tr>`).join('')}</tbody></table>`).join('')}
+    </div></section>`;
+  return [base, page({
+    path: base, title: r.title, description: r.description, image: `/images/read/og-${r.slug}.jpg`,
+    body: `<article class="band first read">
+  <p class="find-kind"><a href="/read/">Read with us</a></p>
+  <h1>${esc(r.title)}</h1>
+  <p class="lead-small">${esc(r.dek)}</p>
+  <p class="unverified"><strong>${esc(r.disclosure.split('. ')[0])}.</strong> ${esc(r.disclosure.split('. ').slice(1).join('. '))}</p>
+  ${r.objects.map(one).join('')}
+  <h2>What it means</h2>
+  ${r.explain.map((p) => `<p>${esc(p)}</p>`).join('')}
+  <h2>The people in it</h2>
+  <ul class="people">${r.people.map(([n, d]) => `<li><b>${esc(n)}.</b> ${esc(d)}</li>`).join('')}</ul>
+  ${r.checked.length ? `<h2>What we checked</h2>${r.checked.map(([t, s, u]) => `<p>${esc(t)} <span class="meta"><a href="${esc(u)}">${esc(s)}</a>.</span></p>`).join('')}` : ''}
+  ${r.open.length ? `<h2>What we don't know yet</h2><ul>${r.open.map((o) => `<li>${esc(o)}</li>`).join('')}</ul>` : ''}
+  <h2>If you read Sumerian</h2>
+  <p>We'd be grateful for your eyes. <a href="${issue}">Leave a reading</a>, even a single word, and we'll post it here with your name if you want credit.</p>
+  <p class="meta">Transliteration: Oracc, ePSD2 Ur III corpus, CC0. Photographs: Yale Peabody Museum, Yale Babylonian Collection, CC0. Draft translation: Unsolved Humanities.</p>
+  ${share(r.share.short, SITE + base)}
+</article>`,
+  })];
+};
 const readPages = reads.map((r) => {
+  if (r.kind === 'object') return objectPage(r);
   const scanFig = (sc) => {
     const img = `images/read/${sc.id}.jpg`;
     const view = NA_VIEW(sc.id);
@@ -714,7 +747,7 @@ const readIndex = page({
   <h1>Read with us</h1>
   <p class="lead-small">Some of what our runs read is worth sitting with: a letter, a receipt, a list of names. Here we show the page itself, what it says, and who is in it, so anyone can stand a little closer to the people who wrote it and the people it was written about.</p>
   <p class="unverified"><strong>Always labeled.</strong> Each reading says who read it, what we checked, and what no specialist has confirmed yet. Specialists are invited to correct us on the page.</p>
-  ${reads.map((r) => `<article class="find"><p class="find-kind">${esc(r.date)}</p><h2><a href="/read/${esc(r.slug)}/">${esc(r.title)}</a></h2><p>${esc(r.dek)}</p></article>`).join('\n')}
+  <div class="read-grid">${reads.map((r) => `<a class="read-card" href="/read/${esc(r.slug)}/">${r.kind === 'object' ? `<img src="/images/read/thumb-${esc(r.objects[0].image)}" alt="" loading="lazy">` : `<img src="/images/read/NL-HaNA_1.04.02_3998_0015.jpg" alt="" loading="lazy">`}<span class="read-card-title">${esc(r.title)}</span><span class="read-card-dek">${esc(r.dek)}</span></a>`).join('')}</div>
 </section>`,
 });
 
@@ -739,7 +772,7 @@ for (const k of packs) {
 }
 writeFileSync('dist/404.html', notFound);
 cpSync('static', 'dist', { recursive: true });
-for (const r of reads) for (const [, f] of r.files) cpSync(`read/${r.slug}/${f}`, `dist/read/${r.slug}/${f}`);
+for (const r of reads) for (const [, f] of r.files || []) cpSync(`read/${r.slug}/${f}`, `dist/read/${r.slug}/${f}`);
 const urls = ['/', '/board/', '/contribute/', '/about/', '/finds/', '/notes/', '/read/', ...reads.map((r) => `/read/${r.slug}/`), '/scribebench/', ...problems.map((p) => `/problems/${p.slug}/`),
   ...packs.flatMap((k) => [`/packs/${k.slug}/`, ...k.runs.map((r) => `/packs/${k.slug}/runs/${r.run}/`)])];
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);

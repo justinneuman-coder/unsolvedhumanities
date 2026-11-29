@@ -169,3 +169,18 @@ mark { background: var(--gold); color: var(--ink); padding: 0 0.15rem; }
 .lines dd { margin: 0.35rem 0 0; }
 .people { max-width: var(--measure); }
 .people li { margin: 0.6rem 0; }
+.tablet-read { display: grid; grid-template-columns: minmax(14rem, 26rem) minmax(0, 1fr); gap: 2rem; align-items: start; margin: 2.5rem 0; max-width: 72rem; }
+.tablet-photo img { background: #000; }
+.tablet-text h3 { margin: 1.2rem 0 0.4rem; }
+.lines-table { border-collapse: collapse; width: 100%; font-size: 1rem; }
+.lines-table th { text-align: left; font: 500 0.85rem var(--display); border-bottom: 2px solid var(--ink); padding: 0.3rem 0.5rem; }
+.lines-table td { border-bottom: 1px solid #d9d3c4; padding: 0.45rem 0.5rem; vertical-align: top; }
+.lines-table td:first-child { width: 2.5rem; color: #5a5a5a; }
+.lines-table .translit { font-style: italic; width: 40%; }
+@media (max-width: 52rem) { .tablet-read { grid-template-columns: 1fr; } }
+.read-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1.5rem; margin: 2rem 0; max-width: 72rem; }
+.read-card { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); border: 1px solid var(--ink); background: #fff; }
+.read-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #000; }
+.read-card-title { font: 700 1.2rem var(--display); padding: 0.8rem 0.9rem 0.3rem; }
+.read-card-dek { font-size: 0.95rem; padding: 0 0.9rem 1rem; }
+.read-card:hover .read-card-title, .read-card:focus-visible .read-card-title { text-decoration: underline; }
