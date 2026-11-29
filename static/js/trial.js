@@ -10,6 +10,7 @@
 
   function prompt(it) {
     if (kind === 'latin') return 'I\'m helping Unsolved Humanities test how well AI reads Roman inscriptions.\n\nBelow is a real Latin inscription, printed the way epigraphers print it. One word that is clearly carved on the stone has been hidden and replaced by [MASK:' + it.letters + ']. The hidden word has ' + it.letters + ' letters.\n\nHow to read the marks: D(is) means an abbreviation the editor has expanded. [abc] means letters lost from the stone and supplied by the editor. [---] means a gap of unknown length. <abc> means letters the carver left out. {abc} means letters carved by mistake.\n\nPlease don\'t search the web or look this inscription up. Use what you know.\n\nGive your three best guesses for the hidden word, best first, one per line, spelled as carved and in the form the grammar needs. Then add one sentence explaining your first guess.\n\nInscription:\n' + it.text;
+    if (kind === 'cape') return 'I\'m helping Unsolved Humanities put the records of the Dutch East India Company into English.\n\nBelow is one handwritten page from a volume of letters and papers sent from the Cape of Good Hope to the Company\'s directors, 1662 to 1664, in 17th-century Dutch. It was transcribed by a machine, so some words are wrong. As far as we know, this page has never been published in English.\n\nPlease don\'t search the web for this page. Use what you know.\n\n1. Translate the page into plain modern English. Keep names as written. Mark doubtful readings [?] and anything you can\'t make out [illegible]. Don\'t invent.\n2. Summarize the page in one or two sentences.\n3. List the people, places, dates and ships it mentions.\n4. List any words where you\'re sure the machine transcription is wrong, with your reading.\n\nPage (' + it.id + '):\n' + it.lines.join('\n');
     return 'I\'m helping Unsolved Humanities draft English translations of Sumerian clay tablets that don\'t have one yet.\n\nBelow is a real tablet from about 4,000 years ago, transliterated by scholars line by line. "o" lines are on the front and "r" lines on the back. Numbers like 3(diš) mean 3. {d} marks a god\'s name and {ki} a place name.\n\nPlease don\'t search the web or look this tablet up. Use what you know.\n\nFirst, give the meaning of each word, line by line. Mark personal names as names. Then write an English translation of the whole tablet.\n\nTablet:\n' + it.lines.map(function (l) { return l[0] + '  ' + l[1]; }).join('\n');
   }
 
@@ -24,7 +25,8 @@
 
   function show() {
     $('.t-id').textContent = item.id + (item.label ? ', ' + item.label : '');
-    $('.t-text').innerHTML = kind === 'latin' ? esc(item.text).replace(/\[MASK:(\d+)\]/, '<mark>[MASK:$1]</mark>')
+    $('.t-text').innerHTML = kind === 'cape' ? '<div class="htr">' + item.lines.map(esc).join('<br>') + '</div>'
+      : kind === 'latin' ? esc(item.text).replace(/\[MASK:(\d+)\]/, '<mark>[MASK:$1]</mark>')
       : '<table class="lines-table"><tbody>' + item.lines.map(function (l) { return '<tr><td>' + esc(l[0]) + '</td><td class="translit">' + esc(l[1]) + '</td></tr>'; }).join('') + '</tbody></table>';
     $('.t-prompt').value = prompt(item);
     $('.t-answer').value = '';
@@ -56,6 +58,9 @@
         + '<p>We read your AI\'s guesses as: <b>' + (g.length ? g.map(esc).join(', ') : 'nothing we could find') + '</b>.</p>'
         + '<p>The word on the stone: <b>' + esc(item.answer) + '</b>. <a href="' + esc(item.source) + '">See the inscription in the Epigraphic Database Heidelberg</a>.</p>'
         + '<p class="meta">In our first full test, Claude Opus 5.5 got 91 of these 200 right on its first guess. A miss is normal and still useful.</p>';
+    } else if (kind === 'cape') {
+      verdict = 'Draft translation';
+      html = '<p class="t-verdict near"><b>Now check it against the page itself.</b> The machine transcription has errors, and so may your AI. <a href="' + esc(item.image) + '">Open the scan at the Nationaal Archief</a> and look at the handwriting. Does the English fit what you can make out? As far as we know, this page has never been published in English, so your AI\'s translation is a new draft. Send it to us and it joins the queue, labeled unverified.</p>';
     } else {
       verdict = 'Draft translation';
       html = '<p class="t-verdict near"><b>Now compare.</b> Below is what the Sumerian dictionary says each word means. Did your AI get the numbers, the goods, the names and the verbs? Nobody has put this tablet into English on Oracc, so your AI\'s translation is a new draft. Send it to us and it joins the queue, labeled unverified.</p>'
@@ -65,8 +70,8 @@
         + '<p class="meta"><a href="' + esc(item.cdli) + '">See the tablet at CDLI</a>. ' + esc(item.label || '') + '</p>';
     }
     var app = ($('.t-app').value || '').trim();
-    var body = (kind === 'latin' ? 'Trial run: latin ' : 'Tablet draft: ') + '' + ' ' + item.id + '\nAI app and model: ' + (app || '(not given)') + '\nResult: ' + verdict + '\n\nWhat the AI said:\n' + ans.slice(0, 1500);
-    html += '<p class="cta"><a class="btn" href="mailto:info@ultra-normal.com?subject=' + encodeURIComponent((kind === 'latin' ? 'Trial run: latin ' : 'Tablet draft: ') + item.id) + '&body=' + encodeURIComponent(body) + '">Send us this result</a><button type="button" class="btn btn-quiet t-next2">Try another</button></p>'
+    var body = (kind === 'latin' ? 'Trial run: latin ' : kind === 'cape' ? 'Cape page draft: ' : 'Tablet draft: ') + item.id + '\nAI app and model: ' + (app || '(not given)') + '\nResult: ' + verdict + '\n\nWhat the AI said:\n' + ans.slice(0, 1500);
+    html += '<p class="cta"><a class="btn" href="mailto:info@ultra-normal.com?subject=' + encodeURIComponent((kind === 'latin' ? 'Trial run: latin ' : kind === 'cape' ? 'Cape page draft: ' : 'Tablet draft: ') + item.id) + '&body=' + encodeURIComponent(body) + '">Send us this result</a><button type="button" class="btn btn-quiet t-next2">Try another</button></p>'
       + '<p class="meta">Sending opens your email with the result filled in. Nothing is sent until you press send there.</p>';
     r.innerHTML = html; r.hidden = false; r.focus();
     var n = (store.get('uh-count-' + kind) || 0) + 1; store.set('uh-count-' + kind, n);
