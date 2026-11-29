@@ -94,7 +94,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="/">Unsolved Humanities</a>
-  <nav aria-label="Main"><a href="/board/">The board</a><a href="/#rubric">The three questions</a><a href="/finds/">Finds</a><a href="/contribute/">Contribute</a><a href="/about/">About</a></nav>
+  <nav aria-label="Main"><a href="/board/">The board</a><a href="/#rubric">The three questions</a><a href="/finds/">Finds</a><a href="/read/">Read with us</a><a href="/contribute/">Contribute</a><a href="/about/">About</a></nav>
 </header>
 <main id="main">
 ${body}
@@ -663,6 +663,61 @@ const notesPage = page({
 </section>`,
 });
 
+// Read with us: one entry per folder in read/, each with entry.json and the run's files.
+const NA_VIEW = (id) => { const [, inv] = id.match(/_(\d+)_\d+$/) || []; return `https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/${inv}/file/${id}`; };
+const reads = existsSync('read') ? readdirSync('read', { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => JSON.parse(readFileSync(`read/${d.name}/entry.json`, 'utf8'))).sort((a, b) => b.date.localeCompare(a.date)) : [];
+const readPages = reads.map((r) => {
+  const scanFig = (sc) => {
+    const img = `images/read/${sc.id}.jpg`;
+    const view = NA_VIEW(sc.id);
+    const pic = existsSync(`static/${img}`)
+      ? `<a href="${view}"><img src="/${img}" alt="Scan ${esc(sc.id)}: a handwritten page in 17th-century Dutch" loading="lazy"></a>`
+      : `<a class="scan-slot" href="${view}"><span>View this page at the Nationaal Archief</span></a>`;
+    return `<figure class="scan">${pic}<figcaption>${esc(sc.caption)} <span class="meta">Scan ${esc(sc.id.split('_').pop())}. <a href="${view}">Open it full size in the archive's viewer</a>.</span></figcaption></figure>`;
+  };
+  const base = `/read/${r.slug}/`;
+  const issue = `${REPO}/issues/new?title=${encodeURIComponent(`Reading: ${r.title}`)}`;
+  return [base, page({
+    path: base,
+    title: r.title,
+    description: r.description,
+    body: `<article class="band first read">
+  <p class="find-kind"><a href="/read/">Read with us</a></p>
+  <h1>${esc(r.title)}</h1>
+  <p class="lead-small">${esc(r.dek)}</p>
+  <p class="unverified"><strong>${esc(r.disclosure.split('. ')[0])}.</strong> ${esc(r.disclosure.split('. ').slice(1).join('. '))}</p>
+  <div class="scans">${r.scans.map(scanFig).join('')}</div>
+  <h2>What the letter says</h2>
+  ${r.summary.map((p) => `<p>${esc(p)}</p>`).join('')}
+  <h2>In their words</h2>
+  <p class="meta">The Dutch is the model's corrected reading of the machine transcription. The English is our draft.</p>
+  <dl class="lines">${r.lines.map((l) => `<div><dt lang="nl">${esc(l.dutch)}</dt><dd>${esc(l.english)}${l.note ? ` <span class="meta">${esc(l.note)}</span>` : ''} <span class="meta">Scan ${esc(l.scan)}.</span></dd></div>`).join('')}</dl>
+  <h2>The people in it</h2>
+  <ul class="people">${r.people.map((p) => `<li><b>${esc(p.name)}.</b> ${esc(p.note)}</li>`).join('')}</ul>
+  <h2>What we checked</h2>
+  ${r.checked.map((c) => `<p>${esc(c.text)} <span class="meta">${c.sources.map(([t, u]) => `<a href="${esc(u)}">${esc(t)}</a>`).join('; ')}.</span></p>`).join('')}
+  <h2>What we don't know yet</h2>
+  <ul>${r.open.map((o) => `<li>${esc(o)}</li>`).join('')}</ul>
+  <h2>If you read 17th-century Dutch</h2>
+  <p>We'd be grateful for your eyes on any of these. <a href="${issue}">Leave a reading</a>, even a single word, and we'll post it here with your name if you want credit. Corrections to the transcription go on our <a href="/notes/">notes for editors</a>.</p>
+  <h2>Read it yourself</h2>
+  <p>Every page is free to view at the Nationaal Archief, starting with <a href="${NA_VIEW(r.scans[0].id)}">the first page of this letter</a>. Run your own AI on the scans and see what it reads. The model's full output is here: <a href="${base}${r.results}">results.json</a> and <a href="${base}${r.report}">its report</a>.</p>
+  <p class="meta">${esc(r.source.label)}. ${esc(r.source.license)}</p>
+</article>`,
+  })];
+});
+const readIndex = page({
+  path: '/read/',
+  title: 'Read with us',
+  description: 'Old documents, read with AI and shown with the scans, so anyone can stand a little closer to history. Every reading is labeled for what it is.',
+  body: `<section class="band first">
+  <h1>Read with us</h1>
+  <p class="lead-small">Some of what our runs read is worth sitting with: a letter, a receipt, a list of names. Here we show the page itself, what it says, and who is in it, so anyone can stand a little closer to the people who wrote it and the people it was written about.</p>
+  <p class="unverified"><strong>Always labeled.</strong> Each reading says who read it, what we checked, and what no specialist has confirmed yet. Specialists are invited to correct us on the page.</p>
+  ${reads.map((r) => `<article class="find"><p class="find-kind">${esc(r.date)}</p><h2><a href="/read/${esc(r.slug)}/">${esc(r.title)}</a></h2><p>${esc(r.dek)}</p></article>`).join('\n')}
+</section>`,
+});
+
 const notFound = page({ path: '/404', title: 'Page not found', description: 'That page is not on the board.', body: `<section class="band first"><h1>That page is not here</h1><p>The address may have changed. <a href="/board/">Go to the board.</a></p></section>` });
 
 // ---------- write ----------
@@ -674,6 +729,8 @@ put('/contribute/', contribute);
 put('/about/', about);
 put('/finds/', findsPage);
 put('/notes/', notesPage);
+put('/read/', readIndex);
+for (const [p, html] of readPages) put(p, html);
 put('/scribebench/', scribebench);
 for (const p of problems) put(`/problems/${p.slug}/`, problemPage(p));
 for (const k of packs) {
@@ -682,7 +739,8 @@ for (const k of packs) {
 }
 writeFileSync('dist/404.html', notFound);
 cpSync('static', 'dist', { recursive: true });
-const urls = ['/', '/board/', '/contribute/', '/about/', '/finds/', '/notes/', '/scribebench/', ...problems.map((p) => `/problems/${p.slug}/`),
+for (const r of reads) for (const f of [r.results, r.report]) cpSync(`read/${r.slug}/${f}`, `dist/read/${r.slug}/${f}`);
+const urls = ['/', '/board/', '/contribute/', '/about/', '/finds/', '/notes/', '/read/', ...reads.map((r) => `/read/${r.slug}/`), '/scribebench/', ...problems.map((p) => `/problems/${p.slug}/`),
   ...packs.flatMap((k) => [`/packs/${k.slug}/`, ...k.runs.map((r) => `/packs/${k.slug}/runs/${r.run}/`)])];
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);

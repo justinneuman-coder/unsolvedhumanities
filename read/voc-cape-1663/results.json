@@ -1,0 +1,1442 @@
+{
+  "run": {
+    "batch": "batch-01",
+    "model": "Claude Opus 5.5 (Anthropic)",
+    "model_version": "claude-opus-5-5",
+    "run_date": "2026-11-29",
+    "input_files": [
+      "inputs/batch-01.txt",
+      "scans/NL-HaNA_1.04.02_3998_0015.jpg through scans/NL-HaNA_1.04.02_3998_0024.jpg (all ten)",
+      "metadata/pages.json (line coordinates, used to crop scan regions for close reading)",
+      "reference/places-overview.csv, reference/places-labels.csv (GLOBALISE Places v3.0)"
+    ],
+    "status": "draft",
+    "notes": "Single-model machine draft; no scholar review. All ten scans were viewed as a contact sheet; line regions on 0015, 0017, 0022, 0023 and 0024 were cropped from full-resolution scans and read closely. The batch contains six distinct manuscript pages: 0015 -> 0016 -> 0017 -> 0022 -> 0023 -> 0024 (each page's last words catch on to the next page's first words). Scans 0018 and 0020 are repeated views of 0016; 0019 and 0021 are repeated views of 0017. To avoid double counting, mentions and events cite the first view of each page. A separate overlying slip (lines beginning 'Aengaende de drie Persoonen') shows across the top of 0015, 0017, 0019, 0021 and 0023 and is indexed once, from 0015 and 0017. Year of the reported voyage is not stated in this batch; dates are left as written."
+  },
+  "pages": [
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0015",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "First page of a letter from the Cape to the Heren XVII (address block, salutation, opening). Top of scan shows a separate overlying slip, partly read by HTR as L0001-L0006 (L0001 'Dengaende' for 'Aengaende'). L0007 'Patria' is an endorsement. Catchword 'oort' (L0039) continues on 0016."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0016",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Second page of the letter (folio number 91 at L0001). Text continues from 0015 and ends with catchword 'wij', continued on 0017. Primary view for this page."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0017",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Third page ('Wij seggen dan tot een begin'), marked '2' at top right in the image. Overlying slip again occupies L0001-L0006. Catchword 'rijs' continues on 0022. Primary view for this page."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0018",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Repeated view of the same manuscript page as 0016; HTR differs only in minor readings and truncated line ends. Not indexed separately."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0019",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Repeated view of the same manuscript page as 0017, including the overlying slip. Not indexed separately."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0020",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Repeated view of the same manuscript page as 0016. Not indexed separately."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0021",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Repeated view of the same manuscript page as 0017, including the overlying slip. Not indexed separately."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0022",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Fourth page, beginning 'rijs en boontjes'; continues 0017 and ends with catchword 'veel', continued on 0023."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0023",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Fifth page, beginning 'veel min'; overlying slip occupies L0001-L0006. Ends 'nu' (catchword), continued on 0024. Short fragments L0033-L0046 are bleed-through or edge noise."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0024",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Sixth page, beginning 'nu al 5 maenden'. Ends with catchword 'alhier' visible in the image (not in HTR); continues beyond this batch. Interlinear insertion and a struck word in L0021-L0024."
+    }
+  ],
+  "mentions": [
+    {
+      "id": "M001",
+      "entity_type": "organisation",
+      "surface_form": "generale gedetroijeerde Nederlantsche Oostindische Compe",
+      "proposed_name": "Dutch East India Company (VOC)",
+      "entity_id": "ENT_VOC",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0015",
+          "line_ids": [
+            "L0010",
+            "L0011",
+            "L0012"
+          ],
+          "quote": "vande generale gedetroijeerde Nederlantsche Oostindische Compe"
+        }
+      ]
+    },
+    {
+      "id": "M002",
+      "entity_type": "organisation",
+      "surface_form": "vergaderinge vande 17en",
+      "proposed_name": "Heren XVII (VOC directors)",
+      "entity_id": "ENT_H17",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0015",
+          "line_ids": [
+            "L0009",
+            "L0010",
+            "L0014"
+          ],
+          "quote": "Edele Heeren Bewint¬ hebberen"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0015",
+          "line_ids": [
+            "L0014"
+          ],
+          "quote": "ter vergaderinge vande 17en"
+        }
+      ]
+    },
+    {
+      "id": "M003",
+      "entity_type": "organisation",
+      "surface_form": "generale Comp=e",
+      "proposed_name": "Dutch East India Company (VOC)",
+      "entity_id": "ENT_VOC",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0015",
+          "line_ids": [
+            "L0028"
+          ],
+          "quote": "der generale Comp=e"
+        }
+      ]
+    },
+    {
+      "id": "M004",
+      "entity_type": "organisation",
+      "surface_form": "generaele Comp=e",
+      "proposed_name": "Dutch East India Company (VOC)",
+      "entity_id": "ENT_VOC",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0017",
+          "line_ids": [
+            "L0019"
+          ],
+          "quote": "voor de generaele Comp=e"
+        }
+      ]
+    },
+    {
+      "id": "M005",
+      "entity_type": "organisation",
+      "surface_form": "francen",
+      "proposed_name": "the French (presumably French presence on Madagascar)",
+      "entity_id": "ENT_FRENCH",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0024",
+          "line_ids": [
+            "L0014",
+            "L0015"
+          ],
+          "quote": "op hoop om bij de francen te sullen cunnen comen"
+        }
+      ]
+    },
+    {
+      "id": "M010",
+      "entity_type": "person",
+      "surface_form": "dirck Seur",
+      "proposed_name": "Dirck [surname uncertain]",
+      "entity_id": "ENT_DIRCK",
+      "confidence": "low",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0015",
+          "line_ids": [
+            "L0015",
+            "L0016"
+          ],
+          "quote": "P=r de retourvehote van d' E H=r dirck Seur"
+        }
+      ]
+    },
+    {
+      "id": "M011",
+      "entity_type": "person",
+      "surface_form": "Jochem blanck",
+      "proposed_name": "Jochem Blanck",
+      "entity_id": "ENT_BLANCK",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0017",
+          "line_ids": [
+            "L0012",
+            "L0013"
+          ],
+          "quote": "met den bouchouder Jochem blanck"
+        }
+      ]
+    },
+    {
+      "id": "M012",
+      "entity_type": "person",
+      "surface_form": "S=r blanck",
+      "proposed_name": "Jochem Blanck",
+      "entity_id": "ENT_BLANCK",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0024",
+          "line_ids": [
+            "L0018",
+            "L0019"
+          ],
+          "quote": "Zinde de slaeff van 't Opperhooft S=r blanck"
+        }
+      ]
+    },
+    {
+      "id": "M013",
+      "entity_type": "person",
+      "surface_form": "bartholomeus rudolphus",
+      "proposed_name": "Bartholomeus Rudolphus [van Waerden?]",
+      "entity_id": "ENT_BARTHOLOMEUS",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0024",
+          "line_ids": [
+            "L0020",
+            "L0021",
+            "L0022"
+          ],
+          "quote": "seker soldaet genaemt „waerden. bartholomeus rudolphus"
+        }
+      ]
+    },
+    {
+      "id": "M020",
+      "entity_type": "place",
+      "surface_form": "madagascar",
+      "proposed_name": "Madagascar",
+      "entity_id": "ENT_MADAGASCAR",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0017",
+          "line_ids": [
+            "L0002"
+          ],
+          "quote": "1657 van 't schip aernhem op madagascar"
+        }
+      ]
+    },
+    {
+      "id": "M021",
+      "entity_type": "place",
+      "surface_form": "madagakar",
+      "proposed_name": "Madagascar",
+      "entity_id": "ENT_MADAGASCAR",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0017",
+          "line_ids": [
+            "L0010"
+          ],
+          "quote": "van 't Eylant madagakar"
+        }
+      ]
+    },
+    {
+      "id": "M022",
+      "entity_type": "place",
+      "surface_form": "bhaeij van S=t augustijn",
+      "proposed_name": "Saint Augustine Bay (Madagascar)",
+      "entity_id": "ENT_STAUG",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0017",
+          "line_ids": [
+            "L0015"
+          ],
+          "quote": "inde bhaeij van S=t augustijn"
+        }
+      ]
+    },
+    {
+      "id": "M023",
+      "entity_type": "place",
+      "surface_form": "bhaeij",
+      "proposed_name": "Saint Augustine Bay (Madagascar)",
+      "entity_id": "ENT_STAUG",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0022",
+          "line_ids": [
+            "L0005",
+            "L0006"
+          ],
+          "quote": "als inde voorn braeij"
+        }
+      ]
+    },
+    {
+      "id": "M024",
+      "entity_type": "place",
+      "surface_form": "bhaeij",
+      "proposed_name": "Saint Augustine Bay (Madagascar)",
+      "entity_id": "ENT_STAUG",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0023",
+          "line_ids": [
+            "L0009",
+            "L0010"
+          ],
+          "quote": "uijt de gemelte bhaeij vertrocken"
+        }
+      ]
+    },
+    {
+      "id": "M025",
+      "entity_type": "place",
+      "surface_form": "bhaeij van s=t augustijn",
+      "proposed_name": "Saint Augustine Bay (Madagascar)",
+      "entity_id": "ENT_STAUG",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0024",
+          "line_ids": [
+            "L0010"
+          ],
+          "quote": "uijt de bhaeij van s=t augustijn"
+        }
+      ]
+    },
+    {
+      "id": "M026",
+      "entity_type": "place",
+      "surface_form": "bhaeij van Antongil",
+      "proposed_name": "Antongil Bay (Madagascar)",
+      "entity_id": "ENT_ANTONGIL",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0023",
+          "line_ids": [
+            "L0012"
+          ],
+          "quote": "na de bhaeij van Antongil"
+        }
+      ]
+    },
+    {
+      "id": "M027",
+      "entity_type": "place",
+      "surface_form": "st. Jago",
+      "proposed_name": "St. Jago (Madagascar?)",
+      "entity_id": "ENT_STJAGO",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0023",
+          "line_ids": [
+            "L0013"
+          ],
+          "quote": "st. Jago"
+        }
+      ]
+    },
+    {
+      "id": "M028",
+      "entity_type": "place",
+      "surface_form": "Caep",
+      "proposed_name": "Cape of Good Hope",
+      "entity_id": "ENT_CAPE",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0024",
+          "line_ids": [
+            "L0008"
+          ],
+          "quote": "rugh na de Caep te keeren"
+        }
+      ]
+    },
+    {
+      "id": "M029",
+      "entity_type": "place",
+      "surface_form": "stadt Amsterdam",
+      "proposed_name": "Amsterdam",
+      "entity_id": "ENT_AMSTERDAM",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0016",
+          "line_ids": [
+            "L0006"
+          ],
+          "quote": "tot voor de stadt Amsterdam"
+        }
+      ]
+    },
+    {
+      "id": "M030",
+      "entity_type": "place",
+      "surface_form": "Patria",
+      "proposed_name": "Dutch Republic (Patria, the fatherland)",
+      "entity_id": "ENT_PATRIA",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0015",
+          "line_ids": [
+            "L0007"
+          ],
+          "quote": "Patria"
+        }
+      ]
+    },
+    {
+      "id": "M031",
+      "entity_type": "place",
+      "surface_form": "vaderlant",
+      "proposed_name": "Dutch Republic (the fatherland)",
+      "entity_id": "ENT_PATRIA",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0017",
+          "line_ids": [
+            "L0005",
+            "L0006"
+          ],
+          "quote": "in't va„ derlant geraect was"
+        }
+      ]
+    },
+    {
+      "id": "M040",
+      "entity_type": "ship",
+      "surface_form": "aernhem",
+      "proposed_name": "Arnhem",
+      "entity_id": "ENT_ARNHEM",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0017",
+          "line_ids": [
+            "L0002"
+          ],
+          "quote": "'t schip aernhem"
+        }
+      ]
+    },
+    {
+      "id": "M041",
+      "entity_type": "ship",
+      "surface_form": "d' Erasmus",
+      "proposed_name": "Erasmus",
+      "entity_id": "ENT_ERASMUS",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0017",
+          "line_ids": [
+            "L0005"
+          ],
+          "quote": "'t schip d' Erasmus"
+        }
+      ]
+    },
+    {
+      "id": "M042",
+      "entity_type": "ship",
+      "surface_form": "Hoeckerbooth L: Emperiale",
+      "proposed_name": "L'Emperiale (hooker)",
+      "entity_id": "ENT_EMPERIALE",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0015",
+          "line_ids": [
+            "L0019",
+            "L0020"
+          ],
+          "quote": "de Hoeckerbooth L: Emperiale genaemt"
+        }
+      ]
+    },
+    {
+      "id": "M043",
+      "entity_type": "ship",
+      "surface_form": "visschers booths",
+      "proposed_name": "L'Emperiale (hooker)",
+      "entity_id": "ENT_EMPERIALE",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0016",
+          "line_ids": [
+            "L0031",
+            "L0032"
+          ],
+          "quote": "'t vertreck des geseijden visschers booths"
+        }
+      ]
+    },
+    {
+      "id": "M044",
+      "entity_type": "ship",
+      "surface_form": "waterhoen",
+      "proposed_name": "Waterhoen (fluyt)",
+      "entity_id": "ENT_WATERHOEN",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0017",
+          "line_ids": [
+            "L0011",
+            "L0012"
+          ],
+          "quote": "'t fluijt scheepje— 't waterhoen"
+        }
+      ]
+    },
+    {
+      "id": "M045",
+      "entity_type": "ship",
+      "surface_form": "fluijtschepje",
+      "proposed_name": "Waterhoen (fluyt)",
+      "entity_id": "ENT_WATERHOEN",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0024",
+          "line_ids": [
+            "L0009"
+          ],
+          "quote": "Op 't vertreck van 't gemelte fluijtschepje"
+        }
+      ]
+    },
+    {
+      "id": "M046",
+      "entity_type": "ship",
+      "surface_form": "Eriebeook",
+      "proposed_name": "[unresolved vessel or person name]",
+      "entity_id": null,
+      "confidence": "low",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0024",
+          "line_ids": [
+            "L0026"
+          ],
+          "quote": "bij 't aenwesen vanden Eriebeook"
+        }
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "id": "ENT_VOC",
+      "entity_type": "organisation",
+      "proposed_name": "Dutch East India Company (VOC)",
+      "mention_ids": [
+        "M001",
+        "M003",
+        "M004"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Full title in the address and the standard short form 'generale Comp=e' in the body refer to the same company.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_H17",
+      "entity_type": "organisation",
+      "proposed_name": "Heren XVII",
+      "mention_ids": [
+        "M002"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Addressees: the Bewindhebbers 'ter vergaderinge vande 17en'.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_FRENCH",
+      "entity_type": "organisation",
+      "proposed_name": "the French",
+      "mention_ids": [
+        "M005"
+      ],
+      "linking_status": "candidate",
+      "reasoning": "Deserters hoped to reach 'de francen'. The batch does not say where; a French settlement on Madagascar is a natural reading but is not stated here.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_DIRCK",
+      "entity_type": "person",
+      "proposed_name": "Dirck [surname uncertain]",
+      "mention_ids": [
+        "M010"
+      ],
+      "linking_status": "candidate",
+      "reasoning": "Named as the person with (or commanding) the return fleet that carries this letter. Surname reading is uncertain in HTR and image; no identity proposed.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_BLANCK",
+      "entity_type": "person",
+      "proposed_name": "Jochem Blanck",
+      "mention_ids": [
+        "M011",
+        "M012"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Bookkeeper (boeckhouder) leading the Waterhoen voyage; later called 'Opperhooft S=r blanck' in the same narrative of the same voyage.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_BARTHOLOMEUS",
+      "entity_type": "person",
+      "proposed_name": "Bartholomeus Rudolphus [van Waerden?]",
+      "mention_ids": [
+        "M013"
+      ],
+      "linking_status": "candidate",
+      "reasoning": "Soldier named as instigator of the desertion. 'waerden' is an interlinear insertion read by HTR as a separate line; it may complete the surname 'van Waerden'.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_MADAGASCAR",
+      "entity_type": "place",
+      "proposed_name": "Madagascar",
+      "mention_ids": [
+        "M020",
+        "M021"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Exact gazetteer label 'Madagascar'; context is the island.",
+      "external_links": [
+        {
+          "dataset": "GLOBALISE Places v3.0",
+          "id": "GLOB_184",
+          "url": "https://doi.org/10.34894/UFFFNO",
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "id": "ENT_STAUG",
+      "entity_type": "place",
+      "proposed_name": "Saint Augustine Bay",
+      "mention_ids": [
+        "M022",
+        "M023",
+        "M024",
+        "M025"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Explicitly named twice; 'voorn[oemde] bhaeij' and 'gemelte bhaeij' refer back to it in the same narrative. No matching entry found in the supplied gazetteer (searched 'augus', 'Tulear', 'Onilahy'); absence does not mean the place is unrecorded.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_ANTONGIL",
+      "entity_type": "place",
+      "proposed_name": "Antongil Bay",
+      "mention_ids": [
+        "M026"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Named destination. No gazetteer match found for 'Antongil'.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_STJAGO",
+      "entity_type": "place",
+      "proposed_name": "St. Jago (bay on Madagascar?)",
+      "mention_ids": [
+        "M027"
+      ],
+      "linking_status": "candidate",
+      "reasoning": "Named among intended ports of call on Madagascar. Gazetteer GLOB2_1455 'St. Jacques' (alt. 'Sint Jago', 'baie St. Jago') is explicitly the Madagascar bay, which fits; not confirmed because the preceding word is unread.",
+      "external_links": [
+        {
+          "dataset": "GLOBALISE Places v3.0",
+          "id": "GLOB2_1455",
+          "url": "https://doi.org/10.34894/UFFFNO",
+          "status": "candidate"
+        }
+      ]
+    },
+    {
+      "id": "ENT_CAPE",
+      "entity_type": "place",
+      "proposed_name": "Cape of Good Hope",
+      "mention_ids": [
+        "M028"
+      ],
+      "linking_status": "supported",
+      "reasoning": "'de Caep' is where the ship returns, i.e. the writers' station; gazetteer alt labels include 'Caab', 'de Caab'. The settlement could alternatively be linked to GLOB_841 Cape Town.",
+      "external_links": [
+        {
+          "dataset": "GLOBALISE Places v3.0",
+          "id": "GLOB_479",
+          "url": "https://doi.org/10.34894/UFFFNO",
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "id": "ENT_AMSTERDAM",
+      "entity_type": "place",
+      "proposed_name": "Amsterdam",
+      "mention_ids": [
+        "M029"
+      ],
+      "linking_status": "supported",
+      "reasoning": "'de stadt Amsterdam' as the port the hooker sailed from and is expected to reach.",
+      "external_links": [
+        {
+          "dataset": "GLOBALISE Places v3.0",
+          "id": "GLOB2_937",
+          "url": "https://doi.org/10.34894/UFFFNO",
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "id": "ENT_PATRIA",
+      "entity_type": "place",
+      "proposed_name": "Dutch Republic (the fatherland)",
+      "mention_ids": [
+        "M030",
+        "M031"
+      ],
+      "linking_status": "candidate",
+      "reasoning": "'Patria' endorsement and 'vaderlant' denote the home country; linking to a polity entry is an interpretation.",
+      "external_links": [
+        {
+          "dataset": "GLOBALISE Places v3.0",
+          "id": "GLOB2_E_6",
+          "url": "https://doi.org/10.34894/UFFFNO",
+          "status": "candidate"
+        }
+      ]
+    },
+    {
+      "id": "ENT_ARNHEM",
+      "entity_type": "ship",
+      "proposed_name": "Arnhem",
+      "mention_ids": [
+        "M040"
+      ],
+      "linking_status": "supported",
+      "reasoning": "'t schip aernhem', 1657, Madagascar (overlying slip).",
+      "external_links": []
+    },
+    {
+      "id": "ENT_ERASMUS",
+      "entity_type": "ship",
+      "proposed_name": "Erasmus",
+      "mention_ids": [
+        "M041"
+      ],
+      "linking_status": "supported",
+      "reasoning": "'t schip d' Erasmus' (overlying slip).",
+      "external_links": []
+    },
+    {
+      "id": "ENT_EMPERIALE",
+      "entity_type": "ship",
+      "proposed_name": "L'Emperiale (hooker)",
+      "mention_ids": [
+        "M042",
+        "M043"
+      ],
+      "linking_status": "candidate",
+      "reasoning": "The hooker 'L: Emperiale' carried the previous letters and the anchor and gun fishers; 'des geseijden visschers booths' appears to refer back to it. Treated as candidate because the referent is inferred from context.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_WATERHOEN",
+      "entity_type": "ship",
+      "proposed_name": "Waterhoen (fluyt)",
+      "mention_ids": [
+        "M044",
+        "M045"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Named fluyt returning from Madagascar; 'gemelte fluijtschepje' refers back to it.",
+      "external_links": []
+    }
+  ],
+  "events": [
+    {
+      "id": "EV01",
+      "event_type": "letter_dispatch",
+      "english_description": "The Cape sent its previous letters to the Heren XVII on the hooker L'Emperiale.",
+      "date_as_written": "op den 22=en Novemb. r des verleden Jaers",
+      "normalized_date": null,
+      "date_reasoning": "22 November of the year before the letter was written; the year itself is not stated in this batch.",
+      "participant_entity_ids": [
+        "ENT_EMPERIALE",
+        "ENT_H17"
+      ],
+      "place_entity_ids": [
+        "ENT_CAPE"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0015",
+          "line_ids": [
+            "L0019",
+            "L0020",
+            "L0021",
+            "L0022"
+          ],
+          "quote": "de Hoeckerbooth L: Emperiale genaemt, hebben wij op den 22=en Novemb. r des verleden Jaers UE Ed=e hoogh Achtb. heeren onse Jongste brieven overgeschict"
+        }
+      ]
+    },
+    {
+      "id": "EV02",
+      "event_type": "arrival",
+      "english_description": "The Waterhoen expedition reached Saint Augustine Bay.",
+      "date_as_written": "23=en Junij",
+      "normalized_date": null,
+      "date_reasoning": "23 June of the voyage year (not stated; before the 5 December return described as 'Jongstleden').",
+      "participant_entity_ids": [
+        "ENT_WATERHOEN",
+        "ENT_BLANCK"
+      ],
+      "place_entity_ids": [
+        "ENT_STAUG"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0017",
+          "line_ids": [
+            "L0015",
+            "L0016"
+          ],
+          "quote": "inde bhaeij van S=t augustijn (die op den 23=en Junij geluckigh) waren comen te be„"
+        }
+      ]
+    },
+    {
+      "id": "EV03",
+      "event_type": "raid_reported",
+      "english_description": "Local inhabitants near the bay were reported to be repeatedly raided by enemies and neighbours (called 'Lasutjes' [reading uncertain] or 'Contre mans'); shortly before the Dutch arrival a herd of cattle was driven off and standing rice burned. Given as the reason for poor trade.",
+      "date_as_written": null,
+      "normalized_date": null,
+      "date_reasoning": "Reported as shortly before the expedition's arrival (after 23 June implied); no date written.",
+      "participant_entity_ids": [],
+      "place_entity_ids": [
+        "ENT_STAUG"
+      ],
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0017",
+          "line_ids": [
+            "L0023",
+            "L0024",
+            "L0025",
+            "L0026"
+          ],
+          "quote": "ten aensien gedurigh van haer vijanden en eijgen nagebueren bij haer Lasutjes off somwijlen oock de Contre mans genoemtt besprongen"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0017",
+          "line_ids": [
+            "L0027",
+            "L0028",
+            "L0030",
+            "L0031"
+          ],
+          "quote": "gelijk noch cort voor haer aen comste aldaer deselve een goede tropvee wegh gedreven, en de rijs noch op't velt staen verbrant geweest was"
+        }
+      ]
+    },
+    {
+      "id": "EV04",
+      "event_type": "trade_and_enslavement",
+      "english_description": "The expedition bartered copper, wire and coral for small lots: no more than four and a half lasts of grain (rice, 'Gadjangh' and a round white bean) and 7 enslaved people, among them two boys and a girl.",
+      "date_as_written": null,
+      "normalized_date": null,
+      "date_reasoning": "During the stay at Saint Augustine Bay and a village about a day inland (23 June to 4 August, by the narrative).",
+      "participant_entity_ids": [
+        "ENT_WATERHOEN",
+        "ENT_BLANCK"
+      ],
+      "place_entity_ids": [
+        "ENT_STAUG"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0022",
+          "line_ids": [
+            "L0003",
+            "L0004"
+          ],
+          "quote": "te„ gens Coper, draet en Coralen geruijlt"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0022",
+          "line_ids": [
+            "L0007",
+            "L0008"
+          ],
+          "quote": "meer dan vier en een halve Lastgranen taende in rijs Gadjangh en seker"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0022",
+          "line_ids": [
+            "L0011",
+            "L0012",
+            "L0013"
+          ],
+          "quote": "nevens 7 stucx slaven / daer onder twee Jongetjes met een meijsie) hadden weten 't Erlangen"
+        }
+      ]
+    },
+    {
+      "id": "EV05",
+      "event_type": "desertion",
+      "english_description": "The night before the fluyt left Saint Augustine Bay, five of the crew deserted with 5 snaphaunce guns and three pairs of pistols, apparently hoping to reach the French: two soldiers, a ship's carpenter, a sailor and a Black boy who was the enslaved servant of the opperhoofd Blanck. The soldier Bartholomeus Rudolphus was alleged to be the instigator.",
+      "date_as_written": "'s nachts te vooren",
+      "normalized_date": null,
+      "date_reasoning": "Relative date: the night before the departure from the bay, which 0023 dates 'den 4e augustij'; so the night of 3-4 August if both refer to the same departure.",
+      "participant_entity_ids": [
+        "ENT_BARTHOLOMEUS",
+        "ENT_BLANCK",
+        "ENT_WATERHOEN",
+        "ENT_FRENCH"
+      ],
+      "place_entity_ids": [
+        "ENT_STAUG"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0024",
+          "line_ids": [
+            "L0009",
+            "L0010",
+            "L0011",
+            "L0012",
+            "L0013",
+            "L0014"
+          ],
+          "quote": "Op 't vertreck van 't gemelte fluijtschepje uijt de bhaeij van s=t augustijn waren 's nachts te vooren vijff man vande onse als trouwloose meeneedige schelmen met 5 stuc snaephaen roers en drie paer pistoolen doorgegaen"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0024",
+          "line_ids": [
+            "L0016",
+            "L0017",
+            "L0018",
+            "L0019"
+          ],
+          "quote": "twee soldaten; een scheeps-Timmerman en een Matroos met een swarte Jongen, Zinde de slaeff van 't Opperhooft S=r blanck"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0024",
+          "line_ids": [
+            "L0020",
+            "L0021",
+            "L0022"
+          ],
+          "quote": "seker soldaet genaemt „waerden. bartholomeus rudolphus"
+        }
+      ]
+    },
+    {
+      "id": "EV06",
+      "event_type": "departure",
+      "english_description": "The expedition left Saint Augustine Bay, having resolved to sail on to Antongil Bay and to call at St. Jago or other places in hope of better rice and slave trade.",
+      "date_as_written": "op den 4e augustij",
+      "normalized_date": null,
+      "date_reasoning": "4 August of the voyage year.",
+      "participant_entity_ids": [
+        "ENT_WATERHOEN"
+      ],
+      "place_entity_ids": [
+        "ENT_STAUG",
+        "ENT_ANTONGIL",
+        "ENT_STJAGO"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0023",
+          "line_ids": [
+            "L0008",
+            "L0009",
+            "L0010"
+          ],
+          "quote": "op den 4e augustij daer aen gesamentlijk weder uijt de gemelte bhaeij vertrocken"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0023",
+          "line_ids": [
+            "L0011",
+            "L0012",
+            "L0013"
+          ],
+          "quote": "om volgens genomen resolutie wijders bin„ nen door na de bhaeij van Antongil te loopen en empassart st. Jago"
+        }
+      ]
+    },
+    {
+      "id": "EV07",
+      "event_type": "loss_at_sea",
+      "english_description": "On the way, the ship's only boat and two sailors were lost in hard weather.",
+      "date_as_written": null,
+      "normalized_date": null,
+      "date_reasoning": "After 4 August; not dated.",
+      "participant_entity_ids": [
+        "ENT_WATERHOEN"
+      ],
+      "place_entity_ids": [],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0023",
+          "line_ids": [
+            "L0017",
+            "L0018",
+            "L0019",
+            "L0020"
+          ],
+          "quote": "onderweeghs hun booth en eenigste vaertuygh met twee matroosen bij hard weer verlooren hadden"
+        }
+      ]
+    },
+    {
+      "id": "EV08",
+      "event_type": "boatbuilding",
+      "english_description": "The crew anchored under an island inside the coast and spent over a month building a new boat, still unfinished when taken aboard.",
+      "date_as_written": null,
+      "normalized_date": null,
+      "date_reasoning": "After the boat's loss; not dated.",
+      "participant_entity_ids": [
+        "ENT_WATERHOEN"
+      ],
+      "place_entity_ids": [],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0023",
+          "line_ids": [
+            "L0021",
+            "L0022",
+            "L0023",
+            "L0024"
+          ],
+          "quote": "dicht onder een Eijlant op, die binnen Cust gelegen ten ancker te comen om aldaer een nieuwe booth te timmeren, waermede ruijm een maent hadden moeten besich wesen"
+        }
+      ]
+    },
+    {
+      "id": "EV09",
+      "event_type": "voyage_abandoned",
+      "english_description": "Fearing the easterly winds would drive them too far west, they resolved to stop the voyage and turn back to the Cape.",
+      "date_as_written": "op den 29=en 8ber",
+      "normalized_date": null,
+      "date_reasoning": "'8ber' = October; 29 October of the voyage year.",
+      "participant_entity_ids": [
+        "ENT_WATERHOEN"
+      ],
+      "place_entity_ids": [
+        "ENT_CAPE"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0024",
+          "line_ids": [
+            "L0006",
+            "L0007",
+            "L0008"
+          ],
+          "quote": "op den 29=en 8ber te rade geworden waeren die voirdere reijs= te staecken, en weder te rugh na de Caep te keeren"
+        }
+      ]
+    },
+    {
+      "id": "EV10",
+      "event_type": "return",
+      "english_description": "The fluyt Waterhoen returned to the Cape from Madagascar with the bookkeeper Jochem Blanck, twelve days after the hooker's departure.",
+      "date_as_written": "op den 5 decembr. Jongstleden",
+      "normalized_date": null,
+      "date_reasoning": "5 December, 'last'; report date is later (the letter is written after this). Twelve days after the hooker left, consistent with the 22 November letter date.",
+      "participant_entity_ids": [
+        "ENT_WATERHOEN",
+        "ENT_BLANCK",
+        "ENT_EMPERIALE"
+      ],
+      "place_entity_ids": [
+        "ENT_CAPE",
+        "ENT_MADAGASCAR"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0017",
+          "line_ids": [
+            "L0007",
+            "L0008",
+            "L0009",
+            "L0010",
+            "L0011",
+            "L0012",
+            "L0013"
+          ],
+          "quote": "twaelffs dagen na et depart van voornoemde ancker vis„ schers namelijk op den 5 decembr. Jongstleden van 't Eylant madagakar hier eijndeling is comen te retourneren 't fluijt scheepje— 't waterhoen, met den bouchouder Jochem blanck"
+        }
+      ]
+    },
+    {
+      "id": "EV11",
+      "event_type": "persons_left_behind",
+      "english_description": "Overlying slip: three persons from the ship Arnhem stayed behind on Madagascar in 1657 (the ship was to have wintered there); about one of them, more was later learned when he (or news) reached the Netherlands on the Erasmus. Text is truncated.",
+      "date_as_written": "A=o 1657",
+      "normalized_date": "1657",
+      "date_reasoning": "Year written on the slip; refers to the stay, not the slip's writing date.",
+      "participant_entity_ids": [
+        "ENT_ARNHEM",
+        "ENT_ERASMUS"
+      ],
+      "place_entity_ids": [
+        "ENT_MADAGASCAR",
+        "ENT_PATRIA"
+      ],
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0017",
+          "line_ids": [
+            "L0001",
+            "L0002",
+            "L0003",
+            "L0004",
+            "L0005",
+            "L0006"
+          ],
+          "quote": "Aengaende de drie Persoonen die A=o 1657 van 't schip aernhem op madagascar (als het daer had moeten overwinteren) soude sijn staen gebleven. waer van nader„ hant een P=r 't schip d' Erasmus in't va„ derlant geraect was"
+        }
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "id": "C01",
+      "original": "retourvehote",
+      "proposed": "retourvlote",
+      "reason": "Image reads 'retourvlote' (return fleet).",
+      "image_checked": true,
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0015",
+          "line_ids": [
+            "L0015"
+          ],
+          "quote": "retourvehote"
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "original": "Dengaende",
+      "proposed": "Aengaende",
+      "reason": "Same slip as 0017 L0001 'Aengaende'; capital A with flourish.",
+      "image_checked": true,
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0015",
+          "line_ids": [
+            "L0001"
+          ],
+          "quote": "Dengaende"
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "original": "L: Emperiale",
+      "proposed": "L'Emperiale",
+      "reason": "The mark after L is an apostrophe-like stroke, not a colon; ship name read as L'Emperiale (Imperiale).",
+      "image_checked": true,
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0015",
+          "line_ids": [
+            "L0019"
+          ],
+          "quote": "L: Emperiale"
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "original": "madagakar",
+      "proposed": "Madagascar",
+      "reason": "Image clearly shows 'Madagascar'.",
+      "image_checked": true,
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0017",
+          "line_ids": [
+            "L0010"
+          ],
+          "quote": "madagakar"
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "original": "bouchouder",
+      "proposed": "boeckhouder",
+      "reason": "Abbreviated/cursive 'boeckhouder' (bookkeeper); HTR misreads the ck ligature.",
+      "image_checked": true,
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0017",
+          "line_ids": [
+            "L0012"
+          ],
+          "quote": "bouchouder"
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "original": "braeij",
+      "proposed": "bhaeij",
+      "reason": "Same spelling as elsewhere ('bhaeij'); refers back to Saint Augustine Bay. h/r confusion.",
+      "image_checked": true,
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0022",
+          "line_ids": [
+            "L0006"
+          ],
+          "quote": "braeij"
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "original": "bartholomeus rudolphus van eenigste",
+      "proposed": "Bartholomeus Rudolphus van [interlinear: Waerden] d' eenigste",
+      "reason": "Image shows an interlinear insertion above 'van' (read by HTR as separate line L0021 '„waerden.'). Whether it completes the surname or corrects another word is uncertain.",
+      "image_checked": true,
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0024",
+          "line_ids": [
+            "L0021",
+            "L0022"
+          ],
+          "quote": "„waerden. bartholomeus rudolphus van eenigste"
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "original": "instigateur en vierij vande andere",
+      "proposed": "instigateur en [struck word] verleijder vande andere",
+      "reason": "Image shows a struck-through word with 'verleijder' written above it; HTR put the insertion on L0023 and misread the struck word as 'vierij'.",
+      "image_checked": true,
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0024",
+          "line_ids": [
+            "L0023",
+            "L0024"
+          ],
+          "quote": "verleijder instigateur en vierij vande andere"
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "original": "Lasutjes",
+      "proposed": "Zatintjes [?]",
+      "reason": "Initial letter looks like Z rather than L, and the middle reads -tin-; reading uncertain. Possibly an ethnonym; leave unresolved for expert reading.",
+      "image_checked": true,
+      "confidence": "low",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0017",
+          "line_ids": [
+            "L0024"
+          ],
+          "quote": "Lasutjes"
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "original": "en empassart st. Jago",
+      "proposed": "en [?] plaats St. Jago",
+      "reason": "Image suggests a word followed by 'plaats' (or 'plaets') before 'St. Jago'; first word unread. Not resolved.",
+      "image_checked": true,
+      "confidence": "low",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0023",
+          "line_ids": [
+            "L0013"
+          ],
+          "quote": "en empassart st. Jago"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "english_description": "FOR HUMAN REVIEW. A separate slip lies over the top of five scans and concerns three persons who stayed behind on Madagascar in 1657 from the ship Arnhem, about whom more became known via the ship Erasmus. Its relation to the letter beneath (an enclosure, a later annotation, or a page of another document) is not clear from these scans and should be checked against the physical volume or later scans.",
+      "related_ids": [
+        "EV11",
+        "ENT_ARNHEM",
+        "ENT_ERASMUS"
+      ],
+      "uncertainty": "Slip is truncated at 'daer van had meer'; HTR on 0015 misreads its first word. Relationship to the letter unknown.",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0017",
+          "line_ids": [
+            "L0001",
+            "L0002",
+            "L0003"
+          ],
+          "quote": "Aengaende de drie Persoonen die A=o 1657 van 't schip aernhem op madagascar (als het daer had moeten overwinteren)"
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "english_description": "FOR HUMAN REVIEW. The desertion passage names a soldier, Bartholomeus Rudolphus (surname possibly completed by an interlinear 'Waerden'), as instigator, and lists an enslaved Black boy belonging to the opperhoofd among the five who left, apparently to reach 'the French'. The interlinear insertion and the struck word that follows need an expert reading; the name could be useful for personnel records (e.g. VOC muster or soldier lists).",
+      "related_ids": [
+        "EV05",
+        "ENT_BARTHOLOMEUS",
+        "C07",
+        "C08"
+      ],
+      "uncertainty": "Surname reading uncertain; the boy is unnamed; 'de francen' is not located in this batch.",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0024",
+          "line_ids": [
+            "L0017",
+            "L0018",
+            "L0019"
+          ],
+          "quote": "een Matroos met een swarte Jongen, Zinde de slaeff van 't Opperhooft S=r blanck"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0024",
+          "line_ids": [
+            "L0020",
+            "L0021",
+            "L0022"
+          ],
+          "quote": "seker soldaet genaemt „waerden. bartholomeus rudolphus"
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "english_description": "FOR HUMAN REVIEW. The letter explains the expedition's failure through local conditions near Saint Augustine Bay: villagers stored rice and beans in small straw sacks buried in the ground, fled between villages with their 'dians' (rulers) because of raids by groups named in the HTR as 'Lasutjes' or 'Contre mans', and would not farm. The group names are uncertain readings and may be of interest for Malagasy history.",
+      "related_ids": [
+        "EV03",
+        "EV04",
+        "C09"
+      ],
+      "uncertainty": "'Lasutjes' reading is doubtful (image may read 'Zatintjes'); these are Dutch renderings reported second-hand by the expedition.",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0022",
+          "line_ids": [
+            "L0002",
+            "L0003"
+          ],
+          "quote": "dat sylieden in kleijne ronde stroi, sackjes off kussjes in de aerde bedolven hadden"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0022",
+          "line_ids": [
+            "L0021",
+            "L0022",
+            "L0023"
+          ],
+          "quote": "met haer dians off regenten vrouwen en kinderen van 't eene dorp in 't ander te vluchten"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    "Surname of 'dirck Seur' (0015 L0016): image ambiguous; who commanded or carried the return fleet is not resolved.",
+    "'Eriebeook' (0024 L0026): unread; context ('bij 't aenwesen vanden ...' at the Cape) suggests a ship or person whose earlier presence is mentioned. Continues beyond this batch.",
+    "First word before 'plaats St. Jago' (0023 L0013) unread; St. Jago link to GLOB2_1455 kept as candidate.",
+    "Year of the Waterhoen voyage is not stated in this batch. The inventory covers 1662-1664; the letter was written after 5 December of the voyage year.",
+    "Saint Augustine Bay and Antongil Bay have no matching entry in the supplied gazetteer under the spellings searched.",
+    "Whether 'des geseijden visschers booths' (0016 L0031-32) is the hooker L'Emperiale is inferred from context.",
+    "Writers of the letter (Cape commander and council) are not named in these pages; signatures presumably come later in the letter.",
+    "Relation of the overlying 1657 slip to this letter is unknown."
+  ]
+}

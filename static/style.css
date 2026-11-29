@@ -154,3 +154,18 @@ mark { background: var(--gold); color: var(--ink); padding: 0 0.15rem; }
 .find h2 { margin-top: 0.2rem; }
 .find-kind { font: 500 0.95rem var(--display); color: var(--blue); margin: 0; }
 .lead-small { font-size: 1.2rem; }
+
+/* Read with us */
+.read h2 { margin-top: 2.5rem; }
+.scans { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem; margin: 2rem 0; max-width: 60rem; }
+.scan { margin: 0; }
+.scan img { width: 100%; height: auto; display: block; border: 1px solid var(--ink); background: #e9e4d8; }
+.scan-slot { display: flex; align-items: center; justify-content: center; aspect-ratio: 2 / 3; border: 2px dashed var(--ink); background: #efeadf; padding: 1.5rem; text-align: center; font: 500 1.05rem var(--display); color: var(--ink); text-decoration: none; }
+.scan-slot:hover, .scan-slot:focus-visible { background: #fff6df; }
+.scan figcaption { font-size: 0.95rem; margin-top: 0.6rem; }
+.lines { max-width: var(--measure); margin: 1rem 0; }
+.lines > div { border-left: 3px solid var(--gold); padding: 0.2rem 0 0.2rem 1rem; margin: 1.4rem 0; }
+.lines dt { font-family: var(--serif, "Source Serif 4", Georgia, serif); font-style: italic; font-size: 1.1rem; }
+.lines dd { margin: 0.35rem 0 0; }
+.people { max-width: var(--measure); }
+.people li { margin: 0.6rem 0; }

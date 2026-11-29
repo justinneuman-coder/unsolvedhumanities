@@ -1,0 +1,55 @@
+UNSOLVED HUMANITIES | VOC ARCHIVES | batch-01 | MACHINE DRAFT REPORT
+Run: Claude Opus 5.5 (claude-opus-5-5), 29 November 2026
+Source: Nationaal Archief 1.04.02, inv. 3998, scans 0015-0024
+Status: draft. Not scholar-reviewed. The checker validates structure and quotes only.
+
+WHAT THE BATCH IS
+Ten scans, six distinct manuscript pages of one letter from the Cape of Good
+Hope to the Heren XVII. Reading order, confirmed by catchwords:
+  0015 -> 0016 -> 0017 -> 0022 -> 0023 -> 0024 (continues past this batch)
+Repeated views: 0018 and 0020 = 0016; 0019 and 0021 = 0017. Indexed once.
+A separate slip about the ship Arnhem (1657) lies over the top of 0015, 0017,
+0019, 0021 and 0023. Indexed once.
+
+WHAT THE LETTER REPORTS (short English summary)
+The Cape sent its last letters on 22 November (previous year) by the hooker
+L'Emperiale, which carried the anchor and gun fishers home to Amsterdam.
+A copy is enclosed in case the original is lost. Twelve days later, on
+5 December, the fluyt Waterhoen came back from Madagascar under the bookkeeper
+Jochem Blanck. The ship had reached Saint Augustine Bay on 23 June but found
+little trade: villagers were poor and raided by neighbours. It obtained about
+four and a half lasts of rice and beans and 7 enslaved people (two boys and a
+girl among them) for copper, wire and coral. The night before it left the bay
+(4 August), five men deserted with firearms, apparently to join the French;
+the soldier Bartholomeus Rudolphus is named as instigator, and the opperhoofd's
+enslaved boy went with them. The ship then lost its boat and two sailors in
+bad weather, spent over a month building a new boat, and on 29 October gave
+up the planned run to Antongil Bay and St. Jago and turned back to the Cape.
+
+COUNTS
+Mentions 28 | Entities 17 | Events 11 | Correction proposals 10
+Findings 3 | Open questions 8 | Evidence items matched by checker: 61
+
+GAZETTEER LINKS (GLOBALISE Places v3.0)
+Supported: Madagascar GLOB_184; Cape of Good Hope GLOB_479; Amsterdam GLOB2_937
+Candidate: St. Jago bay, Madagascar GLOB2_1455; Dutch Republic GLOB2_E_6
+No match found: Saint Augustine Bay, Antongil Bay (absence is not novelty)
+
+FINDINGS FOR HUMAN REVIEW
+F01 The 1657 Arnhem slip: what document is it, and how is it attached?
+F02 Desertion passage: interlinear 'Waerden' and a struck word need an expert
+    reading; a named soldier useful for personnel records.
+F03 Local conditions at Saint Augustine Bay; group names 'Lasutjes'/'Contre
+    mans' are uncertain readings.
+
+LIMITS
+- Year of the voyage is not stated in the batch; dates are kept as written.
+- Readings marked low in corrections are guesses, flagged for expert review.
+- Close reading at full resolution covered 0015, 0017, 0022, 0023, 0024;
+  repeated views were checked at thumbnail scale only.
+- No claim of first translation or new discovery is made.
+- Historical text describes enslavement; kept factual and literal.
+
+FILES
+results.json   Validated against tools/validate_results.py (checks_passed: true)
+REPORT.txt     This file
