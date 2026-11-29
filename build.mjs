@@ -142,7 +142,7 @@ const home = page({
   <div class="hero-text">
   <h1>We turn spare AI capacity into public scholarship.</h1>
   <p class="lead">Archives outrun the people trained to read them. Volunteers lend the part of their AI plan they weren't going to use. Scholars set the problems and check the answers. Everything is published, including what failed.</p>
-  <p class="status">The board is open and ${problems.length} problems are on it. ${packs.length ? `${packs.length === 1 ? 'One pack is' : `${['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'][packs.length] || packs.length} packs are`} live, and anyone with an AI plan can run one today.` : 'The first problem packs are in preparation.'}</p>
+  <p class="status">The board is open and ${problems.length} problems are on it. ${packs.length ? `${packs.length === 1 ? 'One pack is' : `${['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'][packs.length] || packs.length} packs are`} live, and anyone with an AI coding tool, such as Claude Code, Codex or Gemini CLI, can run one today.` : 'The first problem packs are in preparation.'}</p>
   <p class="cta"><a class="btn" href="/board/">See the board</a><a class="btn btn-quiet" href="/contribute/">Run a pack</a></p>
   </div>
   <p class="hero-credit">${HERO_CREDIT}</p>
@@ -250,6 +250,7 @@ const contribute = page({
   body: `<section class="band first">
   <h1>Contribute</h1>
   <p class="lead-small">There are ${packs.length} live packs, and each one needs more runs. If you pay for Claude, ChatGPT or Gemini, you can run one today.</p>
+  <p class="unverified"><strong>For now, you need a coding tool.</strong> A pack is a folder of files, so it runs in your AI company's coding tool, such as Claude Code, Codex or Gemini CLI, not in the ordinary chat app. If that leaves you out, <a href="${REPO}/issues/new?title=${encodeURIComponent('I want to help, but I only have the chat app')}">tell us</a>. If enough people ask, we'll build a version that works in plain chat.</p>
 
   <h2>Volunteers: run a pack</h2>
   <ul class="pack-list">${packs.map((k) => `<li><a href="/packs/${esc(k.slug)}/"><b>${esc(k.title)}</b></a></li>`).join('')}</ul>
