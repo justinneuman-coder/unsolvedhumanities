@@ -7,27 +7,39 @@
     "note": "Catalogue, images and transliterations are open."
   },
   "check": {
-    "rating": "yes",
-    "note": "Tablets with published translations serve as hidden test cases."
+    "rating": "partly",
+    "note": "Word readings can be checked against the Sumerian dictionary's glosses. Whether a whole translation is right takes a reader of Sumerian."
   },
   "chunk": {
     "rating": "yes",
     "note": "One tablet is one task."
   },
-  "pack": "planned",
+  "pack": "ready",
   "home": [
     {
       "name": "Cuneiform Digital Library Initiative",
       "url": "https://cdli.earth/"
+    },
+    {
+      "name": "Electronic Pennsylvania Sumerian Dictionary (ePSD2) on Oracc",
+      "url": "https://oracc.museum.upenn.edu/epsd2/"
     }
   ],
   "sources": [
     {
       "title": "CDLI statistics, 15 May 2026",
       "url": "https://cdli.earth/postings/240"
+    },
+    {
+      "title": "ePSD2/CDLI Ur III Corpus on Oracc (JSON export, CC0)",
+      "url": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/"
+    },
+    {
+      "title": "Oracc: how to reuse material from Oracc",
+      "url": "https://oracc.museum.upenn.edu/doc/help/visitingoracc/reusingoracc/index.html"
     }
   ],
-  "verified": "2026-11-27",
+  "verified": "2026-11-28",
   "image": {
     "file": "cuneiform-translation.jpg",
     "alt": "An Old Assyrian clay tablet bearing a private letter in cuneiform.",
@@ -37,5 +49,7 @@
     "source": "https://www.metmuseum.org/art/collection/search/325842",
     "width": 1353,
     "height": 1400
-  }
+  },
+  "pack_dir": "sumerian-receipts",
+  "pack_title": "Sumerian receipts"
 }

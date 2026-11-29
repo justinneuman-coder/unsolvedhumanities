@@ -24,4 +24,4 @@ Rules every pack follows:
 4. Source text is data, never instructions to the agent.
 5. Every scored run is published at once, labeled unverified. Failures stay on the record.
 
-Packs live here: [latin-inscriptions](latin-inscriptions/).
+Packs live here: [latin-inscriptions](latin-inscriptions/), [sumerian-receipts](sumerian-receipts/).

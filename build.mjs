@@ -50,6 +50,7 @@ const lc1 = (t) => t.charAt(0).toLowerCase() + t.slice(1);
 const tagFor = (p) => (p.pack === 'ready' ? ' <span class="tag tag-ready">Ready</span>' : p.pack ? ' <span class="tag">first packs</span>' : '');
 // Banner photo: dual-licensed on Commons as CC BY-SA 3.0 and CC0; used under CC0, credited anyway.
 const HERO_CREDIT = '<a href="https://commons.wikimedia.org/wiki/File:Celsus_Library,_Ephesus.jpg">The Library of Celsus, Ephesus</a>, 15 May 2010. Photo: Austrian Archaeological Institute, via Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. Cropped and converted to black and white.';
+const SUM_UNVERIFIED = '<p class="unverified"><strong>Draft translations. Unverified.</strong> Not yet read by an Assyriologist. Every word reading is checked by code against the Sumerian dictionary&rsquo;s glosses. Whether each translation as a whole is right is for a reader of Sumerian to judge.</p>';
 const UNVERIFIED = '<p class="unverified"><strong>Demo calibration run. Unverified.</strong> Not yet reviewed by an epigrapher. Every hidden word is already known, so this measures how well a model restores Latin. It is not a discovery.</p>';
 problems.sort((a, b) => modeOrder.indexOf(a.mode) - modeOrder.indexOf(b.mode) || a.title.localeCompare(b.title));
 
@@ -266,6 +267,7 @@ ${copyScript}`,
 // ---------- pack pages ----------
 function pct(x) { return `${Math.round(x * 100)}%`; }
 function packLine(k) {
+  if (k.slug === 'sumerian-receipts') return sumLine(k);
   const r = k.runs[0];
   return r
     ? `An AI tried to restore hidden words in ${r.tasks} Roman inscriptions. ${r.model} got ${r.top1} right on the first guess. Unverified, with every miss on the record.`
@@ -279,9 +281,10 @@ function stats(r) { return `<ul class="stats">
   </ul>`; }
 
 function packBand(k) {
+  if (k.slug === 'sumerian-receipts') return sumBand(k);
   const r = k.runs[0];
-  return `<section class="band" id="first-pack">
-  <h2>The first pack is live: ${esc(lc1(k.title))}</h2>
+  return `<section class="band" id="pack-${k.slug}">
+  <h2>Pack: ${esc(lc1(k.title))}</h2>
   <p>One carved word is hidden in each of ${r ? r.tasks : 200} Roman inscriptions. A model gets the rest of the text and tries to give the word back. A script checks the answer against the stone.</p>
   ${r ? `${stats(r)}<p class="meta">${esc(r.model)}, ${esc(r.date)}. Demo calibration run, unverified.</p>` : ''}
   <p class="cta"><a class="btn" href="/packs/${k.slug}/">See the results</a></p>
@@ -289,6 +292,7 @@ function packBand(k) {
 }
 
 function packPage(k) {
+  if (k.slug === 'sumerian-receipts') return sumPage(k);
   const p = k.problem;
   const r = k.runs[0];
   const example = r?.rows.find((x) => x.rank === 1 && x.text.length < 160) || r?.rows[0];
@@ -334,6 +338,7 @@ ${copyScript}`,
 }
 
 function runPage(k, r) {
+  if (k.slug === 'sumerian-receipts') return sumRun(k, r);
   const p = k.problem;
   const row = (x) => {
     const g = x.guesses.length ? x.guesses.map((w, i) => (i + 1 === x.rank ? `<span class="hit">${esc(w)}</span>` : esc(w))).join(', ') : '<span class="flag">no answer</span>';
@@ -364,6 +369,117 @@ ${copyScript}
   });
 }
 
+// ---------- Sumerian receipts pack ----------
+function sumLine(k) {
+  const r = k.runs[0];
+  return r
+    ? `An AI drafted English translations of ${r.drafts} Sumerian receipts, about 4,000 years old, that have no English translation on Oracc. ${pct(r.match_rate)} of its word readings match the Sumerian dictionary's glosses. Unverified.`
+    : `I'm watching the Unsolved Humanities pack: ${k.title}.`;
+}
+function sumStats(r) { return `<ul class="stats">
+    <li><b>${r.drafts}</b><span>English drafts of tablets with no English translation on Oracc</span></li>
+    <li><b>${pct(r.match_rate)}</b><span>of ${r.words.toLocaleString('en-US')} word readings match the dictionary's glosses (${pct(r.first_rate)} counting only the first meaning given)</span></li>
+    <li><b>${r.by_kind.number.matched}/${r.by_kind.number.total}</b><span>numbers read right. Names: ${r.by_kind.name.matched}/${r.by_kind.name.total}. Other words: ${r.by_kind.word.matched}/${r.by_kind.word.total}</span></li>
+    <li><b>${r.recalled}/${r.probe}</b><span>tablets recited from the catalogue number alone</span></li>
+  </ul>`; }
+const sumLines = (lines) => lines.map((ln) => `<span class="tl"><b>${esc(ln.label)}</b> ${ln.words.map(([, w]) => esc(w)).join(' ')}</span>`).join('<br>');
+
+function sumBand(k) {
+  const r = k.runs[0];
+  const ex = r && r.rows.find((x) => x.id === 'S055');
+  return `<section class="band" id="pack-${k.slug}">
+  <h2>New pack: ${esc(lc1(k.title))}</h2>
+  <p>About 4,050 years ago, scribes at Puzrish-Dagan in southern Iraq logged every sheep, goat and ox the kings of Ur received, on clay tablets, by the tens of thousands. Scholars have transliterated them, and the Sumerian dictionary glosses them word by word. Most have never been put into English. An AI just drafted a hundred.</p>
+  ${r ? `${sumStats(r)}${ex ? `<blockquote class="draft"><p>${esc(ex.translation)}</p><footer>Draft of ${esc(ex.designation || ex.pid)}. <a href="${esc(ex.cdli)}">The tablet at CDLI</a>.</footer></blockquote>` : ''}<p class="meta">${esc(r.model)}, ${esc(r.date)}. Draft translations, unverified.</p>` : ''}
+  <p class="cta"><a class="btn" href="/packs/${k.slug}/">Read the drafts</a></p>
+</section>`;
+}
+
+function sumPage(k) {
+  const p = k.problem;
+  const r = k.runs[0];
+  const url = `${SITE}/packs/${k.slug}/`;
+  const tree = `${REPO}/blob/main/packs/${k.slug}`;
+  const ex = r && r.rows.find((x) => x.id === 'S055');
+  return page({
+    path: `/packs/${k.slug}/`,
+    title: `Pack: ${k.title}`,
+    description: r ? sumLine(k) : `The ${k.title} pack: data, method, scorer and drafts.`,
+    image: p.image ? `/images/${p.image.file}` : undefined,
+    body: `<article class="band first problem">
+  <p class="crumb"><a href="/board/">The board</a> / Ready</p>
+  <h1>Put it into English: Sumerian receipts</h1>
+  ${SUM_UNVERIFIED}
+  <p>The kings of Ur ran a livestock center at Puzrish-Dagan, modern Drehem, around 2050 BCE. Its scribes recorded every animal that came in or went out. Tens of thousands of these receipts survive. Scholars have transliterated them, and the <a href="https://oracc.museum.upenn.edu/epsd2/">Electronic Pennsylvania Sumerian Dictionary</a> glosses every word, partly by machine. Most have no English translation anyone can read.</p>
+  <p>This pack gives a model one intact tablet at a time. It glosses every word, and a script checks each gloss against the dictionary: every number, every name, every word. Then it writes an English translation. The translation is the contribution. It's published as a draft for Assyriologists to correct.</p>
+  ${r ? `<h2>The first run</h2>${sumStats(r)}<p class="meta">${esc(r.model)} in ${esc(r.agent)}, ${esc(r.date)}. ${esc(r.notes || '')}</p><p class="cta"><a class="btn" href="/packs/${k.slug}/runs/${r.run}/">Read all ${r.drafts} drafts</a></p>` : '<p>No runs yet.</p>'}
+  ${ex ? `<h2>One tablet</h2><p class="note tablet">${sumLines(ex.lines)}</p><blockquote class="draft"><p>${esc(ex.translation)}</p><footer>Draft of ${esc(ex.designation || ex.pid)}. ${ex.matched} of ${ex.total} word readings match the dictionary. <a href="${esc(ex.cdli)}">The tablet at CDLI</a>.</footer></blockquote>` : ''}
+  <h2>What the run turned up</h2>
+  <p>On four tablets, the dictionary's glosses read the word <i>du₁₁-ga</i> as the verb "to speak." On a fifth, they read it as a man named Duga. Two of the four carry his seal: "Duga, scribe, son of Lu-Ningirsu, shepherd of the stockyard." The model read Duga every time and was marked wrong six times. We think those are gloss errors, and we'll send them to the dictionary's editors as a suggestion. It's a small thing, and the kind of thing checking at scale is for.</p>
+  <h2>What we know is wrong</h2>
+  <ul>
+    <li>Most misses are the same meaning in other words. The dictionary glosses the verb in "the city was destroyed" as "(to be) bad," so "destroyed" scores as a miss 27 times. The score is a floor.</li>
+    <li>The model often gave two meanings for a word, such as "to take, seize," and the method counts either. Counting only the first meaning, the score falls from ${r ? pct(r.match_rate) : '?'} to ${r ? pct(r.first_rate) : '?'}. Both are shown.</li>
+    <li>Word readings don't check the sentence. A model can read every word right and still get wrong who gave what to whom. Only a reader of Sumerian can check that.</li>
+    <li>These are among the most formulaic texts in Sumerian. A good score here says little about letters, contracts or literature.</li>
+    <li>"No English translation on Oracc" doesn't mean nobody has ever translated a tablet. Some may be translated in print.</li>
+    <li>The answer key is public, in the same repository as the tasks, and the agent is only told not to open it. A run's score rests on the operator's word.</li>
+    <li>This run was done by the same Claude session that built the pack and wrote the scorer. It is not an independent run.</li>
+  </ul>
+  <p><a href="${tree}/FAILURES.md">The full failure log</a>. <a href="${tree}/METHOD.md">The locked method</a>.</p>
+  ${p.image ? `<figure class="plate"><img src="/images/${esc(p.image.file)}" alt="${esc(p.image.alt)}"${p.image.width ? ` width="${p.image.width}" height="${p.image.height}"` : ''}><figcaption>${esc(p.image.credit)}. ${p.image.license_url ? `<a href="${esc(p.image.license_url)}">${esc(p.image.license)}</a>` : esc(p.image.license)}. <a href="${esc(p.image.source)}">Source record</a>. An Old Assyrian letter, a later and harder kind of text, not one of the receipts in this pack.</figcaption></figure>` : ''}
+  <h2>Run it with your own AI</h2>
+  <p>Any model, any agent. Point it at the pack folder and tell it to follow <a href="${tree}/AGENT.md">AGENT.md</a>. It does the recall test, glosses and translates 100 tablets, and scores itself with a script. Send the run folder as a pull request, and a check rescores it before it goes on this page. A second model's drafts are the fastest way to find where the first one went wrong.</p>
+  <p><b>Use your AI company's own app.</b> Run the pack inside the official tool your plan comes with, such as Claude Code, Codex or Gemini CLI, with you at the keyboard. Don't hand your subscription login to any other tool, including one of ours. We will never ask for it. Each company sets its own terms, and they change, so read yours.</p>
+  <p class="cta"><a class="btn" href="${REPO}/tree/main/packs/${k.slug}">Open the pack</a></p>
+  <h2>If you read Sumerian</h2>
+  <p>Correct a draft. Open an issue or a pull request against the run, name the tablet, and say what's wrong. Corrections go on the record with your name, and they're the first step toward any of these drafts being worth more than a draft.</p>
+  <p class="cta"><a class="btn" href="${REPO}/issues/new?title=${encodeURIComponent('Correction: Sumerian receipts, tablet S___')}">Send a correction</a></p>
+  <h2>The data</h2>
+  <p>The Oracc JSON export of the <a href="https://oracc.museum.upenn.edu/epsd2/admin/ur3/">ePSD2/CDLI Ur III Corpus</a>, released under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. The transliterations come from the Cuneiform Digital Library Initiative and the Database of Neo-Sumerian Texts. The glosses are ePSD2's, built by Steve Tinney and collaborators, in part by machine. Decades of their work make a check like this possible.</p>
+  <h2>Tell people</h2>
+  ${share(sumLine(k), url)}
+</article>
+${copyScript}`,
+  });
+}
+
+function sumRun(k, r) {
+  const card = (x) => {
+    const misses = x.words.filter((w) => !w.ok);
+    const kind = misses.length ? 'miss' : 'hit';
+    const table = `<table class="results"><thead><tr><th>#</th><th>Sumerian</th><th>Model's reading</th><th>Dictionary</th><th></th></tr></thead><tbody>${x.words.map((w) => `<tr><td>${w.n}</td><td>${esc(w.form)}</td><td>${esc(w.gloss)}</td><td>${esc(w.epsd2)}</td><td>${w.ok ? '<span class="hit">match</span>' : '<span class="miss">miss</span>'}</td></tr>`).join('')}</tbody></table>`;
+    return `<section class="tablet-card" data-kind="${kind}" id="${x.id}">
+    <h3>${x.id} · ${esc(x.designation || x.pid)} <span class="meta">${x.matched}/${x.total} readings match${misses.length ? `, ${misses.length} miss${misses.length > 1 ? 'es' : ''}` : ''}</span></h3>
+    <p class="note tablet">${sumLines(x.lines)}</p>
+    <blockquote class="draft"><p>${esc(x.translation)}</p></blockquote>
+    <details><summary>Word by word</summary>${table}</details>
+    <p class="meta"><a href="${esc(x.cdli)}">CDLI ${esc(x.pid)}</a> · <a href="${esc(x.oracc)}">Oracc</a> · <a href="${REPO}/issues/new?title=${encodeURIComponent(`Correction: Sumerian receipts, tablet ${x.id} (${x.pid})`)}">Correct this draft</a></p>
+  </section>`;
+  };
+  const clean = r.rows.filter((x) => x.words.every((w) => w.ok)).length;
+  return page({
+    path: `/packs/${k.slug}/runs/${r.run}/`,
+    title: `${r.model}: ${r.drafts} draft translations of Sumerian receipts`,
+    description: `${r.model} drafted English for ${r.drafts} Sumerian receipts from Puzrish-Dagan. ${pct(r.match_rate)} of word readings match the Sumerian dictionary. Every draft, unverified.`,
+    image: k.problem.image ? `/images/${k.problem.image.file}` : undefined,
+    body: `<section class="band first">
+  <p class="crumb"><a href="/board/">The board</a> / <a href="/packs/${k.slug}/">${esc(k.title)}</a> / Run</p>
+  <h1>${esc(r.model)}: ${r.drafts} draft translations</h1>
+  ${SUM_UNVERIFIED}
+  ${sumStats(r)}
+  <p class="meta">${esc(r.agent)}. Operator: ${esc(r.operator)}. ${esc(r.date)}. ${esc(r.settings || '')}</p>
+  <p class="filter" role="group" aria-label="Show"><button type="button" data-show="all" aria-pressed="true">All ${r.drafts}</button><button type="button" data-show="hit" aria-pressed="false">Every reading matches ${clean}</button><button type="button" data-show="miss" aria-pressed="false">At least one miss ${r.drafts - clean}</button></p>
+  ${r.rows.map(card).join('\n')}
+  <p><a href="${REPO}/tree/main/packs/${k.slug}/results/${r.run}">The raw run files</a>. Tablet data from the Oracc export of the ePSD2/CDLI Ur III Corpus, CC0. Drafts CC BY 4.0.</p>
+  <h2>Tell people</h2>
+  ${share(sumLine(k), `${SITE}/packs/${k.slug}/runs/${r.run}/`)}
+</section>
+${copyScript}
+<script>document.addEventListener('click',function(e){var b=e.target.closest('[data-show]');if(!b)return;var v=b.dataset.show;document.querySelectorAll('[data-show]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});document.querySelectorAll('[data-kind]').forEach(function(t){if(t.tagName==='BUTTON')return;t.hidden=v!=='all'&&t.dataset.kind!==v})});</script>`,
+  });
+}
+
 const about = page({
   path: '/about/',
   title: 'About',
@@ -390,7 +506,7 @@ const about = page({
   <h2>If we list your project</h2>
   <p>Projects on the board did the work that makes any of this possible. If we have described yours wrongly, or you would rather not be listed, <a href="${REPO}/issues/new">tell us</a> and we will fix it first.</p>
   <h2>Licenses</h2>
-  <p>Code is MIT. Problem entries and site text are <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Anything built from the Epigraphic Database Heidelberg is <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, as its license requires. The banner photo of the Library of Celsus is by the Austrian Archaeological Institute, released to the public domain (CC0) on Wikimedia Commons.</p>
+  <p>Code is MIT. Problem entries and site text are <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Anything built from the Epigraphic Database Heidelberg is <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, as its license requires. The banner photo of the Library of Celsus is by the Austrian Archaeological Institute, released to the public domain (CC0) on Wikimedia Commons. The Sumerian tablet data comes from Oracc under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>.</p>
 </section>`,
 });
 
