@@ -186,3 +186,25 @@ mark { background: var(--gold); color: var(--ink); padding: 0 0.15rem; }
 .read-card:hover .read-card-title, .read-card:focus-visible .read-card-title { text-decoration: underline; }
 .about .steps, .about .why { max-width: var(--measure); padding-left: 1.4rem; }
 .about .steps li, .about .why li { margin: 0.8rem 0; }
+
+/* Start here and trial runs */
+.nav-start { font-weight: 700; text-decoration: underline; text-underline-offset: 0.25em; }
+.run-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.25rem; margin: 2rem 0; max-width: 72rem; }
+.run-card { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.25rem 1.25rem 1.5rem; border: 2px solid var(--ink); background: #fff; color: var(--ink); text-decoration: none; }
+.run-card:hover, .run-card:focus-visible { background: #fff6df; }
+.run-tool { font: 500 0.85rem var(--display); color: #5a5a5a; }
+.run-title { font: 700 1.4rem var(--display); }
+.run-dek { font-size: 1rem; }
+.trial { max-width: 46rem; }
+.trial h2 { display: flex; align-items: center; gap: 0.6rem; margin-top: 2.2rem; }
+.stepno { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--ink); color: #fff; font-size: 1rem; flex: none; }
+.t-text { font-size: 1.15rem; padding: 1rem 1.2rem; background: #fff; border: 1px solid var(--ink); }
+.t-text mark { background: #ffe08a; padding: 0 0.2em; }
+.trial textarea, .trial input[type=text] { width: 100%; font: inherit; font-size: 1rem; padding: 0.6rem; border: 1px solid var(--ink); background: #fff; box-sizing: border-box; margin: 0.3rem 0 1rem; }
+.trial label { display: block; font-weight: 600; }
+.trial details { margin: 0.5rem 0; }
+.t-result { margin-top: 1.5rem; padding: 1rem 1.2rem; border: 2px solid var(--ink); background: #fff; }
+.t-verdict.ok b { color: #1d6b2f; } .t-verdict.miss b { color: #8a1c1c; }
+.prompt-box { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; margin: 0.6rem 0; padding: 0.8rem 1rem; background: #fff; border: 1px solid var(--ink); }
+.prompt-box code { flex: 1 1 20rem; font-size: 0.95rem; white-space: normal; }
+.big-steps li { margin: 1.2rem 0; }

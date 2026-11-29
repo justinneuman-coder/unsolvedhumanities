@@ -1,5 +1,6 @@
 // Builds the static site into dist/. No dependencies: `node build.mjs`.
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
 
 const SITE = 'https://unsolvedhumanities.com';
 const REPO = 'https://github.com/justinneuman-coder/unsolvedhumanities';
@@ -54,6 +55,32 @@ const packs = problems.filter((p) => p.pack === 'ready').flatMap((p) => {
 const packFor = (p) => packs.find((k) => k.problem === p);
 const PROPER = /^(Sumerian|Akkadian|Latin|Greek|Roman|Egyptian|Dutch|Renaissance|Tibetan|Inka|Indus|Linear|Proto-Elamite|Cairo|Oxyrhynchus|Herculaneum)\b/;
 const lc1 = (t) => (PROPER.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1));
+// ---------- Start here, trial runs, and the Sumerian work queue ----------
+const QDIR = 'packs/sumerian-queue';
+const qBatches = JSON.parse(readFileSync(`${QDIR}/queue/batches.json`, 'utf8')).batches;
+const qSource = gunzipSync(readFileSync(`${QDIR}/queue/source.jsonl.gz`)).toString('utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+const qTablets = qSource.length;
+const qRuns = {};
+for (const b of existsSync(`${QDIR}/results`) ? readdirSync(`${QDIR}/results`, { withFileTypes: true }).filter((d) => d.isDirectory()) : []) {
+  for (const r of readdirSync(`${QDIR}/results/${b.name}`, { withFileTypes: true }).filter((d) => d.isDirectory())) {
+    const p = `${QDIR}/results/${b.name}/${r.name}/score.json`;
+    if (existsSync(p)) (qRuns[b.name] ||= []).push(JSON.parse(readFileSync(p, 'utf8')));
+  }
+}
+const qDone = Object.keys(qRuns).length;
+const qDrafts = Object.values(qRuns).reduce((n, rs) => n + rs[0].drafts, 0);
+const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; return h; };
+const doneSet = new Set(Object.keys(qRuns));
+const runTablets = qSource.filter((r) => !doneSet.has(r.batch) && ['Administrative', 'Letter', 'Legal'].includes(r.genre))
+  .filter((r) => { const n = r.lines.reduce((k, l) => k + l.words.length, 0); return n >= 6 && n <= 24 && !/seal/i.test(r.designation || '') && r.lines.every((l) => /^[or] /.test(l.label)); })
+  .sort((a, b) => hash(a.pid) - hash(b.pid)).slice(0, 800)
+  .map((r) => ({ id: r.pid, label: `${r.designation}. ${r.provenience}, ${String(r.genre).toLowerCase()}. Queue batch ${r.batch}`, cdli: `https://cdli.earth/${r.pid}`,
+    lines: r.lines.map((ln) => [ln.label, ln.words.map((w) => w.form).join(' '), ln.words.map((w) => (w.kind === 'number' ? String(w.value) : w.kind === 'name' ? `${w.cf} (name)` : w.sense || w.gw)).join('; ')]) }));
+const latKey = Object.fromEntries(readFileSync('packs/latin-inscriptions/tasks/answers.jsonl', 'utf8').split('\n').filter(Boolean).map((l) => { const d = JSON.parse(l); return [d.id, d]; }));
+const runLatin = readFileSync('packs/latin-inscriptions/tasks/tasks.jsonl', 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l))
+  .filter((t) => latKey[t.id].answer !== latKey[t.id].answer.toUpperCase()).map((t) => ({ id: t.id, letters: t.letters, text: t.text, answer: latKey[t.id].answer, source: latKey[t.id].source }));
+const fmt = (n) => n.toLocaleString('en-US');
+
 const tagFor = (p) => (p.pack === 'ready' ? ' <span class="tag tag-ready">Ready</span>' : p.pack ? ' <span class="tag">first packs</span>' : '');
 // Banner photo: dual-licensed on Commons as CC BY-SA 3.0 and CC0; used under CC0, credited anyway.
 const HERO_CREDIT = '<a href="https://commons.wikimedia.org/wiki/File:Celsus_Library,_Ephesus.jpg">The Library of Celsus, Ephesus</a>, 15 May 2010. Photo: Austrian Archaeological Institute, via Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. Cropped and converted to black and white.';
@@ -94,7 +121,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="/">Unsolved Humanities</a>
-  <nav aria-label="Main"><a href="/board/">The board</a><a href="/#rubric">The three questions</a><a href="/finds/">Finds</a><a href="/read/">Read with us</a><a href="/contribute/">Contribute</a><a href="/about/">About</a></nav>
+  <nav aria-label="Main"><a href="/run/" class="nav-start">Start here</a><a href="/board/">The board</a><a href="/#rubric">The three questions</a><a href="/finds/">Finds</a><a href="/read/">Read with us</a><a href="/contribute/">Contribute</a><a href="/about/">About</a></nav>
 </header>
 <main id="main">
 ${body}
@@ -142,8 +169,8 @@ const home = page({
   <div class="hero-text">
   <h1>We turn spare AI capacity into public scholarship.</h1>
   <p class="lead">Archives outrun the people trained to read them. Volunteers lend the part of their AI plan they weren't going to use. Scholars set the problems and check the answers. Everything is published, including what failed.</p>
-  <p class="status">The board is open and ${problems.length} problems are on it. ${packs.length ? `${packs.length === 1 ? 'One pack is' : `${['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'][packs.length] || packs.length} packs are`} live, and anyone with an AI coding tool, such as Claude Code, Codex or Gemini CLI, can run one today.` : 'The first problem packs are in preparation.'}</p>
-  <p class="cta"><a class="btn" href="/board/">See the board</a><a class="btn btn-quiet" href="/contribute/">Run a pack</a></p>
+  <p class="status">The board is open and ${problems.length} problems are on it. ${packs.length ? `${packs.length === 1 ? 'One pack is' : `${['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'][packs.length] || packs.length} packs are`} live, and ${fmt(qTablets)} Sumerian tablets with no English on Oracc are waiting in the queue. Anyone with an AI chat app can help today.` : 'The first problem packs are in preparation.'}</p>
+  <p class="cta"><a class="btn" href="/board/">See the board</a><a class="btn btn-quiet" href="/run/">Start here: help translate</a></p>
   </div>
   <p class="hero-credit">${HERO_CREDIT}</p>
 </section>
@@ -249,19 +276,14 @@ const contribute = page({
   description: 'Run a live pack with the AI plan you already pay for, correct a draft if you read the language, or add a problem to the board.',
   body: `<section class="band first">
   <h1>Contribute</h1>
-  <p class="lead-small">There are ${packs.length} live packs, and each one needs more runs. If you pay for Claude, ChatGPT or Gemini, you can run one today.</p>
-  <p class="unverified"><strong>For now, you need a coding tool.</strong> A pack is a folder of files, so it runs in your AI company's coding tool, such as Claude Code, Codex or Gemini CLI, not in the ordinary chat app. If that leaves you out, <a href="${REPO}/issues/new?title=${encodeURIComponent('I want to help, but I only have the chat app')}">tell us on GitHub</a> or email <a href="mailto:info@ultra-normal.com?subject=${encodeURIComponent('Unsolved Humanities: I only have the chat app')}">info@ultra-normal.com</a>. If enough people ask, we'll build a version that works in plain chat.</p>
+  <p class="lead-small">${fmt(qTablets)} Sumerian tablets with no English translation on Oracc are waiting. If you use ChatGPT, Claude or Gemini, you can help draft one today.</p>
+  <p class="unverified"><strong>Only have the chat app? That's enough.</strong> <a href="/run/tablet/">Translate one tablet at a time</a> in ChatGPT, Claude or Gemini. The batches of 25 need a coding tool such as Claude Code, Codex or Gemini CLI.</p>
 
-  <h2>Volunteers: run a pack</h2>
-  <ul class="pack-list">${packs.map((k) => `<li><a href="/packs/${esc(k.slug)}/"><b>${esc(k.title)}</b></a></li>`).join('')}</ul>
-  <ol class="steps">
-    <li><b>Get the files.</b> <a href="${REPO}/archive/refs/heads/main.zip">Download the repository</a> and unzip it, or clone it if you use git.</li>
-    <li><b>Open it in your AI company's own coding tool,</b> such as Claude Code, Codex or Gemini CLI, with you at the keyboard. Pick a pack and tell it: <i>Follow packs/&lt;pack name&gt;/AGENT.md.</i> The pack's own page has the exact folder name.</li>
-    <li><b>Let it work.</b> It does a short memory check, then the tasks, then scores itself.</li>
-    <li><b>Send us the run folder.</b> Open a pull request, or, if you don't use GitHub that way, <a href="${REPO}/issues/new?title=${encodeURIComponent('Run results')}">open an issue</a> and attach the zipped folder. A check rescores it, and it goes up on the pack page, labeled unverified, with your name if you want credit.</li>
-  </ol>
-  <p><b>Never hand your subscription login to any other tool, including one of ours.</b> We will never ask for it. Each company sets its own rules for its plans, so check yours.</p>
-  <p>Runs from different models are the point. A second model on the same pack tells us more than a second run of the same one.</p>
+  <h2>Volunteers: start here</h2>
+  <p>The simplest way in is <a href="/run/">Start here</a>: translate one 4,000-year-old tablet in your chat app in about five minutes, or run a batch of 25 with a coding tool. ${fmt(qTablets)} tablets are waiting.</p>
+  <p class="cta"><a class="btn" href="/run/">Start here</a></p>
+  <p>The other packs are tests with known answers, for measuring a model before trusting it: ${packs.map((k) => `<a href="/packs/${esc(k.slug)}/">${esc(k.title)}</a>`).join(', ')}. Each pack page explains how to run it with a coding tool.</p>
+  <p><b>Never hand your subscription login to any other tool, including one of ours.</b> We will never ask for it.</p>
 
   <h2>Read the language? Correct a draft</h2>
   <p>Every draft on <a href="/read/">Read with us</a> and every run page has a link for corrections. A single word helps. Corrections go on the record with your name.</p>
@@ -793,6 +815,129 @@ const readIndex = page({
 </section>`,
 });
 
+
+
+const trialBlock = (kind, src, intro) => `<div id="trial" class="trial" data-kind="${kind}" data-src="${src}">
+  ${intro}
+  <h2><span class="stepno">1</span> Here's your ${kind === 'latin' ? 'inscription' : 'tablet'}</h2>
+  <p class="meta t-id"></p>
+  <div class="t-text">Loading…</div>
+  <p><button type="button" class="btn btn-quiet t-next">Give me a different one</button></p>
+  <h2><span class="stepno">2</span> Copy the prompt</h2>
+  <p>This copies everything your AI needs: what to do, and the text itself.</p>
+  <p><button type="button" class="btn t-copy">Copy the prompt</button></p>
+  <details><summary>See the prompt</summary><textarea class="t-prompt" rows="12" readonly></textarea></details>
+  <h2><span class="stepno">3</span> Paste it into your chat app</h2>
+  <p>Open <a href="https://claude.ai/new">Claude</a>, <a href="https://chatgpt.com/">ChatGPT</a> or <a href="https://gemini.google.com/">Gemini</a> in another tab, paste, and send. Then copy the whole answer.</p>
+  <h2><span class="stepno">4</span> Paste the answer here</h2>
+  <label for="t-app">Which app and model did you use? <span class="meta">For example, ChatGPT 5 or Claude Opus. Optional.</span></label>
+  <input id="t-app" class="t-app" type="text" autocomplete="off">
+  <label for="t-answer">Your AI's answer</label>
+  <textarea id="t-answer" class="t-answer" rows="8"></textarea>
+  <p><button type="button" class="btn t-check">${kind === 'latin' ? 'Check the answer' : 'Compare with the dictionary'}</button> <span class="meta t-count"></span></p>
+  <div class="t-result" tabindex="-1" aria-live="polite" hidden></div>
+</div>
+<script src="/js/trial.js" defer></script>`;
+
+const runHub = page({
+  path: '/run/',
+  title: 'Start here',
+  description: `Help read the unread past with the AI you already use. Translate a 4,000-year-old tablet in your chat app in five minutes, or run a batch of 25 with a coding tool. ${fmt(qTablets)} tablets are waiting.`,
+  body: `<section class="band first">
+  <h1>Start here</h1>
+  <p class="lead-small">There are ${fmt(qTablets)} Sumerian clay tablets, about 4,000 years old, with no English translation on Oracc. Your AI can help draft one. Pick what fits the tool you have.</p>
+  <div class="run-cards">
+    <a class="run-card" href="/run/tablet/"><span class="run-tool">Chat app · about 5 minutes</span><span class="run-title">Translate one tablet</span><span class="run-dek">Copy a tablet into ChatGPT, Claude or Gemini, paste the answer back, and compare it with the dictionary. Send it to us and it becomes a new draft.</span></a>
+    <a class="run-card" href="/run/batch/"><span class="run-tool">Coding tool · one sentence to start</span><span class="run-title">Run a batch of 25</span><span class="run-dek">In Claude Code, Codex or Gemini CLI, your AI takes a batch from the queue, translates it, checks itself, and sends it back.</span></a>
+    <a class="run-card" href="/run/latin/"><span class="run-tool">Chat app · practice · 2 minutes</span><span class="run-title">Restore a word on a Roman stone</span><span class="run-dek">A word is hidden on a real Latin inscription. Can your AI guess it? You'll see the answer right away.</span></a>
+  </div>
+  <h2>The queue so far</h2>
+  <p><b>${fmt(qDone)} of ${fmt(qBatches.length)} batches done</b>, ${fmt(qDrafts)} new English drafts. <a href="/queue/">See the queue</a>.</p>
+  <h2>What happens to your work</h2>
+  <p>Everything is published, labeled <i>unverified</i>, with the model and the person who ran it. A script checks every word against the Sumerian dictionary. Specialists are invited to correct the drafts. Nothing here asks for your password, and nothing ever will.</p>
+  <h2>Read Sumerian, Latin or 17th-century Dutch?</h2>
+  <p>Correct a draft. Every page on <a href="/read/">Read with us</a> and every queue page has a link for corrections, and they go on the record with your name.</p>
+</section>`,
+});
+
+const runTablet = page({
+  path: '/run/tablet/',
+  title: 'Translate one tablet',
+  description: 'Translate a 4,000-year-old Sumerian tablet with the chat app you already use. About five minutes. No sign-up.',
+  body: `<section class="band first">
+  <p class="find-kind"><a href="/run/">Start here</a></p>
+  <h1>Translate one tablet</h1>
+  <p class="lead-small">A real clay receipt, letter or contract from about 4,000 years ago, transliterated by scholars and never put into English on Oracc. Your chat app drafts the English. You compare it with the dictionary, and if you like, send it to us.</p>
+  ${trialBlock('tablet', '/run/tablets.json', '')}
+  <p class="meta">Tablets: Oracc, ePSD2 Ur III corpus, CC0. Every draft is unverified until a reader of Sumerian has checked it.</p>
+</section>`,
+});
+
+const runLatinPage = page({
+  path: '/run/latin/',
+  title: 'Restore a word on a Roman stone',
+  description: 'A word is hidden on a real Latin inscription. Ask your chat app to guess it, and see the answer right away. Practice, about two minutes.',
+  body: `<section class="band first">
+  <p class="find-kind"><a href="/run/">Start here</a></p>
+  <h1>Restore a word on a Roman stone</h1>
+  <p class="lead-small">This one is practice: the answer is known, so you'll see right away how your AI did. It's how we measure models before trusting them with unread material.</p>
+  ${trialBlock('latin', '/run/latin.json', '')}
+  <p class="meta">Inscriptions: Epigraphic Database Heidelberg, CC BY-SA 4.0.</p>
+</section>`,
+});
+
+const qPrompt = `Clone ${REPO} and follow packs/sumerian-queue/AGENT.md. Ask me before anything leaves this computer.`;
+const runBatch = page({
+  path: '/run/batch/',
+  title: 'Run a batch of 25 tablets',
+  description: `With an AI coding tool, take a batch of 25 Sumerian tablets from the queue, draft English for each, check it against the dictionary, and send it back. ${fmt(qBatches.length - qDone)} batches open.`,
+  body: `<section class="band first">
+  <p class="find-kind"><a href="/run/">Start here</a></p>
+  <h1>Run a batch of 25 tablets</h1>
+  <p class="lead-small">${fmt(qBatches.length - qDone)} batches are open. Each holds 25 Sumerian tablets with no English on Oracc. Your AI drafts English for all of them, checks every word against the dictionary, and sends it back.</p>
+  <p class="unverified"><strong>You need a coding tool.</strong> Claude Code, Codex or Gemini CLI, the one your AI plan comes with, with you at the keyboard. Only have the chat app? <a href="/run/tablet/">Translate one tablet at a time</a> instead.</p>
+  <ol class="steps big-steps">
+    <li><b>Open your coding tool</b> in any empty folder on your computer.</li>
+    <li><b>Paste this one sentence:</b>
+      <div class="prompt-box"><code>${esc(qPrompt)}</code><button type="button" class="btn btn-quiet" data-copy="${esc(qPrompt)}">Copy</button></div>
+    </li>
+    <li><b>Let it work.</b> It downloads the queue, picks an open batch at random, drafts the 25 tablets, and scores its own glosses against the dictionary. It will ask your name for the credit line.</li>
+    <li><b>Send it back.</b> Your AI will offer two ways: open a pull request on GitHub, or zip the results for you to email to <a href="mailto:info@ultra-normal.com">info@ultra-normal.com</a>.</li>
+  </ol>
+  <p>That's it. Your batch goes on <a href="/queue/">the queue page</a>, labeled unverified, with your name and your model.</p>
+  <p><b>Never hand your subscription login to any other tool, including one of ours.</b> We'll never ask for it. Each AI company sets its own rules for its plans, so check yours.</p>
+  <p class="meta">The full instructions your AI follows: <a href="${REPO}/blob/main/${QDIR}/AGENT.md">AGENT.md</a>. How the queue was made: <a href="${REPO}/blob/main/${QDIR}/METHOD.md">METHOD.md</a>.</p>
+</section>
+${copyScript}`,
+});
+
+const queuePage = page({
+  path: '/queue/',
+  title: 'The Sumerian work queue',
+  description: `${fmt(qTablets)} Sumerian tablets with no English on Oracc, in ${fmt(qBatches.length)} batches. ${fmt(qDone)} done so far.`,
+  body: `<section class="band first">
+  <h1>The Sumerian work queue</h1>
+  <p class="lead-small">Oracc's Ur III corpus holds 80,181 transliterated tablets. Three carry an English translation there. These ${fmt(qTablets)} are intact and fully glossed, so they're ready for a first English draft.</p>
+  <ul class="stats"><li><b>${fmt(qDone)}/${fmt(qBatches.length)}</b><span>batches with at least one run</span></li><li><b>${fmt(qDrafts)}</b><span>new English drafts</span></li><li><b>${fmt(qTablets - qDrafts)}</b><span>tablets still waiting</span></li></ul>
+  <p class="cta"><a class="btn" href="/run/">Help with the queue</a></p>
+  ${qDone ? `<h2>Done</h2><ul>${Object.entries(qRuns).sort().map(([b, rs]) => `<li><a href="/queue/${b}/">${b}</a>: ${esc(rs[0].genre || '')} ${rs.length} run${rs.length > 1 ? 's' : ''}, ${rs.map((r) => esc(r.model)).join(', ')}</li>`).join('')}</ul>` : '<h2>Done</h2><p>No batch has been run yet. Yours could be the first.</p>'}
+  <h2>Where the tablets come from</h2>
+  <p>The tablets come from many places. The biggest groups are receipts from the royal livestock center at Puzriš-Dagan (${fmt(qBatches.filter((b) => b.place === 'Puzriš-Dagan').length)} batches), from Umma (${fmt(qBatches.filter((b) => b.place === 'Umma').length)}) and from Girsu (${fmt(qBatches.filter((b) => b.place === 'Girsu').length)}). Transliterations and dictionary readings: <a href="https://oracc.museum.upenn.edu/epsd2/admin/ur3/">Oracc, ePSD2 Ur III corpus</a>, CC0. <a href="${REPO}/blob/main/${QDIR}/METHOD.md">How the queue was made</a>.</p>
+</section>`,
+});
+const queueBatchPages = Object.entries(qRuns).map(([b, rs]) => [`/queue/${b}/`, page({
+  path: `/queue/${b}/`,
+  title: `Queue batch ${b}`,
+  description: `${rs[0].drafts} draft English translations of Sumerian tablets, batch ${b}. Unverified.`,
+  body: `<section class="band first">
+  <p class="find-kind"><a href="/queue/">The queue</a></p>
+  <h1>Batch ${b}</h1>
+  <p class="unverified"><strong>Unverified drafts.</strong> Not yet reviewed by an Assyriologist. Word glosses are checked by code against the Sumerian dictionary; the translations are not.</p>
+  ${rs.map((r) => `<h2>${esc(r.model)}, run by ${esc(r.operator)}, ${esc(r.date)}</h2><p>${r.drafts} drafts. ${r.matched}/${r.words} word readings match the dictionary (${Math.round(r.match_rate * 100)}%).</p>
+  ${r.rows.map((t) => `<article class="tablet-card"><h3>${esc(t.designation || t.pid)} <span class="meta">${esc(t.place || '')}. <a href="${esc(t.cdli)}">CDLI</a>, <a href="${esc(t.oracc)}">Oracc</a></span></h3><div class="tablet">${t.lines.map((ln) => `<div><span class="ln">${esc(ln.label)}</span> ${esc(ln.words.map((w) => w[1]).join(' '))}</div>`).join('')}</div><p class="draft">${esc(t.translation || '(no draft)')}</p><p class="meta">${t.matched}/${t.total} words match the dictionary. <a href="${REPO}/issues/new?title=${encodeURIComponent(`Correction: ${b} ${t.pid}`)}">Send a correction</a>.</p></article>`).join('')}`).join('')}
+</section>`,
+})]);
+
 const notFound = page({ path: '/404', title: 'Page not found', description: 'That page is not on the board.', body: `<section class="band first"><h1>That page is not here</h1><p>The address may have changed. <a href="/board/">Go to the board.</a></p></section>` });
 
 // ---------- write ----------
@@ -805,6 +950,14 @@ put('/about/', about);
 put('/finds/', findsPage);
 put('/notes/', notesPage);
 put('/read/', readIndex);
+put('/run/', runHub);
+put('/run/tablet/', runTablet);
+put('/run/latin/', runLatinPage);
+put('/run/batch/', runBatch);
+put('/queue/', queuePage);
+for (const [p, html] of queueBatchPages) put(p, html);
+writeFileSync('dist/run/tablets.json', JSON.stringify(runTablets));
+writeFileSync('dist/run/latin.json', JSON.stringify(runLatin));
 for (const [p, html] of readPages) put(p, html);
 put('/scribebench/', scribebench);
 for (const p of problems) put(`/problems/${p.slug}/`, problemPage(p));
@@ -815,7 +968,7 @@ for (const k of packs) {
 writeFileSync('dist/404.html', notFound);
 cpSync('static', 'dist', { recursive: true });
 for (const r of reads) for (const [, f] of r.files || []) cpSync(`read/${r.slug}/${f}`, `dist/read/${r.slug}/${f}`);
-const urls = ['/', '/board/', '/contribute/', '/about/', '/finds/', '/notes/', '/read/', ...reads.map((r) => `/read/${r.slug}/`), '/scribebench/', ...problems.map((p) => `/problems/${p.slug}/`),
+const urls = ['/', '/board/', '/contribute/', '/about/', '/finds/', '/notes/', '/run/', '/run/tablet/', '/run/latin/', '/run/batch/', '/queue/', '/read/', ...reads.map((r) => `/read/${r.slug}/`), '/scribebench/', ...problems.map((p) => `/problems/${p.slug}/`),
   ...packs.flatMap((k) => [`/packs/${k.slug}/`, ...k.runs.map((r) => `/packs/${k.slug}/runs/${r.run}/`)])];
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
