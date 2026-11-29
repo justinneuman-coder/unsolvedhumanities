@@ -101,7 +101,7 @@ ${body}
 </main>
 <footer class="foot">
   <p><a href="https://ultra-normal.com">Support this and other Ultra-Normal missions.</a> <a href="https://ko-fi.com/ultranormal">Give on Ko-fi</a></p>
-  <p>Free. No tracking, no ads. The list lives in a <a href="${REPO}">public repository</a>, and corrections are welcome.</p>
+  <p>Free. No tracking, no ads. The list lives in a <a href="${REPO}">public repository</a>, and corrections are welcome. Questions: <a href="mailto:info@ultra-normal.com">info@ultra-normal.com</a>.</p>
 </footer>
 </body>
 </html>
@@ -250,7 +250,7 @@ const contribute = page({
   body: `<section class="band first">
   <h1>Contribute</h1>
   <p class="lead-small">There are ${packs.length} live packs, and each one needs more runs. If you pay for Claude, ChatGPT or Gemini, you can run one today.</p>
-  <p class="unverified"><strong>For now, you need a coding tool.</strong> A pack is a folder of files, so it runs in your AI company's coding tool, such as Claude Code, Codex or Gemini CLI, not in the ordinary chat app. If that leaves you out, <a href="${REPO}/issues/new?title=${encodeURIComponent('I want to help, but I only have the chat app')}">tell us</a>. If enough people ask, we'll build a version that works in plain chat.</p>
+  <p class="unverified"><strong>For now, you need a coding tool.</strong> A pack is a folder of files, so it runs in your AI company's coding tool, such as Claude Code, Codex or Gemini CLI, not in the ordinary chat app. If that leaves you out, <a href="${REPO}/issues/new?title=${encodeURIComponent('I want to help, but I only have the chat app')}">tell us on GitHub</a> or email <a href="mailto:info@ultra-normal.com?subject=${encodeURIComponent('Unsolved Humanities: I only have the chat app')}">info@ultra-normal.com</a>. If enough people ask, we'll build a version that works in plain chat.</p>
 
   <h2>Volunteers: run a pack</h2>
   <ul class="pack-list">${packs.map((k) => `<li><a href="/packs/${esc(k.slug)}/"><b>${esc(k.title)}</b></a></li>`).join('')}</ul>
@@ -607,7 +607,7 @@ const about = page({
   <p>AI is changing how people find and trust knowledge. It needs a social license to operate, and it won't earn one through promises. It earns one through public goods that people can see, check and take part in. Opening the unread archive to everyone, carefully and in public, is one of the best uses we know for this technology.</p>
   <p><b>The goal: more of the human record read, by more people, with every claim open to checking.</b></p>
   <h2>Who runs it</h2>
-  <p>Unsolved Humanities is a project of <a href="https://ultra-normal.com">Ultra-Normal LLC</a>, founded by Justin Neuman, who teaches literary studies at Eugene Lang College, The New School. It is free, with no tracking and no ads.</p>
+  <p>Unsolved Humanities is a project of <a href="https://ultra-normal.com">Ultra-Normal LLC</a>, founded by Justin Neuman, who teaches literary studies at Eugene Lang College, The New School. It is free, with no tracking and no ads. Write to us at <a href="mailto:info@ultra-normal.com">info@ultra-normal.com</a>.</p>
   <h2>What is open and what is closed</h2>
   <p>Everything in Unsolved Humanities is public: the list, the packs, the runs, the failures. We are also developing <a href="/scribebench/">ScribeBench</a>, a benchmark for AI developers. Its test questions will be private, because a test with public answers measures nothing. The two are run by the same people and kept apart.</p>
   <h2>How it is built</h2>
