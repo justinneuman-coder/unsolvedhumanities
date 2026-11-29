@@ -36,15 +36,21 @@ const modeOrder = Object.keys(MODES);
 // ---------- packs ----------
 // A problem with pack "ready" and a pack_dir has a pack folder. Its scored runs
 // are read from packs/<dir>/results/<run>/score.json (written by score.py).
-const packs = problems.filter((p) => p.pack === 'ready').map((p) => {
-  if (!p.pack_dir || !existsSync(`packs/${p.pack_dir}`)) throw new Error(`${p.slug}: a ready pack needs pack_dir pointing at a folder in packs/`);
-  const dir = `packs/${p.pack_dir}/results`;
-  const runs = existsSync(dir)
+// A problem may list further packs in more_packs: [{dir, title}].
+const loadRuns = (slug) => {
+  const dir = `packs/${slug}/results`;
+  return existsSync(dir)
     ? readdirSync(dir).filter((r) => existsSync(`${dir}/${r}/score.json`)).sort().reverse()
         .map((r) => JSON.parse(readFileSync(`${dir}/${r}/score.json`, 'utf8')))
     : [];
-  return { problem: p, slug: p.pack_dir, title: p.pack_title || p.title, runs };
-});
+};
+const packs = problems.filter((p) => p.pack === 'ready').flatMap((p) => {
+  const list = [{ dir: p.pack_dir, title: p.pack_title || p.title }, ...(p.more_packs || [])];
+  return list.map(({ dir, title }) => {
+    if (!dir || !existsSync(`packs/${dir}`)) throw new Error(`${p.slug}: a ready pack needs a folder in packs/ (${dir})`);
+    return { problem: p, slug: dir, title, runs: loadRuns(dir) };
+  });
+}).sort((a, b) => (b.slug === 'sumerian-letters') - (a.slug === 'sumerian-letters'));
 const packFor = (p) => packs.find((k) => k.problem === p);
 const PROPER = /^(Sumerian|Akkadian|Latin|Greek|Roman|Egyptian|Dutch|Renaissance|Tibetan|Inka|Indus|Linear|Proto-Elamite|Cairo|Oxyrhynchus|Herculaneum)\b/;
 const lc1 = (t) => (PROPER.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1));
@@ -216,7 +222,7 @@ function problemPage(p) {
     body: `<article class="band first problem">
   <p class="crumb"><a href="/board/">The board</a> / ${MODES[p.mode][0]}</p>
   <h1>${esc(p.title)}</h1>
-  <p class="shelf">${p.pack === 'ready' ? `Shelf: Ready. <a href="/packs/${p.pack_dir}/">The pack is live, with results.</a>` : `Shelf: Open${p.pack ? '. A pack is planned.' : '.'}`}</p>
+  <p class="shelf">${p.pack === 'ready' ? `Shelf: Ready. ${packs.filter((k) => k.problem === p).map((k) => `<a href="/packs/${k.slug}/">${esc(k.title)}: live, with results.</a>`).join(' ')}` : `Shelf: Open${p.pack ? '. A pack is planned.' : '.'}`}</p>
   ${p.image ? `<figure class="plate"><img src="/images/${esc(p.image.file)}" alt="${esc(p.image.alt)}"${p.image.width ? ` width="${p.image.width}" height="${p.image.height}"` : ''}><figcaption>${esc(p.image.credit)}. ${p.image.license_url ? `<a href="${esc(p.image.license_url)}">${esc(p.image.license)}</a>` : esc(p.image.license)}. <a href="${esc(p.image.source)}">Source record</a></figcaption></figure>` : ''}
   <h2>What is open</h2>
   <p>${esc(p.open)}</p>
@@ -269,6 +275,7 @@ ${copyScript}`,
 function pct(x) { return `${Math.round(x * 100)}%`; }
 function packLine(k) {
   if (k.slug === 'sumerian-receipts') return sumLine(k);
+  if (k.slug === 'sumerian-letters') return letLine(k);
   const r = k.runs[0];
   return r
     ? `An AI tried to restore hidden words in ${r.tasks} Roman inscriptions. ${r.model} got ${r.top1} right on the first guess. Unverified, with every miss on the record.`
@@ -283,6 +290,7 @@ function stats(r) { return `<ul class="stats">
 
 function packBand(k) {
   if (k.slug === 'sumerian-receipts') return sumBand(k);
+  if (k.slug === 'sumerian-letters') return letBand(k);
   const r = k.runs[0];
   return `<section class="band" id="pack-${k.slug}">
   <h2>Pack: ${esc(lc1(k.title))}</h2>
@@ -294,6 +302,7 @@ function packBand(k) {
 
 function packPage(k) {
   if (k.slug === 'sumerian-receipts') return sumPage(k);
+  if (k.slug === 'sumerian-letters') return letPage(k);
   const p = k.problem;
   const r = k.runs[0];
   const example = r?.rows.find((x) => x.rank === 1 && x.text.length < 160) || r?.rows[0];
@@ -339,7 +348,7 @@ ${copyScript}`,
 }
 
 function runPage(k, r) {
-  if (k.slug === 'sumerian-receipts') return sumRun(k, r);
+  if (k.slug.startsWith('sumerian-')) return sumRun(k, r);
   const p = k.problem;
   const row = (x) => {
     const g = x.guesses.length ? x.guesses.map((w, i) => (i + 1 === x.rank ? `<span class="hit">${esc(w)}</span>` : esc(w))).join(', ') : '<span class="flag">no answer</span>';
@@ -379,7 +388,7 @@ function sumLine(k) {
 }
 function sumStats(r) { return `<ul class="stats">
     <li><b>${r.drafts}</b><span>English drafts of tablets with no English translation on Oracc</span></li>
-    <li><b>${pct(r.match_rate)}</b><span>of ${r.words.toLocaleString('en-US')} word readings match the dictionary's glosses (${pct(r.first_rate)} counting only the first meaning given)</span></li>
+    <li><b>${pct(r.match_rate)}</b><span>of ${r.words.toLocaleString('en-US')} word readings match the dictionary's glosses${r.first_rate !== r.match_rate ? ` (${pct(r.first_rate)} counting only the first meaning given)` : ', one meaning per word'}</span></li>
     <li><b>${r.by_kind.number.matched}/${r.by_kind.number.total}</b><span>numbers read right. Names: ${r.by_kind.name.matched}/${r.by_kind.name.total}. Other words: ${r.by_kind.word.matched}/${r.by_kind.word.total}</span></li>
     <li><b>${r.recalled}/${r.probe}</b><span>tablets recited from the catalogue number alone</span></li>
   </ul>`; }
@@ -451,18 +460,18 @@ function sumRun(k, r) {
     const kind = misses.length ? 'miss' : 'hit';
     const table = `<table class="results"><thead><tr><th>#</th><th>Sumerian</th><th>Model's reading</th><th>Dictionary</th><th></th></tr></thead><tbody>${x.words.map((w) => `<tr><td>${w.n}</td><td>${esc(w.form)}</td><td>${esc(w.gloss)}</td><td>${esc(w.epsd2)}</td><td>${w.ok ? '<span class="hit">match</span>' : '<span class="miss">miss</span>'}</td></tr>`).join('')}</tbody></table>`;
     return `<section class="tablet-card" data-kind="${kind}" id="${x.id}">
-    <h3>${x.id} · ${esc(x.designation || x.pid)} <span class="meta">${x.matched}/${x.total} readings match${misses.length ? `, ${misses.length} miss${misses.length > 1 ? 'es' : ''}` : ''}</span></h3>
+    <h3>${x.id} · ${esc(x.designation || x.pid)}${x.genre ? ` · ${esc(x.genre === 'Legal' ? 'legal text' : 'letter')}` : ''} <span class="meta">${x.matched}/${x.total} readings match${misses.length ? `, ${misses.length} miss${misses.length > 1 ? 'es' : ''}` : ''}</span></h3>
     <p class="note tablet">${sumLines(x.lines)}</p>
     <blockquote class="draft"><p>${esc(x.translation)}</p></blockquote>
     <details><summary>Word by word</summary>${table}</details>
-    <p class="meta"><a href="${esc(x.cdli)}">CDLI ${esc(x.pid)}</a> · <a href="${esc(x.oracc)}">Oracc</a> · <a href="${REPO}/issues/new?title=${encodeURIComponent(`Correction: Sumerian receipts, tablet ${x.id} (${x.pid})`)}">Correct this draft</a></p>
+    <p class="meta"><a href="${esc(x.cdli)}">CDLI ${esc(x.pid)}</a> · <a href="${esc(x.oracc)}">Oracc</a> · <a href="${REPO}/issues/new?title=${encodeURIComponent(`Correction: ${k.title}, tablet ${x.id} (${x.pid})`)}">Correct this draft</a></p>
   </section>`;
   };
   const clean = r.rows.filter((x) => x.words.every((w) => w.ok)).length;
   return page({
     path: `/packs/${k.slug}/runs/${r.run}/`,
-    title: `${r.model}: ${r.drafts} draft translations of Sumerian receipts`,
-    description: `${r.model} drafted English for ${r.drafts} Sumerian receipts from Puzrish-Dagan. ${pct(r.match_rate)} of word readings match the Sumerian dictionary. Every draft, unverified.`,
+    title: `${r.model}: ${r.drafts} draft translations, ${lc1(k.title)}`,
+    description: `${r.model} drafted English for ${r.drafts} Sumerian texts (${lc1(k.title)}). ${pct(r.match_rate)} of word readings match the Sumerian dictionary. Every draft, unverified.`,
     image: k.problem.image ? `/images/${k.problem.image.file}` : undefined,
     body: `<section class="band first">
   <p class="crumb"><a href="/board/">The board</a> / <a href="/packs/${k.slug}/">${esc(k.title)}</a> / Run</p>
@@ -474,10 +483,76 @@ function sumRun(k, r) {
   ${r.rows.map(card).join('\n')}
   <p><a href="${REPO}/tree/main/packs/${k.slug}/results/${r.run}">The raw run files</a>. Tablet data from the Oracc export of the ePSD2/CDLI Ur III Corpus, CC0. Drafts CC BY 4.0.</p>
   <h2>Tell people</h2>
-  ${share(sumLine(k), `${SITE}/packs/${k.slug}/runs/${r.run}/`)}
+  ${share(packLine(k), `${SITE}/packs/${k.slug}/runs/${r.run}/`)}
 </section>
 ${copyScript}
 <script>document.addEventListener('click',function(e){var b=e.target.closest('[data-show]');if(!b)return;var v=b.dataset.show;document.querySelectorAll('[data-show]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});document.querySelectorAll('[data-kind]').forEach(function(t){if(t.tagName==='BUTTON')return;t.hidden=v!=='all'&&t.dataset.kind!==v})});</script>`,
+  });
+}
+
+// ---------- Sumerian letters pack ----------
+function letLine(k) {
+  const r = k.runs[0];
+  return r
+    ? `An AI drafted English for ${r.drafts} Sumerian letters and legal records, about 4,000 years old, with no English translation on Oracc: lawsuits, loans at 20% interest, people sold for a few shekels. ${pct(r.match_rate)} of its word readings match the Sumerian dictionary. Unverified.`
+    : `I'm watching the Unsolved Humanities pack: ${k.title}.`;
+}
+function quote(x, note) { return `<blockquote class="draft"><p>${esc(x.translation)}</p><footer>Draft of ${esc(x.designation || x.pid)}${note ? `. ${note}` : ''}. <a href="${esc(x.cdli)}">The tablet at CDLI</a>.</footer></blockquote>`; }
+function letBand(k) {
+  const r = k.runs[0];
+  const ex = r && r.rows.find((x) => x.id === 'L033');
+  return `<section class="band" id="pack-${k.slug}">
+  <h2>New pack: ${esc(lc1(k.title))}</h2>
+  <p>Officials of the kingdom of Ur wrote short, impatient letters to each other. Courts recorded lawsuits, loans and the sale of people. Scholars have transliterated and glossed them. An AI just drafted English for sixty, harder texts than the receipts, with the misses on the record.</p>
+  ${r ? `${sumStats(r)}${ex ? quote(ex) : ''}<p class="meta">${esc(r.model)}, ${esc(r.date)}. Draft translations, unverified.</p>` : ''}
+  <p class="cta"><a class="btn" href="/packs/${k.slug}/">Read the drafts</a></p>
+</section>`;
+}
+function letPage(k) {
+  const p = k.problem;
+  const r = k.runs[0];
+  const tree = `${REPO}/blob/main/packs/${k.slug}`;
+  const pick = (id) => r && r.rows.find((x) => x.id === id);
+  return page({
+    path: `/packs/${k.slug}/`,
+    title: `Pack: ${k.title}`,
+    description: r ? letLine(k) : `The ${k.title} pack: data, method, scorer and drafts.`,
+    image: p.image ? `/images/${p.image.file}` : undefined,
+    body: `<article class="band first problem">
+  <p class="crumb"><a href="/board/">The board</a> / Ready</p>
+  <h1>Put it into English: Sumerian letters and lawsuits</h1>
+  ${SUM_UNVERIFIED}
+  <p>The <a href="/packs/sumerian-receipts/">receipts pack</a> showed a model can read the most formulaic Sumerian there is. This one is harder. Its texts are letters between officials of the kingdom of Ur and records from its courts, about 2100 to 2000 BCE, from Umma, Girsu, Nippur and elsewhere. They have people in them, and things go wrong in them.</p>
+  <p>Each text is intact and glossed word by word in the <a href="https://oracc.museum.upenn.edu/epsd2/">Electronic Pennsylvania Sumerian Dictionary</a>. The model glosses every word, one meaning only, and a script checks each against the dictionary. Then it writes an English draft for Assyriologists to correct.</p>
+  ${r ? `<h2>The first run</h2>${sumStats(r)}<p class="meta">${esc(r.model)} in ${esc(r.agent)}, ${esc(r.date)}. ${esc(r.notes || '')}</p><p class="cta"><a class="btn" href="/packs/${k.slug}/runs/${r.run}/">Read all ${r.drafts} drafts</a></p>` : '<p>No runs yet.</p>'}
+  <h2>Six drafts worth reading</h2>
+  ${pick('L018') ? `<h3>A slave woman's son, sold for one shekel</h3>${quote(pick('L018'), 'The model may have misread who Dingira is: possibly a goddess, not a woman')}` : ''}
+  ${pick('L009') ? `<h3>A loan with a penalty for late payment</h3>${quote(pick('L009'), 'Miss the deadline and the debt doubles')}` : ''}
+  ${pick('L051') ? `<h3>Who didn't show up for work</h3>${quote(pick('L051'))}` : ''}
+  ${pick('L055') ? `<h3>Wages paid up front, with a penalty for quitting</h3>${quote(pick('L055'))}` : ''}
+  ${pick('L047') ? `<h3>Robbery in the forest</h3>${quote(pick('L047'))}` : ''}
+  ${pick('L048') ? `<h3>Put the tablets in my basket</h3>${quote(pick('L048'))}` : ''}
+  <h2>What the run turned up in the dictionary</h2>
+  <p>In 15 places, the dictionary's automatic tagging labels an ordinary word as an unidentified name. The most striking is <i>he₂-na-ab-šum₂</i>, "let him give it," one of the commonest phrases in these letters, tagged in places as a person. "My brother" and "they will pay" get the same treatment. One witness, Adaga son of A'abbamu, is glossed as "irrigation ditch." And Duga, the scribe whose seal we met in the receipts, is again glossed as the verb "to speak." These are suggestions for the dictionary's editors, not corrections we've made.</p>
+  <h2>What we know is wrong</h2>
+  <ul>
+    <li>A bug in our scorer treated "and" and "to be" as filler, so 16 correct readings scored as misses. Fixed, the score would be 82%. The published score stays as the locked method computed it.</li>
+    <li>In one letter (L025), the model read three kinds of farm worker as people's names. That draft is wrong.</li>
+    <li>Most other misses are the same meaning in other words: "before" for the word the dictionary glosses as "face," in every witness list.</li>
+    <li>Drafts marked [?] are guesses. In letters and lawsuits, who did what to whom is the whole point, and only a reader of Sumerian can check it.</li>
+    <li>Only intact texts are here. Short, well-preserved texts are easier than the corpus as a whole.</li>
+    <li>The same Claude session ran the receipts pack first and had seen its misses. That can only have helped. It is not an independent run, and the answer key is public in the repository.</li>
+  </ul>
+  <p><a href="${tree}/FAILURES.md">The full failure log</a>. <a href="${tree}/METHOD.md">The locked method</a>.</p>
+  <h2>Run it, or correct it</h2>
+  <p>Any model, any agent: point it at the pack folder and tell it to follow <a href="${tree}/AGENT.md">AGENT.md</a>. Use your AI company's own app, with you at the keyboard, and never hand your login to another tool. If you read Sumerian, every draft has a link to send a correction, and corrections go on the record with your name.</p>
+  <p class="cta"><a class="btn" href="${REPO}/tree/main/packs/${k.slug}">Open the pack</a></p>
+  <h2>The data</h2>
+  <p>The Oracc JSON export of the <a href="https://oracc.museum.upenn.edu/epsd2/admin/ur3/">ePSD2/CDLI Ur III Corpus</a>, released under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>: the 729 letters and 472 legal texts it catalogues, of which 126 are fully intact and fully glossed. Transliterations from the Cuneiform Digital Library Initiative and the Database of Neo-Sumerian Texts; glosses by ePSD2.</p>
+  <h2>Tell people</h2>
+  ${share(letLine(k), `${SITE}/packs/${k.slug}/`)}
+</article>
+${copyScript}`,
   });
 }
 

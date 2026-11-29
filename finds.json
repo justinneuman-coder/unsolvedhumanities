@@ -1,57 +1,112 @@
 [
-  {
-    "slug": "duga-the-scribe",
-    "date": "2026-11-28",
-    "kind": "Possible correction",
-    "pack": "sumerian-receipts",
-    "headline": "A scribe named Duga, mistaken for a verb",
-    "story": "About 4,000 years ago, a scribe named Duga pressed his seal into the clay of livestock receipts: \"Duga, scribe, son of Lu-Ningirsu, shepherd of the stockyard.\" The Sumerian dictionary our pack checks against reads his name as a man on one tablet, but on four others it reads the same signs as the verb \"to speak,\" even inside the seal. The model read Duga every time and was marked wrong six times. We think the dictionary has it wrong in those places.",
-    "evidence": "Tablets P126130, P101794, P126093 and P201073, against P407598.",
-    "status": "Unverified. On our notes for the dictionary's editors, not yet sent.",
-    "share": "An AI reading 4,000-year-old Sumerian receipts kept seeing a scribe named Duga, where the dictionary saw the verb \"to speak.\" Unverified, but the seal says Duga."
-  },
-  {
-    "slug": "the-great-house",
-    "date": "2026-11-28",
-    "kind": "Word to know",
-    "pack": "sumerian-receipts",
-    "headline": "In Sumerian, \"great house\" can mean prison",
-    "story": "The signs e₂-gu-la mean, word for word, \"great house.\" In the Sumerian dictionary's glosses for these receipts, the word is \"prison.\" The model took it literally and got it wrong.",
-    "evidence": "Logged among the model's errors in the first Sumerian run.",
-    "status": "Model error, logged.",
-    "share": "In 4,000-year-old Sumerian receipts, the \"great house\" is glossed as a prison. The AI took it literally."
-  },
-  {
-    "slug": "ponpeius",
-    "date": "2026-11-28",
-    "kind": "Question for scholars",
-    "pack": "latin-inscriptions",
-    "headline": "The carver wrote Ponpeius",
-    "story": "One Roman inscription spells the name Pompeius as Ponpeius, the way it was likely said. The model restored the standard spelling and was scored as missing it. Should a restoration match what the carver cut or what a textbook prints? That's a question for an epigrapher.",
-    "evidence": "Task T145 in the Latin inscriptions pack.",
-    "status": "Open question.",
-    "share": "A Roman stonecutter spelled Pompeius \"Ponpeius.\" An AI restored the textbook spelling and got marked wrong. Who's right?"
-  },
-  {
-    "slug": "livide",
-    "date": "2026-11-28",
-    "kind": "Model slip",
-    "pack": "latin-inscriptions",
-    "headline": "A barbed line about envy, misremembered",
-    "story": "One inscription carries the line \"omnibus invideas, livide, nemo tibi\": roughly, \"you envy everyone, spiteful one; no one envies you.\" With livide hidden, the model guessed invide. Close, and wrong. It seems to half-remember the line rather than read it.",
-    "evidence": "Task T196 in the Latin inscriptions pack.",
-    "status": "Model error, logged.",
-    "share": "A Roman inscription: \"you envy everyone, spiteful one; no one envies you.\" An AI tried to restore the hidden word and almost got it."
-  },
-  {
-    "slug": "destroyed-or-bad",
-    "date": "2026-11-28",
-    "kind": "Scoring lesson",
-    "pack": "sumerian-receipts",
-    "headline": "\"Destroyed\" or \"bad\"?",
-    "story": "Ur III years are named for events, such as the year a city was destroyed. The dictionary glosses that verb as \"to be bad, evil.\" The model wrote \"destroyed,\" which is what the year names mean, and lost 27 points for it. A score is only as good as its answer key, so we publish both.",
-    "evidence": "27 of the 74 word misses in the first Sumerian run.",
-    "status": "Known limit of the scoring, logged.",
-    "share": "4,000-year-old Sumerian year names: \"the year the city was destroyed.\" An AI said \"destroyed.\" The dictionary says \"bad.\" The AI lost 27 points."
-  }
+ {
+  "slug": "let-him-give-it",
+  "date": "2026-11-28",
+  "kind": "Possible correction",
+  "pack": "sumerian-letters",
+  "headline": "\"Let him give it,\" mistaken for a person",
+  "story": "Ur III letters are short orders, and the commonest phrase in them is he₂-na-ab-šum₂: \"let him give it.\" In some places, the Sumerian dictionary our pack checks against tags that phrase as a person with an unknown name. It does the same to \"my brother\" and \"they will pay.\" We counted 15 ordinary words tagged this way in 60 texts. They look like leftovers from automatic tagging, not scholars' readings.",
+  "evidence": "For example L033 (he₂-na-ab-šum₂), L019, L039 (šeš-mu, \"my brother\") and L009 (in-na-la₂-e-ne, \"they will pay\").",
+  "status": "Unverified. On our notes for the dictionary's editors, not yet sent.",
+  "share": "An AI reading 4,000-year-old Sumerian letters found the dictionary had tagged \"let him give it\" as a man's name. Unverified, and a little funny."
+ },
+ {
+  "slug": "adaga-not-a-ditch",
+  "date": "2026-11-28",
+  "kind": "Possible correction",
+  "pack": "sumerian-letters",
+  "headline": "A witness, glossed as an irrigation ditch",
+  "story": "A Sumerian bill of sale for a slave woman ends with its witnesses: \"Ur-dada, son of Lu-melam; Adaga, son of A'abbamu; Dingiram, son of Lugal-pa'e.\" The dictionary glosses Adaga as \"irrigation ditch.\" A ditch doesn't have a father. He was a man who stood and watched a sale.",
+  "evidence": "Text L050 in the letters pack.",
+  "status": "Unverified. On our notes for the dictionary's editors, not yet sent.",
+  "share": "A 4,000-year-old Sumerian sale lists a witness named Adaga, son of A'abbamu. The dictionary says he was an irrigation ditch. An AI noticed."
+ },
+ {
+  "slug": "the-debt-doubles",
+  "date": "2026-11-28",
+  "kind": "Good story",
+  "pack": "sumerian-letters",
+  "headline": "Pay on time, or the debt doubles",
+  "story": "Two men owe 7 1/6 shekels of silver, due in a set month. \"If they do not pay, they will pay 14 1/3 shekels.\" Exactly double. They swore by the king's name, before four witnesses, two of whom had the same name. Late fees are about 4,000 years old.",
+  "evidence": "Text L009 in the letters pack (a tablet from Nippur).",
+  "status": "AI draft translation. Unverified.",
+  "share": "A 4,000-year-old Sumerian loan: pay 7 1/6 shekels on time, or pay 14 1/3. An AI's draft translation, unverified."
+ },
+ {
+  "slug": "who-didnt-show-up",
+  "date": "2026-11-28",
+  "kind": "Good story",
+  "pack": "sumerian-letters",
+  "headline": "A list of who didn't show up for work",
+  "story": "A tablet lists workers missing from duty, one name per line, grouped by their overseers. One worker was present. Then it turns to business: \"Say to the captain: it is urgent.\" The tablet is in Yale's Babylonian Collection in New Haven.",
+  "evidence": "Text L051 in the letters pack (YBC 1445).",
+  "status": "AI draft translation. Unverified.",
+  "share": "A 4,000-year-old Sumerian list of who skipped work. Ten missing, one present. An AI's draft translation, unverified."
+ },
+ {
+  "slug": "bear-cubs",
+  "date": "2026-11-28",
+  "kind": "Good story",
+  "pack": "sumerian-receipts",
+  "headline": "Two bear cubs, signed for",
+  "story": "At the royal livestock center of Ur, scribes logged every animal in the same flat formula. One receipt reads: \"2 bear cubs, day 2, from Abbasaga: Lu-dingira took charge of them.\" Our batch of 100 receipts had a second, separate delivery of 2 bear cubs. Both tablets are in Yale's Babylonian Collection.",
+  "evidence": "Tablets S021 (NBC 2384) and S092 (YBC 11111) in the receipts pack.",
+  "status": "AI draft translation. Unverified, though every word matches the Sumerian dictionary.",
+  "share": "About 4,000 years ago, a scribe signed for 2 bear cubs exactly as if they were lambs. An AI found two such receipts. Unverified."
+ },
+ {
+  "slug": "duga-the-scribe",
+  "date": "2026-11-28",
+  "kind": "Possible correction",
+  "pack": "sumerian-receipts",
+  "headline": "A scribe named Duga, mistaken for a verb",
+  "story": "About 4,000 years ago, a scribe named Duga pressed his seal into the clay of livestock receipts: \"Duga, scribe, son of Lu-Ningirsu, shepherd of the stockyard.\" The Sumerian dictionary our pack checks against reads his name as a man on one tablet, but on four others it reads the same signs as the verb \"to speak,\" even inside the seal. The model read Duga every time and was marked wrong six times. We think the dictionary has it wrong in those places.",
+  "evidence": "Tablets P126130, P101794, P126093 and P201073, against P407598.",
+  "status": "Unverified. On our notes for the dictionary's editors, not yet sent.",
+  "share": "An AI reading 4,000-year-old Sumerian receipts kept seeing a scribe named Duga, where the dictionary saw the verb \"to speak.\" Unverified, but the seal says Duga."
+ },
+ {
+  "slug": "the-great-house",
+  "date": "2026-11-28",
+  "kind": "Word to know",
+  "pack": "sumerian-receipts",
+  "headline": "In Sumerian, \"great house\" can mean prison",
+  "story": "The signs e₂-gu-la mean, word for word, \"great house.\" In the Sumerian dictionary's glosses for these receipts, the word is \"prison.\" The model took it literally and got it wrong.",
+  "evidence": "Logged among the model's errors in the first Sumerian run.",
+  "status": "Model error, logged.",
+  "share": "In 4,000-year-old Sumerian receipts, the \"great house\" is glossed as a prison. The AI took it literally."
+ },
+ {
+  "slug": "ponpeius",
+  "date": "2026-11-28",
+  "kind": "Question for scholars",
+  "pack": "latin-inscriptions",
+  "headline": "The carver wrote Ponpeius",
+  "story": "One Roman inscription spells the name Pompeius as Ponpeius, the way it was likely said. The model restored the standard spelling and was scored as missing it. Should a restoration match what the carver cut or what a textbook prints? That's a question for an epigrapher.",
+  "evidence": "Task T145 in the Latin inscriptions pack.",
+  "status": "Open question.",
+  "share": "A Roman stonecutter spelled Pompeius \"Ponpeius.\" An AI restored the textbook spelling and got marked wrong. Who's right?"
+ },
+ {
+  "slug": "livide",
+  "date": "2026-11-28",
+  "kind": "Model slip",
+  "pack": "latin-inscriptions",
+  "headline": "A barbed line about envy, misremembered",
+  "story": "One inscription carries the line \"omnibus invideas, livide, nemo tibi\": roughly, \"you envy everyone, spiteful one; no one envies you.\" With livide hidden, the model guessed invide. Close, and wrong. It seems to half-remember the line rather than read it.",
+  "evidence": "Task T196 in the Latin inscriptions pack.",
+  "status": "Model error, logged.",
+  "share": "A Roman inscription: \"you envy everyone, spiteful one; no one envies you.\" An AI tried to restore the hidden word and almost got it."
+ },
+ {
+  "slug": "destroyed-or-bad",
+  "date": "2026-11-28",
+  "kind": "Scoring lesson",
+  "pack": "sumerian-receipts",
+  "headline": "\"Destroyed\" or \"bad\"?",
+  "story": "Ur III years are named for events, such as the year a city was destroyed. The dictionary glosses that verb as \"to be bad, evil.\" The model wrote \"destroyed,\" which is what the year names mean, and lost 27 points for it. A score is only as good as its answer key, so we publish both.",
+  "evidence": "27 of the 74 word misses in the first Sumerian run.",
+  "status": "Known limit of the scoring, logged.",
+  "share": "4,000-year-old Sumerian year names: \"the year the city was destroyed.\" An AI said \"destroyed.\" The dictionary says \"bad.\" The AI lost 27 points."
+ }
 ]
