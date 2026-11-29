@@ -48,8 +48,8 @@ const packs = problems.filter((p) => p.pack === 'ready').map((p) => {
 const packFor = (p) => packs.find((k) => k.problem === p);
 const lc1 = (t) => t.charAt(0).toLowerCase() + t.slice(1);
 const tagFor = (p) => (p.pack === 'ready' ? ' <span class="tag tag-ready">Ready</span>' : p.pack ? ' <span class="tag">first packs</span>' : '');
-// Banner photo credit. Fill in from the Wikimedia Commons file page before publishing.
-const HERO_CREDIT = 'The Library of Celsus, Ephesus. Photo: CREDIT NEEDED, via Wikimedia Commons, black and white.';
+// Banner photo: dual-licensed on Commons as CC BY-SA 3.0 and CC0; used under CC0, credited anyway.
+const HERO_CREDIT = '<a href="https://commons.wikimedia.org/wiki/File:Celsus_Library,_Ephesus.jpg">The Library of Celsus, Ephesus</a>, 15 May 2010. Photo: Austrian Archaeological Institute, via Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. Cropped and converted to black and white.';
 const UNVERIFIED = '<p class="unverified"><strong>Demo calibration run. Unverified.</strong> Not yet reviewed by an epigrapher. Every hidden word is already known, so this measures how well a model restores Latin. It is not a discovery.</p>';
 problems.sort((a, b) => modeOrder.indexOf(a.mode) - modeOrder.indexOf(b.mode) || a.title.localeCompare(b.title));
 
@@ -390,7 +390,7 @@ const about = page({
   <h2>If we list your project</h2>
   <p>Projects on the board did the work that makes any of this possible. If we have described yours wrongly, or you would rather not be listed, <a href="${REPO}/issues/new">tell us</a> and we will fix it first.</p>
   <h2>Licenses</h2>
-  <p>Code is MIT. Problem entries and site text are <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Anything built from the Epigraphic Database Heidelberg is <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, as its license requires.</p>
+  <p>Code is MIT. Problem entries and site text are <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Anything built from the Epigraphic Database Heidelberg is <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, as its license requires. The banner photo of the Library of Celsus is by the Austrian Archaeological Institute, released to the public domain (CC0) on Wikimedia Commons.</p>
 </section>`,
 });
 
