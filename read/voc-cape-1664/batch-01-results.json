@@ -11,7 +11,7 @@
       "reference/places-overview.csv, reference/places-labels.csv (GLOBALISE Places v3.0)"
     ],
     "status": "draft",
-    "notes": "Single-model machine draft; no scholar review. All ten scans were viewed as a contact sheet; line regions on 0015, 0017, 0022, 0023 and 0024 were cropped from full-resolution scans and read closely. The batch contains six distinct manuscript pages: 0015 -> 0016 -> 0017 -> 0022 -> 0023 -> 0024 (each page's last words catch on to the next page's first words). Scans 0018 and 0020 are repeated views of 0016; 0019 and 0021 are repeated views of 0017. To avoid double counting, mentions and events cite the first view of each page. A separate overlying slip (lines beginning 'Aengaende de drie Persoonen') shows across the top of 0015, 0017, 0019, 0021 and 0023 and is indexed once, from 0015 and 0017. Year of the reported voyage is not stated in this batch; dates are left as written."
+    "notes": "Single-model machine draft; no scholar review. All ten scans were viewed as a contact sheet; line regions on 0015, 0017, 0022, 0023 and 0024 were cropped from full-resolution scans and read closely. The batch contains six distinct manuscript pages: 0015 -> 0016 -> 0017 -> 0022 -> 0023 -> 0024 (each page's last words catch on to the next page's first words). Scans 0018 and 0020 are repeated views of 0016; 0019 and 0021 are repeated views of 0017. To avoid double counting, mentions and events cite the first view of each page. A separate overlying slip (lines beginning 'Aengaende de drie Persoonen') shows across the top of 0015, 0017, 0019, 0021 and 0023 and is indexed once, from 0015 and 0017. Year of the reported voyage is not stated in this batch; dates are left as written. v1.1: normalized dates added (1663, inferred and externally corroborated by a secondary source; see date_reasoning). v1.2: year confirmed by batch-02 external check."
   },
   "pages": [
     {
@@ -816,8 +816,8 @@
       "event_type": "letter_dispatch",
       "english_description": "The Cape sent its previous letters to the Heren XVII on the hooker L'Emperiale.",
       "date_as_written": "op den 22=en Novemb. r des verleden Jaers",
-      "normalized_date": null,
-      "date_reasoning": "22 November of the year before the letter was written; the year itself is not stated in this batch.",
+      "normalized_date": "1663-11-22",
+      "date_reasoning": "22 November of the year before the letter was written; the year itself is not stated in this batch. Year inferred, not written. Internal bracket: 22 November is 'des verleden Jaers' and the return of 5 December followed the hooker's departure by twelve days, so the voyage year is the year before the letter; inventory 3998 covers 1662-1664 [1663, 1664], which gives a voyage year of 1661-1663. External corroboration (secondary): Upham, 'Documented Slave Arrivals at the Cape of Good Hope (1652-1677)', as quoted at e-family.co.za, dates the Waterhoen's return from St. Augustine Bay to 5 December 1663. Verify against the Cape Daghregister and Council of Policy resolutions for 1663 before treating as confirmed.",
       "participant_entity_ids": [
         "ENT_EMPERIALE",
         "ENT_H17"
@@ -844,8 +844,8 @@
       "event_type": "arrival",
       "english_description": "The Waterhoen expedition reached Saint Augustine Bay.",
       "date_as_written": "23=en Junij",
-      "normalized_date": null,
-      "date_reasoning": "23 June of the voyage year (not stated; before the 5 December return described as 'Jongstleden').",
+      "normalized_date": "1663-06-23",
+      "date_reasoning": "23 June of the voyage year (not stated; before the 5 December return described as 'Jongstleden'). Year inferred, not written. Internal bracket: 22 November is 'des verleden Jaers' and the return of 5 December followed the hooker's departure by twelve days, so the voyage year is the year before the letter; inventory 3998 covers 1662-1664 [1663, 1664], which gives a voyage year of 1661-1663. External corroboration (secondary): Upham, 'Documented Slave Arrivals at the Cape of Good Hope (1652-1677)', as quoted at e-family.co.za, dates the Waterhoen's return from St. Augustine Bay to 5 December 1663. Verify against the Cape Daghregister and Council of Policy resolutions for 1663 before treating as confirmed.",
       "participant_entity_ids": [
         "ENT_WATERHOEN",
         "ENT_BLANCK"
@@ -948,8 +948,8 @@
       "event_type": "desertion",
       "english_description": "The night before the fluyt left Saint Augustine Bay, five of the crew deserted with 5 snaphaunce guns and three pairs of pistols, apparently hoping to reach the French: two soldiers, a ship's carpenter, a sailor and a Black boy who was the enslaved servant of the opperhoofd Blanck. The soldier Bartholomeus Rudolphus was alleged to be the instigator.",
       "date_as_written": "'s nachts te vooren",
-      "normalized_date": null,
-      "date_reasoning": "Relative date: the night before the departure from the bay, which 0023 dates 'den 4e augustij'; so the night of 3-4 August if both refer to the same departure.",
+      "normalized_date": "1663-08-03/1663-08-04",
+      "date_reasoning": "Relative date: the night before the departure from the bay, which 0023 dates 'den 4e augustij'; so the night of 3-4 August if both refer to the same departure. Year inferred, not written. Internal bracket: 22 November is 'des verleden Jaers' and the return of 5 December followed the hooker's departure by twelve days, so the voyage year is the year before the letter; inventory 3998 covers 1662-1664 [1663, 1664], which gives a voyage year of 1661-1663. External corroboration (secondary): Upham, 'Documented Slave Arrivals at the Cape of Good Hope (1652-1677)', as quoted at e-family.co.za, dates the Waterhoen's return from St. Augustine Bay to 5 December 1663. Verify against the Cape Daghregister and Council of Policy resolutions for 1663 before treating as confirmed.",
       "participant_entity_ids": [
         "ENT_BARTHOLOMEUS",
         "ENT_BLANCK",
@@ -999,8 +999,8 @@
       "event_type": "departure",
       "english_description": "The expedition left Saint Augustine Bay, having resolved to sail on to Antongil Bay and to call at St. Jago or other places in hope of better rice and slave trade.",
       "date_as_written": "op den 4e augustij",
-      "normalized_date": null,
-      "date_reasoning": "4 August of the voyage year.",
+      "normalized_date": "1663-08-04",
+      "date_reasoning": "4 August of the voyage year. Year inferred, not written. Internal bracket: 22 November is 'des verleden Jaers' and the return of 5 December followed the hooker's departure by twelve days, so the voyage year is the year before the letter; inventory 3998 covers 1662-1664 [1663, 1664], which gives a voyage year of 1661-1663. External corroboration (secondary): Upham, 'Documented Slave Arrivals at the Cape of Good Hope (1652-1677)', as quoted at e-family.co.za, dates the Waterhoen's return from St. Augustine Bay to 5 December 1663. Verify against the Cape Daghregister and Council of Policy resolutions for 1663 before treating as confirmed.",
       "participant_entity_ids": [
         "ENT_WATERHOEN"
       ],
@@ -1086,8 +1086,8 @@
       "event_type": "voyage_abandoned",
       "english_description": "Fearing the easterly winds would drive them too far west, they resolved to stop the voyage and turn back to the Cape.",
       "date_as_written": "op den 29=en 8ber",
-      "normalized_date": null,
-      "date_reasoning": "'8ber' = October; 29 October of the voyage year.",
+      "normalized_date": "1663-10-29",
+      "date_reasoning": "'8ber' = October; 29 October of the voyage year. Year inferred, not written. Internal bracket: 22 November is 'des verleden Jaers' and the return of 5 December followed the hooker's departure by twelve days, so the voyage year is the year before the letter; inventory 3998 covers 1662-1664 [1663, 1664], which gives a voyage year of 1661-1663. External corroboration (secondary): Upham, 'Documented Slave Arrivals at the Cape of Good Hope (1652-1677)', as quoted at e-family.co.za, dates the Waterhoen's return from St. Augustine Bay to 5 December 1663. Verify against the Cape Daghregister and Council of Policy resolutions for 1663 before treating as confirmed.",
       "participant_entity_ids": [
         "ENT_WATERHOEN"
       ],
@@ -1112,8 +1112,8 @@
       "event_type": "return",
       "english_description": "The fluyt Waterhoen returned to the Cape from Madagascar with the bookkeeper Jochem Blanck, twelve days after the hooker's departure.",
       "date_as_written": "op den 5 decembr. Jongstleden",
-      "normalized_date": null,
-      "date_reasoning": "5 December, 'last'; report date is later (the letter is written after this). Twelve days after the hooker left, consistent with the 22 November letter date.",
+      "normalized_date": "1663-12-05",
+      "date_reasoning": "5 December, 'last'; report date is later (the letter is written after this). Twelve days after the hooker left, consistent with the 22 November letter date. Year inferred, not written. Internal bracket: 22 November is 'des verleden Jaers' and the return of 5 December followed the hooker's departure by twelve days, so the voyage year is the year before the letter; inventory 3998 covers 1662-1664 [1663, 1664], which gives a voyage year of 1661-1663. External corroboration (secondary): Upham, 'Documented Slave Arrivals at the Cape of Good Hope (1652-1677)', as quoted at e-family.co.za, dates the Waterhoen's return from St. Augustine Bay to 5 December 1663. Verify against the Cape Daghregister and Council of Policy resolutions for 1663 before treating as confirmed.",
       "participant_entity_ids": [
         "ENT_WATERHOEN",
         "ENT_BLANCK",
@@ -1430,10 +1430,11 @@
     }
   ],
   "unresolved": [
+    "Year: 1663 (letter early 1664), now confirmed independently in batch-02 by the Wapen van Hoorn voyage (DAS voyage 1000.1: Texel 19-05-1663).",
+    "Count discrepancy: this letter says 7 slaves ('7 stucx slaven', two boys and a girl among them); the secondary source quoting Upham records 6 (3 females, 2 small boys, 1 little girl) arriving 5 December 1663. Possible death, sale, transcription difference or a different count basis; needs checking.",
     "Surname of 'dirck Seur' (0015 L0016): image ambiguous; who commanded or carried the return fleet is not resolved.",
     "'Eriebeook' (0024 L0026): unread; context ('bij 't aenwesen vanden ...' at the Cape) suggests a ship or person whose earlier presence is mentioned. Continues beyond this batch.",
     "First word before 'plaats St. Jago' (0023 L0013) unread; St. Jago link to GLOB2_1455 kept as candidate.",
-    "Year of the Waterhoen voyage is not stated in this batch. The inventory covers 1662-1664; the letter was written after 5 December of the voyage year.",
     "Saint Augustine Bay and Antongil Bay have no matching entry in the supplied gazetteer under the spellings searched.",
     "Whether 'des geseijden visschers booths' (0016 L0031-32) is the hooker L'Emperiale is inferred from context.",
     "Writers of the letter (Cape commander and council) are not named in these pages; signatures presumably come later in the letter.",

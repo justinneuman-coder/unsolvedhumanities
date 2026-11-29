@@ -1,0 +1,1789 @@
+{
+  "run": {
+    "batch": "batch-05",
+    "model": "Claude Opus 5.5 (Anthropic)",
+    "model_version": "claude-opus-5-5",
+    "run_date": "2026-11-29",
+    "input_files": [
+      "inputs/batch-05.txt",
+      "scans/NL-HaNA_1.04.02_3998_0055.jpg through 0063.jpg (nine; 0064 absent)",
+      "pagexml and source_text for 0064",
+      "metadata/pages.json (line coordinates for crops)",
+      "reference/places-overview.csv, reference/places-labels.csv (GLOBALISE Places v3.0)"
+    ],
+    "status": "draft",
+    "notes": "Single-model machine draft; no scholar review. Nine of ten scans embedded; 0064 image not in the pack (download unavailable) and was not checked. Nine images viewed as a contact sheet; 0055, 0058, 0059 and 0060 cropped at full resolution for numbers and names. Ten distinct pages in reading order 0055-0064 (catchwords join each page; 0064 joins 0063 by 'D'oncosten'). Recurring fragments, indexed once: (a) L0001-L0006 on the odd scans ('sieckenhuijs aldaer mede in begrepen ... onder't') are the top of page 0063, which continues 0062's last word 't siecken'; (b) L0001-L0006 on the even scans repeat the top of 0054 (batch-04); (c) the lower flap '52351 ponden' seen through batch-04 is part of page 0055 (L0025-L0030) and runs on into 0056 L0007; (d) 0063 L0026-L0032 and 0064 L0029-L0036 are fragments from other sheets, not indexed. The letter now dates itself after about 10 April 1664 (ships leaving on 'the 7th and 10th of this month' after March arrivals)."
+  },
+  "pages": [
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0055",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "French colony plans on Madagascar; guns and iron from the Maréchal; total weight 52351 pounds (this is the recurring flap). L0001-L0006 = top of 0063."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0056",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Cost of the hooker's salvage; French offer of a bill; first of this year's ships (Parel). L0001-L0006 repeat 0054."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0057",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Parel's voyage and departure; fluyt Cattenburgh. L0001-L0006 = top of 0063."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0058",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Cattenburgh sent on; yacht Outshoorn; ship Wassende Maen. L0001-L0006 repeat 0054."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0059",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Wassende Maen; Hof van Zeeland; letters received from the Heren XVII and Amsterdam chamber. L0001-L0006 = top of 0063."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0060",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Plan: Waterhoen to take possession of Mauritius under Jacobus van Nieuwlant, then Madagascar and Antongil Bay. L0001-L0006 repeat 0054."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0061",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Search for the three missing ships; goods received; drawings of the fort promised. L0001-L0006 = top of 0063."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0062",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Drawings delayed by Wagenaer's illness; progress on fort works and smithy. Ends with catchword 't siecken'. L0001-L0006 repeat 0054."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0063",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Top band L0001-L0006 belongs here: hospital wall seven feet thick; old gardener's house used as hospital. L0026-L0032 are fragments of another sheet."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0064",
+      "status": "processed",
+      "image_checked": false,
+      "notes": "Image not in the pack (archive download temporarily unavailable); processed from HTR and PAGE-XML only. Building costs f 727.8.4 and f 1092; shells from Robben Island for lime. L0029-L0036 repeat parts of 0062."
+    }
+  ],
+  "mentions": [
+    {
+      "id": "M001",
+      "entity_type": "person",
+      "surface_form": "Hugo de roij",
+      "proposed_name": "Hugo de Roij (fiscal)",
+      "entity_id": "ENT_DEROIJ",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0056",
+          "line_ids": [
+            "L0026",
+            "L0027"
+          ],
+          "quote": "met den fiscael Hugo de roij"
+        }
+      ]
+    },
+    {
+      "id": "M002",
+      "entity_type": "person",
+      "surface_form": "vander dussen",
+      "proposed_name": "[E.] van der Dussen",
+      "entity_id": "ENT_VANDERDUSSEN",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0058",
+          "line_ids": [
+            "L0014"
+          ],
+          "quote": "d' E vander dussen"
+        }
+      ]
+    },
+    {
+      "id": "M003",
+      "entity_type": "person",
+      "surface_form": "bartholomeus / Bartholomeus Heijnen",
+      "proposed_name": "Bartholomeus Heijnen (minister)",
+      "entity_id": "ENT_HEIJNEN",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0059",
+          "line_ids": [
+            "L0007"
+          ],
+          "quote": "Bartholomeus Heijnen"
+        }
+      ]
+    },
+    {
+      "id": "M004",
+      "entity_type": "person",
+      "surface_form": "sonnius",
+      "proposed_name": "Sonnius (under-merchant)",
+      "entity_id": "ENT_SONNIUS",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0059",
+          "line_ids": [
+            "L0017",
+            "L0018"
+          ],
+          "quote": "den ondercoopm sonnius"
+        }
+      ]
+    },
+    {
+      "id": "M005",
+      "entity_type": "person",
+      "surface_form": "Jacobus van nieuwlant",
+      "proposed_name": "Jacobus van Nieuwlant",
+      "entity_id": "ENT_NIEUWLANT",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0060",
+          "line_ids": [
+            "L0017",
+            "L0018"
+          ],
+          "quote": "den persoon Jacobus van nieuwlant tot Opperhooft"
+        }
+      ]
+    },
+    {
+      "id": "M006",
+      "entity_type": "person",
+      "surface_form": "Command=r wagenaer",
+      "proposed_name": "Zacharias Wagenaer",
+      "entity_id": "ENT_WAGENAER",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0062",
+          "line_ids": [
+            "L0016"
+          ],
+          "quote": "den Command=r wagenaer"
+        }
+      ]
+    },
+    {
+      "id": "M010",
+      "entity_type": "organisation",
+      "surface_form": "francen",
+      "proposed_name": "the French",
+      "entity_id": "ENT_FRENCH",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0055",
+          "line_ids": [
+            "L0016"
+          ],
+          "quote": "vande francen"
+        }
+      ]
+    },
+    {
+      "id": "M011",
+      "entity_type": "organisation",
+      "surface_form": "vergaderinghe der 17=en",
+      "proposed_name": "Heren XVII",
+      "entity_id": "ENT_H17",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0059",
+          "line_ids": [
+            "L0030",
+            "L0031"
+          ],
+          "quote": "uijt de vergaderinghe der 17=en"
+        }
+      ]
+    },
+    {
+      "id": "M012",
+      "entity_type": "organisation",
+      "surface_form": "camer amsterdam",
+      "proposed_name": "VOC Chamber of Amsterdam",
+      "entity_id": "ENT_AMSCHAMBER",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0059",
+          "line_ids": [
+            "L0032",
+            "L0033"
+          ],
+          "quote": "uijt de camer amsterdam"
+        }
+      ]
+    },
+    {
+      "id": "M020",
+      "entity_type": "place",
+      "surface_form": "madagascar",
+      "proposed_name": "Madagascar",
+      "entity_id": "ENT_MADAGASCAR",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0055",
+          "line_ids": [
+            "L0009"
+          ],
+          "quote": "op dat Eylant madagascar"
+        }
+      ]
+    },
+    {
+      "id": "M021",
+      "entity_type": "place",
+      "surface_form": "madagascar",
+      "proposed_name": "Madagascar",
+      "entity_id": "ENT_MADAGASCAR",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0060",
+          "line_ids": [
+            "L0026",
+            "L0027"
+          ],
+          "quote": "'t groo„ te Eylant madagascar"
+        }
+      ]
+    },
+    {
+      "id": "M022",
+      "entity_type": "place",
+      "surface_form": "'t vlie",
+      "proposed_name": "Vlie",
+      "entity_id": "ENT_VLIE",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0056",
+          "line_ids": [
+            "L0023"
+          ],
+          "quote": "uijt 't vlie"
+        }
+      ]
+    },
+    {
+      "id": "M023",
+      "entity_type": "place",
+      "surface_form": "Engelant",
+      "proposed_name": "England",
+      "entity_id": "ENT_ENGLAND",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0056",
+          "line_ids": [
+            "L0028"
+          ],
+          "quote": "in Engelant"
+        }
+      ]
+    },
+    {
+      "id": "M024",
+      "entity_type": "place",
+      "surface_form": "Seelant",
+      "proposed_name": "Zeeland",
+      "entity_id": "ENT_ZEELAND",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0057",
+          "line_ids": [
+            "L0009"
+          ],
+          "quote": "naer Seelant"
+        }
+      ]
+    },
+    {
+      "id": "M025",
+      "entity_type": "place",
+      "surface_form": "batavia",
+      "proposed_name": "Batavia",
+      "entity_id": "ENT_BATAVIA",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0057",
+          "line_ids": [
+            "L0023"
+          ],
+          "quote": "na batavia"
+        }
+      ]
+    },
+    {
+      "id": "M026",
+      "entity_type": "place",
+      "surface_form": "Japan",
+      "proposed_name": "Japan",
+      "entity_id": "ENT_JAPAN",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0057",
+          "line_ids": [
+            "L0021"
+          ],
+          "quote": "voor Japan"
+        }
+      ]
+    },
+    {
+      "id": "M027",
+      "entity_type": "place",
+      "surface_form": "s=t crux",
+      "proposed_name": "Santa Cruz (Canary Islands)",
+      "entity_id": "ENT_STCRUZ",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0057",
+          "line_ids": [
+            "L0033",
+            "L0034"
+          ],
+          "quote": "s=t crux een vande Canarise eijlanden"
+        }
+      ]
+    },
+    {
+      "id": "M028",
+      "entity_type": "place",
+      "surface_form": "Texel",
+      "proposed_name": "Texel",
+      "entity_id": "ENT_TEXEL",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0058",
+          "line_ids": [
+            "L0017"
+          ],
+          "quote": "uijt Texel"
+        }
+      ]
+    },
+    {
+      "id": "M029",
+      "entity_type": "place",
+      "surface_form": "dese bhaeij",
+      "proposed_name": "Table Bay",
+      "entity_id": "ENT_TABLEBAY",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0058",
+          "line_ids": [
+            "L0015"
+          ],
+          "quote": "in dese bhaeij"
+        }
+      ]
+    },
+    {
+      "id": "M030",
+      "entity_type": "place",
+      "surface_form": "goud-stard",
+      "proposed_name": "Gold Coast (?)",
+      "entity_id": "ENT_GOLDCOAST",
+      "confidence": "low",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0059",
+          "line_ids": [
+            "L0009"
+          ],
+          "quote": "goud-stard"
+        }
+      ]
+    },
+    {
+      "id": "M031",
+      "entity_type": "place",
+      "surface_form": "mauritius",
+      "proposed_name": "Mauritius",
+      "entity_id": "ENT_MAURITIUS",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0060",
+          "line_ids": [
+            "L0014"
+          ],
+          "quote": "'t Eijlant mauritius"
+        }
+      ]
+    },
+    {
+      "id": "M032",
+      "entity_type": "place",
+      "surface_form": "bhaeij van Antongil",
+      "proposed_name": "Antongil Bay",
+      "entity_id": "ENT_ANTONGIL",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0060",
+          "line_ids": [
+            "L0029",
+            "L0030"
+          ],
+          "quote": "Inde bhaeij van Antongil"
+        }
+      ]
+    },
+    {
+      "id": "M033",
+      "entity_type": "place",
+      "surface_form": "robben eylant",
+      "proposed_name": "Robben Island",
+      "entity_id": "ENT_ROBBEN",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0064",
+          "line_ids": [
+            "L0013",
+            "L0014"
+          ],
+          "quote": "op't robben eylant"
+        }
+      ]
+    },
+    {
+      "id": "M040",
+      "entity_type": "ship",
+      "surface_form": "Hoecker L: Emperiae",
+      "proposed_name": "L'Emperiale (hooker)",
+      "entity_id": "ENT_EMPERIALE",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0055",
+          "line_ids": [
+            "L0017"
+          ],
+          "quote": "bij den hoecker L: Emperiae"
+        }
+      ]
+    },
+    {
+      "id": "M041",
+      "entity_type": "ship",
+      "surface_form": "Hoeckerbooth L: Emperiale",
+      "proposed_name": "L'Emperiale (hooker)",
+      "entity_id": "ENT_EMPERIALE",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0061",
+          "line_ids": [
+            "L0030",
+            "L0031"
+          ],
+          "quote": "d' Hoeckerbooth L: Emperiale"
+        }
+      ]
+    },
+    {
+      "id": "M042",
+      "entity_type": "ship",
+      "surface_form": "france wraeck",
+      "proposed_name": "La Maréchal (wreck)",
+      "entity_id": "ENT_MARECHAL",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0055",
+          "line_ids": [
+            "L0020"
+          ],
+          "quote": "uijt d=o france wraeck"
+        }
+      ]
+    },
+    {
+      "id": "M043",
+      "entity_type": "ship",
+      "surface_form": "de Parel",
+      "proposed_name": "Parel",
+      "entity_id": "ENT_PAREL",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0056",
+          "line_ids": [
+            "L0020",
+            "L0021"
+          ],
+          "quote": "'t schip de Parel"
+        }
+      ]
+    },
+    {
+      "id": "M044",
+      "entity_type": "ship",
+      "surface_form": "brederode",
+      "proposed_name": "Brederode",
+      "entity_id": "ENT_BREDERODE",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0056",
+          "line_ids": [
+            "L0022"
+          ],
+          "quote": "Compe van brederode"
+        }
+      ]
+    },
+    {
+      "id": "M045",
+      "entity_type": "ship",
+      "surface_form": "Catten¬ burgh",
+      "proposed_name": "Cattenburgh (fluyt)",
+      "entity_id": "ENT_CATTENBURGH",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0056",
+          "line_ids": [
+            "L0022",
+            "L0023"
+          ],
+          "quote": "fluijt Catten¬ burgh"
+        }
+      ]
+    },
+    {
+      "id": "M046",
+      "entity_type": "ship",
+      "surface_form": "Outshoorn",
+      "proposed_name": "Outshoorn (yacht)",
+      "entity_id": "ENT_OUTSHOORN",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0058",
+          "line_ids": [
+            "L0013"
+          ],
+          "quote": "'t Jacht Outshoorn"
+        }
+      ]
+    },
+    {
+      "id": "M047",
+      "entity_type": "ship",
+      "surface_form": "wassende maen",
+      "proposed_name": "Wassende Maen",
+      "entity_id": "ENT_WASSENDEMAEN",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0058",
+          "line_ids": [
+            "L0026",
+            "L0027"
+          ],
+          "quote": "'t schip de wassende maen"
+        }
+      ]
+    },
+    {
+      "id": "M048",
+      "entity_type": "ship",
+      "surface_form": "wienpoort",
+      "proposed_name": "Nieuwpoort (?)",
+      "entity_id": "ENT_NIEUWPOORT",
+      "confidence": "low",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0058",
+          "line_ids": [
+            "L0028"
+          ],
+          "quote": "wienpoort"
+        }
+      ]
+    },
+    {
+      "id": "M049",
+      "entity_type": "ship",
+      "surface_form": "Jonge, Prins",
+      "proposed_name": "Jonge Prins",
+      "entity_id": "ENT_JONGEPRINS",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0058",
+          "line_ids": [
+            "L0029"
+          ],
+          "quote": "Jonge, Prins"
+        }
+      ]
+    },
+    {
+      "id": "M050",
+      "entity_type": "ship",
+      "surface_form": "meijbooin",
+      "proposed_name": "Meiboom",
+      "entity_id": "ENT_MEIBOOM",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0058",
+          "line_ids": [
+            "L0029"
+          ],
+          "quote": "meijbooin"
+        }
+      ]
+    },
+    {
+      "id": "M051",
+      "entity_type": "ship",
+      "surface_form": "hoff van Zeelant",
+      "proposed_name": "Hof van Zeeland",
+      "entity_id": "ENT_HOFZEELAND",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0059",
+          "line_ids": [
+            "L0015"
+          ],
+          "quote": "hoff van Zeelant"
+        }
+      ]
+    },
+    {
+      "id": "M052",
+      "entity_type": "ship",
+      "surface_form": "water„ hoen",
+      "proposed_name": "Waterhoen",
+      "entity_id": "ENT_WATERHOEN",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0060",
+          "line_ids": [
+            "L0010",
+            "L0011"
+          ],
+          "quote": "'t fluijtjen 't water„ hoen"
+        }
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "id": "ENT_DEROIJ",
+      "entity_type": "person",
+      "proposed_name": "Hugo de Roij",
+      "mention_ids": [
+        "M001"
+      ],
+      "linking_status": "supported",
+      "reasoning": "New fiscal arriving with his family on the Parel.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_VANDERDUSSEN",
+      "entity_type": "person",
+      "proposed_name": "van der Dussen",
+      "mention_ids": [
+        "M002"
+      ],
+      "linking_status": "candidate",
+      "reasoning": "Arrived with family on the yacht Outshoorn; 'E' is an honorific; first name not given.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_HEIJNEN",
+      "entity_type": "person",
+      "proposed_name": "Bartholomeus Heijnen",
+      "mention_ids": [
+        "M003"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Minister on the Wassende Maen; catchword 'bartholomeus' on 0058 repeats the name.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_SONNIUS",
+      "entity_type": "person",
+      "proposed_name": "Sonnius",
+      "mention_ids": [
+        "M004"
+      ],
+      "linking_status": "candidate",
+      "reasoning": "Under-merchant with his company on the Hof van Zeeland; first name not given.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_NIEUWLANT",
+      "entity_type": "person",
+      "proposed_name": "Jacobus van Nieuwlant",
+      "mention_ids": [
+        "M005"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Designated opperhoofd for Mauritius; external sources record him as opperhoofd of Mauritius from 1664.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_WAGENAER",
+      "entity_type": "person",
+      "proposed_name": "Zacharias Wagenaer",
+      "mention_ids": [
+        "M006"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Cape commander, reported seriously ill.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_FRENCH",
+      "entity_type": "organisation",
+      "proposed_name": "the French",
+      "mention_ids": [
+        "M010"
+      ],
+      "linking_status": "supported",
+      "reasoning": "As in batch-04.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_H17",
+      "entity_type": "organisation",
+      "proposed_name": "Heren XVII",
+      "mention_ids": [
+        "M011"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Assembly of the Seventeen.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_AMSCHAMBER",
+      "entity_type": "organisation",
+      "proposed_name": "VOC Amsterdam chamber",
+      "mention_ids": [
+        "M012"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Sender of letters of 22 September and 29 November.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_MADAGASCAR",
+      "entity_type": "place",
+      "proposed_name": "Madagascar",
+      "mention_ids": [
+        "M020",
+        "M021"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Exact gazetteer label.",
+      "external_links": [
+        {
+          "dataset": "GLOBALISE Places v3.0",
+          "id": "GLOB_184",
+          "url": "https://doi.org/10.34894/UFFFNO",
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "id": "ENT_VLIE",
+      "entity_type": "place",
+      "proposed_name": "Vlie",
+      "mention_ids": [
+        "M022"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Departure roadstead; no gazetteer entry found.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_ENGLAND",
+      "entity_type": "place",
+      "proposed_name": "England",
+      "mention_ids": [
+        "M023"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Gazetteer alt label 'Engelant'.",
+      "external_links": [
+        {
+          "dataset": "GLOBALISE Places v3.0",
+          "id": "GLOB_325",
+          "url": "https://doi.org/10.34894/UFFFNO",
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "id": "ENT_ZEELAND",
+      "entity_type": "place",
+      "proposed_name": "Zeeland",
+      "mention_ids": [
+        "M024"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Province/roadstead; no gazetteer province entry found under 'Zeeland'.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_BATAVIA",
+      "entity_type": "place",
+      "proposed_name": "Batavia",
+      "mention_ids": [
+        "M025"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Gazetteer alt label 'Batavia'.",
+      "external_links": [
+        {
+          "dataset": "GLOBALISE Places v3.0",
+          "id": "GLOB2_894",
+          "url": "https://doi.org/10.34894/UFFFNO",
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "id": "ENT_JAPAN",
+      "entity_type": "place",
+      "proposed_name": "Japan",
+      "mention_ids": [
+        "M026"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Cargo destination.",
+      "external_links": [
+        {
+          "dataset": "GLOBALISE Places v3.0",
+          "id": "GLOB_835",
+          "url": "https://doi.org/10.34894/UFFFNO",
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "id": "ENT_STCRUZ",
+      "entity_type": "place",
+      "proposed_name": "Santa Cruz (Canary Islands)",
+      "mention_ids": [
+        "M027"
+      ],
+      "linking_status": "candidate",
+      "reasoning": "'s=t crux een vande Canarise eijlanden'; which Santa Cruz is not specified; no gazetteer entry found.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_TEXEL",
+      "entity_type": "place",
+      "proposed_name": "Texel",
+      "mention_ids": [
+        "M028"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Exact gazetteer label.",
+      "external_links": [
+        {
+          "dataset": "GLOBALISE Places v3.0",
+          "id": "GLOB2_1239",
+          "url": "https://doi.org/10.34894/UFFFNO",
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "id": "ENT_TABLEBAY",
+      "entity_type": "place",
+      "proposed_name": "Table Bay",
+      "mention_ids": [
+        "M029"
+      ],
+      "linking_status": "candidate",
+      "reasoning": "'dese bhaeij' written at the Cape.",
+      "external_links": [
+        {
+          "dataset": "GLOBALISE Places v3.0",
+          "id": "GLOB_840",
+          "url": "https://doi.org/10.34894/UFFFNO",
+          "status": "candidate"
+        }
+      ]
+    },
+    {
+      "id": "ENT_GOLDCOAST",
+      "entity_type": "place",
+      "proposed_name": "Gold Coast (?)",
+      "mention_ids": [
+        "M030"
+      ],
+      "linking_status": "candidate",
+      "reasoning": "'goud-stard' where the ships lost each other; reading and referent uncertain.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_MAURITIUS",
+      "entity_type": "place",
+      "proposed_name": "Mauritius",
+      "mention_ids": [
+        "M031"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Exact gazetteer label.",
+      "external_links": [
+        {
+          "dataset": "GLOBALISE Places v3.0",
+          "id": "GLOB_536",
+          "url": "https://doi.org/10.34894/UFFFNO",
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "id": "ENT_ANTONGIL",
+      "entity_type": "place",
+      "proposed_name": "Antongil Bay",
+      "mention_ids": [
+        "M032"
+      ],
+      "linking_status": "supported",
+      "reasoning": "No gazetteer entry found (as in batch-01).",
+      "external_links": []
+    },
+    {
+      "id": "ENT_ROBBEN",
+      "entity_type": "place",
+      "proposed_name": "Robben Island",
+      "mention_ids": [
+        "M033"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Gazetteer alt label 'Robben Eijlant'.",
+      "external_links": [
+        {
+          "dataset": "GLOBALISE Places v3.0",
+          "id": "GLOB2_1349",
+          "url": "https://doi.org/10.34894/UFFFNO",
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "id": "ENT_EMPERIALE",
+      "entity_type": "ship",
+      "proposed_name": "L'Emperiale (hooker)",
+      "mention_ids": [
+        "M040",
+        "M041"
+      ],
+      "linking_status": "supported",
+      "reasoning": "The hooker that fished up iron guns and carried the previous letters (batch-01).",
+      "external_links": []
+    },
+    {
+      "id": "ENT_MARECHAL",
+      "entity_type": "ship",
+      "proposed_name": "La Maréchal (wreck)",
+      "mention_ids": [
+        "M042"
+      ],
+      "linking_status": "candidate",
+      "reasoning": "'d=o france wraeck' refers back to the French wreck = the Maréchal.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_PAREL",
+      "entity_type": "ship",
+      "proposed_name": "Parel",
+      "mention_ids": [
+        "M043"
+      ],
+      "linking_status": "supported",
+      "reasoning": "First ship of the year's outward fleet.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_BREDERODE",
+      "entity_type": "ship",
+      "proposed_name": "Brederode",
+      "mention_ids": [
+        "M044"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Sailed with the Parel; still missing at writing ('noch wegh blijvende', 0060).",
+      "external_links": []
+    },
+    {
+      "id": "ENT_CATTENBURGH",
+      "entity_type": "ship",
+      "proposed_name": "Cattenburgh",
+      "mention_ids": [
+        "M045"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Fluyt arriving 11 March.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_OUTSHOORN",
+      "entity_type": "ship",
+      "proposed_name": "Outshoorn",
+      "mention_ids": [
+        "M046"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Yacht arriving 15 March.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_WASSENDEMAEN",
+      "entity_type": "ship",
+      "proposed_name": "Wassende Maen",
+      "mention_ids": [
+        "M047"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Amsterdam chamber ship.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_NIEUWPOORT",
+      "entity_type": "ship",
+      "proposed_name": "Nieuwpoort (?)",
+      "mention_ids": [
+        "M048"
+      ],
+      "linking_status": "candidate",
+      "reasoning": "'wienpoort' in HTR; image suggests 'nieuwpoort'; not confirmed.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_JONGEPRINS",
+      "entity_type": "ship",
+      "proposed_name": "Jonge Prins",
+      "mention_ids": [
+        "M049"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Sailed in company with the Wassende Maen.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_MEIBOOM",
+      "entity_type": "ship",
+      "proposed_name": "Meiboom",
+      "mention_ids": [
+        "M050"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Sailed in company with the Wassende Maen.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_HOFZEELAND",
+      "entity_type": "ship",
+      "proposed_name": "Hof van Zeeland",
+      "mention_ids": [
+        "M051"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Arrived 31 March.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_WATERHOEN",
+      "entity_type": "ship",
+      "proposed_name": "Waterhoen",
+      "mention_ids": [
+        "M052"
+      ],
+      "linking_status": "supported",
+      "reasoning": "To carry the Mauritius re-occupation.",
+      "external_links": []
+    }
+  ],
+  "events": [
+    {
+      "id": "EV01",
+      "event_type": "salvage",
+      "english_description": "The Cape asked for orders on what to do with the 10 iron guns the French had brought ashore and the 14 fished up by the hooker L'Emperiale, plus bolts and old iron from the French wreck; at the French's repeated request it gave them the total weight, 52351 pounds (copy enclosed). The salvage costs were considerable; the French offered a bill of exchange to pay for the goods if they could take them, but the Cape would not deliver without orders.",
+      "date_as_written": null,
+      "normalized_date": null,
+      "date_reasoning": "February-April 1664.",
+      "participant_entity_ids": [
+        "ENT_FRENCH",
+        "ENT_EMPERIALE",
+        "ENT_MARECHAL"
+      ],
+      "place_entity_ids": [],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0055",
+          "line_ids": [
+            "L0014",
+            "L0015",
+            "L0016",
+            "L0017",
+            "L0018",
+            "L0019",
+            "L0020"
+          ],
+          "quote": "Wij verwachten van haer EEd=e met den eersten, order hoedanich wij ons met de alhier vande francen aen strant gebrach¬ te 10, ende bij den hoecker L: Emperiae 14 geviste ijsere stucken, als mede Parthije bouts en andere stucken out ijserwerck uijt d=o france wraeck gehaelt"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0055",
+          "line_ids": [
+            "L0022",
+            "L0023",
+            "L0024",
+            "L0025",
+            "L0026",
+            "L0027",
+            "L0028"
+          ],
+          "quote": "het gewicht van alle haer stucken en ijserwercq dat alhier op strant is gebracht gespoelt en gevist hebben haer op haere veelgedane moeijelijk versoecken niet connen weijgeren op te geven, bestaende in een somma van 52351. ponden"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0056",
+          "line_ids": [
+            "L0009",
+            "L0010",
+            "L0011",
+            "L0012"
+          ],
+          "quote": "'t welck dese Eijsschende fran„ cen, oock al is voorgedragen, die tot betaling wel een brieffien wilden laten passeeren omme bij haer H=r die penningen 't ont„"
+        }
+      ]
+    },
+    {
+      "id": "EV02",
+      "event_type": "ship_arrival",
+      "english_description": "The Parel, first ship of the year, left the Vlie on 30 September with the Brederode and the fluyt Cattenburgh, 220 souls including 60 soldiers; driven to anchor in England by storms, it left again on 25 November for Zeeland, stayed until the 27th, exchanged sick men for healthy ones, lost one person, and reached the Cape on 10 March with the new fiscal Hugo de Roij and family. Carrying cargo for Japan, it left for Batavia on 20 March with 219.",
+      "date_as_written": "den 30=en 7ber. verleden; op 10=en Martij, Passado; op 25=en 9ber; op den 20=en martij",
+      "normalized_date": "1664-03-10",
+      "date_reasoning": "Outward departure 30 September 1663; arrival and departure March 1664.",
+      "participant_entity_ids": [
+        "ENT_PAREL",
+        "ENT_BREDERODE",
+        "ENT_CATTENBURGH",
+        "ENT_DEROIJ"
+      ],
+      "place_entity_ids": [
+        "ENT_VLIE",
+        "ENT_ENGLAND",
+        "ENT_ZEELAND",
+        "ENT_BATAVIA",
+        "ENT_JAPAN"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0056",
+          "line_ids": [
+            "L0020",
+            "L0021",
+            "L0022",
+            "L0023",
+            "L0024",
+            "L0025",
+            "L0026",
+            "L0027"
+          ],
+          "quote": "de Parel het eerste is geweest dat in Compe van brederode ende fluijt Catten¬ burgh, was uijt 't vlie geloopen, den 30=en 7ber. verleden met 220 sielen daer onder 60 soldaten, ende hier aengecoomen op 10=en Martij, Passado, met den fiscael Hugo de roij"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0057",
+          "line_ids": [
+            "L0008",
+            "L0009",
+            "L0010"
+          ],
+          "quote": "hadden op 25=en 9ber d'anckers weder gelicht, ende hun stevens naer Seelant geboent alwaerse tot 27=en dito bleven"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0057",
+          "line_ids": [
+            "L0020",
+            "L0021",
+            "L0022",
+            "L0023",
+            "L0024",
+            "L0025",
+            "L0026"
+          ],
+          "quote": "vermits 't selve schip met de cargasoenen voor Japan geladen was, ende dienvolgende soo veel te eerder hier van daen na batavia ver. trecken con, gelijk oock 't selve al ten Eersten genouchsaem ververstwesende op den 20=en martij met 219 Coppen."
+        }
+      ]
+    },
+    {
+      "id": "EV03",
+      "event_type": "ship_arrival",
+      "english_description": "The fluyt Cattenburgh arrived on 11 March with 158 men (27 soldiers), none lost, having called at Santa Cruz in the Canaries; sent on to Batavia with the Parel.",
+      "date_as_written": "op 11=en martij",
+      "normalized_date": "1664-03-11",
+      "date_reasoning": "",
+      "participant_entity_ids": [
+        "ENT_CATTENBURGH",
+        "ENT_PAREL"
+      ],
+      "place_entity_ids": [
+        "ENT_STCRUZ",
+        "ENT_BATAVIA"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0057",
+          "line_ids": [
+            "L0028",
+            "L0029",
+            "L0030",
+            "L0031",
+            "L0032",
+            "L0033",
+            "L0034"
+          ],
+          "quote": "Zander daeghs op 11=en martij verscheen hier oock de fluijt Cattenburgh met de Paerel uijt texelgen zeelant gezeijlt met 158 Coppen, daer onder 27 soldaten waer van onderweegen geen verlooren doch had s=t crux een vande Canarise eijlanden"
+        }
+      ]
+    },
+    {
+      "id": "EV04",
+      "event_type": "ship_arrival",
+      "english_description": "The yacht Outshoorn arrived on 15 March with van der Dussen and family, having left Texel on 10 December with 169 souls (40 soldiers); delayed by a broken fore-topmast, it left for Batavia on 26 March.",
+      "date_as_written": "op den 15=en martij; den 10=en decemb passado; den 26=en martij",
+      "normalized_date": "1664-03-15",
+      "date_reasoning": "",
+      "participant_entity_ids": [
+        "ENT_OUTSHOORN",
+        "ENT_VANDERDUSSEN"
+      ],
+      "place_entity_ids": [
+        "ENT_TEXEL",
+        "ENT_TABLEBAY",
+        "ENT_BATAVIA"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0058",
+          "line_ids": [
+            "L0013",
+            "L0014",
+            "L0015",
+            "L0016",
+            "L0017",
+            "L0018"
+          ],
+          "quote": "Soo is oock 't Jacht Outshoorn op den 15=en martij met d' E vander dussen, en sijn familie, behouden in dese bhaeij ten ancker gecomen, twelck alleen den 10=en decemb passado uijt Texel was geseijlt met 169 zielen daer onder 40 soldaten"
+        }
+      ]
+    },
+    {
+      "id": "EV05",
+      "event_type": "ship_arrival",
+      "english_description": "Four days later came the Wassende Maen (Amsterdam chamber), which had left Texel on 8 December 1663 with the Nieuwpoort(?), Jonge Prins and Meiboom, carrying 163 men including the minister Bartholomeus Heijnen and 90 soldiers; no deaths; left again on the 7th of this month with 162.",
+      "date_as_written": "den 8=en decemb=r 1663; op den 7 ' deser",
+      "normalized_date": null,
+      "date_reasoning": "Arrival about 19 March 1664 ('four days' after 15 March); departure 7 April 1664.",
+      "participant_entity_ids": [
+        "ENT_WASSENDEMAEN",
+        "ENT_NIEUWPOORT",
+        "ENT_JONGEPRINS",
+        "ENT_MEIBOOM",
+        "ENT_HEIJNEN"
+      ],
+      "place_entity_ids": [
+        "ENT_TEXEL",
+        "ENT_GOLDCOAST"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0058",
+          "line_ids": [
+            "L0026",
+            "L0027",
+            "L0028",
+            "L0029",
+            "L0030",
+            "L0031"
+          ],
+          "quote": "Vier dagen daer naer quaem 't schip de wassende maen, vande camer amsterdam in comp=e vande schepen wienpoort Jonge, Prins, ende meijbooin, uijt texel geseijlt, den 8=en decemb=r 1663 met 163 beters daer onder den predicant"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0059",
+          "line_ids": [
+            "L0007"
+          ],
+          "quote": "Bartholomeus Heijnen, ende 40 militaire"
+        }
+      ]
+    },
+    {
+      "id": "EV06",
+      "event_type": "ship_arrival",
+      "english_description": "The Hof van Zeeland, which had sailed from Zeeland with the Parel on 27 November with 281 souls including the under-merchant Sonnius and his company and 75 soldiers, arrived on the last day of March; 9 had died and some had scurvy, who recovered. It left on the 10th of this month with 269.",
+      "date_as_written": "op den 27=en novemb Passada; den Laetsten martij; den 10. en deser",
+      "normalized_date": "1664-03-31",
+      "date_reasoning": "Departure 10 April 1664, which dates the letter's writing to after that day.",
+      "participant_entity_ids": [
+        "ENT_HOFZEELAND",
+        "ENT_SONNIUS"
+      ],
+      "place_entity_ids": [
+        "ENT_ZEELAND"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0059",
+          "line_ids": [
+            "L0015",
+            "L0016",
+            "L0017",
+            "L0018",
+            "L0019",
+            "L0020",
+            "L0021"
+          ],
+          "quote": "S. hoff van Zeelant dat met de Parel uijt zeel=t op den 27=en novemb Passada met 281 Zielen daer onder den ondercoopm sonnius, met sijn geselschap, ende 75 milita geseijlt was, is hier oock 'sanderen daeghs den Laetsten martij comen te paresseren 9 waeren der van Ziecte overleden"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0059",
+          "line_ids": [
+            "L0025"
+          ],
+          "quote": "den 10. en deser d'andre schepen met 269 zielen"
+        }
+      ]
+    },
+    {
+      "id": "EV07",
+      "event_type": "plan",
+      "english_description": "The Cape will ready the Waterhoen, as ordered, to take possession of Mauritius again for the Company as soon as Jacobus van Nieuwlant, designated opperhoofd, arrives (the Brederode still being missing). It will then go on to Madagascar and Antongil Bay for rice and slaves, and on to the islands to look for any trace of the three missing return ships.",
+      "date_as_written": null,
+      "normalized_date": null,
+      "date_reasoning": "Planned after April 1664. External: Van Nieuwlant reached Mauritius on the Waterhoen in 1664.",
+      "participant_entity_ids": [
+        "ENT_NIEUWLANT",
+        "ENT_WATERHOEN",
+        "ENT_BREDERODE"
+      ],
+      "place_entity_ids": [
+        "ENT_MAURITIUS",
+        "ENT_MADAGASCAR",
+        "ENT_ANTONGIL"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0060",
+          "line_ids": [
+            "L0010",
+            "L0011",
+            "L0012",
+            "L0013",
+            "L0014",
+            "L0015",
+            "L0016",
+            "L0017",
+            "L0018",
+            "L0019"
+          ],
+          "quote": "dat 'et 't fluijtjen 't water„ hoen (twelck dus langh op de Retour vlooth heeft moeten cruwssen) ten eersten te laten klaer maken, om volgens UE Ed=s order naer 't Eijlant mauritius gesonden te worden, om dat voor d'E generale Comp=e weder een Possessie te nemen soo dra als den persoon Jacobus van nieuwlant tot Opperhooft gedesign neert, (ende noch brederode wegh blijvende"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0060",
+          "line_ids": [
+            "L0029",
+            "L0030"
+          ],
+          "quote": "Inde bhaeij van Antongil, soo veel rijs en andre"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0061",
+          "line_ids": [
+            "L0012",
+            "L0013",
+            "L0014"
+          ],
+          "quote": "off noch eenige tael off teijcken der drie als noch achterblyvende schepen"
+        }
+      ]
+    },
+    {
+      "id": "EV08",
+      "event_type": "letters_received",
+      "english_description": "With these ships the Cape received general and particular letters of 24 and 25 August from the Heren XVII and of 22 September and 29 November from the Amsterdam chamber.",
+      "date_as_written": "van date 24=en en 25=en augustij; 22=en septemb ende 29=en novemb jongstleden",
+      "normalized_date": null,
+      "date_reasoning": "Letters of August-November 1663.",
+      "participant_entity_ids": [
+        "ENT_H17",
+        "ENT_AMSCHAMBER"
+      ],
+      "place_entity_ids": [],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0059",
+          "line_ids": [
+            "L0027",
+            "L0028",
+            "L0029",
+            "L0030",
+            "L0031",
+            "L0032",
+            "L0033"
+          ],
+          "quote": "met welcke scheepen dan succescivelijk hebben becomen UEEd=s aengename generale en particuliere brieven, van date 24=en en 25=en augustij uijt de vergaderinghe der 17=en, mitsgaders 22=en septemb ende 29=en novemb jongstleden uijt de camer amsterdam"
+        }
+      ]
+    },
+    {
+      "id": "EV09",
+      "event_type": "illness",
+      "english_description": "Two drawings of the Company's fortress (as it is, and as it will be when walled in stone) could not be sent because Commander Wagenaer, who was to draw them himself, had for some time been gravely ill.",
+      "date_as_written": null,
+      "normalized_date": null,
+      "date_reasoning": "Spring 1664.",
+      "participant_entity_ids": [
+        "ENT_WAGENAER"
+      ],
+      "place_entity_ids": [],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0062",
+          "line_ids": [
+            "L0015",
+            "L0016",
+            "L0017",
+            "L0018",
+            "L0019",
+            "L0020",
+            "L0021"
+          ],
+          "quote": "'t selve sal nu niet connen worden gesonden vermitts den Command=r wagenaer ,die selffs de afteijckeningh daer van soude gemaect hebben) eenigen tijt herwaerts seer Elendich met veele pijnelijk heden ende swaere accidenten door godes haven is besocht geworden"
+        }
+      ]
+    },
+    {
+      "id": "EV10",
+      "event_type": "construction",
+      "english_description": "Fort works: the forework was more than half done in masonry; a large smithy with room for two anvils was built with a loft for the master smith and his men; a sick-house was going up, its outer wall on the south-east side seven feet thick of stone, high enough for the roof beams; meanwhile the old gardener's house served as a hospital. Costs so far f 727.8.4, plus f 1092 in wages for 5 masons and 7 carpenters over nearly six months, not counting Company labour, wagons and boats used to quarry stone and fetch shells from Robben Island for lime.",
+      "date_as_written": null,
+      "normalized_date": null,
+      "date_reasoning": "Up to spring 1664.",
+      "participant_entity_ids": [
+        "ENT_WAGENAER"
+      ],
+      "place_entity_ids": [
+        "ENT_ROBBEN"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0062",
+          "line_ids": [
+            "L0022",
+            "L0023",
+            "L0024",
+            "L0025",
+            "L0026",
+            "L0027"
+          ],
+          "quote": "Dubschen wijle is het voorwercq soo verde gecomen, dat het bij na over de helft van metselwerck aengaende geobsorveert is alwaer de groote s'mitts winckel daerin jegenwoordich twee ambeelden cunnen gaende gehouden worden"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0063",
+          "line_ids": [
+            "L0001",
+            "L0002",
+            "L0003",
+            "L0004",
+            "L0005",
+            "L0006",
+            "L0007"
+          ],
+          "quote": "sieckenhuijs aldaer mede in begrepen waer van de buijten muur aende Z:O: sijde onder seven voeten dick van klip¬ steen opgehaelt sijnde, is nu viercant soo hoogh, datter de balcken sijn opge„ bracht, om ten eersten almede onder't dack te mogen brengen"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0063",
+          "line_ids": [
+            "L0010",
+            "L0011",
+            "L0012"
+          ],
+          "quote": "want 't oude hovenies huijs: hebben wij tot een hospitael voor siecken doen prepareren"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0064",
+          "line_ids": [
+            "L0004"
+          ],
+          "quote": "besicht bedragen de somma van ƒ 727„8„4"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0064",
+          "line_ids": [
+            "L0005",
+            "L0006",
+            "L0007",
+            "L0008",
+            "L0009"
+          ],
+          "quote": "waer bij gevoucht de gagie van 5 metselaerts, en 7 tim¬ merluijden, dieder Iegenwoordig al bij na de ses maenden aen hebben gearbeijt beloopt. /1092//-/-"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0064",
+          "line_ids": [
+            "L0012",
+            "L0013",
+            "L0014",
+            "L0015"
+          ],
+          "quote": "'t halen van schulpen op't robben eylant, tot het branden van kalck"
+        }
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "id": "C01",
+      "original": "163 beters",
+      "proposed": "163 Coppen",
+      "reason": "Image reads 'Coppen' (heads), the usual count word in this letter.",
+      "image_checked": true,
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0058",
+          "line_ids": [
+            "L0031"
+          ],
+          "quote": "163 beters"
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "original": "40 militaire",
+      "proposed": "90 militaire",
+      "reason": "Image shows '90'.",
+      "image_checked": true,
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0059",
+          "line_ids": [
+            "L0007"
+          ],
+          "quote": "ende 40 militaire"
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "original": "met „ coppen / „1622",
+      "proposed": "met 162 coppen",
+      "reason": "Interlinear '162' belongs in the gap before 'coppen' (HTR put it on its own line L0012).",
+      "image_checked": true,
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0059",
+          "line_ids": [
+            "L0012",
+            "L0013"
+          ],
+          "quote": "„1622 wesende, met „ coppen"
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "original": "wienpoort",
+      "proposed": "nieuwpoort",
+      "reason": "Image suggests 'nieuwpoort'; ship name uncertain.",
+      "image_checked": true,
+      "confidence": "low",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0058",
+          "line_ids": [
+            "L0028"
+          ],
+          "quote": "wienpoort"
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "original": "meijbooin",
+      "proposed": "meijboom",
+      "reason": "Ship name Meiboom; final m misread as 'in'.",
+      "image_checked": true,
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0058",
+          "line_ids": [
+            "L0029"
+          ],
+          "quote": "meijbooin"
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "original": "L: Emperiae",
+      "proposed": "L: Emperiale",
+      "reason": "Same hooker as 0061 'L: Emperiale'; final letters faint.",
+      "image_checked": true,
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0055",
+          "line_ids": [
+            "L0017"
+          ],
+          "quote": "L: Emperiae"
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "original": "Bartholomeus Heijnen",
+      "proposed": "Bartholomeus Heijnen (or Heynen)",
+      "reason": "Surname reading confirmed in image; spelling with ij or y cannot be settled.",
+      "image_checked": true,
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0059",
+          "line_ids": [
+            "L0007"
+          ],
+          "quote": "Bartholomeus Heijnen"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "english_description": "FOR HUMAN REVIEW. The letter records the VOC's plan to re-occupy Mauritius in 1664: the Waterhoen (the same fluyt from the Madagascar voyage of batch-01) was to carry Jacobus van Nieuwlant, designated opperhoofd, to take possession again for the Company, then sail on to Madagascar for rice and slaves and search the islands for the three missing ships. External accounts record that Van Nieuwlant reached Mauritius on the Waterhoen in 1664, so this is the order on the eve of the second Dutch occupation.",
+      "related_ids": [
+        "EV07",
+        "ENT_NIEUWLANT",
+        "ENT_WATERHOEN"
+      ],
+      "uncertainty": "Plan only; execution is outside this volume's pages in the pack.",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0060",
+          "line_ids": [
+            "L0014",
+            "L0015",
+            "L0016",
+            "L0017",
+            "L0018"
+          ],
+          "quote": "order naer 't Eijlant mauritius gesonden te worden, om dat voor d'E generale Comp=e weder een Possessie te nemen soo dra als den persoon Jacobus van nieuwlant tot Opperhooft gedesign"
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "english_description": "FOR HUMAN REVIEW. Internal arithmetic check: the French asked in batch-04 to salvage '24 stucken ijsere geschut'; here the Cape counts 10 guns the French brought ashore plus 14 fished up by the hooker L'Emperiale: 10 + 14 = 24. The total weight of all guns and iron, 52351 pounds, is the figure on the flap that recurs through batch-04, which this batch places on page 0055.",
+      "related_ids": [
+        "EV01",
+        "ENT_EMPERIALE",
+        "ENT_MARECHAL"
+      ],
+      "uncertainty": "'14' read from a cursive numeral that could be taken for 19; the sum with batch-04's 24 supports 14.",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0055",
+          "line_ids": [
+            "L0016",
+            "L0017",
+            "L0018"
+          ],
+          "quote": "aen strant gebrach¬ te 10, ende bij den hoecker L: Emperiae 14 geviste ijsere stucken"
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "english_description": "FOR HUMAN REVIEW. A compact arrivals register for March-April 1664 (Parel, Cattenburgh, Outshoorn, Wassende Maen, Hof van Zeeland) with departure dates, souls aboard, soldiers, deaths and named passengers (fiscal Hugo de Roij, van der Dussen, minister Bartholomeus Heijnen, under-merchant Sonnius). These figures can be checked one by one against Dutch Asiatic Shipping; two HTR numbers were wrong (163 'beters', 40 for 90 soldiers) and are corrected here from the image.",
+      "related_ids": [
+        "EV02",
+        "EV03",
+        "EV04",
+        "EV05",
+        "EV06",
+        "C01",
+        "C02"
+      ],
+      "uncertainty": "Not yet compared with DAS for this batch.",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0058",
+          "line_ids": [
+            "L0030",
+            "L0031"
+          ],
+          "quote": "den 8=en decemb=r 1663 met 163 beters"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    "The letter's end, date and signatures are not in this batch (0064 continues beyond the pack).",
+    "0064 image not checked: download unavailable in the pack.",
+    "'goud-stard' (0059 L0009), where the Wassende Maen's fleet separated: reading and place uncertain.",
+    "Ship 'wienpoort' (0058 L0028): Nieuwpoort is a guess.",
+    "Fragments on 0063 L0026-L0032 (a man who 'would gladly be sole merchant'; peoples who are 'our friends'; cattle) belong to another sheet not in this pack.",
+    "Figures for EV02-EV06 not yet compared with DAS."
+  ]
+}

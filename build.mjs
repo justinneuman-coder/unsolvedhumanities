@@ -673,7 +673,7 @@ const readPages = reads.map((r) => {
     const pic = existsSync(`static/${img}`)
       ? `<a href="${view}"><img src="/${img}" alt="Scan ${esc(sc.id)}: a handwritten page in 17th-century Dutch" loading="lazy"></a>`
       : `<a class="scan-slot" href="${view}"><span>View this page at the Nationaal Archief</span></a>`;
-    return `<figure class="scan">${pic}<figcaption>${esc(sc.caption)} <span class="meta">Scan ${esc(sc.id.split('_').pop())}. <a href="${view}">Open it full size in the archive's viewer</a>.</span></figcaption></figure>`;
+    return `<figure class="scan">${pic}<figcaption>${esc(sc.caption)} <span class="meta">Scan ${esc(sc.id.split('_').pop())}. <a href="${view}">Find it at the Nationaal Archief</a>.</span></figcaption></figure>`;
   };
   const base = `/read/${r.slug}/`;
   const issue = `${REPO}/issues/new?title=${encodeURIComponent(`Reading: ${r.title}`)}`;
@@ -688,7 +688,7 @@ const readPages = reads.map((r) => {
   <p class="unverified"><strong>${esc(r.disclosure.split('. ')[0])}.</strong> ${esc(r.disclosure.split('. ').slice(1).join('. '))}</p>
   <div class="scans">${r.scans.map(scanFig).join('')}</div>
   <h2>What the letter says</h2>
-  ${r.summary.map((p) => `<p>${esc(p)}</p>`).join('')}
+  ${r.parts.map((pt) => `<h3>${esc(pt.heading)}</h3>${pt.paras.map((p) => `<p>${esc(p)}</p>`).join('')}`).join('')}
   <h2>In their words</h2>
   <p class="meta">The Dutch is the model's corrected reading of the machine transcription. The English is our draft.</p>
   <dl class="lines">${r.lines.map((l) => `<div><dt lang="nl">${esc(l.dutch)}</dt><dd>${esc(l.english)}${l.note ? ` <span class="meta">${esc(l.note)}</span>` : ''} <span class="meta">Scan ${esc(l.scan)}.</span></dd></div>`).join('')}</dl>
@@ -699,9 +699,9 @@ const readPages = reads.map((r) => {
   <h2>What we don't know yet</h2>
   <ul>${r.open.map((o) => `<li>${esc(o)}</li>`).join('')}</ul>
   <h2>If you read 17th-century Dutch</h2>
-  <p>We'd be grateful for your eyes on any of these. <a href="${issue}">Leave a reading</a>, even a single word, and we'll post it here with your name if you want credit. Corrections to the transcription go on our <a href="/notes/">notes for editors</a>.</p>
+  <p>We'd be grateful for your eyes on any of these. <a href="${issue}">Leave a reading</a>, even a single word, and we'll post it here with your name if you want credit. </p>
   <h2>Read it yourself</h2>
-  <p>Every page is free to view at the Nationaal Archief, starting with <a href="${NA_VIEW(r.scans[0].id)}">the first page of this letter</a>. Run your own AI on the scans and see what it reads. The model's full output is here: <a href="${base}${r.results}">results.json</a> and <a href="${base}${r.report}">its report</a>.</p>
+  <p>Every page is free to view at the Nationaal Archief, starting with <a href="${NA_VIEW(r.scans[0].id)}">the first page of this letter</a>. Run your own AI on the scans and see what it reads. The model's full output, batch by batch: ${r.files.map(([t, f]) => `<a href="${base}${f}">${esc(t)}</a>`).join(', ')}.</p>
   <p class="meta">${esc(r.source.label)}. ${esc(r.source.license)}</p>
 </article>`,
   })];
@@ -739,7 +739,7 @@ for (const k of packs) {
 }
 writeFileSync('dist/404.html', notFound);
 cpSync('static', 'dist', { recursive: true });
-for (const r of reads) for (const f of [r.results, r.report]) cpSync(`read/${r.slug}/${f}`, `dist/read/${r.slug}/${f}`);
+for (const r of reads) for (const [, f] of r.files) cpSync(`read/${r.slug}/${f}`, `dist/read/${r.slug}/${f}`);
 const urls = ['/', '/board/', '/contribute/', '/about/', '/finds/', '/notes/', '/read/', ...reads.map((r) => `/read/${r.slug}/`), '/scribebench/', ...problems.map((p) => `/problems/${p.slug}/`),
   ...packs.flatMap((k) => [`/packs/${k.slug}/`, ...k.runs.map((r) => `/packs/${k.slug}/runs/${r.run}/`)])];
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);

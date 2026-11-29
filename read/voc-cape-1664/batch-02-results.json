@@ -1,0 +1,1718 @@
+{
+  "run": {
+    "batch": "batch-02",
+    "model": "Claude Opus 5.5 (Anthropic)",
+    "model_version": "claude-opus-5-5",
+    "run_date": "2026-11-29",
+    "input_files": [
+      "inputs/batch-02.txt",
+      "scans/NL-HaNA_1.04.02_3998_0025.jpg through 0034.jpg (all ten)",
+      "metadata/pages.json (line coordinates for crops)",
+      "reference/places-overview.csv, reference/places-labels.csv (GLOBALISE Places v3.0)",
+      "External check: Dutch Asiatic Shipping database (resources.huygens.knaw.nl/das), voyages 1000.1 and 5491.3"
+    ],
+    "status": "draft",
+    "notes": "Single-model machine draft; no scholar review. All ten scans viewed as a contact sheet; line regions on 0025, 0026, 0029, 0032 and 0033 cropped from full-resolution scans and read closely. Ten distinct manuscript pages in reading order 0025-0034, continuing the Cape letter of batch-01 (0024 ends with catchword 'alhier', 0025 L0007 begins 'alhier'). Three overlying fragments recur and are indexed once: (a) the slip 'Aengaende de drie Persoonen' (L0001-L0006 on 0025 and 0027), which on 0027 runs straight into L0007 ('daer van had meer / gemelten blancq'); (b) a lower flap about Saldanha Bay and St Helena Bay (0027, 0029, 0031, 0033, around L0023-L0030); (c) the bottom of page 0026 (L0022-L0027 'daer van met hollants soudt ... goet van smaeck') showing under 0028, 0030, 0032 and 0034. Year: the letter's dates fit 1663 (voyage events) and January 1664 (writing), confirmed for this batch by an external shipping record (see EV09)."
+  },
+  "pages": [
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0025",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Continues the batch-01 letter (desertion account). Overlying slip at L0001-L0006 (indexed from 0027, where it joins the text). L0033-L0045 are fragments from an underlying sheet."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0026",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Saint Augustine Bay: hospitality and barter; salted beef sample. Its lower lines (L0022-L0027) are the fragment that shows under 0028, 0030, 0032 and 0034."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0027",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Slip L0001-L0006 joins L0007 textually ('daer van had meer / gemelten blancq'), so the slip is read as the start of this paragraph. Lower flap L0023-L0028 (Saldanha / St Helena Bay) belongs to another sheet; indexed here once."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0028",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Blanck's report, journal and resolutions sent as copies; Waterhoen careened at Saldanha Bay. L0026-L0031 repeat the bottom of 0026; not indexed again."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0029",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Return of the overland expedition under sergeant Jonas de la Guerre (22 January). L0027-L0033 are the recurring lower flap; not indexed again."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0030",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Overland expedition continued: retreat to the Olifants River, buried wagon. L0025-L0030 repeat the bottom of 0026."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0031",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Expedition concluded: lost oxen, soldier attacked by an animal. L0025-L0030 are the recurring lower flap."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0032",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Cape declines further overland journeys; letters from St Helena Bay about the ship Wapen van Hoorn. L0025-L0030 repeat the bottom of 0026."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0033",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Wapen van Hoorn voyage details and arrest of its skipper. L0025-L0030 are the recurring lower flap."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0034",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Relief vessel Bruijdegom sent under Blanck; strife on board. Ends with catchword 'scheepje' (L0031), continued in batch-03. L0025-L0029 repeat the bottom of 0026."
+    }
+  ],
+  "mentions": [
+    {
+      "id": "M001",
+      "entity_type": "person",
+      "surface_form": "bartholomeus",
+      "proposed_name": "Bartholomeus Rudolphus (implied 'hij'; see batch-01)",
+      "entity_id": "ENT_BART",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0025",
+          "line_ids": [
+            "L0007",
+            "L0008"
+          ],
+          "quote": "alhier 't getuijgenis becomen hadde, dat hij een getrouwe end neerstigh borst was"
+        }
+      ]
+    },
+    {
+      "id": "M002",
+      "entity_type": "person",
+      "surface_form": "s=r blanck",
+      "proposed_name": "Jochem Blanck",
+      "entity_id": "ENT_BLANCK",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0026",
+          "line_ids": [
+            "L0020"
+          ],
+          "quote": "s=r blanck"
+        }
+      ]
+    },
+    {
+      "id": "M003",
+      "entity_type": "person",
+      "surface_form": "gemelten blancq",
+      "proposed_name": "Jochem Blanck",
+      "entity_id": "ENT_BLANCK",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0027",
+          "line_ids": [
+            "L0007"
+          ],
+          "quote": "gemelten blancq"
+        }
+      ]
+    },
+    {
+      "id": "M004",
+      "entity_type": "person",
+      "surface_form": "dito blanck",
+      "proposed_name": "Jochem Blanck",
+      "entity_id": "ENT_BLANCK",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0027",
+          "line_ids": [
+            "L0018"
+          ],
+          "quote": "dito blanck"
+        }
+      ]
+    },
+    {
+      "id": "M005",
+      "entity_type": "person",
+      "surface_form": "bouchouder s=r blanck",
+      "proposed_name": "Jochem Blanck",
+      "entity_id": "ENT_BLANCK",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0034",
+          "line_ids": [
+            "L0003",
+            "L0004"
+          ],
+          "quote": "met den bouchouder s=r blanck"
+        }
+      ]
+    },
+    {
+      "id": "M006",
+      "entity_type": "person",
+      "surface_form": "Pieter willemsz",
+      "proposed_name": "Pieter Willemsz",
+      "entity_id": "ENT_PWILLEMSZ",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0028",
+          "line_ids": [
+            "L0011",
+            "L0012"
+          ],
+          "quote": "Pieter willemsz schipper van 't selve"
+        }
+      ]
+    },
+    {
+      "id": "M007",
+      "entity_type": "person",
+      "surface_form": "Jonas de la guere",
+      "proposed_name": "Jonas de la Guerre",
+      "entity_id": "ENT_DELAGUERRE",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0029",
+          "line_ids": [
+            "L0002"
+          ],
+          "quote": "sergiant Jonas de la guere"
+        }
+      ]
+    },
+    {
+      "id": "M008",
+      "entity_type": "person",
+      "surface_form": "hendrick van wullen",
+      "proposed_name": "Hendrick van Wullen",
+      "entity_id": "ENT_VANWULLEN",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0032",
+          "line_ids": [
+            "L0019",
+            "L0020"
+          ],
+          "quote": "coopman S=r hendrick van wullen"
+        }
+      ]
+    },
+    {
+      "id": "M009",
+      "entity_type": "person",
+      "surface_form": "J=a van wullen",
+      "proposed_name": "Hendrick van Wullen",
+      "entity_id": "ENT_VANWULLEN",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0033",
+          "line_ids": [
+            "L0019"
+          ],
+          "quote": "J=a van wullen"
+        }
+      ]
+    },
+    {
+      "id": "M010",
+      "entity_type": "person",
+      "surface_form": "s=r van wullen",
+      "proposed_name": "Hendrick van Wullen",
+      "entity_id": "ENT_VANWULLEN",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0034",
+          "line_ids": [
+            "L0016"
+          ],
+          "quote": "s=r van wullen"
+        }
+      ]
+    },
+    {
+      "id": "M011",
+      "entity_type": "person",
+      "surface_form": "Michiel Roeloffsz de Jonge",
+      "proposed_name": "Michiel Roeloffsz de Jonge",
+      "entity_id": "ENT_DEJONGE",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0033",
+          "line_ids": [
+            "L0016",
+            "L0017"
+          ],
+          "quote": "haeren schipper Michiel Roeloffsz de Jonge"
+        }
+      ]
+    },
+    {
+      "id": "M020",
+      "entity_type": "organisation",
+      "surface_form": "Comp:e",
+      "proposed_name": "Dutch East India Company (VOC)",
+      "entity_id": "ENT_VOC",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0025",
+          "line_ids": [
+            "L0011"
+          ],
+          "quote": "de Comp:e"
+        }
+      ]
+    },
+    {
+      "id": "M021",
+      "entity_type": "organisation",
+      "surface_form": "francen",
+      "proposed_name": "the French",
+      "entity_id": "ENT_FRENCH",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0025",
+          "line_ids": [
+            "L0017"
+          ],
+          "quote": "bij de francen"
+        }
+      ]
+    },
+    {
+      "id": "M022",
+      "entity_type": "organisation",
+      "surface_form": "fransen scheepen",
+      "proposed_name": "French ships (four, at the Cape)",
+      "entity_id": "ENT_FRENCH",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0025",
+          "line_ids": [
+            "L0011"
+          ],
+          "quote": "andere vier fransen scheepen"
+        }
+      ]
+    },
+    {
+      "id": "M023",
+      "entity_type": "organisation",
+      "surface_form": "na maquas",
+      "proposed_name": "Namaqua (Nama people)",
+      "entity_id": "ENT_NAMAQUA",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0029",
+          "line_ids": [
+            "L0014",
+            "L0015"
+          ],
+          "quote": "vande Iongst ontdeckte volckeren de na maquas"
+        }
+      ]
+    },
+    {
+      "id": "M024",
+      "entity_type": "organisation",
+      "surface_form": "Cabonas",
+      "proposed_name": "'Cabonas' (sought people or place of Cape expedition lore)",
+      "entity_id": "ENT_CABONAS",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0029",
+          "line_ids": [
+            "L0024"
+          ],
+          "quote": "de gesochte Cabonas"
+        }
+      ]
+    },
+    {
+      "id": "M025",
+      "entity_type": "organisation",
+      "surface_form": "hottentoosz",
+      "proposed_name": "Khoikhoi (historical Dutch term, now offensive)",
+      "entity_id": "ENT_KHOIKHOI",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0030",
+          "line_ids": [
+            "L0020",
+            "L0021"
+          ],
+          "quote": "hongerige Lantloopers van hottentoosz"
+        }
+      ]
+    },
+    {
+      "id": "M030",
+      "entity_type": "place",
+      "surface_form": "madagascar",
+      "proposed_name": "Madagascar",
+      "entity_id": "ENT_MADAGASCAR",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0027",
+          "line_ids": [
+            "L0002"
+          ],
+          "quote": "op madagascar"
+        }
+      ]
+    },
+    {
+      "id": "M031",
+      "entity_type": "place",
+      "surface_form": "madagascar",
+      "proposed_name": "Madagascar",
+      "entity_id": "ENT_MADAGASCAR",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0027",
+          "line_ids": [
+            "L0010"
+          ],
+          "quote": "op madagascar"
+        }
+      ]
+    },
+    {
+      "id": "M032",
+      "entity_type": "place",
+      "surface_form": "mauritius",
+      "proposed_name": "Mauritius",
+      "entity_id": "ENT_MAURITIUS",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0027",
+          "line_ids": [
+            "L0009"
+          ],
+          "quote": "eerst op mauritius"
+        }
+      ]
+    },
+    {
+      "id": "M033",
+      "entity_type": "place",
+      "surface_form": "braeij van St. Augustijn",
+      "proposed_name": "Saint Augustine Bay",
+      "entity_id": "ENT_STAUG",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0025",
+          "line_ids": [
+            "L0030",
+            "L0031",
+            "L0032"
+          ],
+          "quote": "inde braeij van St. Augus tijn"
+        }
+      ]
+    },
+    {
+      "id": "M034",
+      "entity_type": "place",
+      "surface_form": "saldanhia bhaeij",
+      "proposed_name": "Saldanha Bay",
+      "entity_id": "ENT_SALDANHA",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0028",
+          "line_ids": [
+            "L0014"
+          ],
+          "quote": "na de saldanhia bhaeij"
+        }
+      ]
+    },
+    {
+      "id": "M035",
+      "entity_type": "place",
+      "surface_form": "saldanhia bhaeij",
+      "proposed_name": "Saldanha Bay",
+      "entity_id": "ENT_SALDANHA",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0027",
+          "line_ids": [
+            "L0023"
+          ],
+          "quote": "inde saldanhia bhaeij comende"
+        }
+      ]
+    },
+    {
+      "id": "M036",
+      "entity_type": "place",
+      "surface_form": "St. Helenas bhaeij",
+      "proposed_name": "Saint Helena Bay",
+      "entity_id": "ENT_STHELENABAY",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0027",
+          "line_ids": [
+            "L0025"
+          ],
+          "quote": "St. Helenas bhaeij"
+        }
+      ]
+    },
+    {
+      "id": "M037",
+      "entity_type": "place",
+      "surface_form": "bhaeij van St, Helena",
+      "proposed_name": "Saint Helena Bay",
+      "entity_id": "ENT_STHELENABAY",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0032",
+          "line_ids": [
+            "L0014"
+          ],
+          "quote": "Uijt de bhaeij van St, Helena"
+        }
+      ]
+    },
+    {
+      "id": "M038",
+      "entity_type": "place",
+      "surface_form": "Oliphants revier",
+      "proposed_name": "Olifants River",
+      "entity_id": "ENT_OLIFANTS",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0030",
+          "line_ids": [
+            "L0005",
+            "L0006"
+          ],
+          "quote": "na de Oliphants revier"
+        }
+      ]
+    },
+    {
+      "id": "M039",
+      "entity_type": "place",
+      "surface_form": "Reviere Vigita magna",
+      "proposed_name": "Vigiti Magna (river sought by Cape expeditions)",
+      "entity_id": "ENT_VIGITI",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0029",
+          "line_ids": [
+            "L0023"
+          ],
+          "quote": "Reviere Vigita magna"
+        }
+      ]
+    },
+    {
+      "id": "M040",
+      "entity_type": "place",
+      "surface_form": "texel",
+      "proposed_name": "Texel",
+      "entity_id": "ENT_TEXEL",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0033",
+          "line_ids": [
+            "L0001",
+            "L0002"
+          ],
+          "quote": "uijt texel"
+        }
+      ]
+    },
+    {
+      "id": "M041",
+      "entity_type": "place",
+      "surface_form": "Cabo verde",
+      "proposed_name": "Cape Verde",
+      "entity_id": "ENT_CAPEVERDE",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0033",
+          "line_ids": [
+            "L0005"
+          ],
+          "quote": "Cabo verde"
+        }
+      ]
+    },
+    {
+      "id": "M042",
+      "entity_type": "place",
+      "surface_form": "annaboa",
+      "proposed_name": "Annobón",
+      "entity_id": "ENT_ANNOBON",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0033",
+          "line_ids": [
+            "L0005"
+          ],
+          "quote": "annaboa"
+        }
+      ]
+    },
+    {
+      "id": "M050",
+      "entity_type": "ship",
+      "surface_form": "aernhem",
+      "proposed_name": "Arnhem",
+      "entity_id": "ENT_ARNHEM",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0027",
+          "line_ids": [
+            "L0002"
+          ],
+          "quote": "'t schip aernhem"
+        }
+      ]
+    },
+    {
+      "id": "M051",
+      "entity_type": "ship",
+      "surface_form": "'t selve gesneuvelde schip",
+      "proposed_name": "Arnhem (wrecked)",
+      "entity_id": "ENT_ARNHEM",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0027",
+          "line_ids": [
+            "L0008",
+            "L0009"
+          ],
+          "quote": "'t selve gesneuvelde schip"
+        }
+      ]
+    },
+    {
+      "id": "M052",
+      "entity_type": "ship",
+      "surface_form": "d' Erasmus",
+      "proposed_name": "Erasmus",
+      "entity_id": "ENT_ERASMUS",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0027",
+          "line_ids": [
+            "L0005"
+          ],
+          "quote": "'t schip d' Erasmus"
+        }
+      ]
+    },
+    {
+      "id": "M053",
+      "entity_type": "ship",
+      "surface_form": "La maraschal",
+      "proposed_name": "La Maréchal (French ship)",
+      "entity_id": "ENT_MARECHAL",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0025",
+          "line_ids": [
+            "L0009",
+            "L0010"
+          ],
+          "quote": "'t schip La maraschal"
+        }
+      ]
+    },
+    {
+      "id": "M054",
+      "entity_type": "ship",
+      "surface_form": "waterhoentje",
+      "proposed_name": "Waterhoen (fluyt)",
+      "entity_id": "ENT_WATERHOEN",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0028",
+          "line_ids": [
+            "L0007"
+          ],
+          "quote": "T' meer gemelte waterhoentje"
+        }
+      ]
+    },
+    {
+      "id": "M055",
+      "entity_type": "ship",
+      "surface_form": "'t wapen van hoorn",
+      "proposed_name": "Wapen van Hoorn",
+      "entity_id": "ENT_WVH",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0032",
+          "line_ids": [
+            "L0022",
+            "L0023"
+          ],
+          "quote": "schip 't wapen van hoorn"
+        }
+      ]
+    },
+    {
+      "id": "M056",
+      "entity_type": "ship",
+      "surface_form": "de bruijdegom",
+      "proposed_name": "Bruijdegom (Cape vessel)",
+      "entity_id": "ENT_BRUIJDEGOM",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0034",
+          "line_ids": [
+            "L0001"
+          ],
+          "quote": "vaertuijgh de bruijdegom"
+        }
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "id": "ENT_BART",
+      "entity_type": "person",
+      "proposed_name": "Bartholomeus Rudolphus [van Waerden?]",
+      "mention_ids": [
+        "M001"
+      ],
+      "linking_status": "candidate",
+      "reasoning": "'hij' at 0025 L0007 continues the batch-01 sentence about the soldier named as instigator of the desertion; identity follows from the page join (0024 'alhier' -> 0025 'alhier').",
+      "external_links": []
+    },
+    {
+      "id": "ENT_BLANCK",
+      "entity_type": "person",
+      "proposed_name": "Jochem Blanck",
+      "mention_ids": [
+        "M002",
+        "M003",
+        "M004",
+        "M005"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Same bookkeeper and opperhoofd as batch-01; 'dito blanck' and 'bouchouder s=r blanck' in the same letter.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_PWILLEMSZ",
+      "entity_type": "person",
+      "proposed_name": "Pieter Willemsz",
+      "mention_ids": [
+        "M006"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Skipper of the Waterhoen.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_DELAGUERRE",
+      "entity_type": "person",
+      "proposed_name": "Jonas de la Guerre",
+      "mention_ids": [
+        "M007"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Sergeant leading the overland expedition; surname read 'guere' in HTR, image shows de la Gu(e)re.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_VANWULLEN",
+      "entity_type": "person",
+      "proposed_name": "Hendrick van Wullen",
+      "mention_ids": [
+        "M008",
+        "M009",
+        "M010"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Merchant writing from St Helena Bay; 'J=a van wullen' (0033) is likely an HTR misreading of 'S=r'.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_DEJONGE",
+      "entity_type": "person",
+      "proposed_name": "Michiel Roeloffsz de Jonge",
+      "mention_ids": [
+        "M011"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Skipper of the Wapen van Hoorn; DAS lists 'Jonge, Michiel Roelofsz. de' as master of voyage 1000.1.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_VOC",
+      "entity_type": "organisation",
+      "proposed_name": "Dutch East India Company (VOC)",
+      "mention_ids": [
+        "M020"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Standard abbreviation.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_FRENCH",
+      "entity_type": "organisation",
+      "proposed_name": "the French",
+      "mention_ids": [
+        "M021",
+        "M022"
+      ],
+      "linking_status": "candidate",
+      "reasoning": "French ships at the Cape and the French the deserters sought; whether these are the same French presence is not stated.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_NAMAQUA",
+      "entity_type": "organisation",
+      "proposed_name": "Namaqua",
+      "mention_ids": [
+        "M023"
+      ],
+      "linking_status": "supported",
+      "reasoning": "'Iongst ontdeckte volckeren de na maquas'; image reads 'namaquas' as one word.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_CABONAS",
+      "entity_type": "organisation",
+      "proposed_name": "Cabonas",
+      "mention_ids": [
+        "M024"
+      ],
+      "linking_status": "candidate",
+      "reasoning": "Object of the expedition; context does not say whether a people or a place.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_KHOIKHOI",
+      "entity_type": "organisation",
+      "proposed_name": "Khoikhoi",
+      "mention_ids": [
+        "M025"
+      ],
+      "linking_status": "candidate",
+      "reasoning": "Historical Dutch collective term, recorded literally as surface form; refers to local pastoralist people. Not a specific group identification.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_MADAGASCAR",
+      "entity_type": "place",
+      "proposed_name": "Madagascar",
+      "mention_ids": [
+        "M030",
+        "M031"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Exact gazetteer label.",
+      "external_links": [
+        {
+          "dataset": "GLOBALISE Places v3.0",
+          "id": "GLOB_184",
+          "url": "https://doi.org/10.34894/UFFFNO",
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "id": "ENT_MAURITIUS",
+      "entity_type": "place",
+      "proposed_name": "Mauritius",
+      "mention_ids": [
+        "M032"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Exact gazetteer label.",
+      "external_links": [
+        {
+          "dataset": "GLOBALISE Places v3.0",
+          "id": "GLOB_536",
+          "url": "https://doi.org/10.34894/UFFFNO",
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "id": "ENT_STAUG",
+      "entity_type": "place",
+      "proposed_name": "Saint Augustine Bay",
+      "mention_ids": [
+        "M033"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Named; no gazetteer entry found (see batch-01).",
+      "external_links": []
+    },
+    {
+      "id": "ENT_SALDANHA",
+      "entity_type": "place",
+      "proposed_name": "Saldanha Bay",
+      "mention_ids": [
+        "M034",
+        "M035"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Gazetteer alt labels include 'Saldanhabhaij'.",
+      "external_links": [
+        {
+          "dataset": "GLOBALISE Places v3.0",
+          "id": "GLOB2_1238",
+          "url": "https://doi.org/10.34894/UFFFNO",
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "id": "ENT_STHELENABAY",
+      "entity_type": "place",
+      "proposed_name": "Saint Helena Bay (South Africa)",
+      "mention_ids": [
+        "M036",
+        "M037"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Bay seven miles overland from Saldanha Bay per the flap; gazetteer entry is explicitly the South African bay, not the island.",
+      "external_links": [
+        {
+          "dataset": "GLOBALISE Places v3.0",
+          "id": "GLOB2_1599",
+          "url": "https://doi.org/10.34894/UFFFNO",
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "id": "ENT_OLIFANTS",
+      "entity_type": "place",
+      "proposed_name": "Olifants River",
+      "mention_ids": [
+        "M038"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Named river; no gazetteer entry found.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_VIGITI",
+      "entity_type": "place",
+      "proposed_name": "Vigiti Magna",
+      "mention_ids": [
+        "M039"
+      ],
+      "linking_status": "candidate",
+      "reasoning": "River name the expedition hoped to reach; no gazetteer entry; its real-world referent is uncertain.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_TEXEL",
+      "entity_type": "place",
+      "proposed_name": "Texel",
+      "mention_ids": [
+        "M040"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Exact gazetteer label.",
+      "external_links": [
+        {
+          "dataset": "GLOBALISE Places v3.0",
+          "id": "GLOB2_1239",
+          "url": "https://doi.org/10.34894/UFFFNO",
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "id": "ENT_CAPEVERDE",
+      "entity_type": "place",
+      "proposed_name": "Cape Verde",
+      "mention_ids": [
+        "M041"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Port of call 'Empassant'. No gazetteer entry found for 'Cabo Verde'.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_ANNOBON",
+      "entity_type": "place",
+      "proposed_name": "Annobón",
+      "mention_ids": [
+        "M042"
+      ],
+      "linking_status": "candidate",
+      "reasoning": "'annaboa' read as 'Annabon' in the image; no gazetteer entry found.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_ARNHEM",
+      "entity_type": "ship",
+      "proposed_name": "Arnhem",
+      "mention_ids": [
+        "M050",
+        "M051"
+      ],
+      "linking_status": "candidate",
+      "reasoning": "Ship of the 1657 slip; 'the same wrecked ship' two years earlier fits the Arnhem wreck of 12 February 1662 (DAS voyage 5491.3). Same name, so treated as the same ship, but 1657 and the wreck voyage are different voyages.",
+      "external_links": [
+        {
+          "dataset": "Dutch Asiatic Shipping (DAS), Huygens",
+          "id": "voyage 5491.3",
+          "url": "https://resources.huygens.knaw.nl/das/detailVoyage/96401",
+          "status": "candidate"
+        }
+      ]
+    },
+    {
+      "id": "ENT_ERASMUS",
+      "entity_type": "ship",
+      "proposed_name": "Erasmus",
+      "mention_ids": [
+        "M052"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Named on the slip.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_MARECHAL",
+      "entity_type": "ship",
+      "proposed_name": "La Maréchal",
+      "mention_ids": [
+        "M053"
+      ],
+      "linking_status": "supported",
+      "reasoning": "French ship whose wreck at the Cape is the occasion of the soldier's translation work.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_WATERHOEN",
+      "entity_type": "ship",
+      "proposed_name": "Waterhoen",
+      "mention_ids": [
+        "M054"
+      ],
+      "linking_status": "supported",
+      "reasoning": "'meer gemelte waterhoentje' = the fluyt of batch-01.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_WVH",
+      "entity_type": "ship",
+      "proposed_name": "Wapen van Hoorn",
+      "mention_ids": [
+        "M055"
+      ],
+      "linking_status": "supported",
+      "reasoning": "New ship; master, departure from Texel on 19 May and Cape arrival match DAS voyage 1000.1.",
+      "external_links": [
+        {
+          "dataset": "Dutch Asiatic Shipping (DAS), Huygens",
+          "id": "voyage 1000.1",
+          "url": "https://resources.huygens.knaw.nl/das/detailVoyage/92117",
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "id": "ENT_BRUIJDEGOM",
+      "entity_type": "ship",
+      "proposed_name": "Bruijdegom",
+      "mention_ids": [
+        "M056"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Decked vessel sent from the Cape with water.",
+      "external_links": []
+    }
+  ],
+  "events": [
+    {
+      "id": "EV01",
+      "event_type": "appointment_as_interpreter",
+      "english_description": "The deserter (the soldier of batch-01) had been sent on the Madagascar voyage as an interpreter because he had served the Company translating French documents when the French ship La Maréchal was wrecked at the Cape and four other French ships were present.",
+      "date_as_written": null,
+      "normalized_date": null,
+      "date_reasoning": "Refers to an earlier episode; not dated here.",
+      "participant_entity_ids": [
+        "ENT_BART",
+        "ENT_MARECHAL",
+        "ENT_FRENCH",
+        "ENT_VOC"
+      ],
+      "place_entity_ids": [],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0025",
+          "line_ids": [
+            "L0009",
+            "L0010",
+            "L0011",
+            "L0012",
+            "L0013",
+            "L0014"
+          ],
+          "quote": "die ten tijde van 't verongelucken van 't schip La maraschal als bij 't aenwesen vande andere vier fransen scheepen alhier de Comp:e goede diensten met vertolcken en oversetten van diversche geschriften uijt 'et frans in duijts soude gedaen hebben"
+        }
+      ]
+    },
+    {
+      "id": "EV02",
+      "event_type": "policy_decision",
+      "english_description": "The Cape council resolved not to send 'papists' to such places again, two of the deserters having been Catholics.",
+      "date_as_written": null,
+      "normalized_date": null,
+      "date_reasoning": "Stated as a lesson drawn when writing.",
+      "participant_entity_ids": [],
+      "place_entity_ids": [],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0025",
+          "line_ids": [
+            "L0022",
+            "L0023",
+            "L0024",
+            "L0025"
+          ],
+          "quote": "sulcke quanten die papist sijn (gelijcker twee daer van waeren) niet meer, na sulcke plaetsen versenden"
+        }
+      ]
+    },
+    {
+      "id": "EV03",
+      "event_type": "losses_tally",
+      "english_description": "On the Madagascar voyage 8 people were lost in all: the five deserters, the chief mate who died, and the two sailors lost with the boat.",
+      "date_as_written": null,
+      "normalized_date": null,
+      "date_reasoning": "Cumulative over the 1663 voyage. Year inferred: voyage of 1663, letter written after 22 January 1664 (see batch-01 v1.1 and EV09 here).",
+      "participant_entity_ids": [
+        "ENT_WATERHOEN"
+      ],
+      "place_entity_ids": [],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0025",
+          "line_ids": [
+            "L0025",
+            "L0026",
+            "L0027",
+            "L0028",
+            "L0029"
+          ],
+          "quote": "Invoegen op die reijs met de Opperstierman die overleden was als de beyde matroosen, die met de booth verongeluct waeren 't samen 8 persoonen waeren comen te verliesen"
+        }
+      ]
+    },
+    {
+      "id": "EV04",
+      "event_type": "trade",
+      "english_description": "At Saint Augustine Bay villagers welcomed the Dutch and took them inland; rice, beans, fruit or fish were bartered for coral, and a head of cattle for 1¼ or 1½ pounds of yellow bar copper. Blanck had a young animal slaughtered and salted with Dutch salt, and brought a cask back as a sample, found excellent at the Cape.",
+      "date_as_written": null,
+      "normalized_date": null,
+      "date_reasoning": "During the stay at the bay (23 June - 4 August 1663, from batch-01).",
+      "participant_entity_ids": [
+        "ENT_BLANCK"
+      ],
+      "place_entity_ids": [
+        "ENT_STAUG"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0026",
+          "line_ids": [
+            "L0009",
+            "L0010",
+            "L0011",
+            "L0012"
+          ],
+          "quote": "voor diverse soort Craelen, en een kunder beest tegens 1¼ off 12 pont geel staefies Cooper hadden bunnen trocqueren"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0026",
+          "line_ids": [
+            "L0020",
+            "L0021",
+            "L0022",
+            "L0023",
+            "L0024"
+          ],
+          "quote": "sulcx heeft voorn: s=r blanck aldaer een Jongh beest doen slachten en 't vleijsch daer van met hollants soudt (hem tot dien eijnde van hier mede gegeven) laten insou„ ten"
+        }
+      ]
+    },
+    {
+      "id": "EV05",
+      "event_type": "inquiry_failed",
+      "english_description": "Blanck could learn nothing on that coast of the three persons left on Madagascar from the Arnhem in 1657, nor of the people from the same ship, wrecked two years earlier, who had reached Mauritius and then Madagascar.",
+      "date_as_written": "voor twee Jaren",
+      "normalized_date": null,
+      "date_reasoning": "'Two years ago' relative to the letter (early 1664) points to 1662, consistent with the Arnhem wreck of 12 February 1662 (external).",
+      "participant_entity_ids": [
+        "ENT_BLANCK",
+        "ENT_ARNHEM",
+        "ENT_ERASMUS"
+      ],
+      "place_entity_ids": [
+        "ENT_MADAGASCAR",
+        "ENT_MAURITIUS"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0027",
+          "line_ids": [
+            "L0001",
+            "L0002",
+            "L0003",
+            "L0004",
+            "L0005",
+            "L0006"
+          ],
+          "quote": "Aengaende de drie Persoonen die A=o 1657 van 't schip aernhem op madagascar (als het daer had moeten overwinteren) soude sijn staen gebleven. waer van nader„ hant een P=r 't schip d' Erasmus in't va„ derlant geraect was, daer van had meer"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0027",
+          "line_ids": [
+            "L0007",
+            "L0008",
+            "L0009",
+            "L0010",
+            "L0011",
+            "L0012"
+          ],
+          "quote": "gemelten blancq noch oock van 't volck. dat voor twee Jaren van 't selve gesneuvelde schip eerst op mauritius en van daer op madagascar soude geraeckt sijn. aen dese lant kant in 't alderminste niet cunnen vernemen"
+        }
+      ]
+    },
+    {
+      "id": "EV06",
+      "event_type": "report_enclosed",
+      "english_description": "Blanck's written observations on the inhabitants of that part of Madagascar (appearance, government, beliefs, way of life, trade), together with his report, journal and resolutions of the voyage, were sent as copies with this letter.",
+      "date_as_written": null,
+      "normalized_date": null,
+      "date_reasoning": "Enclosure with this letter (early 1664).",
+      "participant_entity_ids": [
+        "ENT_BLANCK"
+      ],
+      "place_entity_ids": [
+        "ENT_MADAGASCAR"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0027",
+          "line_ids": [
+            "L0016",
+            "L0017",
+            "L0018",
+            "L0019",
+            "L0020",
+            "L0021",
+            "L0022"
+          ],
+          "quote": "Wat wijders op die reijs voorgevallen gere„ solveert en aengetekent: mitsgaders bij dito blanck (aengaende der Inwoonder gestalte regeringe leer leven en bedrijff omtrent die lantstreecke op dat groot Eijlandt) geobserveert en schrifftelijk over¬ gegeven zij gelieven UE Ed=es uijt de"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0028",
+          "line_ids": [
+            "L0003",
+            "L0004",
+            "L0005",
+            "L0006"
+          ],
+          "quote": "affschriften van desselffs Rapport als gehouden dagh register en resolutien 'ts men gepaeckt onder dese Papieren als nu mede overgaende"
+        }
+      ]
+    },
+    {
+      "id": "EV07",
+      "event_type": "careening",
+      "english_description": "After unloading, the Waterhoen's skipper Pieter Willemsz took it to Saldanha Bay to dry it out, clean it and burn out shipworm; done in about a month. It was then sent with letters of advice and refreshments to cruise for this year's return fleet.",
+      "date_as_written": null,
+      "normalized_date": null,
+      "date_reasoning": "After 5 December 1663; about one month. Year inferred: voyage of 1663, letter written after 22 January 1664 (see batch-01 v1.1 and EV09 here).",
+      "participant_entity_ids": [
+        "ENT_PWILLEMSZ",
+        "ENT_WATERHOEN"
+      ],
+      "place_entity_ids": [
+        "ENT_SALDANHA"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0028",
+          "line_ids": [
+            "L0011",
+            "L0012",
+            "L0013",
+            "L0014",
+            "L0015",
+            "L0016",
+            "L0017",
+            "L0018"
+          ],
+          "quote": "hebben wij Pieter willemsz schipper van 't selve op sijn versoeck toegestaen, om daer op met het voorsz scheepje na de saldanhia bhaeij te mogen vertrecken, ten eijnde hij 't selve aldaer souden mogen drooghsetten. onder schoon maken, en eens ter degen de worw daer uyt cunnen branden"
+        }
+      ]
+    },
+    {
+      "id": "EV08",
+      "event_type": "overland_expedition",
+      "english_description": "Sergeant Jonas de la Guerre and 16 men returned on 22 January after three months and ten days, having covered 134 miles. The Namaqua warned them to turn back: ten more days over waterless sand lay before the river 'Vigita magna' or the 'Cabonas'. They retreated to the Olifants River; the wagon, dismantled and buried with provisions, was found dug up and burned; two pack oxen were abandoned; a soldier was dragged by a wild animal and rescued.",
+      "date_as_written": "22=en Januarij",
+      "normalized_date": "1664-01-22",
+      "date_reasoning": "Return date written; year inferred (letter early 1664). Departure about 12 October 1663 by subtraction.",
+      "participant_entity_ids": [
+        "ENT_DELAGUERRE",
+        "ENT_NAMAQUA",
+        "ENT_CABONAS",
+        "ENT_KHOIKHOI"
+      ],
+      "place_entity_ids": [
+        "ENT_OLIFANTS",
+        "ENT_VIGITI"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0028",
+          "line_ids": [
+            "L0025"
+          ],
+          "quote": "Soo is „ ock na verloop van drie maenden"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0029",
+          "line_ids": [
+            "L0001",
+            "L0002",
+            "L0003"
+          ],
+          "quote": "en thien dagen verleden 22=en Januarij den sergiant Jonas de la guere met sijn 16=en uijtgesondene Lantdoor Cruijssers weder"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0029",
+          "line_ids": [
+            "L0009",
+            "L0010"
+          ],
+          "quote": "moeijelijcke wegh van 134 mijlen lenghte waren gepasseert"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0029",
+          "line_ids": [
+            "L0023",
+            "L0024"
+          ],
+          "quote": "alleer aende Reviere Vigita magna — off bij de gesochte Cabonas comen conden."
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0031",
+          "line_ids": [
+            "L0014",
+            "L0015",
+            "L0016",
+            "L0017"
+          ],
+          "quote": "seker soldaest die in't derwaerts keijsen bij nacht tusschen sijn reijse broeders slapende van een wilt gedierte bij sijn been gevat en ettelijcke treden verre gesleept"
+        }
+      ]
+    },
+    {
+      "id": "EV09",
+      "event_type": "ship_arrival",
+      "english_description": "Letters from merchant Hendrick van Wullen, brought overland on 29 December by six soldiers and six armed sailors, reported that the new ship Wapen van Hoorn had anchored in St Helena Bay on the 26th. It had left Texel on 19 May with 217 souls (82 military), called at Cape Verde and Annobón, and lost eleven people.",
+      "date_as_written": "op den 29=en decemb laestleden; den 26 der voorsz. maent; op den 19=en maij",
+      "normalized_date": "1663-12-26",
+      "date_reasoning": "Year confirmed externally: DAS voyage 1000.1 gives master Michiel Roelofsz de Jonge, departure Texel 19-05-1663, arrival Cape 29-12-1663. This independently fixes the letter to early 1664.",
+      "participant_entity_ids": [
+        "ENT_VANWULLEN",
+        "ENT_WVH"
+      ],
+      "place_entity_ids": [
+        "ENT_STHELENABAY",
+        "ENT_TEXEL",
+        "ENT_CAPEVERDE",
+        "ENT_ANNOBON"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0032",
+          "line_ids": [
+            "L0014",
+            "L0015",
+            "L0016",
+            "L0017",
+            "L0018",
+            "L0019",
+            "L0020"
+          ],
+          "quote": "Uijt de bhaeij van St, Helena hebben. wij op den 29=en decemb laestleden met 6 soldaten en 6 g'armeerde Matroos onder 't Commando van een sergiant twee brieven over lant ontfangen geschreven bij den coopman S=r hendrick van wullen"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0033",
+          "line_ids": [
+            "L0001",
+            "L0002",
+            "L0003",
+            "L0004"
+          ],
+          "quote": "gecomen was, waermede de reijs uijt texel herwaerts aen op den 19=en maij te vooren met 217 zielen daer onder 82' militaire hadden begonnen"
+        }
+      ]
+    },
+    {
+      "id": "EV10",
+      "event_type": "mutiny_plot",
+      "english_description": "A long-planned plot on board the Wapen van Hoorn was discovered; skipper Michiel Roeloffsz de Jonge and four others were arrested. Prisoners were guarded day and night by soldiers and sailors with drawn swords; the officers feared for their lives.",
+      "date_as_written": null,
+      "normalized_date": null,
+      "date_reasoning": "During the outward voyage, before 26 December 1663.",
+      "participant_entity_ids": [
+        "ENT_DEJONGE",
+        "ENT_VANWULLEN",
+        "ENT_WVH"
+      ],
+      "place_entity_ids": [
+        "ENT_STHELENABAY"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0033",
+          "line_ids": [
+            "L0011",
+            "L0012",
+            "L0013",
+            "L0014",
+            "L0015",
+            "L0016",
+            "L0017",
+            "L0018"
+          ],
+          "quote": "Ende nadien sich binnen scheepsboort een langh gepractiseert quaet voor¬ nemen door godes genadige bestiering geopenbaert hadde, souden sijlieden — (om sulcx voortecomen of te verhin„ deren haeren schipper Michiel Roeloffsz de Jonge met noch 4 persoonen hebben moeten vast setten"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0034",
+          "line_ids": [
+            "L0020",
+            "L0021",
+            "L0022",
+            "L0023"
+          ],
+          "quote": "niet Jegenstaende de gevangens van veel soldaten en matroosen ijder met een bloot swaert in sijn vuijst dag en nacht bewaeckt wierden"
+        }
+      ]
+    },
+    {
+      "id": "EV11",
+      "event_type": "relief_voyage",
+      "english_description": "Because St Helena Bay had no fresh water, the Cape sent the decked vessel Bruijdegom with water and refreshments under bookkeeper Blanck, which arrived safely and handed over the supplies.",
+      "date_as_written": null,
+      "normalized_date": null,
+      "date_reasoning": "Shortly after 29 December 1663.",
+      "participant_entity_ids": [
+        "ENT_BLANCK",
+        "ENT_BRUIJDEGOM",
+        "ENT_WVH"
+      ],
+      "place_entity_ids": [
+        "ENT_STHELENABAY"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0034",
+          "line_ids": [
+            "L0001",
+            "L0002",
+            "L0003",
+            "L0004",
+            "L0005",
+            "L0006",
+            "L0007"
+          ],
+          "quote": "vaertuijgh de bruijdegom met soo veel drinckwater en ververssingh als daer bergen conden, met den bouchouder s=r blanck daer na toegesonden, die oock voorspoedigh in gemelte bhaeij verschene is, en de versochte behoeften aen 't voorn schip overgegeven heeft"
+        }
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "id": "C01",
+      "original": "kunder beest",
+      "proposed": "runder beest",
+      "reason": "Image reads 'runder' (cattle).",
+      "image_checked": true,
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0026",
+          "line_ids": [
+            "L0010"
+          ],
+          "quote": "kunder beest"
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "original": "1¼ off 12 pont",
+      "proposed": "1¼ off 1½ pont",
+      "reason": "Image shows the fraction 1½, not 12.",
+      "image_checked": true,
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0026",
+          "line_ids": [
+            "L0010",
+            "L0011"
+          ],
+          "quote": "1¼ off 12 pont"
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "original": "bunnen trocqueren",
+      "proposed": "cunnen trocqueren",
+      "reason": "c/b confusion; same pattern at 0027 L0028.",
+      "image_checked": true,
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0026",
+          "line_ids": [
+            "L0012"
+          ],
+          "quote": "bunnen trocqueren"
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "original": "na maquas",
+      "proposed": "namaquas",
+      "reason": "Image shows one word 'namaquas'.",
+      "image_checked": true,
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0029",
+          "line_ids": [
+            "L0014",
+            "L0015"
+          ],
+          "quote": "de na maquas"
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "original": "elff Peters",
+      "proposed": "elff zielen",
+      "reason": "Image reads a word like 'Selens/Zielen' (souls), matching '217 zielen' above; not 'Peters'.",
+      "image_checked": true,
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0033",
+          "line_ids": [
+            "L0007"
+          ],
+          "quote": "elff Peters"
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "original": "J=a van wullen",
+      "proposed": "S=r van wullen",
+      "reason": "Same person is 'S=r hendrick van wullen' (0032) and 's=r van wullen' (0034); not image-confirmed at full resolution.",
+      "image_checked": false,
+      "confidence": "low",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0033",
+          "line_ids": [
+            "L0019"
+          ],
+          "quote": "J=a van wullen"
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "original": "keijs",
+      "proposed": "rijs",
+      "reason": "0026 L0008 'keijs' is 'rijs' (rice) in the image.",
+      "image_checked": true,
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0026",
+          "line_ids": [
+            "L0008"
+          ],
+          "quote": "keijs"
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "original": "sergiant Jonas de la guere",
+      "proposed": "sergiant Jonas de la Guere",
+      "reason": "Surname capitalised in the image; spelling with one or two r's cannot be settled from this hand.",
+      "image_checked": true,
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0029",
+          "line_ids": [
+            "L0002"
+          ],
+          "quote": "Jonas de la guere"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "english_description": "FOR HUMAN REVIEW. The slip about three persons left on Madagascar from the Arnhem in 1657 (seen across batch-01) runs directly into 0027 L0007: '...daer van had meer / gemelten blancq noch oock van 't volck...'. So it is the start of this paragraph, not an unrelated document: Blanck was asked to look for those men and for the Arnhem wreck survivors. This answers batch-01's open question about the slip.",
+      "related_ids": [
+        "EV05",
+        "ENT_ARNHEM"
+      ],
+      "uncertainty": "Textual join is strong ('meer gemelten' is a set phrase); the physical arrangement (fold, pasted slip) needs checking on the original.",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0027",
+          "line_ids": [
+            "L0006",
+            "L0007"
+          ],
+          "quote": "daer van had meer gemelten blancq noch oock van 't volck."
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "english_description": "FOR HUMAN REVIEW. The Wapen van Hoorn passage gives an independent date anchor: departure from Texel on 19 May, the skipper's name, and arrival in December all match the Dutch Asiatic Shipping record for voyage 1000.1 (1663). That fixes the whole letter, and the Waterhoen voyage, to 1663-64. The letter adds what the shipping record does not: a discovered plot on board and the skipper's arrest.",
+      "related_ids": [
+        "EV09",
+        "EV10",
+        "ENT_WVH",
+        "ENT_DEJONGE"
+      ],
+      "uncertainty": "External record checked online on 29 November 2026; the DAS entry gives Cape arrival 29-12-1663, the date the letters reached the Cape, while the letter has the ship anchoring in St Helena Bay on the 26th.",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0033",
+          "line_ids": [
+            "L0001",
+            "L0002"
+          ],
+          "quote": "uijt texel herwaerts aen op den 19=en maij"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0033",
+          "line_ids": [
+            "L0016",
+            "L0017"
+          ],
+          "quote": "Michiel Roeloffsz de Jonge"
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "english_description": "FOR HUMAN REVIEW. Blanck wrote an ethnographic report on the people around Saint Augustine Bay (appearance, government, beliefs, way of life, trade), sent with his journal and resolutions as enclosures. If those copies survive in this volume or the next, they would be a primary source worth locating.",
+      "related_ids": [
+        "EV06",
+        "ENT_BLANCK"
+      ],
+      "uncertainty": "The enclosures are described, not shown; whether they survive and where is unknown.",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0027",
+          "line_ids": [
+            "L0018",
+            "L0019",
+            "L0020",
+            "L0021"
+          ],
+          "quote": "dito blanck (aengaende der Inwoonder gestalte regeringe leer leven en bedrijff omtrent die lantstreecke op dat groot Eijlandt) geobserveert en schrifftelijk over¬"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    "Physical relation of the 'Aengaende' slip to page 0027 (fold, flap or pasted slip).",
+    "Recurring lower flap about Saldanha Bay and St Helena Bay: resolved in batch-03, it is the bottom of page 0035.",
+    "Batch-01 recorded 7 enslaved people bought; Upham's secondary list has 6. This batch gives total crew losses (8) but no new slave count.",
+    "Whether 'Cabonas' is a people or a place, and what river 'Vigita magna' refers to.",
+    "Dating detail: the letter has the Wapen van Hoorn anchoring in St Helena Bay on the 26th and letters reaching the Cape on the 29th; DAS gives Cape arrival 29-12-1663. Possibly DAS records the news date rather than arrival in Table Bay.",
+    "The term 'hottentoosz' is recorded literally as source language; the English description uses Khoikhoi."
+  ]
+}

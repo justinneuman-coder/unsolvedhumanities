@@ -1,0 +1,1957 @@
+{
+  "run": {
+    "batch": "batch-04",
+    "model": "Claude Opus 5.5 (Anthropic)",
+    "model_version": "claude-opus-5-5",
+    "run_date": "2026-11-29",
+    "input_files": [
+      "inputs/batch-04.txt",
+      "scans/NL-HaNA_1.04.02_3998_0045.jpg through 0054.jpg (all ten)",
+      "metadata/pages.json (line coordinates for crops)",
+      "reference/places-overview.csv, reference/places-labels.csv (GLOBALISE Places v3.0)",
+      "External: DAS voyages 1000.1 and 5491.3; web sources named in findings"
+    ],
+    "status": "draft",
+    "notes": "Single-model machine draft; no scholar review. All ten scans viewed as a contact sheet; 0048, 0050 and 0054 cropped at full resolution for names, numbers and dates. All ten scans are distinct pages in reading order 0045-0054 (catchwords join every page). Recurring fragments, indexed once or not at all: (a) the top band 'was nevens noch 21 persoonen ... Dirck Jansz van nuijs' is the top of page 0047 (it continues 0046's last word 'was'); it also shows on 0045, 0049, 0051, 0053 and in batch-03, and is indexed from 0047 only; (b) L0001-L0007 of 0046 repeat the top of 0034 (batch-02); (c) the bottom of 0046 (Anthonij Toeman passage) recurs on 0048, 0050, 0052, 0054; (d) a lower flap about costs 'in een somma van 52351 ponden' (0047, 0049, 0051, 0053) belongs to a later page and is left for batch-05. External checks (29 Nov 2026): DAS voyage 1000.1; secondary literature on the French ship Saint-Charles (1663) and the Lazarist Father Etienne."
+  },
+  "pages": [
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0045",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Skipper names four men; they are brought in irons. His defence. L0001-L0007 = top of 0047 (not indexed here)."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0046",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Sentence on the skipper; four men acquitted; boatswain's mate held. L0001-L0007 repeat 0034. Bottom lines recur on even scans 0048-0054."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0047",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Top band L0001-L0007 belongs here. 21 men kept at the Cape; plan to replace officers; Wapen van Hoorn leaves for Batavia 28 January. L0027-L0035 = lower flap from a later page (52351 pounds), not indexed."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0048",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "French ship St Charles arrives 5 February; its voyage; yacht Lantsmeer. L0027-L0031 repeat 0046."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0049",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Letter of Reijnier Bringhmans (Lantsmeer): search for Arnhem survivors at Mauritius; Mascarenhas. L0001-L0002, L0031-L0036 = flaps."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0050",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "French settle Mascarenhas and rename it Bourbon; French captain's requests. L0027-L0032 repeat 0046."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0051",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Real French purpose: salvage the Marechal's guns; letter from the Marechal de la Meilleraye; refusal. L0028-L0037 = flaps."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0052",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Act of discharge; Cape demands Dutch-born crew; refused. L0026-L0031 repeat 0046."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0053",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Conditions; written protest (copy No. 28). L0026-L0034 = flaps."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0054",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Polite parting; French plans on Madagascar; Father Etienne and a cloister near Fort Dauphin. Ends mid-sentence (continues in batch-05). L0026-L0030 repeat 0046."
+    }
+  ],
+  "mentions": [
+    {
+      "id": "M001",
+      "entity_type": "person",
+      "surface_form": "dickmaels genoemde schipper",
+      "proposed_name": "Michiel Roeloffsz de Jonge",
+      "entity_id": "ENT_DEJONGE",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0045",
+          "line_ids": [
+            "L0014",
+            "L0015"
+          ],
+          "quote": "de dickmaels genoemde schipper"
+        }
+      ]
+    },
+    {
+      "id": "M002",
+      "entity_type": "person",
+      "surface_form": "veel gemelte schipper",
+      "proposed_name": "Michiel Roeloffsz de Jonge",
+      "entity_id": "ENT_DEJONGE",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0046",
+          "line_ids": [
+            "L0010"
+          ],
+          "quote": "de veel gemelte schipper"
+        }
+      ]
+    },
+    {
+      "id": "M003",
+      "entity_type": "person",
+      "surface_form": "Anthonij toeman",
+      "proposed_name": "Anthonij Toeman",
+      "entity_id": "ENT_TOEMAN",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0046",
+          "line_ids": [
+            "L0028",
+            "L0029"
+          ],
+          "quote": "een bosschieter — genaemt Anthonij toeman"
+        }
+      ]
+    },
+    {
+      "id": "M004",
+      "entity_type": "person",
+      "surface_form": "Dirck Jansz van nuijs",
+      "proposed_name": "Dirck Jansz van Nuijs",
+      "entity_id": "ENT_NUIJS",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0047",
+          "line_ids": [
+            "L0005",
+            "L0006"
+          ],
+          "quote": "den opperstierman Dirck Jansz van nuijs"
+        }
+      ]
+    },
+    {
+      "id": "M005",
+      "entity_type": "person",
+      "surface_form": "Pieter, willemsz van weesp",
+      "proposed_name": "Pieter Willemsz van Weesp",
+      "entity_id": "ENT_PWILLEMSZ",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0047",
+          "line_ids": [
+            "L0008",
+            "L0009"
+          ],
+          "quote": "den ouden schipper, Pieter, willemsz van weesp"
+        }
+      ]
+    },
+    {
+      "id": "M006",
+      "entity_type": "person",
+      "surface_form": "kercadieu",
+      "proposed_name": "de Kercadiou (French captain)",
+      "entity_id": "ENT_KERCADIOU",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0048",
+          "line_ids": [
+            "L0005"
+          ],
+          "quote": "den kapitain de kercadieu"
+        }
+      ]
+    },
+    {
+      "id": "M007",
+      "entity_type": "person",
+      "surface_form": "frisius",
+      "proposed_name": "Frisius (commander of a return fleet)",
+      "entity_id": "ENT_FRISIUS",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0048",
+          "line_ids": [
+            "L0008"
+          ],
+          "quote": "onder dE frisius"
+        }
+      ]
+    },
+    {
+      "id": "M008",
+      "entity_type": "person",
+      "surface_form": "arnold de vlamingh",
+      "proposed_name": "Arnold de Vlaming van Oudshoorn",
+      "entity_id": "ENT_VLAMING",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0048",
+          "line_ids": [
+            "L0024",
+            "L0025"
+          ],
+          "quote": "vanden E H=r arnold de vlamingh"
+        }
+      ]
+    },
+    {
+      "id": "M009",
+      "entity_type": "person",
+      "surface_form": "Reijnier bringh„ mans",
+      "proposed_name": "Reijnier Bringhmans",
+      "entity_id": "ENT_BRINGHMANS",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0049",
+          "line_ids": [
+            "L0003",
+            "L0004"
+          ],
+          "quote": "Reijnier bringh„ mans, schippr van 't Jacht Lantsmeer"
+        }
+      ]
+    },
+    {
+      "id": "M010",
+      "entity_type": "person",
+      "surface_form": "mareschal de la Meislerije",
+      "proposed_name": "Maréchal de la Meilleraye",
+      "entity_id": "ENT_MEILLERAYE",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0051",
+          "line_ids": [
+            "L0010",
+            "L0011"
+          ],
+          "quote": "vanden mareschal de la Meislerije"
+        }
+      ]
+    },
+    {
+      "id": "M011",
+      "entity_type": "person",
+      "surface_form": "Z: wagenaer",
+      "proposed_name": "Zacharias Wagenaer",
+      "entity_id": "ENT_WAGENAER",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0051",
+          "line_ids": [
+            "L0011",
+            "L0012"
+          ],
+          "quote": "Commandeur Z: wagenaer"
+        }
+      ]
+    },
+    {
+      "id": "M012",
+      "entity_type": "person",
+      "surface_form": "Mors=r Estieure",
+      "proposed_name": "Monsieur Étienne (Lazarist missionary)",
+      "entity_id": "ENT_ETIENNE",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0054",
+          "line_ids": [
+            "L0016",
+            "L0017"
+          ],
+          "quote": "den bisschop Mors=r Estieure"
+        }
+      ]
+    },
+    {
+      "id": "M013",
+      "entity_type": "person",
+      "surface_form": "schieman",
+      "proposed_name": "[unnamed boatswain]",
+      "entity_id": null,
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0045",
+          "line_ids": [
+            "L0009"
+          ],
+          "quote": "de schieman"
+        }
+      ]
+    },
+    {
+      "id": "M020",
+      "entity_type": "organisation",
+      "surface_form": "fiscael",
+      "proposed_name": "Cape fiscal (public prosecutor)",
+      "entity_id": null,
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0046",
+          "line_ids": [
+            "L0013"
+          ],
+          "quote": "bij onsen fiscael"
+        }
+      ]
+    },
+    {
+      "id": "M021",
+      "entity_type": "organisation",
+      "surface_form": "heeren staten generael",
+      "proposed_name": "States General of the Dutch Republic",
+      "entity_id": "ENT_STATESGEN",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0052",
+          "line_ids": [
+            "L0019",
+            "L0020"
+          ],
+          "quote": "heeren staten generael"
+        }
+      ]
+    },
+    {
+      "id": "M022",
+      "entity_type": "organisation",
+      "surface_form": "francen",
+      "proposed_name": "the French",
+      "entity_id": "ENT_FRENCH",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0049",
+          "line_ids": [
+            "L0030"
+          ],
+          "quote": "vande voorn. francen"
+        }
+      ]
+    },
+    {
+      "id": "M023",
+      "entity_type": "organisation",
+      "surface_form": "france natie",
+      "proposed_name": "the French",
+      "entity_id": "ENT_FRENCH",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0053",
+          "line_ids": [
+            "L0004"
+          ],
+          "quote": "alle france natie"
+        }
+      ]
+    },
+    {
+      "id": "M030",
+      "entity_type": "place",
+      "surface_form": "batavia",
+      "proposed_name": "Batavia",
+      "entity_id": "ENT_BATAVIA",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0046",
+          "line_ids": [
+            "L0020"
+          ],
+          "quote": "op batavia"
+        }
+      ]
+    },
+    {
+      "id": "M031",
+      "entity_type": "place",
+      "surface_form": "batavia",
+      "proposed_name": "Batavia",
+      "entity_id": "ENT_BATAVIA",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0047",
+          "line_ids": [
+            "L0026"
+          ],
+          "quote": "batavia te vertrecken"
+        }
+      ]
+    },
+    {
+      "id": "M032",
+      "entity_type": "place",
+      "surface_form": "saldangia bhaeij",
+      "proposed_name": "Saldanha Bay",
+      "entity_id": "ENT_SALDANHA",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0047",
+          "line_ids": [
+            "L0010"
+          ],
+          "quote": "inde saldangia bhaeij"
+        }
+      ]
+    },
+    {
+      "id": "M033",
+      "entity_type": "place",
+      "surface_form": "bhaeij van S=t Helena",
+      "proposed_name": "Saint Helena Bay",
+      "entity_id": "ENT_STHELENABAY",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0047",
+          "line_ids": [
+            "L0018"
+          ],
+          "quote": "inde bhaeij van S=t Helena"
+        }
+      ]
+    },
+    {
+      "id": "M034",
+      "entity_type": "place",
+      "surface_form": "dese bhaeij",
+      "proposed_name": "Table Bay",
+      "entity_id": "ENT_TABLEBAY",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0047",
+          "line_ids": [
+            "L0019"
+          ],
+          "quote": "in dese bhaeij"
+        }
+      ]
+    },
+    {
+      "id": "M035",
+      "entity_type": "place",
+      "surface_form": "vaderlant",
+      "proposed_name": "Dutch Republic",
+      "entity_id": "ENT_PATRIA",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0047",
+          "line_ids": [
+            "L0021"
+          ],
+          "quote": "uijt et vaderlant"
+        }
+      ]
+    },
+    {
+      "id": "M036",
+      "entity_type": "place",
+      "surface_form": "madagascar",
+      "proposed_name": "Madagascar",
+      "entity_id": "ENT_MADAGASCAR",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0048",
+          "line_ids": [
+            "L0003"
+          ],
+          "quote": "van madagascar"
+        }
+      ]
+    },
+    {
+      "id": "M037",
+      "entity_type": "place",
+      "surface_form": "vranckrijck",
+      "proposed_name": "France",
+      "entity_id": "ENT_FRANCE",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0048",
+          "line_ids": [
+            "L0004"
+          ],
+          "quote": "na vranckrijck"
+        }
+      ]
+    },
+    {
+      "id": "M038",
+      "entity_type": "place",
+      "surface_form": "reviere van nantes",
+      "proposed_name": "Loire at Nantes",
+      "entity_id": "ENT_NANTES",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0048",
+          "line_ids": [
+            "L0011",
+            "L0012"
+          ],
+          "quote": "uijt de reviere van nantes"
+        }
+      ]
+    },
+    {
+      "id": "M039",
+      "entity_type": "place",
+      "surface_form": "fort dauxhin",
+      "proposed_name": "Fort-Dauphin (Madagascar)",
+      "entity_id": "ENT_FORTDAUPHIN",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0048",
+          "line_ids": [
+            "L0013",
+            "L0014"
+          ],
+          "quote": "het fort dauxhin"
+        }
+      ]
+    },
+    {
+      "id": "M040",
+      "entity_type": "place",
+      "surface_form": "mascarinthas",
+      "proposed_name": "Mascarenhas = Réunion",
+      "entity_id": "ENT_REUNION",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0048",
+          "line_ids": [
+            "L0017",
+            "L0018"
+          ],
+          "quote": "naer 't Eijlant mascarinthas"
+        }
+      ]
+    },
+    {
+      "id": "M041",
+      "entity_type": "place",
+      "surface_form": "mascarinkas",
+      "proposed_name": "Mascarenhas = Réunion",
+      "entity_id": "ENT_REUNION",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0049",
+          "line_ids": [
+            "L0006"
+          ],
+          "quote": "onder 't Eijlandt mascarinkas"
+        }
+      ]
+    },
+    {
+      "id": "M042",
+      "entity_type": "place",
+      "surface_form": "Mascarina",
+      "proposed_name": "Mascarenhas = Réunion",
+      "entity_id": "ENT_REUNION",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0050",
+          "line_ids": [
+            "L0001"
+          ],
+          "quote": "onder Mascarina"
+        }
+      ]
+    },
+    {
+      "id": "M043",
+      "entity_type": "place",
+      "surface_form": "bourbon",
+      "proposed_name": "Bourbon = Réunion",
+      "entity_id": "ENT_REUNION",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0050",
+          "line_ids": [
+            "L0006",
+            "L0007"
+          ],
+          "quote": "de naem van bourbon"
+        }
+      ]
+    },
+    {
+      "id": "M044",
+      "entity_type": "place",
+      "surface_form": "man ritius",
+      "proposed_name": "Mauritius",
+      "entity_id": "ENT_MAURITIUS",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0049",
+          "line_ids": [
+            "L0010",
+            "L0011"
+          ],
+          "quote": "van 't Eijlandt man ritius"
+        }
+      ]
+    },
+    {
+      "id": "M045",
+      "entity_type": "place",
+      "surface_form": "Eijlant Appolonia",
+      "proposed_name": "'Appolonia' (island)",
+      "entity_id": "ENT_APPOLONIA",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0049",
+          "line_ids": [
+            "L0025"
+          ],
+          "quote": "Eijlant Appolonia"
+        }
+      ]
+    },
+    {
+      "id": "M046",
+      "entity_type": "place",
+      "surface_form": "fort dauxhis",
+      "proposed_name": "Fort-Dauphin (Madagascar)",
+      "entity_id": "ENT_FORTDAUPHIN",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0054",
+          "line_ids": [
+            "L0022"
+          ],
+          "quote": "het fort dauxhis"
+        }
+      ]
+    },
+    {
+      "id": "M047",
+      "entity_type": "place",
+      "surface_form": "Vranckrijcq",
+      "proposed_name": "France",
+      "entity_id": "ENT_FRANCE",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0050",
+          "line_ids": [
+            "L0024"
+          ],
+          "quote": "uijt Vranckrijcq"
+        }
+      ]
+    },
+    {
+      "id": "M050",
+      "entity_type": "ship",
+      "surface_form": "'t veel gemelte schip",
+      "proposed_name": "Wapen van Hoorn",
+      "entity_id": "ENT_WVH",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0047",
+          "line_ids": [
+            "L0016"
+          ],
+          "quote": "'t veel gemelte schip"
+        }
+      ]
+    },
+    {
+      "id": "M051",
+      "entity_type": "ship",
+      "surface_form": "waterhoent¬ je",
+      "proposed_name": "Waterhoen",
+      "entity_id": "ENT_WATERHOEN",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0047",
+          "line_ids": [
+            "L0009",
+            "L0010"
+          ],
+          "quote": "sijn waterhoent¬ je"
+        }
+      ]
+    },
+    {
+      "id": "M052",
+      "entity_type": "ship",
+      "surface_form": "S=t Chales",
+      "proposed_name": "Saint-Charles (French ship)",
+      "entity_id": "ENT_STCHARLES",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0048",
+          "line_ids": [
+            "L0003"
+          ],
+          "quote": "S=t Chales"
+        }
+      ]
+    },
+    {
+      "id": "M053",
+      "entity_type": "ship",
+      "surface_form": "St. Charles",
+      "proposed_name": "Saint-Charles (French ship)",
+      "entity_id": "ENT_STCHARLES",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0049",
+          "line_ids": [
+            "L0008"
+          ],
+          "quote": "france schip St. Charles"
+        }
+      ]
+    },
+    {
+      "id": "M054",
+      "entity_type": "ship",
+      "surface_form": "de Mareschal",
+      "proposed_name": "La Maréchal (French ship)",
+      "entity_id": "ENT_MARECHAL",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0048",
+          "line_ids": [
+            "L0006"
+          ],
+          "quote": "'t hier gestrande schip de Mareschal"
+        }
+      ]
+    },
+    {
+      "id": "M055",
+      "entity_type": "ship",
+      "surface_form": "Mareschal",
+      "proposed_name": "La Maréchal",
+      "entity_id": "ENT_MARECHAL",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0051",
+          "line_ids": [
+            "L0006"
+          ],
+          "quote": "de Mareschal"
+        }
+      ]
+    },
+    {
+      "id": "M056",
+      "entity_type": "ship",
+      "surface_form": "Marachal",
+      "proposed_name": "La Maréchal",
+      "entity_id": "ENT_MARECHAL",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0054",
+          "line_ids": [
+            "L0017",
+            "L0018"
+          ],
+          "quote": "et schip de Marachal"
+        }
+      ]
+    },
+    {
+      "id": "M057",
+      "entity_type": "ship",
+      "surface_form": "Lants meer",
+      "proposed_name": "Lantsmeer (yacht)",
+      "entity_id": "ENT_LANTSMEER",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0048",
+          "line_ids": [
+            "L0019"
+          ],
+          "quote": "'t Jacht Lants meer"
+        }
+      ]
+    },
+    {
+      "id": "M058",
+      "entity_type": "ship",
+      "surface_form": "Aernhem",
+      "proposed_name": "Arnhem",
+      "entity_id": "ENT_ARNHEM",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0049",
+          "line_ids": [
+            "L0012",
+            "L0013"
+          ],
+          "quote": "'t gebleven schip Aernhem"
+        }
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "id": "ENT_DEJONGE",
+      "entity_type": "person",
+      "proposed_name": "Michiel Roeloffsz de Jonge",
+      "mention_ids": [
+        "M001",
+        "M002"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Accused skipper of batches 02-03.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_TOEMAN",
+      "entity_type": "person",
+      "proposed_name": "Anthonij Toeman",
+      "mention_ids": [
+        "M003"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Gunner (bosschieter) who had served as sick-visitor; acquitted.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_NUIJS",
+      "entity_type": "person",
+      "proposed_name": "Dirck Jansz van Nuijs",
+      "mention_ids": [
+        "M004"
+      ],
+      "linking_status": "candidate",
+      "reasoning": "Chief mate; 'nuijs'/'huijs' varies between HTR views.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_PWILLEMSZ",
+      "entity_type": "person",
+      "proposed_name": "Pieter Willemsz van Weesp",
+      "mention_ids": [
+        "M005"
+      ],
+      "linking_status": "supported",
+      "reasoning": "'den ouden schipper ... met sijn waterhoentje' = the Waterhoen's skipper of batch-02; this batch adds 'van Weesp'.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_KERCADIOU",
+      "entity_type": "person",
+      "proposed_name": "de Kercadiou",
+      "mention_ids": [
+        "M006"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Captain of the St Charles; formerly second captain of the Maréchal. Spelling in image: 'kercadiou'.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_FRISIUS",
+      "entity_type": "person",
+      "proposed_name": "Frisius",
+      "mention_ids": [
+        "M007"
+      ],
+      "linking_status": "candidate",
+      "reasoning": "Commander of the return fleet with which Kercadiou left the Cape after the Maréchal wreck; first name not given.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_VLAMING",
+      "entity_type": "person",
+      "proposed_name": "Arnold de Vlaming van Oudshoorn",
+      "mention_ids": [
+        "M008"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Commander of the 1661-62 return fleet whose three ships went missing; DAS names him for that fleet (voyage 5491.3 particulars).",
+      "external_links": []
+    },
+    {
+      "id": "ENT_BRINGHMANS",
+      "entity_type": "person",
+      "proposed_name": "Reijnier Bringhmans",
+      "mention_ids": [
+        "M009"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Skipper of the yacht Lantsmeer, writing 16 November 1663.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_MEILLERAYE",
+      "entity_type": "person",
+      "proposed_name": "Maréchal de la Meilleraye",
+      "mention_ids": [
+        "M010"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Author of the letter delivered to Wagenaer; the Maréchal ship was named for him (not stated in the text).",
+      "external_links": []
+    },
+    {
+      "id": "ENT_WAGENAER",
+      "entity_type": "person",
+      "proposed_name": "Zacharias Wagenaer",
+      "mention_ids": [
+        "M011"
+      ],
+      "linking_status": "supported",
+      "reasoning": "'Commandeur Z: wagenaer' gives the initial.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_ETIENNE",
+      "entity_type": "person",
+      "proposed_name": "Father Étienne (Lazarist)",
+      "mention_ids": [
+        "M012"
+      ],
+      "linking_status": "candidate",
+      "reasoning": "'bisschop Mors=r Estieure' (image: 'Ettienne'). The Dutch call him bishop; Catholic sources call him Prefect Apostolic. Identification rests on secondary sources (see F02).",
+      "external_links": []
+    },
+    {
+      "id": "ENT_STATESGEN",
+      "entity_type": "organisation",
+      "proposed_name": "States General",
+      "mention_ids": [
+        "M021"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Named authority for the rights invoked.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_FRENCH",
+      "entity_type": "organisation",
+      "proposed_name": "the French",
+      "mention_ids": [
+        "M022",
+        "M023"
+      ],
+      "linking_status": "supported",
+      "reasoning": "French crew and settlers on Madagascar and Mascarenhas.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_BATAVIA",
+      "entity_type": "place",
+      "proposed_name": "Batavia",
+      "mention_ids": [
+        "M030",
+        "M031"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Gazetteer alt label 'Batavia'.",
+      "external_links": [
+        {
+          "dataset": "GLOBALISE Places v3.0",
+          "id": "GLOB2_894",
+          "url": "https://doi.org/10.34894/UFFFNO",
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "id": "ENT_SALDANHA",
+      "entity_type": "place",
+      "proposed_name": "Saldanha Bay",
+      "mention_ids": [
+        "M032"
+      ],
+      "linking_status": "supported",
+      "reasoning": "As in earlier batches.",
+      "external_links": [
+        {
+          "dataset": "GLOBALISE Places v3.0",
+          "id": "GLOB2_1238",
+          "url": "https://doi.org/10.34894/UFFFNO",
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "id": "ENT_STHELENABAY",
+      "entity_type": "place",
+      "proposed_name": "Saint Helena Bay (South Africa)",
+      "mention_ids": [
+        "M033"
+      ],
+      "linking_status": "supported",
+      "reasoning": "As in earlier batches.",
+      "external_links": [
+        {
+          "dataset": "GLOBALISE Places v3.0",
+          "id": "GLOB2_1599",
+          "url": "https://doi.org/10.34894/UFFFNO",
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "id": "ENT_TABLEBAY",
+      "entity_type": "place",
+      "proposed_name": "Table Bay",
+      "mention_ids": [
+        "M034"
+      ],
+      "linking_status": "candidate",
+      "reasoning": "'dese bhaeij' written at the Cape = Table Bay.",
+      "external_links": [
+        {
+          "dataset": "GLOBALISE Places v3.0",
+          "id": "GLOB_840",
+          "url": "https://doi.org/10.34894/UFFFNO",
+          "status": "candidate"
+        }
+      ]
+    },
+    {
+      "id": "ENT_PATRIA",
+      "entity_type": "place",
+      "proposed_name": "Dutch Republic",
+      "mention_ids": [
+        "M035"
+      ],
+      "linking_status": "candidate",
+      "reasoning": "'vaderlant'.",
+      "external_links": [
+        {
+          "dataset": "GLOBALISE Places v3.0",
+          "id": "GLOB2_E_6",
+          "url": "https://doi.org/10.34894/UFFFNO",
+          "status": "candidate"
+        }
+      ]
+    },
+    {
+      "id": "ENT_MADAGASCAR",
+      "entity_type": "place",
+      "proposed_name": "Madagascar",
+      "mention_ids": [
+        "M036"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Exact gazetteer label.",
+      "external_links": [
+        {
+          "dataset": "GLOBALISE Places v3.0",
+          "id": "GLOB_184",
+          "url": "https://doi.org/10.34894/UFFFNO",
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "id": "ENT_FRANCE",
+      "entity_type": "place",
+      "proposed_name": "France",
+      "mention_ids": [
+        "M037",
+        "M047"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Gazetteer alt label 'Vranckrijck'.",
+      "external_links": [
+        {
+          "dataset": "GLOBALISE Places v3.0",
+          "id": "GLOB2_901",
+          "url": "https://doi.org/10.34894/UFFFNO",
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "id": "ENT_NANTES",
+      "entity_type": "place",
+      "proposed_name": "Nantes (river Loire)",
+      "mention_ids": [
+        "M038"
+      ],
+      "linking_status": "supported",
+      "reasoning": "No gazetteer entry found for Nantes.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_FORTDAUPHIN",
+      "entity_type": "place",
+      "proposed_name": "Fort-Dauphin",
+      "mention_ids": [
+        "M039",
+        "M046"
+      ],
+      "linking_status": "supported",
+      "reasoning": "'fort dauxhin/dauxhis' = Fort Dauphin; no gazetteer entry found.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_REUNION",
+      "entity_type": "place",
+      "proposed_name": "Réunion (Mascarenhas, renamed Bourbon)",
+      "mention_ids": [
+        "M040",
+        "M041",
+        "M042",
+        "M043"
+      ],
+      "linking_status": "supported",
+      "reasoning": "The island the French occupied and renamed Bourbon; gazetteer GLOB_321 lists alt label 'Bourbon'. Not the archipelago entry GLOB2_1348.",
+      "external_links": [
+        {
+          "dataset": "GLOBALISE Places v3.0",
+          "id": "GLOB_321",
+          "url": "https://doi.org/10.34894/UFFFNO",
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "id": "ENT_MAURITIUS",
+      "entity_type": "place",
+      "proposed_name": "Mauritius",
+      "mention_ids": [
+        "M044"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Exact gazetteer label.",
+      "external_links": [
+        {
+          "dataset": "GLOBALISE Places v3.0",
+          "id": "GLOB_536",
+          "url": "https://doi.org/10.34894/UFFFNO",
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "id": "ENT_APPOLONIA",
+      "entity_type": "place",
+      "proposed_name": "'Appolonia'",
+      "mention_ids": [
+        "M045"
+      ],
+      "linking_status": "candidate",
+      "reasoning": "Island Bringhmans meant to visit before Batavia; not identified; no gazetteer entry.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_WVH",
+      "entity_type": "ship",
+      "proposed_name": "Wapen van Hoorn",
+      "mention_ids": [
+        "M050"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Leaves for Batavia 28 January; DAS gives departure from the Cape 29-01-1664.",
+      "external_links": [
+        {
+          "dataset": "Dutch Asiatic Shipping (DAS), Huygens",
+          "id": "voyage 1000.1",
+          "url": "https://resources.huygens.knaw.nl/das/detailVoyage/92117",
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "id": "ENT_WATERHOEN",
+      "entity_type": "ship",
+      "proposed_name": "Waterhoen",
+      "mention_ids": [
+        "M051"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Pieter Willemsz's vessel.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_STCHARLES",
+      "entity_type": "ship",
+      "proposed_name": "Saint-Charles",
+      "mention_ids": [
+        "M052",
+        "M053"
+      ],
+      "linking_status": "supported",
+      "reasoning": "French ship; left Nantes 29 May 1663 with 260 people (letter); secondary sources give the same departure date.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_MARECHAL",
+      "entity_type": "ship",
+      "proposed_name": "La Maréchal",
+      "mention_ids": [
+        "M054",
+        "M055",
+        "M056"
+      ],
+      "linking_status": "supported",
+      "reasoning": "French ship stranded at the Cape (May 1660 per secondary source).",
+      "external_links": []
+    },
+    {
+      "id": "ENT_LANTSMEER",
+      "entity_type": "ship",
+      "proposed_name": "Lantsmeer",
+      "mention_ids": [
+        "M057"
+      ],
+      "linking_status": "supported",
+      "reasoning": "VOC yacht sent to search the islands.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_ARNHEM",
+      "entity_type": "ship",
+      "proposed_name": "Arnhem",
+      "mention_ids": [
+        "M058"
+      ],
+      "linking_status": "supported",
+      "reasoning": "'gebleven schip Aernhem' = the 1662 wreck.",
+      "external_links": [
+        {
+          "dataset": "Dutch Asiatic Shipping (DAS), Huygens",
+          "id": "voyage 5491.3",
+          "url": "https://resources.huygens.knaw.nl/das/detailVoyage/96401",
+          "status": "supported"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "EV01",
+      "event_type": "arrest",
+      "english_description": "On the skipper's word, four men he named were also put in irons and brought to the Cape: the boatswain, his mate, the corporal of the soldiers and a gunner.",
+      "date_as_written": null,
+      "normalized_date": null,
+      "date_reasoning": "Before or around the January 1664 hearings.",
+      "participant_entity_ids": [
+        "ENT_DEJONGE"
+      ],
+      "place_entity_ids": [],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0045",
+          "line_ids": [
+            "L0008",
+            "L0009",
+            "L0010",
+            "L0011",
+            "L0012",
+            "L0013"
+          ],
+          "quote": "hadde behoorde vast te setten, te weten de schieman, met sijn maet„ de Corporael vande soldaten, en seker bosschieter op welck seggen des schippers dese vier per„ soonen oock datelijk inde ijsers geslooten en geboeijt hier gebracht syn"
+        }
+      ]
+    },
+    {
+      "id": "EV02",
+      "event_type": "defence",
+      "english_description": "The skipper denied nearly everything, calling the whole ship's council partisans and enemies, and was allowed two assistants who wrote for him for four days.",
+      "date_as_written": null,
+      "normalized_date": null,
+      "date_reasoning": "January 1664.",
+      "participant_entity_ids": [
+        "ENT_DEJONGE"
+      ],
+      "place_entity_ids": [],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0045",
+          "line_ids": [
+            "L0014",
+            "L0015",
+            "L0016",
+            "L0017",
+            "L0018",
+            "L0019"
+          ],
+          "quote": "Hier tegens heeft de dickmaels genoemde schipper en verwerder hem soecken te behelpen met meest alles stoutelijcke te ontkennen, voorgevende dat die vanden geheelen scheeps-raet sijne parthijders en vijanden waren"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0045",
+          "line_ids": [
+            "L0026",
+            "L0027"
+          ],
+          "quote": "met twee adsistenten die vier dagen lanck voor hem geschreven"
+        }
+      ]
+    },
+    {
+      "id": "EV03",
+      "event_type": "sentence",
+      "english_description": "At its fourth session the Cape council, on the fiscal's demand, condemned the skipper by interlocutory sentence as a convicted, reckless, seditious and malicious man: forfeiture of all wages due, and suspension from office, rank and pay until taken to Batavia to await final judgement.",
+      "date_as_written": null,
+      "normalized_date": null,
+      "date_reasoning": "January 1664 (before the ship left on 28 January).",
+      "participant_entity_ids": [
+        "ENT_DEJONGE"
+      ],
+      "place_entity_ids": [
+        "ENT_BATAVIA"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0046",
+          "line_ids": [
+            "L0009",
+            "L0010",
+            "L0011",
+            "L0012",
+            "L0013",
+            "L0014",
+            "L0015"
+          ],
+          "quote": "hebben wij in onse vierde vergadering dierwegen beleijt de veel gemelte schipper als een overtuijght onbedacht oproerigh en malitieus mensch volgens eysch en Conclusie bij onsen fiscael open, Jegens deselve genomen bij Interlocutoire— sententie gecondemneert"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0046",
+          "line_ids": [
+            "L0018",
+            "L0019",
+            "L0020",
+            "L0021"
+          ],
+          "quote": "tot dat hij met een der volgende schepen sal op batavia gebracht sijn, en aldaer een diffinitive vonnis afgewacht hebben."
+        }
+      ]
+    },
+    {
+      "id": "EV04",
+      "event_type": "acquittal",
+      "english_description": "The four men he had accused were found innocent and returned to the ship: the boatswain, the corporal, and the gunner Anthonij Toeman (who had served as sick-visitor). The boatswain's mate was kept back for other reasons, as a convicted thief and murderer.",
+      "date_as_written": null,
+      "normalized_date": null,
+      "date_reasoning": "January 1664.",
+      "participant_entity_ids": [
+        "ENT_TOEMAN"
+      ],
+      "place_entity_ids": [],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0046",
+          "line_ids": [
+            "L0024",
+            "L0025",
+            "L0026"
+          ],
+          "quote": "hebben wij als onschul digh bevonden vrij gesproocken en weder na boort gesonden"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0046",
+          "line_ids": [
+            "L0028",
+            "L0029",
+            "L0030"
+          ],
+          "quote": "genaemt Anthonij toeman, sijnde bij provi sie als kranckbesoecker op 't schip gebruijck"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0046",
+          "line_ids": [
+            "L0031",
+            "L0032",
+            "L0033"
+          ],
+          "quote": "maer des schiemans-maet hebben wij om seker ander oorsaken, en dat over„ sulcx een overtuyghde quijt en moordenaek"
+        }
+      ]
+    },
+    {
+      "id": "EV05",
+      "event_type": "detention_and_labour",
+      "english_description": "The boatswain's mate and 21 others whom the officers distrusted were kept at the Cape and put to work ashore. The Cape meant to remove the chief mate Dirck Jansz van Nuijs and give the ship to the old skipper Pieter Willemsz van Weesp, but he could not come from Saldanha Bay in time.",
+      "date_as_written": null,
+      "normalized_date": null,
+      "date_reasoning": "January 1664.",
+      "participant_entity_ids": [
+        "ENT_NUIJS",
+        "ENT_PWILLEMSZ",
+        "ENT_WATERHOEN"
+      ],
+      "place_entity_ids": [
+        "ENT_SALDANHA"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0047",
+          "line_ids": [
+            "L0001",
+            "L0002",
+            "L0003",
+            "L0004",
+            "L0005",
+            "L0006"
+          ],
+          "quote": "was nevens noch 21 persoonen daer de voirdere scheeps officieren mede 't beste gevoelen niet van en hadden hier gehouden en aen lant arbeijt gegeven, soo waeren wij oock voornemens den opperstierman Dirck Jansz van nuijs"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0047",
+          "line_ids": [
+            "L0008",
+            "L0009",
+            "L0010",
+            "L0011"
+          ],
+          "quote": "den ouden schipper, Pieter, willemsz van weesp ( die doenmaels met sijn waterhoent¬ je noch inde saldangia bhaeij om schoon te maken lagh)"
+        }
+      ]
+    },
+    {
+      "id": "EV06",
+      "event_type": "departure",
+      "english_description": "After 16 days at St Helena Bay and 18 in Table Bay, more than eight months out from home, the Wapen van Hoorn left for Batavia on 28 January with 197 healthy men and all the trial documents.",
+      "date_as_written": "op den 28=en Ianuarij passado",
+      "normalized_date": "1664-01-28",
+      "date_reasoning": "DAS gives departure from the Cape 29-01-1664, one day later.",
+      "participant_entity_ids": [
+        "ENT_WVH"
+      ],
+      "place_entity_ids": [
+        "ENT_STHELENABAY",
+        "ENT_TABLEBAY",
+        "ENT_BATAVIA"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0047",
+          "line_ids": [
+            "L0016",
+            "L0017",
+            "L0018",
+            "L0019",
+            "L0020",
+            "L0021",
+            "L0022",
+            "L0023",
+            "L0024",
+            "L0025",
+            "L0026"
+          ],
+          "quote": "waer op dan 't veel gemelte schip (na dat 'et selve 16 Etmalen eerst inde bhaeij van S=t Helena en naderhant oock 18. ditos in dese bhaeij geanckert ge„ legen hadden, en nu al over de acht maenden uijt et vaderlant geweest was) op den 28=en Ianuarij passado met 197 gesonde Coppen nevens al de documenten, en be„ scheijden tot het voorsz. kracheel Proces behoorende„ weder van hier is comen na batavia te vertrecken"
+        }
+      ]
+    },
+    {
+      "id": "EV07",
+      "event_type": "ship_arrival",
+      "english_description": "On 5 February the French ship St Charles anchored at the Cape, from Madagascar bound for France, under captain de Kercadiou, formerly second captain of the Maréchal. It had left the Nantes river on 29 May of the previous year with 260 people, reached Fort Dauphin on 29 September and landed 200 men, mostly craftsmen.",
+      "date_as_written": "Op den 5=en Februarij laest; den 29=en maij des verleden Jaers; den 29=en septembr",
+      "normalized_date": "1664-02-05",
+      "date_reasoning": "Arrival 1664; Nantes departure 29 May 1663 matches a secondary source on the Saint-Charles.",
+      "participant_entity_ids": [
+        "ENT_KERCADIOU",
+        "ENT_STCHARLES",
+        "ENT_MARECHAL",
+        "ENT_FRENCH"
+      ],
+      "place_entity_ids": [
+        "ENT_MADAGASCAR",
+        "ENT_NANTES",
+        "ENT_FORTDAUPHIN",
+        "ENT_FRANCE"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0048",
+          "line_ids": [
+            "L0001",
+            "L0002",
+            "L0003",
+            "L0004",
+            "L0005",
+            "L0006",
+            "L0007"
+          ],
+          "quote": "Op den 5=en Februarij laest verscheen oocq alhier ter rheede een frans schip genaemt S=t Chales comende van madagascar en wil„ lende na vranckrijck, daer op Commandeerde den kapitain de kercadieu, die voor desen op 't hier gestrande schip de Mareschal als tweede kapitain gecommandeert heeft"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0048",
+          "line_ids": [
+            "L0010",
+            "L0011",
+            "L0012",
+            "L0013",
+            "L0014",
+            "L0015",
+            "L0016"
+          ],
+          "quote": "den 29=en maij des des verleden Jaers uijt de reviere van nantes met 260 Coppen 't zeijl gegaen en den 29=en septembr daer aen het fort dauxhin op 't voorsz. Eijlant besteevent alwaer 200 man (bestaende in diverse am„ bachtslieden) aen Lantgeseth"
+        }
+      ]
+    },
+    {
+      "id": "EV08",
+      "event_type": "search_voyage",
+      "english_description": "The VOC yacht Lantsmeer (skipper Reijnier Bringhmans), sent to search the islands for news of three missing return ships of Arnold de Vlaming's fleet, anchored at Mauritius on 20 October to look for the remaining Arnhem survivors and take them to Batavia; after 14 days it found no one, crossed to Mascarenhas and reached its north bay on 10 November, a day after the French ship.",
+      "date_as_written": "op den 20=en octob.; den 10=en 9ber; in dato 16=en novemb anno Passato",
+      "normalized_date": "1663-10-20/1663-11-10",
+      "date_reasoning": "'anno passato' in an early-1664 letter = 1663.",
+      "participant_entity_ids": [
+        "ENT_BRINGHMANS",
+        "ENT_LANTSMEER",
+        "ENT_VLAMING",
+        "ENT_ARNHEM",
+        "ENT_STCHARLES"
+      ],
+      "place_entity_ids": [
+        "ENT_MAURITIUS",
+        "ENT_REUNION",
+        "ENT_BATAVIA"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0048",
+          "line_ids": [
+            "L0019",
+            "L0020",
+            "L0021",
+            "L0022",
+            "L0023",
+            "L0024",
+            "L0025"
+          ],
+          "quote": "het 't Jacht Lants meer dat van hier over die omtrent leggende Eijlanden was gesonden, om te vernemen naer eenich bescheijt vande noch drie achter¬ gebleven costelijcke retour, scheepen die onder 't commando vanden E H=r arnold de vlamingh"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0049",
+          "line_ids": [
+            "L0009",
+            "L0010",
+            "L0011",
+            "L0012",
+            "L0013",
+            "L0014",
+            "L0015",
+            "L0016",
+            "L0017"
+          ],
+          "quote": "dat de gemelte schipper op den 20=en octob. inde zoost bhaeij van 't Eijlandt man ritius behouden ten ancker gecomen was om aldaer 't overige volck van 't gebleven schip Aernhem op te soecken, en na bata„ via te brengen, maer om dat hij inden tijt van 14 dagen na alle aengewende neerstich=t geen volck van ons altoos, noch eenige ande„ re menschen aldaer vernomen had"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0049",
+          "line_ids": [
+            "L0019",
+            "L0020",
+            "L0021"
+          ],
+          "quote": "en den 10=en 9ber inde noortbhaeij verscheenen alwaer 's daeghs te vooren, dock 't gemelte france schip ten ancker gecomen was"
+        }
+      ]
+    },
+    {
+      "id": "EV09",
+      "event_type": "settlement",
+      "english_description": "According to the Lantsmeer's report, the French had occupied Mascarenhas with 10 Frenchmen and 12 Malagasy slaves and renamed it Bourbon.",
+      "date_as_written": null,
+      "normalized_date": null,
+      "date_reasoning": "November 1663, from Bringhmans' letter of 16 November.",
+      "participant_entity_ids": [
+        "ENT_FRENCH",
+        "ENT_STCHARLES"
+      ],
+      "place_entity_ids": [
+        "ENT_REUNION"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0050",
+          "line_ids": [
+            "L0003",
+            "L0004",
+            "L0005",
+            "L0006",
+            "L0007"
+          ],
+          "quote": "welck Eijlant deselve met 10. framcen, en 12 madagasscharse slaven, niet allen beseth, maer selfs oocq herdoopt souden gehadt hebben, en de naem van bourbon gegeven"
+        }
+      ]
+    },
+    {
+      "id": "EV10",
+      "event_type": "diplomatic_exchange",
+      "english_description": "The French captain asked for water and refreshment (granted, for payment, for 64 men). His real aim was to salvage 24 iron guns and other remains of the Maréchal, with a letter from the Maréchal de la Meilleraye to Commander Wagenaer (translated into the Cape journal on 6 February). The Cape refused politely for lack of orders. In turn it demanded the Dutch-born crew, including the French ship's skipper and mates who had long served the VOC; the captain refused, the Cape lodged a written protest (copy No. 28), and the two sides parted politely.",
+      "date_as_written": "op den 6=en februarij",
+      "normalized_date": "1664-02-06",
+      "date_reasoning": "Date of the resolution and journal entry.",
+      "participant_entity_ids": [
+        "ENT_KERCADIOU",
+        "ENT_MEILLERAYE",
+        "ENT_WAGENAER",
+        "ENT_STATESGEN",
+        "ENT_STCHARLES",
+        "ENT_MARECHAL"
+      ],
+      "place_entity_ids": [
+        "ENT_TABLEBAY"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0051",
+          "line_ids": [
+            "L0001",
+            "L0002",
+            "L0003",
+            "L0004",
+            "L0005",
+            "L0006",
+            "L0007"
+          ],
+          "quote": "Waer wij hebben bevonden dat haer Princi„ paelste oorsaeck is geweest, dese plaets haer aen te doen, omme „ hier gebleven 24 stucken ijsere geschut neffens noch ijets dat mochte van haer gestrande schip de Mareschal ge„ bleven wesen te lichten"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0051",
+          "line_ids": [
+            "L0009",
+            "L0010",
+            "L0011",
+            "L0012",
+            "L0013",
+            "L0014",
+            "L0015"
+          ],
+          "quote": "brieff, geschreven vanden mareschal de la Meislerije, ander Commandeur Z: wagenaer, waer van den inhout getrans„ lateert, In't Caeps-dach register, opden 6=en februarij is g'insereert"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0052",
+          "line_ids": [
+            "L0010",
+            "L0011",
+            "L0012",
+            "L0013",
+            "L0014",
+            "L0015"
+          ],
+          "quote": "In tegendeel is haer liedens oock versocht dat eenige persoonen, zijnde nederlanders ende daer onder begrepen die d'E Comp=e in orienten lange jaeren gedient hebben voornamentlijk haeren tegenwoordigen schipper Opper en onderstierman"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0053",
+          "line_ids": [
+            "L0013",
+            "L0014",
+            "L0015"
+          ],
+          "quote": "een schrifftelijk pProtext laten doen als bij de Copije N=o 28 blijct"
+        }
+      ]
+    },
+    {
+      "id": "EV11",
+      "event_type": "mission_reported",
+      "english_description": "The French said that 'the bishop' Monsieur Étienne, who had also been wrecked at the Cape with the Maréchal, had arrived at Madagascar with two ships, priests and many workmen, and had begun to build a cloister near Fort Dauphin; nine more ships were expected.",
+      "date_as_written": null,
+      "normalized_date": null,
+      "date_reasoning": "Reported February 1664 about 1663.",
+      "participant_entity_ids": [
+        "ENT_ETIENNE",
+        "ENT_FRENCH",
+        "ENT_MARECHAL"
+      ],
+      "place_entity_ids": [
+        "ENT_FORTDAUPHIN",
+        "ENT_MADAGASCAR"
+      ],
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0054",
+          "line_ids": [
+            "L0016",
+            "L0017",
+            "L0018",
+            "L0019",
+            "L0020",
+            "L0021",
+            "L0022",
+            "L0023"
+          ],
+          "quote": "den bisschop Mors=r Estieure die hier mede laest met et schip de Marachal gebleven is aldaer voor sijn aencomste met twee scheepen was gearriveert neffens eenige Priesters, en veele werckluijden, dewelcke all een klooster omtrent vuren van het fort dauxhis, had beginnen te stabuleren, ende dat noch 9."
+        }
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "id": "C01",
+      "original": "S=t Chales",
+      "proposed": "S=t Charles",
+      "reason": "Image reads 'S=t Charles'; same ship as 'St. Charles' on 0049.",
+      "image_checked": true,
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0048",
+          "line_ids": [
+            "L0003"
+          ],
+          "quote": "S=t Chales"
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "original": "kercadieu",
+      "proposed": "kercadiou",
+      "reason": "Image shows final -iou.",
+      "image_checked": true,
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0048",
+          "line_ids": [
+            "L0005"
+          ],
+          "quote": "kercadieu"
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "original": "den 10=en ober",
+      "proposed": "den 10=en 9ber",
+      "reason": "'9ber' = November, consistent with 0049 L0019 '10=en 9ber'.",
+      "image_checked": true,
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0048",
+          "line_ids": [
+            "L0018",
+            "L0019"
+          ],
+          "quote": "op den 10=en ober"
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "original": "Mors=r Estieure",
+      "proposed": "Mons=r Ettienne",
+      "reason": "Image reads 'Mons=r Ettienne' (Monsieur Étienne).",
+      "image_checked": true,
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0054",
+          "line_ids": [
+            "L0016",
+            "L0017"
+          ],
+          "quote": "Mors=r Estieure"
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "original": "framcen",
+      "proposed": "franscen",
+      "reason": "Image reads 'franscen' (Frenchmen).",
+      "image_checked": true,
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0050",
+          "line_ids": [
+            "L0004"
+          ],
+          "quote": "framcen"
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "original": "Den frairen Capitain",
+      "proposed": "Den fransen Capitain",
+      "reason": "'frairen' is a misreading of 'fransen'. Not checked at full resolution.",
+      "image_checked": false,
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0050",
+          "line_ids": [
+            "L0012"
+          ],
+          "quote": "Den frairen Capitain"
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "original": "dauxhin / dauxhis",
+      "proposed": "dauphin",
+      "reason": "p/x confusion in 'Dauphin'.",
+      "image_checked": true,
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0048",
+          "line_ids": [
+            "L0014"
+          ],
+          "quote": "dauxhin"
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "original": "moordenaek",
+      "proposed": "moordenaer",
+      "reason": "0048, 0052, 0054 views of the same line read 'moordenaer'.",
+      "image_checked": true,
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0046",
+          "line_ids": [
+            "L0033"
+          ],
+          "quote": "moordenaek"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "english_description": "FOR HUMAN REVIEW. A Dutch eyewitness-chain report on the first French settlement of Réunion: the VOC yacht Lantsmeer met the French ship St Charles at Mascarenhas in November 1663, and its skipper reported that the French had occupied the island with 10 Frenchmen and 12 Malagasy slaves and renamed it Bourbon. Secondary sources on Réunion date the first settlement to 1663 and connect it to Louis Payen arriving on the Saint-Charles; the numbers given here (10 and 12) may differ from those accounts and deserve comparison. The renaming may be the Dutch hearing of an older French name.",
+      "related_ids": [
+        "EV09",
+        "EV08",
+        "ENT_REUNION",
+        "ENT_STCHARLES"
+      ],
+      "uncertainty": "Secondhand (the yacht's skipper relaying French statements); figures read clearly in the image, but '10.' could be a rounded number.",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0050",
+          "line_ids": [
+            "L0003",
+            "L0004",
+            "L0005",
+            "L0006",
+            "L0007"
+          ],
+          "quote": "welck Eijlant deselve met 10. framcen, en 12 madagasscharse slaven, niet allen beseth, maer selfs oocq herdoopt souden gehadt hebben, en de naem van bourbon gegeven"
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "english_description": "FOR HUMAN REVIEW. The St Charles details match independent sources closely: departure from Nantes on 29 May 1663 and about four months to Fort Dauphin (letter: 29 September), carrying the Lazarist Father Étienne. The letter's 'bisschop Mons=r Ettienne' who 'was also wrecked here with the Maréchal' and his cloister near Fort Dauphin is a Dutch view of that mission. One tension to check: the letter seems to have Étienne arriving on two ships before the St Charles, while a secondary source has him landed by the St Charles.",
+      "related_ids": [
+        "EV07",
+        "EV11",
+        "ENT_ETIENNE"
+      ],
+      "uncertainty": "Reading of 'voor sijn aencomste' (before whose arrival?) is ambiguous.",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0054",
+          "line_ids": [
+            "L0016",
+            "L0017",
+            "L0018"
+          ],
+          "quote": "den bisschop Mors=r Estieure die hier mede laest met et schip de Marachal gebleven is"
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "english_description": "FOR HUMAN REVIEW. Diplomatic friction at the Cape in February 1664: the French came to salvage 24 iron guns from the Maréchal wreck with a letter from the Maréchal de la Meilleraye; the VOC refused without orders and demanded the Dutch-born skipper and mates serving on the French ship, citing rights granted by the States General. The Cape protest (copy No. 28) and the Meilleraye letter (translated in the Cape journal, 6 February) are named enclosures worth locating.",
+      "related_ids": [
+        "EV10",
+        "ENT_MEILLERAYE"
+      ],
+      "uncertainty": "Enclosures named, not seen.",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0051",
+          "line_ids": [
+            "L0009",
+            "L0010",
+            "L0011",
+            "L0012"
+          ],
+          "quote": "brieff, geschreven vanden mareschal de la Meislerije, ander Commandeur Z: wagenaer"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    "Lower flap '52351 ponden': resolved in batch-05, it is part of page 0055 (weight of the French guns and iron).",
+    "'Eijlant Appolonia' not identified.",
+    "Frisius: first name and the year of the return fleet he commanded not stated.",
+    "Wapen van Hoorn departure: letter 28 January 1664, DAS 29-01-1664 (one day apart).",
+    "Who arrived 'before' whom in the Étienne passage (0054 L0018-L0019)."
+  ]
+}

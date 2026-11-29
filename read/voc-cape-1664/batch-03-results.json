@@ -1,0 +1,1201 @@
+{
+  "run": {
+    "batch": "batch-03",
+    "model": "Claude Opus 5.5 (Anthropic)",
+    "model_version": "claude-opus-5-5",
+    "run_date": "2026-11-29",
+    "input_files": [
+      "inputs/batch-03.txt",
+      "scans/NL-HaNA_1.04.02_3998_0035.jpg through 0044.jpg (all ten)",
+      "metadata/pages.json (line coordinates for crops)",
+      "reference/places-overview.csv, reference/places-labels.csv (GLOBALISE Places v3.0)",
+      "External: DAS voyage 1000.1 (Wapen van Hoorn), consulted for dating"
+    ],
+    "status": "draft",
+    "notes": "Single-model machine draft; no scholar review. All ten scans viewed as a contact sheet; 0035, 0037 and 0044 cropped at full resolution for names and dates. Six distinct pages: 0035 -> 0036 -> 0037 -> 0042 -> 0043 -> 0044 (continues in batch-04). Repeated views: 0038 and 0040 = 0036; 0039 and 0041 = 0037. Recurring fragments, indexed once: (a) a top band 'was nevens noch 21 persoonen ... Dirck Jansz van nuijs' (L0001-L0008 on 0035, 0037, 0039, 0041, 0043), from a sheet whose place in the letter is not in this batch; (b) the top of page 0034 (Bruijdegom passage, L0001-L0007 on every even scan), already indexed in batch-02; (c) the lower flap about Saldanha and St Helena Bays, which this batch shows is the bottom of page 0035 itself (0035 L0028-L0034 runs on into 0036 L0009 'brant van twisten tweedracht'). Dates are January 1664 and November 1663 (year fixed by batch-02 external check)."
+  },
+  "pages": [
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0035",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Continues 0034 ('t fluijt / scheepje): Waterhoen to Saldanha Bay; Commander Wagenaer plans to go too. Top band L0001-L0008 is a separate fragment (indexed here once). L0028-L0034 are this page's lower flap, which continues on 0036 L0009."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0036",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Wagenaer's ride to St Helena Bay and return; trial opens 14 January. L0001-L0007 repeat the top of 0034 (batch-02); not indexed again. Primary view."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0037",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "List of accusers and the charges against skipper De Jonge. L0001-L0008 = recurring top band. Primary view."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0038",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Repeated view of 0036. Not indexed separately."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0039",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Repeated view of 0037. Not indexed separately."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0040",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Repeated view of 0036. Not indexed separately."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0041",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Repeated view of 0037. Not indexed separately."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0042",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Charges continued (rations, brandy over the powder room, rejecting the Articles). L0001-L0007 repeat 0034."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0043",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Charges continued (secret meetings, the corporal, threats). L0001-L0007 = recurring top band."
+    },
+    {
+      "page_id": "NL-HaNA_1.04.02_3998_0044",
+      "status": "processed",
+      "image_checked": true,
+      "notes": "Ship's council confines the skipper on 18 November. Ends with catchword 'hadde' (continued in batch-04). L0001-L0007 repeat 0034."
+    }
+  ],
+  "mentions": [
+    {
+      "id": "M001",
+      "entity_type": "person",
+      "surface_form": "Dirck Jansz van nuijs",
+      "proposed_name": "Dirck Jansz van Nuijs",
+      "entity_id": "ENT_NUIJS",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0035",
+          "line_ids": [
+            "L0006",
+            "L0007"
+          ],
+          "quote": "den opperstierman Dirck Jansz van nuijs"
+        }
+      ]
+    },
+    {
+      "id": "M002",
+      "entity_type": "person",
+      "surface_form": "Commandeur wagenaer",
+      "proposed_name": "Zacharias Wagenaer (commander at the Cape)",
+      "entity_id": "ENT_WAGENAER",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0035",
+          "line_ids": [
+            "L0012",
+            "L0013"
+          ],
+          "quote": "den — Commandeur wagenaer"
+        }
+      ]
+    },
+    {
+      "id": "M003",
+      "entity_type": "person",
+      "surface_form": "wagenaer",
+      "proposed_name": "Zacharias Wagenaer",
+      "entity_id": "ENT_WAGENAER",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0036",
+          "line_ids": [
+            "L0021"
+          ],
+          "quote": "heeft hij wagenaer"
+        }
+      ]
+    },
+    {
+      "id": "M004",
+      "entity_type": "person",
+      "surface_form": "S=r blanck",
+      "proposed_name": "Jochem Blanck",
+      "entity_id": "ENT_BLANCK",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0036",
+          "line_ids": [
+            "L0003",
+            "L0004"
+          ],
+          "quote": "met den bouchouder S=r blanck"
+        }
+      ]
+    },
+    {
+      "id": "M005",
+      "entity_type": "person",
+      "surface_form": "Hendrick van wullen",
+      "proposed_name": "Hendrick van Wullen",
+      "entity_id": "ENT_VANWULLEN",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0037",
+          "line_ids": [
+            "L0010",
+            "L0011"
+          ],
+          "quote": "den Coopman S=r Hendrick van wullen"
+        }
+      ]
+    },
+    {
+      "id": "M006",
+      "entity_type": "person",
+      "surface_form": "Cornelis keysers„ kint",
+      "proposed_name": "Cornelis Keyserskint (?)",
+      "entity_id": "ENT_PREDIKANT",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0037",
+          "line_ids": [
+            "L0011",
+            "L0012"
+          ],
+          "quote": "den Predicant Cornelis keysers„ kint"
+        }
+      ]
+    },
+    {
+      "id": "M007",
+      "entity_type": "person",
+      "surface_form": "Cornelis klock",
+      "proposed_name": "Cornelis Klock",
+      "entity_id": "ENT_KLOCK",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0037",
+          "line_ids": [
+            "L0012"
+          ],
+          "quote": "den onder Coopman Cornelis klock"
+        }
+      ]
+    },
+    {
+      "id": "M008",
+      "entity_type": "person",
+      "surface_form": "Michiel roeloffsz de jonge",
+      "proposed_name": "Michiel Roeloffsz de Jonge",
+      "entity_id": "ENT_DEJONGE",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0037",
+          "line_ids": [
+            "L0020",
+            "L0021"
+          ],
+          "quote": "schipper Michiel roeloffsz de jonge"
+        }
+      ]
+    },
+    {
+      "id": "M009",
+      "entity_type": "person",
+      "surface_form": "gemelte schipper",
+      "proposed_name": "Michiel Roeloffsz de Jonge",
+      "entity_id": "ENT_DEJONGE",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0036",
+          "line_ids": [
+            "L0026",
+            "L0027"
+          ],
+          "quote": "alwaer oock de gemelte schipper drie dagen te vooren"
+        }
+      ]
+    },
+    {
+      "id": "M010",
+      "entity_type": "person",
+      "surface_form": "Corporael vande soldaten",
+      "proposed_name": "[unnamed corporal of the soldiers]",
+      "entity_id": null,
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0043",
+          "line_ids": [
+            "L0024",
+            "L0025"
+          ],
+          "quote": "Corporael vande soldaten"
+        }
+      ]
+    },
+    {
+      "id": "M020",
+      "entity_type": "organisation",
+      "surface_form": "hottentoos",
+      "proposed_name": "Khoikhoi (historical Dutch term, now offensive)",
+      "entity_id": "ENT_KHOIKHOI",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0035",
+          "line_ids": [
+            "L0017"
+          ],
+          "quote": "eenige hottentoos Craelen"
+        }
+      ]
+    },
+    {
+      "id": "M021",
+      "entity_type": "organisation",
+      "surface_form": "scheepsraet",
+      "proposed_name": "Ship's council of the Wapen van Hoorn",
+      "entity_id": "ENT_SHIPCOUNCIL",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0042",
+          "line_ids": [
+            "L0021"
+          ],
+          "quote": "de scheepsraet"
+        }
+      ]
+    },
+    {
+      "id": "M022",
+      "entity_type": "organisation",
+      "surface_form": "heer tot hoorn",
+      "proposed_name": "[unnamed gentleman at Hoorn]",
+      "entity_id": null,
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0042",
+          "line_ids": [
+            "L0031",
+            "L0032"
+          ],
+          "quote": "sekeren heer tot hoorn"
+        }
+      ]
+    },
+    {
+      "id": "M030",
+      "entity_type": "place",
+      "surface_form": "saldanhia bhreijt",
+      "proposed_name": "Saldanha Bay",
+      "entity_id": "ENT_SALDANHA",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0035",
+          "line_ids": [
+            "L0010"
+          ],
+          "quote": "saldanhia bhreijt"
+        }
+      ]
+    },
+    {
+      "id": "M031",
+      "entity_type": "place",
+      "surface_form": "saldanhia bhaeij",
+      "proposed_name": "Saldanha Bay",
+      "entity_id": "ENT_SALDANHA",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0036",
+          "line_ids": [
+            "L0015"
+          ],
+          "quote": "inde saldanhia bhaeij"
+        }
+      ]
+    },
+    {
+      "id": "M032",
+      "entity_type": "place",
+      "surface_form": "St. Helenas bhaeij",
+      "proposed_name": "Saint Helena Bay",
+      "entity_id": "ENT_STHELENABAY",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0035",
+          "line_ids": [
+            "L0030"
+          ],
+          "quote": "voorn. St. Helenas bhaeij"
+        }
+      ]
+    },
+    {
+      "id": "M033",
+      "entity_type": "place",
+      "surface_form": "St Helenas bhaeij",
+      "proposed_name": "Saint Helena Bay",
+      "entity_id": "ENT_STHELENABAY",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0036",
+          "line_ids": [
+            "L0017"
+          ],
+          "quote": "strant van St Helenas bhaeij"
+        }
+      ]
+    },
+    {
+      "id": "M034",
+      "entity_type": "place",
+      "surface_form": "dit fort",
+      "proposed_name": "Castle/fort at the Cape",
+      "entity_id": "ENT_CAPEFORT",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0036",
+          "line_ids": [
+            "L0026"
+          ],
+          "quote": "dit fort"
+        }
+      ]
+    },
+    {
+      "id": "M035",
+      "entity_type": "place",
+      "surface_form": "texel",
+      "proposed_name": "Texel",
+      "entity_id": "ENT_TEXEL",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0037",
+          "line_ids": [
+            "L0022"
+          ],
+          "quote": "uijt texel"
+        }
+      ]
+    },
+    {
+      "id": "M036",
+      "entity_type": "place",
+      "surface_form": "hoorn",
+      "proposed_name": "Hoorn",
+      "entity_id": "ENT_HOORN",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0042",
+          "line_ids": [
+            "L0031",
+            "L0032"
+          ],
+          "quote": "tot hoorn"
+        }
+      ]
+    },
+    {
+      "id": "M040",
+      "entity_type": "ship",
+      "surface_form": "waterhoop",
+      "proposed_name": "Waterhoen",
+      "entity_id": "ENT_WATERHOEN",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0035",
+          "line_ids": [
+            "L0009"
+          ],
+          "quote": "scheepie 't waterhoop"
+        }
+      ]
+    },
+    {
+      "id": "M041",
+      "entity_type": "ship",
+      "surface_form": "bruydegom",
+      "proposed_name": "Bruijdegom (sloop)",
+      "entity_id": "ENT_BRUIJDEGOM",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0036",
+          "line_ids": [
+            "L0028"
+          ],
+          "quote": "de Chaloup de bruydegom"
+        }
+      ]
+    },
+    {
+      "id": "M042",
+      "entity_type": "ship",
+      "surface_form": "'t gemelte schip",
+      "proposed_name": "Wapen van Hoorn",
+      "entity_id": "ENT_WVH",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0036",
+          "line_ids": [
+            "L0018"
+          ],
+          "quote": "'t gemelte schip"
+        }
+      ]
+    },
+    {
+      "id": "M043",
+      "entity_type": "ship",
+      "surface_form": "voorn schip",
+      "proposed_name": "Wapen van Hoorn",
+      "entity_id": "ENT_WVH",
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0037",
+          "line_ids": [
+            "L0022"
+          ],
+          "quote": "et voorn schip uijt texel"
+        }
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "id": "ENT_NUIJS",
+      "entity_type": "person",
+      "proposed_name": "Dirck Jansz van Nuijs",
+      "mention_ids": [
+        "M001"
+      ],
+      "linking_status": "candidate",
+      "reasoning": "Chief mate (opperstierman) of the Wapen van Hoorn, from the recurring top band; surname 'nuijs' or 'huijs' across HTR views; image favours 'nuijs'.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_WAGENAER",
+      "entity_type": "person",
+      "proposed_name": "Zacharias Wagenaer",
+      "mention_ids": [
+        "M002",
+        "M003"
+      ],
+      "linking_status": "supported",
+      "reasoning": "'Commandeur wagenaer' writing from the Cape fort in 1664; the Cape commander of this period. First name not in the batch.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_BLANCK",
+      "entity_type": "person",
+      "proposed_name": "Jochem Blanck",
+      "mention_ids": [
+        "M004"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Same bookkeeper as batch-01/02.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_VANWULLEN",
+      "entity_type": "person",
+      "proposed_name": "Hendrick van Wullen",
+      "mention_ids": [
+        "M005"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Merchant of the Wapen van Hoorn; first accuser.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_PREDIKANT",
+      "entity_type": "person",
+      "proposed_name": "Cornelis Keyserskint (?)",
+      "mention_ids": [
+        "M006"
+      ],
+      "linking_status": "candidate",
+      "reasoning": "Minister (predikant) aboard; HTR splits the surname across a line ('keysers„ / kint'); reading as one surname is a guess.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_KLOCK",
+      "entity_type": "person",
+      "proposed_name": "Cornelis Klock",
+      "mention_ids": [
+        "M007"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Under-merchant aboard.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_DEJONGE",
+      "entity_type": "person",
+      "proposed_name": "Michiel Roeloffsz de Jonge",
+      "mention_ids": [
+        "M008",
+        "M009"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Skipper accused; same as batch-02; matches DAS master.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_KHOIKHOI",
+      "entity_type": "organisation",
+      "proposed_name": "Khoikhoi",
+      "mention_ids": [
+        "M020"
+      ],
+      "linking_status": "candidate",
+      "reasoning": "Literal historical term retained as surface form.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_SHIPCOUNCIL",
+      "entity_type": "organisation",
+      "proposed_name": "Ship's council (scheepsraad), Wapen van Hoorn",
+      "mention_ids": [
+        "M021"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Body that the skipper refused to recognise and that confined him.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_SALDANHA",
+      "entity_type": "place",
+      "proposed_name": "Saldanha Bay",
+      "mention_ids": [
+        "M030",
+        "M031"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Gazetteer alt labels include 'Saldanhabhaij'.",
+      "external_links": [
+        {
+          "dataset": "GLOBALISE Places v3.0",
+          "id": "GLOB2_1238",
+          "url": "https://doi.org/10.34894/UFFFNO",
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "id": "ENT_STHELENABAY",
+      "entity_type": "place",
+      "proposed_name": "Saint Helena Bay (South Africa)",
+      "mention_ids": [
+        "M032",
+        "M033"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Reached on horseback from Saldanha Bay.",
+      "external_links": [
+        {
+          "dataset": "GLOBALISE Places v3.0",
+          "id": "GLOB2_1599",
+          "url": "https://doi.org/10.34894/UFFFNO",
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "id": "ENT_CAPEFORT",
+      "entity_type": "place",
+      "proposed_name": "Fort at the Cape (Table Bay)",
+      "mention_ids": [
+        "M034"
+      ],
+      "linking_status": "candidate",
+      "reasoning": "'dit fort' = the writers' fort at the Cape. Possible gazetteer match GLOB_839 Castle of Good Hope is not used: that stone castle was begun later than this letter (general knowledge; not checked here).",
+      "external_links": []
+    },
+    {
+      "id": "ENT_TEXEL",
+      "entity_type": "place",
+      "proposed_name": "Texel",
+      "mention_ids": [
+        "M035"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Exact gazetteer label.",
+      "external_links": [
+        {
+          "dataset": "GLOBALISE Places v3.0",
+          "id": "GLOB2_1239",
+          "url": "https://doi.org/10.34894/UFFFNO",
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "id": "ENT_HOORN",
+      "entity_type": "place",
+      "proposed_name": "Hoorn",
+      "mention_ids": [
+        "M036"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Town in Holland; home chamber of the ship.",
+      "external_links": [
+        {
+          "dataset": "GLOBALISE Places v3.0",
+          "id": "GLOB2_1212",
+          "url": "https://doi.org/10.34894/UFFFNO",
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "id": "ENT_WATERHOEN",
+      "entity_type": "ship",
+      "proposed_name": "Waterhoen",
+      "mention_ids": [
+        "M040"
+      ],
+      "linking_status": "supported",
+      "reasoning": "'waterhoop' is an HTR misreading; context is the careening at Saldanha Bay described in batch-02.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_BRUIJDEGOM",
+      "entity_type": "ship",
+      "proposed_name": "Bruijdegom",
+      "mention_ids": [
+        "M041"
+      ],
+      "linking_status": "supported",
+      "reasoning": "Called 'Chaloup' (sloop) here, 'vaertuijgh' in batch-02.",
+      "external_links": []
+    },
+    {
+      "id": "ENT_WVH",
+      "entity_type": "ship",
+      "proposed_name": "Wapen van Hoorn",
+      "mention_ids": [
+        "M042",
+        "M043"
+      ],
+      "linking_status": "supported",
+      "reasoning": "The ship of the accused skipper.",
+      "external_links": [
+        {
+          "dataset": "Dutch Asiatic Shipping (DAS), Huygens",
+          "id": "voyage 1000.1",
+          "url": "https://resources.huygens.knaw.nl/das/detailVoyage/92117",
+          "status": "supported"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "EV01",
+      "event_type": "plan",
+      "english_description": "Wagenaer planned to go with the Waterhoen to Saldanha Bay himself, for the first time, and on the way back overland to see some Khoikhoi kraals and try to obtain cattle; he had already shipped 4 horses and some trade goods. News of the strife on the Wapen van Hoorn hurried his departure.",
+      "date_as_written": null,
+      "normalized_date": null,
+      "date_reasoning": "Late December 1663, before his departure on 4 January 1664.",
+      "participant_entity_ids": [
+        "ENT_WAGENAER",
+        "ENT_WATERHOEN",
+        "ENT_KHOIKHOI"
+      ],
+      "place_entity_ids": [
+        "ENT_SALDANHA"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0035",
+          "line_ids": [
+            "L0012",
+            "L0013",
+            "L0014",
+            "L0015",
+            "L0016",
+            "L0017",
+            "L0018",
+            "L0019"
+          ],
+          "quote": "waermede den — Commandeur wagenaer gesint / was selffs een tochtse voor sijn eerste mael daer na toe te doen, met inten¬ tie om op sijn retour over landt in— eenige hottentoos Craelen te sien off niet eenigh groff vee soude beco¬ neen, en herwaerts brengen connen"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0035",
+          "line_ids": [
+            "L0021",
+            "L0022"
+          ],
+          "quote": "4 Paerden nevens eenige Cramerijen daerin laten afscheepen."
+        }
+      ]
+    },
+    {
+      "id": "EV02",
+      "event_type": "journey",
+      "english_description": "Wagenaer left the Cape on 4 January, reached Saldanha Bay the next day and rode on to the shore of St Helena Bay on the 6th, but the Wapen van Hoorn had sailed the day before. He returned in haste and was back at the fort on the 11th, the same day the ship sailed into Table Bay.",
+      "date_as_written": "op den 4=en Januarij; den 6=en dito; den 11=en dito",
+      "normalized_date": "1664-01-04/1664-01-11",
+      "date_reasoning": "Year from batch-02's external anchor (Wapen van Hoorn reached the Cape coast December 1663).",
+      "participant_entity_ids": [
+        "ENT_WAGENAER",
+        "ENT_WVH"
+      ],
+      "place_entity_ids": [
+        "ENT_SALDANHA",
+        "ENT_STHELENABAY",
+        "ENT_CAPEFORT"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0036",
+          "line_ids": [
+            "L0013",
+            "L0014",
+            "L0015",
+            "L0016",
+            "L0017"
+          ],
+          "quote": "wesen dienvolgende op den 4=en Januarij van hier vertreckende, is des anderen daeght voorspoedigh inde saldanhia bhaeij, en den 6=en dito geluckigh te paert tot aen strant van St Helenas bhaeij gecomen"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0036",
+          "line_ids": [
+            "L0018",
+            "L0019",
+            "L0020"
+          ],
+          "quote": "maer om dat 't gemelte schip daeghs te vooren al daer uijt vertrocken en dese moeijelijcke reijs te vergeefs gedaen —"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0036",
+          "line_ids": [
+            "L0023",
+            "L0024",
+            "L0025",
+            "L0026"
+          ],
+          "quote": "moeten sulcx hij op den 11=en dito daeraen volgende (even als 't voorn. gesolhte schip) bhaeij waert in quaem zeijlen, weder in dit fort verscheenen is"
+        }
+      ]
+    },
+    {
+      "id": "EV03",
+      "event_type": "arrest",
+      "english_description": "The skipper had been brought to the Cape three days earlier on the sloop Bruijdegom and placed in custody again.",
+      "date_as_written": null,
+      "normalized_date": "1664-01-08",
+      "date_reasoning": "'drie dagen te vooren' relative to 11 January.",
+      "participant_entity_ids": [
+        "ENT_DEJONGE",
+        "ENT_BRUIJDEGOM"
+      ],
+      "place_entity_ids": [
+        "ENT_CAPEFORT"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0036",
+          "line_ids": [
+            "L0026",
+            "L0027",
+            "L0028",
+            "L0029",
+            "L0030"
+          ],
+          "quote": "alwaer oock de gemelte schipper drie dagen te vooren met de Chaloup de bruydegom aengebracht en op 't nieuw weder in versekeringh ge„ nomen was."
+        }
+      ]
+    },
+    {
+      "id": "EV04",
+      "event_type": "hearing",
+      "english_description": "On 14 January all the accusers appeared for the first time before the Cape council: the merchant Hendrick van Wullen, the minister Cornelis Keyserskint (?), the under-merchant Cornelis Klock, the three mates, the high boatswain, the gunner and various sailors and soldiers. In the skipper's presence they testified orally and in writing that from Texel onward he had tried to make himself sole master of the ship.",
+      "date_as_written": "den 14 Januarij",
+      "normalized_date": "1664-01-14",
+      "date_reasoning": "Written date; year from context.",
+      "participant_entity_ids": [
+        "ENT_DEJONGE",
+        "ENT_VANWULLEN",
+        "ENT_PREDIKANT",
+        "ENT_KLOCK"
+      ],
+      "place_entity_ids": [
+        "ENT_CAPEFORT"
+      ],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0036",
+          "line_ids": [
+            "L0031",
+            "L0032",
+            "L0033",
+            "L0034"
+          ],
+          "quote": "Hier op sijn den derden dagh daeraen nameljk den 14 Januarij voorde eerste mael hier aen lant in onse vergaderinge verscheenen alle de aenklagers en"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0037",
+          "line_ids": [
+            "L0009",
+            "L0010",
+            "L0011",
+            "L0012",
+            "L0013"
+          ],
+          "quote": "beschuldigers vande voorn schipper, te weten, den Coopman S=r Hendrick van wullen den Predicant Cornelis keysers„ kint, den onder Coopman Cornelis klock de drie stierbuyden"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0037",
+          "line_ids": [
+            "L0020",
+            "L0021",
+            "L0022",
+            "L0023",
+            "L0024",
+            "L0025"
+          ],
+          "quote": "dat hij schipper Michiel roeloffsz de jonge van beginaen dat met et voorn schip uijt texel geseijlt waren soude getracht gehadt hebben sich selven meester, heer en vooght van 't schip alleen te maken"
+        }
+      ]
+    },
+    {
+      "id": "EV05",
+      "event_type": "charges",
+      "english_description": "Charges against the skipper: he called the others mere 'dead-eaters and pen-pushers', changed course and chose ports of call without the ship's council, cut the crew's bread ration, shifted cargo without need, had ten casks of brandy stowed in the gunner's room right above the powder room, and refused the General Articles, saying he knew only articles given him by a certain gentleman at Hoorn.",
+      "date_as_written": null,
+      "normalized_date": null,
+      "date_reasoning": "Conduct during the outward voyage, 19 May - December 1663.",
+      "participant_entity_ids": [
+        "ENT_DEJONGE",
+        "ENT_SHIPCOUNCIL"
+      ],
+      "place_entity_ids": [],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0037",
+          "line_ids": [
+            "L0026",
+            "L0027",
+            "L0028",
+            "L0029"
+          ],
+          "quote": "datse niemandt als hem alleen voort hooft van 't schip kennen mosten, alsoo de anderen maer doot eeters en Pennestekers"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0042",
+          "line_ids": [
+            "L0014",
+            "L0015",
+            "L0016",
+            "L0017"
+          ],
+          "quote": "thien vaten brandewijn daer uijtt halen ende die sorghelijcke waer inde Constapels Camer recht boven over de Cruijt caer bergon laten"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0042",
+          "line_ids": [
+            "L0029",
+            "L0030",
+            "L0031",
+            "L0032"
+          ],
+          "quote": "geen andere articulen te kennen noch daerin gehouden te sijn als die hem van sekeren heer tot hoorn waeren mede gegeven"
+        }
+      ]
+    },
+    {
+      "id": "EV06",
+      "event_type": "conspiracy_alleged",
+      "english_description": "The skipper scorned the ship's council, saying he would manage with his own 'small council'; moved his berth and the ship's weapons down to the gunner's room; held secret night meetings with suspect men; and asked the corporal whether the soldiers were loyal to him, saying that if so he would 'play the devil' with the merchants and mates.",
+      "date_as_written": null,
+      "normalized_date": null,
+      "date_reasoning": "During the outward voyage.",
+      "participant_entity_ids": [
+        "ENT_DEJONGE",
+        "ENT_SHIPCOUNCIL"
+      ],
+      "place_entity_ids": [],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0043",
+          "line_ids": [
+            "L0008",
+            "L0009",
+            "L0010",
+            "L0011"
+          ],
+          "quote": "hadde hy de scheepsraet smadeljk veracht en geseijt geen scheeps raet te kennen, maer soude hem wel met sijn kleijne raet behelpen"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0043",
+          "line_ids": [
+            "L0015",
+            "L0016"
+          ],
+          "quote": "alwaer hij al 't geweor dat boven inde Ca„ juijt gelegen hadde, doen beneden brengen"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0043",
+          "line_ids": [
+            "L0027",
+            "L0028",
+            "L0029"
+          ],
+          "quote": "off hem oock de soldaten geaffectioueert of toegedaen waren"
+        }
+      ]
+    },
+    {
+      "id": "EV07",
+      "event_type": "confinement",
+      "english_description": "Fearing a mutiny, the ship's council confined the skipper to his cabin under guard on 18 November; he then shouted that if he had to sit captive, the four other rogues who had advised him should be locked up too.",
+      "date_as_written": "den 18=en novemb des verleden Iaers",
+      "normalized_date": "1663-11-18",
+      "date_reasoning": "'des verleden Iaers' in a letter of early 1664 = 1663.",
+      "participant_entity_ids": [
+        "ENT_DEJONGE",
+        "ENT_SHIPCOUNCIL",
+        "ENT_WVH"
+      ],
+      "place_entity_ids": [],
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0044",
+          "line_ids": [
+            "L0023",
+            "L0024",
+            "L0025",
+            "L0026",
+            "L0027"
+          ],
+          "quote": "soo hadde de gemelte scheepsraedt de veel aengetogen schipper eijndelingh op den 18=en novemb des verleden Iaers in sijn eijgen camertje moeten confineren en met soldaten als matroosen wel bewaken"
+        },
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0044",
+          "line_ids": [
+            "L0030",
+            "L0031",
+            "L0032"
+          ],
+          "quote": "de vier andere schelmen, die hem sus en soo tot sijn voorhebbent feijt aengeraden"
+        }
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "id": "C01",
+      "original": "waterhoop",
+      "proposed": "waterhoen",
+      "reason": "Image reads 'waterhoen'; the vessel careened at Saldanha Bay is the Waterhoen.",
+      "image_checked": true,
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0035",
+          "line_ids": [
+            "L0009"
+          ],
+          "quote": "waterhoop"
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "original": "bhreijt te",
+      "proposed": "bhaeij te",
+      "reason": "h/r and word-boundary confusion; 'bhaeij te vertrecken'.",
+      "image_checked": true,
+      "confidence": "medium",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0035",
+          "line_ids": [
+            "L0010"
+          ],
+          "quote": "bhreijt te"
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "original": "stierbuyden",
+      "proposed": "stierluyden",
+      "reason": "Image reads 'Stierluyden' (mates).",
+      "image_checked": true,
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0037",
+          "line_ids": [
+            "L0013"
+          ],
+          "quote": "stierbuyden"
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "original": "Cous / taxel",
+      "proposed": "Constapel",
+      "reason": "HTR split the word across a long flourish; image shows 'Con[...]tapel' (gunner).",
+      "image_checked": true,
+      "confidence": "high",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0037",
+          "line_ids": [
+            "L0014",
+            "L0015"
+          ],
+          "quote": "Cous taxel"
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "original": "Cruijt caer",
+      "proposed": "Cruijt camer",
+      "reason": "Powder room ('kruitkamer'); HTR reading 'caer' is incomplete. Not checked at full resolution.",
+      "image_checked": false,
+      "confidence": "low",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0042",
+          "line_ids": [
+            "L0017"
+          ],
+          "quote": "Cruijt caer"
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "original": "godemogen",
+      "proposed": "[ijmandt] heeft mogen",
+      "reason": "'van Godemogen weten' is a misreading; likely 'hebben mogen weten'. Not checked at full resolution.",
+      "image_checked": false,
+      "confidence": "low",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0042",
+          "line_ids": [
+            "L0020"
+          ],
+          "quote": "Godemogen"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "english_description": "FOR HUMAN REVIEW. The lower flap that recurs across batch-02 (Saldanha Bay to St Helena Bay, seven miles overland) is the bottom of page 0035 itself: its last word 'brant' continues on 0036 as 'brant van twisten tweedracht'. Read together: Wagenaer hoped to reach the Wapen van Hoorn overland and quench 'the fire of strife' on board. This settles batch-02's open question about the flap.",
+      "related_ids": [
+        "EV02"
+      ],
+      "uncertainty": "Join is textual (catchword 'brant'); the physical fold should be checked.",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0036",
+          "line_ids": [
+            "L0009"
+          ],
+          "quote": "brant van twisten tweedracht met"
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "english_description": "FOR HUMAN REVIEW. The trial record lists the officers of the Wapen van Hoorn by role and name (merchant, minister, under-merchant, mates, boatswain, gunner). These names could be checked against VOC muster records for the 1663 voyage; the minister's surname ('Keyserskint'?) is an uncertain reading worth an expert look.",
+      "related_ids": [
+        "EV04",
+        "ENT_PREDIKANT",
+        "ENT_KLOCK"
+      ],
+      "uncertainty": "Surname split across a line in HTR; image not fully decisive.",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0037",
+          "line_ids": [
+            "L0010",
+            "L0011",
+            "L0012"
+          ],
+          "quote": "den Coopman S=r Hendrick van wullen den Predicant Cornelis keysers„ kint, den onder Coopman Cornelis klock"
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "english_description": "FOR HUMAN REVIEW. Dating detail: DAS gives the Wapen van Hoorn's Cape arrival as 29-12-1663, but this letter has the ship leaving St Helena Bay on 5 January and sailing into Table Bay on 11 January 1664. The DAS date matches the day the Cape received news of the ship (batch-02), so the database may record that date rather than arrival in Table Bay. Worth reporting to the DAS maintainers after expert review.",
+      "related_ids": [
+        "EV02",
+        "ENT_WVH"
+      ],
+      "uncertainty": "Depends on reading 'bhaeij waert in quaem zeijlen' as arrival in Table Bay on the 11th.",
+      "evidence": [
+        {
+          "page_id": "NL-HaNA_1.04.02_3998_0036",
+          "line_ids": [
+            "L0023",
+            "L0024",
+            "L0025"
+          ],
+          "quote": "op den 11=en dito daeraen volgende (even als 't voorn. gesolhte schip) bhaeij waert in quaem zeijlen"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    "Recurring top band ('was nevens noch 21 persoonen ... Dirck Jansz van nuijs'): resolved in batch-04, it is the top of page 0047, continuing 0046's last word 'was'.",
+    "Minister's surname: 'Cornelis keysers„ kint' read as one surname (Keyserskint) is a guess.",
+    "Identity of the 'certain gentleman at Hoorn' whose articles the skipper said he followed.",
+    "Names of the 'four other rogues' the skipper named; not given in this batch.",
+    "DAS Cape arrival 29-12-1663 vs Table Bay arrival 11-01-1664 in this letter (see F03)."
+  ]
+}
