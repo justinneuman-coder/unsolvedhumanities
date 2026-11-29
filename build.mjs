@@ -559,11 +559,37 @@ ${copyScript}`,
 const about = page({
   path: '/about/',
   title: 'About',
-  description: 'Who runs Unsolved Humanities, how it is built, how results are labeled, and where the images come from.',
-  body: `<section class="band first">
+  description: 'What Unsolved Humanities is, how it works, why it works, and what it is for: more of the human record read, by more people, with every claim open to checking.',
+  body: `<section class="band first about">
   <h1>About</h1>
-  <h2>Why this exists</h2>
-  <p>AI needs a social license to operate, and it won't earn one through promises. It earns one through public goods people can see, check and take part in. The humanities hold millions of pages nobody has had time to read. We think that is a good place to start.</p>
+  <h2>In plain words</h2>
+  <p class="lead-small">Museums and archives hold millions of old documents that almost nobody has read: clay receipts from ancient Iraq, letters from Dutch trading posts, Latin carved on broken stone. There aren't enough experts in the world to read them all. At the pace we're going, most never will be.</p>
+  <p>At the same time, millions of people now pay for an AI assistant every month, and many have capacity to spare.</p>
+  <p>Unsolved Humanities connects the two. We prepare small, checkable batches of real archive material. Volunteers run them through the AI they already pay for. We publish what comes back, labeled honestly, so scholars can check it and everyone else can read it.</p>
+  <p>In its first weeks the project has turned up <a href="/read/two-bear-cubs/">a receipt for two bear cubs</a>, <a href="/read/who-didnt-show-up/">a 4,000-year-old attendance sheet</a> naming ten workers who didn't come in, and <a href="/read/voc-cape-1664/">a 1664 letter from the Cape of Good Hope</a> about seven people bought for copper and coral. Each is online with a photo of the original, the full text and an English draft, for anyone to read.</p>
+
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>We pick a problem.</b> <a href="/board/">The board</a> lists open problems in the humanities, from undeciphered scripts to archives too big to read, and says which ones are ready for volunteers.</li>
+    <li><b>We build a pack.</b> A pack is a batch of real texts with instructions, an answer key where one exists, and a scoring script. Some packs use material scholars have already read, so we can measure the AI before trusting it with material they haven't.</li>
+    <li><b>Volunteers run it.</b> Anyone with Claude, ChatGPT or Gemini can open a pack in the app they already use. Nobody hands over a password. We will never ask for one.</li>
+    <li><b>Code scores it, then people read it.</b> Results are scored automatically and published with every raw file, failures included. Each stays labeled <i>unverified</i> until a specialist has read it.</li>
+    <li><b>The best of it goes public.</b> Finds worth sitting with go on <a href="/read/">Read with us</a>, with the object, the text and a translation. Possible errors in scholarly databases go on our <a href="/notes/">notes for editors</a>, sent in batches.</li>
+  </ol>
+
+  <h2>Why it works</h2>
+  <ul class="why">
+    <li><b>The pages are already there.</b> Museums and archives have photographed and transcribed millions of documents and released them freely. What's missing is readers, not access.</li>
+    <li><b>AI is good at the first pass, not the last word.</b> It can read old scripts, sort, and draft a translation, fast. It also gets things wrong. Asked to restore hidden words in 200 Latin inscriptions, our first test run got 91 right on its first guess. So we measure it, and we label everything.</li>
+    <li><b>Checking is built in.</b> Answer keys, memory checks to catch a model that has simply memorized a text, public failure logs, and an invitation to specialists on every page.</li>
+    <li><b>It costs almost nothing.</b> The computing comes from subscriptions people already pay for.</li>
+    <li><b>Small pieces add up.</b> No volunteer reads an archive. A thousand volunteers running one batch each can.</li>
+  </ul>
+
+  <h2>What it's for</h2>
+  <p>The written record is how we know the people who came before us: what they ate, owed, feared and prayed for, and whose names they wrote down. Most of it has never been read by anyone alive. Much of it is by and about people history otherwise forgot: a worker who missed a shift, a shepherd behind on his sheep, a boy who left in the night with five deserters. Reading them is a way of paying attention.</p>
+  <p>AI is changing how people find and trust knowledge. It needs a social license to operate, and it won't earn one through promises. It earns one through public goods that people can see, check and take part in. Opening the unread archive to everyone, carefully and in public, is one of the best uses we know for this technology.</p>
+  <p><b>The goal: more of the human record read, by more people, with every claim open to checking.</b></p>
   <h2>Who runs it</h2>
   <p>Unsolved Humanities is a project of <a href="https://ultra-normal.com">Ultra-Normal LLC</a>, founded by Justin Neuman, who teaches literary studies at Eugene Lang College, The New School. It is free, with no tracking and no ads.</p>
   <h2>What is open and what is closed</h2>
