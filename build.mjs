@@ -82,6 +82,8 @@ const runLatin = readFileSync('packs/latin-inscriptions/tasks/tasks.jsonl', 'utf
 const fmt = (n) => n.toLocaleString('en-US');
 // Verification ladder. reviews.json: [{"item": "queue/B0001/P123456" | "read/two-bear-cubs", "status": "reviewed" | "corrected", "reviewer": "...", "date": "YYYY-MM-DD", "note": "..."}]
 const REVIEWS = JSON.parse(readFileSync('reviews.json', 'utf8'));
+const READERS = JSON.parse(readFileSync('data/readers.json', 'utf8'));
+const AIERRORS = JSON.parse(readFileSync('data/ai-errors.json', 'utf8'));
 const LADDER = [
   ['draft', 'Machine draft', 'One AI run that passed the automatic checks.'],
   ['cross', 'Cross-checked', 'Two runs by different AI models both passed the checks.'],
@@ -235,7 +237,8 @@ const home = page({
 
 <section class="band" id="readers">
   <h2>Do you read Sumerian, Egyptian, Latin or 17th-century Dutch?</h2>
-  <p>We're looking for specialists, and students, to check what the AIs draft. Your name goes on everything you check. <a href="/specialists/">Specialists wanted</a>.</p>
+  <p><b>Welcome, Alex Johnson,</b> our first reader. On the first night the Egyptian page was live, Alex, a Yale undergraduate who reads Egyptian, caught ChatGPT mistranslating a line of hieroglyphs and sent in the correction. That's exactly how this is meant to work.</p>
+  <p>We're looking for more specialists, and students, to check what the AIs draft. Your name goes on everything you check. <a href="/specialists/">Specialists wanted</a>.</p>
 </section>
 
 <section class="band" id="found">
@@ -951,7 +954,7 @@ const runEgyptPage = page({
   <p class="find-kind"><a href="/run/">Start here</a></p>
   <h1>Can your AI read hieroglyphs?</h1>
   <p class="lead-small">A real sentence, carved or written in ancient Egypt between about 2500 and 1000 BCE. Egyptologists have already translated every one of these sentences. So this isn't new translation: it's a test. Your chat app puts the sentence into English, then checks itself against the experts, and we learn which AIs can really read Egyptian and where they all go wrong.</p>
-  <p class="unverified"><strong>The AIs get Egyptian wrong a lot.</strong> One of our first readers, a student of Egyptian, caught ChatGPT reading ꜥḥꜥ.n as "stood" when it means "then." <a href="/checks/">See where the AIs go wrong</a>. If you read Egyptian, <a href="/specialists/">we need you</a>.</p>
+  <p class="unverified"><strong>The AIs get Egyptian wrong a lot.</strong> Our first reader, Alex Johnson, a Yale undergraduate who reads Egyptian, caught ChatGPT reading ꜥḥꜥ.n as "stood" when here it means "then." <a href="/checks/">See where the AIs go wrong</a>. If you read Egyptian, <a href="/specialists/">join Alex</a>.</p>
   <div class="met-strip">${MET.slice(0, 4).map((m) => `<figure><a href="${esc(m.record)}"><img src="/images/read/${esc(m.file)}" alt="${esc(m.title)}" loading="lazy"></a><figcaption>${esc(m.title)}, ${esc(m.date.replace(/\.$/, ""))}. The Met, ${esc(m.number)}, public domain.</figcaption></figure>`).join('')}</div>
   ${trialBlock('egypt', '/run/egypt.json', '')}
   <p class="meta">Sentences: <a href="https://thesaurus-linguae-aegyptiae.de">Thesaurus Linguae Aegyptiae</a> (Berlin-Brandenburg Academy of Sciences and Humanities; Saxon Academy of Sciences, Leipzig), CC BY-SA 4.0. Photographs: The Metropolitan Museum of Art, Open Access, public domain. The objects shown are not the sources of these sentences.</p>
@@ -1111,10 +1114,11 @@ const specialistsPage = page({
   <p class="cta"><a class="btn" href="mailto:info@ultra-normal.com?subject=${encodeURIComponent('Reader for Unsolved Humanities')}">Write to us</a></p>
   <p class="meta">info@ultra-normal.com. Tell us what you read, and how you'd like to be credited.</p>
   <h2>Readers so far</h2>
-  <p>${REVIEWS.length ? [...new Set(REVIEWS.map((r) => r.reviewer))].map(esc).join(', ') : 'None yet. The first reader to sign off will be listed here.'}</p>
+  <ul class="why">${READERS.map((r) => `<li><b>${esc(r.name)}</b>, ${esc(r.field)}, ${esc(r.affiliation)}. <span class="meta">${esc(r.note)}</span></li>`).join('')}</ul>
+  <p>Join them.</p>
 </section>`,
 });
-const AIERRORS = JSON.parse(readFileSync('data/ai-errors.json', 'utf8'));
+
 
 const checksPage = page({
   path: '/checks/',
