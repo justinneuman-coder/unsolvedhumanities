@@ -253,3 +253,16 @@ mark { background: var(--gold); color: var(--ink); padding: 0 0.15rem; }
 .s-tools input { flex: 1 1 100%; }
 .s-hl { outline: 3px solid #e0b23c; outline-offset: 6px; }
 .s-keyform { display: flex; flex-wrap: wrap; gap: .5rem; align-items: end; }
+
+/* The map */
+.worldmap, .sitemap { width: 100%; height: auto; display: block; margin: 1rem 0; background: #eef2f4; border-radius: 6px; }
+.worldmap .land { fill: #d9d2c2; stroke: #b9b09c; stroke-width: .6; }
+.worldmap text { font: 600 17px "Bricolage Grotesque", system-ui, sans-serif; fill: #16203f; paint-order: stroke; stroke: #eef2f4; stroke-width: 4px; }
+.worldmap .open circle { fill: #f2b136; stroke: #16203f; stroke-width: 2; }
+.worldmap .planned circle { fill: #eef2f4; stroke: #16203f; stroke-width: 2.5; stroke-dasharray: 4 3; }
+.sitemap { background: #f1ead9; }
+.sitemap .site { fill-opacity: .8; fill: #d9c9a3; stroke: #8a7647; stroke-width: 1.5; }
+.sitemap .site-done { fill: #f2b136; stroke: #16203f; stroke-width: 1.5; }
+.sitemap text { font: 15px "Source Serif 4", serif; fill: #16203f; }
+.sitemap .site-name { font-weight: 600; }
+.counter b { font-size: 1.15em; }

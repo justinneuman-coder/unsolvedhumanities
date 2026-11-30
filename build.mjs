@@ -60,6 +60,8 @@ const QDIR = 'packs/sumerian-queue';
 const qBatches = JSON.parse(readFileSync(`${QDIR}/queue/batches.json`, 'utf8')).batches;
 const qSource = gunzipSync(readFileSync(`${QDIR}/queue/source.jsonl.gz`)).toString('utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
 const qTablets = qSource.length;
+// Counts from the Oracc epsd2/admin/ur3 export we indexed (timestamp 2022-12-07): 80,181 texts, 3 with English.
+const UR3_TOTAL = 80181, UR3_ENGLISH = 3;
 const qRuns = {};
 for (const b of existsSync(`${QDIR}/results`) ? readdirSync(`${QDIR}/results`, { withFileTypes: true }).filter((d) => d.isDirectory()) : []) {
   for (const r of readdirSync(`${QDIR}/results/${b.name}`, { withFileTypes: true }).filter((d) => d.isDirectory())) {
@@ -170,7 +172,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="/">Unsolved Humanities</a>
-  <nav aria-label="Main"><a href="/run/" class="nav-start">Start here</a><a href="/read/">Read with us</a><a href="/sent-in/">Sent in</a><a href="/queue/">The queues</a><a href="/board/">The board</a><a href="/checks/">How we check</a><a href="/about/">About</a></nav>
+  <nav aria-label="Main"><a href="/run/" class="nav-start">Start here</a><a href="/read/">Read with us</a><a href="/map/">The map</a><a href="/sent-in/">Sent in</a><a href="/queue/">The queues</a><a href="/board/">The board</a><a href="/checks/">How we check</a><a href="/about/">About</a></nav>
 </header>
 <main id="main">
 ${body}
@@ -212,13 +214,15 @@ const copyScript = `<script>document.addEventListener('click',function(e){var b=
 const home = page({
   path: '/',
   title: 'Unsolved Humanities',
-  description: 'Help read the unread past with the AI you already use: Sumerian tablets nobody has put into English, 1600s letters from the Cape of Good Hope, Egyptian hieroglyphs, and a public list of humanities problems. Every draft is labeled and checked.',
+  description: 'Help put the past into English with the AI you already use: Sumerian tablets with no English we know of, 1600s letters from the Cape of Good Hope, Egyptian hieroglyphs, and a public list of humanities problems. Every draft is labeled and checked.',
   jsonld: { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Unsolved Humanities', url: SITE, publisher: { '@type': 'Organization', name: 'Ultra-Normal LLC', url: 'https://ultra-normal.com' } },
   body: `<section class="hero">
   <div class="hero-text">
-  <h1>Help read the unread past.</h1>
+  <h1>Help put the past into English.</h1>
   <p class="lead">Archives hold more than the world's experts can ever read. Use the AI you already have to draft a first English reading of a 4,000-year-old tablet, a line of hieroglyphs or a 350-year-old letter. Five minutes, no sign-up. Every draft is published with a label saying how far it's been checked.</p>
   <p class="status">${fmt(qTablets)} Sumerian tablets, ${fmt(eSents.length)} lines of Egyptian hieroglyphs and ${fmt(cPages.length)} pages of letters from the Cape of Good Hope are waiting.</p>
+  <p class="status counter"><b>${fmt(UR3_TOTAL)}</b> tablets from the Ur III state are in the Oracc set. <b>${UR3_ENGLISH}</b> have English there. First known English drafts made here so far: <b id="uh-n" data-n="${qDrafts}">${fmt(qDrafts)}</b>. <a href="/run/tablet/">Add one tonight</a>, or <a href="/map/">see the map</a>.</p>
+  <script>fetch('/api/submissions?kind=tablet&limit=200').then(function(r){return r.json()}).then(function(d){var e=document.getElementById('uh-n');if(d.ok&&e)e.textContent=(Number(e.dataset.n)+d.submissions.filter(function(s){return s.status!=='wrong'}).length).toLocaleString()}).catch(function(){});</script>
   <p class="cta"><a class="btn" href="/run/">Start here</a><a class="btn btn-quiet" href="/read/">Read what we've found</a></p>
   </div>
   <p class="hero-credit">${HERO_CREDIT}</p>
@@ -248,7 +252,7 @@ const home = page({
 
 <section class="band" id="unsolved">
   <h2>What "unsolved" means here</h2>
-  <p>A question with an answer we don't have yet. A tablet nobody has translated. Two halves of a letter in two libraries. A name that appears in five ledgers and no index. The humanities are full of them, and until now nobody kept the list.</p>
+  <p>A question with an answer we don't have yet. A tablet with no known translation. Two halves of a letter in two libraries. A name that appears in five ledgers and no index. The humanities are full of them, and until now nobody kept the list.</p>
 </section>
 
 <section class="band" id="rubric">
@@ -319,7 +323,7 @@ function problemPage(p) {
     body: `<article class="band first problem">
   <p class="crumb"><a href="/board/">The board</a> / ${MODES[p.mode][0]}</p>
   <h1>${esc(p.title)}</h1>
-  ${p.queue ? `<p class="unverified"><strong>A work queue is open.</strong> Unread material from this problem is waiting for volunteers' AIs. <a href="${p.queue}">Help now</a>, with the chat app you already use.</p>` : ''}
+  ${p.queue ? `<p class="unverified"><strong>A work queue is open.</strong> Material with no English we know of is waiting for volunteers' AIs. <a href="${p.queue}">Help now</a>, with the chat app you already use.</p>` : ''}
   <p class="shelf">${p.pack === 'ready' ? `Shelf: Ready. ${packs.filter((k) => k.problem === p).map((k) => `<a href="/packs/${k.slug}/">${esc(k.title)}: live, with results.</a>`).join(' ')}` : `Shelf: Open${p.pack ? '. A pack is planned.' : '.'}`}</p>
   ${p.image ? `<figure class="plate"><img src="/images/${esc(p.image.file)}" alt="${esc(p.image.alt)}"${p.image.width ? ` width="${p.image.width}" height="${p.image.height}"` : ''}><figcaption>${esc(p.image.credit)}. ${p.image.license_url ? `<a href="${esc(p.image.license_url)}">${esc(p.image.license)}</a>` : esc(p.image.license)}. <a href="${esc(p.image.source)}">Source record</a></figcaption></figure>` : ''}
   <h2>What is open</h2>
@@ -671,7 +675,7 @@ const about = page({
   body: `<section class="band first about">
   <h1>About</h1>
   <h2>In plain words</h2>
-  <p class="lead-small">Museums and archives hold millions of old documents that almost nobody has read: clay receipts from ancient Iraq, letters from Dutch trading posts, Latin carved on broken stone. There aren't enough experts in the world to read them all. At the pace we're going, most never will be.</p>
+  <p class="lead-small">Museums and archives hold millions of old documents that few people alive can read: clay receipts from ancient Iraq, letters from Dutch trading posts, Latin carved on broken stone. There aren't enough experts in the world to read them all. At the pace we're going, most never will be.</p>
   <p>At the same time, millions of people now pay for an AI assistant every month, and many have capacity to spare.</p>
   <p>Unsolved Humanities connects the two. We prepare small, checkable batches of real archive material. Volunteers run them through the AI they already pay for. We publish what comes back, labeled honestly, so scholars can check it and everyone else can read it.</p>
   <p>In its first weeks the project has turned up <a href="/read/two-bear-cubs/">a receipt for two bear cubs</a>, <a href="/read/who-didnt-show-up/">a 4,000-year-old attendance sheet</a> naming ten workers who didn't come in, and <a href="/read/voc-cape-1664/">a 1664 letter from the Cape of Good Hope</a> about seven people bought for copper and coral. Each is online with a photo of the original, the full text and an English draft, for anyone to read.</p>
@@ -695,7 +699,7 @@ const about = page({
   </ul>
 
   <h2>What it's for</h2>
-  <p>The written record is how we know the people who came before us: what they ate, owed, feared and prayed for, and whose names they wrote down. Most of it has never been read by anyone alive. Much of it is by and about people history otherwise forgot: a worker who missed a shift, a shepherd behind on his sheep, a boy who left in the night with five deserters. Reading them is a way of paying attention.</p>
+  <p>The written record is how we know the people who came before us: what they ate, owed, feared and prayed for, and whose names they wrote down. Much of it has no translation that we know of. Much of it is by and about people history otherwise forgot: a worker who missed a shift, a shepherd behind on his sheep, a boy who left in the night with five deserters. Reading them is a way of paying attention.</p>
   <p>AI is changing how people find and trust knowledge. It needs a social license to operate, and it won't earn one through promises. It earns one through public goods that people can see, check and take part in. Opening the unread archive to everyone, carefully and in public, is one of the best uses we know for this technology.</p>
   <p><b>The goal: more of the human record read, by more people, with every claim open to checking.</b></p>
   <h2>Who runs it</h2>
@@ -912,7 +916,7 @@ const trialBlock = (kind, src, intro) => `<div id="trial" class="trial" data-kin
 const runHub = page({
   path: '/run/',
   title: 'Start here',
-  description: `Help read the unread past with the AI you already use. Translate a 4,000-year-old tablet in your chat app in five minutes, or run a batch of 25 with a coding tool. ${fmt(qTablets)} tablets are waiting.`,
+  description: `Help put the past into English with the AI you already use. Translate a 4,000-year-old tablet in your chat app in five minutes, or run a batch of 25 with a coding tool. ${fmt(qTablets)} tablets are waiting.`,
   body: `<section class="band first">
   <h1>Start here</h1>
   <p class="lead-small">There are ${fmt(qTablets)} Sumerian clay tablets with no English translation on Oracc, ${fmt(eSents.length)} lines of Egyptian hieroglyphs waiting for an English reading, and ${fmt(cPages.length)} pages of 1660s letters from the Cape of Good Hope that, as far as we know, have never been put into English. Your AI can help. Pick what fits the tool you have.</p>
@@ -982,7 +986,7 @@ const runLatinPage = page({
   body: `<section class="band first">
   <p class="find-kind"><a href="/run/">Start here</a></p>
   <h1>Restore a word on a Roman stone</h1>
-  <p class="lead-small">This one is practice: the answer is known, so you'll see right away how your AI did. It's how we measure models before trusting them with unread material.</p>
+  <p class="lead-small">This one is practice: the answer is known, so you'll see right away how your AI did. It's how we measure models before trusting them with material that has no known English.</p>
   ${trialBlock('latin', '/run/latin.json', '')}
   <p class="meta">Inscriptions: Epigraphic Database Heidelberg, CC BY-SA 4.0.</p>
 </section>`,
@@ -1027,7 +1031,7 @@ const queuePage = page({
   description: `Real work, open to anyone with an AI: ${fmt(qTablets)} Sumerian tablets with no English on Oracc, and ${fmt(cPages.length)} pages of 1600s letters from the Cape of Good Hope.`,
   body: `<section class="band first">
   <h1>The work queues</h1>
-  <p class="lead-small">Two queues of real, unread material. Every batch a volunteer's AI finishes is published here, labeled unverified.</p>
+  <p class="lead-small">Queues of real material with no English we know of. Every batch a volunteer's AI finishes is published here, labeled unverified.</p>
   <h2>Cape letters, 1651 to 1680</h2>
   <p>Twenty-eight volumes of letters and papers the Dutch East India Company's commanders at the Cape of Good Hope sent home, 1651 to 1680: ${fmt(cPages.length)} scans, machine-transcribed by GLOBALISE, in ${fmt(cBatches.length)} batches of up to ten pages.</p>
   <ul class="stats"><li><b>${fmt(cDone)}/${fmt(cBatches.length)}</b><span>batches with at least one run</span></li><li><b>${fmt(cRead)}</b><span>pages put into English</span></li><li><b>28</b><span>volumes, 1651 to 1680</span></li></ul>
@@ -1121,6 +1125,56 @@ const specialistsPage = page({
 });
 
 
+// ---------- the map ----------
+const LAND = JSON.parse(readFileSync('data/world-land.json', 'utf8'));
+const xy = (lat, lon) => [((lon - LAND.l0) * LAND.s).toFixed(1), ((LAND.b1 - lat) * LAND.s).toFixed(1)];
+const ARCHIVES = [
+  { name: 'Ur III tablets', place: 'southern Iraq', lat: 31.6, lon: 45.9, open: true, url: '/run/tablet/', lang: 'Sumerian', note: `${fmt(qTablets)} tablets in the queue, none with English on Oracc.`, dx: 10, dy: 4 },
+  { name: 'Egyptian sentences', place: 'Egypt', lat: 26.5, lon: 31.8, open: true, url: '/run/egypt/', lang: 'Ancient Egyptian', note: `${fmt(eSents.length)} sentences, checked against Egyptologists' German.`, dx: -10, dy: 4, end: true },
+  { name: 'Cape letters', place: 'Cape of Good Hope', lat: -33.9, lon: 18.4, open: true, url: '/run/cape/', lang: '17th-century Dutch', note: `${fmt(cPages.length)} scanned pages, 1651 to 1680, with no English we know of.`, dx: 10, dy: 4 },
+  { name: 'Ukraine’s KGB archive', place: 'Kyiv', lat: 50.45, lon: 30.52, lang: 'Russian and Ukrainian', note: 'The archive of Ukraine’s security service has opened and digitised a large share of its Soviet-era files. Very little is in English. These files name real people, so nothing opens here without the archive and partner scholars.', dx: 10, dy: -6 },
+  { name: 'Qing archives in Manchu', place: 'Beijing', lat: 39.9, lon: 116.4, lang: 'Manchu', note: 'The last Chinese dynasty kept much of its paperwork in Manchu, a language few people can now read. Most of it is not on the open web. We’ll start by testing whether AIs can read printed Manchu at all.', dx: -10, dy: -6, end: true },
+  { name: 'Spain’s colonial archives', place: 'Seville', lat: 37.39, lon: -5.99, lang: 'Spanish', note: 'Spain’s archive portal shows millions of scanned pages for free, including the Archive of the Indies: letters and ledgers from Florida to the Philippines. The handwriting is hard and little is in English.', dx: 10, dy: 14 },
+  { name: 'Ottoman archives', place: 'Istanbul', lat: 41.0, lon: 28.98, lang: 'Ottoman Turkish', note: 'Centuries of imperial records in a script and language that modern Turkish readers have to learn specially. Access and reuse rules are strict, so we’re looking for open collections first.', dx: 10, dy: 14 },
+];
+const SITES = [['Puzriš-Dagan', 'Drehem', 32.06, 45.29], ['Umma', 'Umma', 31.67, 45.89], ['Girsu', 'Girsu', 31.56, 46.18], ['Ur', 'Ur', 30.96, 46.1], ['Nippur', 'Nippur', 32.13, 45.23], ['Ešnunna', 'Eshnunna', 33.48, 44.73], ['Adab', 'Adab', 31.95, 45.62], ['Susa', 'Susa', 32.19, 48.26]];
+const bySite = {}, doneBySite = {};
+for (const r of qSource) { bySite[r.provenience] = (bySite[r.provenience] || 0) + 1; if (doneSet.has(r.batch)) doneBySite[r.provenience] = (doneBySite[r.provenience] || 0) + 1; }
+const mx = (lon) => ((lon - 44.2) * 185).toFixed(0), my = (lat) => ((33.85 - lat) * 185).toFixed(0);
+const mapped = new Set(SITES.map((s) => s[0]));
+const otherSites = Object.entries(bySite).filter(([k]) => !mapped.has(k)).sort((a, b) => b[1] - a[1]);
+const mapPage = page({
+  path: '/map/',
+  title: 'The map',
+  description: 'Where the documents come from: clay tablets from the cities of the Ur III state, Egyptian sentences, letters from the Cape, and four archives we plan to open next.',
+  body: `<section class="band first about">
+  <h1>The map</h1>
+  <p class="lead-small">Where the documents come from, and where we plan to go next. Filled dots are open now: you can read from them tonight. Hollow dots are planned and not open yet.</p>
+  <svg class="worldmap" viewBox="0 0 ${LAND.w} ${LAND.h}" role="img" aria-label="Map of Europe, Africa and Asia showing three open archives and four planned ones">
+    <path class="land" d="${LAND.d}"/>
+    ${ARCHIVES.map((a) => { const [x, y] = xy(a.lat, a.lon); return `<g class="${a.open ? 'open' : 'planned'}"><circle cx="${x}" cy="${y}" r="7"/><text x="${+x + a.dx}" y="${+y + a.dy}"${a.end ? ' text-anchor="end"' : ''}>${esc(a.name)}</text></g>`; }).join('\n    ')}
+  </svg>
+  <h2>Open now</h2>
+  <dl class="ladder fields">${ARCHIVES.filter((a) => a.open).map((a) => `<div><dt><b>${esc(a.name)}</b> <span class="meta">${esc(a.place)} · ${esc(a.lang)}</span></dt><dd>${a.note} <a href="${a.url}">Read one now</a>.</dd></div>`).join('')}</dl>
+</section>
+<section class="band about">
+  <h2>The flagship: the tablets of the Ur III state</h2>
+  <p>About 4,000 years ago, a state based at Ur in southern Iraq wrote down nearly everything it moved: sheep, barley, silver, workers. The Oracc set we indexed holds <b>${fmt(UR3_TOTAL)}</b> of its tablets. Scholars have read them and turned the signs into sounds. Only <b>${UR3_ENGLISH}</b> have English there. Some may be translated in print or in other databases, and we're checking.</p>
+  <p>Our queue holds ${fmt(qTablets)} of them. Each circle is a place where tablets in the queue were found. The bigger the circle, the more tablets. The number after the slash is how many have a first known English draft from a volunteer's AI.</p>
+  <svg class="sitemap" viewBox="0 0 760 600" role="img" aria-label="Map of southern Iraq showing where the tablets in the queue were found">
+    ${SITES.map(([k, label, lat, lon]) => { const n = bySite[k] || 0, d = doneBySite[k] || 0, r = Math.max(5, Math.sqrt(n) * 0.5); const left = k === 'Nippur' || k === 'Umma' || k === 'Susa' || k === 'Puzriš-Dagan'; return `<g><circle class="site" cx="${mx(lon)}" cy="${my(lat)}" r="${r.toFixed(1)}"/>${d ? `<circle class="site-done" cx="${mx(lon)}" cy="${my(lat)}" r="${Math.max(3, r * Math.sqrt(d / n)).toFixed(1)}"/>` : ''}<text x="${+mx(lon) + (left ? -r - 8 : r + 8)}" y="${+my(lat) + (k === 'Nippur' ? -32 : k === 'Girsu' ? 30 : k === 'Puzriš-Dagan' ? 22 : 5)}"${left ? ' text-anchor="end"' : ''}><tspan class="site-name">${esc(label)}</tspan> ${fmt(d)} / ${fmt(n)}</text></g>`; }).join('\n    ')}
+  </svg>
+  <p class="meta">Positions are approximate. Drehem is the modern name for Puzrish-Dagan, the royal livestock depot, about 10 km from Nippur. Not on the map: ${otherSites.map(([k, n]) => `${esc(k)} (${fmt(n)})`).join(', ')}. The sites of Irisagrig and Garshana haven't been securely identified.</p>
+  <p class="cta"><a class="btn" href="/run/tablet/">Translate one tablet</a><a class="btn btn-quiet" href="/queue/">See the queue</a></p>
+</section>
+<section class="band about">
+  <h2>Planned next</h2>
+  <p>Four very large archives in four languages. Each has far more pages than the people who can read it will ever get through, and little of it is in English. <b>None of these is open yet.</b> Before one opens, we confirm what the archive allows, find scholars who know it, and agree how to treat the real people its pages name.</p>
+  <dl class="ladder fields">${ARCHIVES.filter((a) => !a.open).map((a) => `<div><dt><b>${esc(a.name)}</b> <span class="meta">${esc(a.place)} · ${esc(a.lang)} · planned, not open yet</span></dt><dd>${a.note}</dd></div>`).join('')}</dl>
+  <p>Do you read one of these languages, or work with one of these archives? <a href="/specialists/">We'd like to hear from you</a>.</p>
+</section>`,
+});
+
 const sentInPage = page({
   path: '/sent-in/',
   title: 'Sent in',
@@ -1154,7 +1208,7 @@ const checksPage = page({
   <h2>What the automatic checks do</h2>
   <ul class="why">
     <li><b>Sumerian tablets.</b> Every word the AI reads is checked against the Sumerian dictionary's own reading (ePSD2, on Oracc). A tablet counts as passing when at least 90% of its words match. The English sentence itself isn't checked by code.</li>
-    <li><b>Cape letters.</b> There is no answer key, because nobody has put these pages into English. The check makes sure every page has an entry, that blank and repeated pages are marked, and that nothing is invented for a page with no text. People, places, dates and ships are listed so a reader can test the English against the photograph.</li>
+    <li><b>Cape letters.</b> There is no answer key, because, as far as we know, nobody has put these pages into English. The check makes sure every page has an entry, that blank and repeated pages are marked, and that nothing is invented for a page with no text. People, places, dates and ships are listed so a reader can test the English against the photograph.</li>
     <li><b>Two different AIs.</b> When a second model reads the same tablet or page and also passes, the draft is cross-checked. Two models agreeing doesn't make a draft right, but where they disagree is where to look first.</li>
   </ul>
 
@@ -1194,6 +1248,7 @@ put('/run/', runHub);
 put('/checks/', checksPage);
 put('/specialists/', specialistsPage);
 put('/sent-in/', sentInPage);
+put('/map/', mapPage);
 put('/run/tablet/', runTablet);
 put('/run/latin/', runLatinPage);
 put('/run/cape/', runCapePage);
@@ -1217,7 +1272,7 @@ for (const k of packs) {
 writeFileSync('dist/404.html', notFound);
 cpSync('static', 'dist', { recursive: true });
 for (const r of reads) for (const [, f] of r.files || []) cpSync(`read/${r.slug}/${f}`, `dist/read/${r.slug}/${f}`);
-const urls = ['/', '/checks/', '/specialists/', '/sent-in/', '/board/', '/contribute/', '/about/', '/finds/', '/notes/', '/run/', '/run/tablet/', '/run/latin/', '/run/batch/', '/run/cape/', '/run/egypt/', '/queue/', '/read/', ...reads.map((r) => `/read/${r.slug}/`), '/scribebench/', ...problems.map((p) => `/problems/${p.slug}/`),
+const urls = ['/', '/checks/', '/specialists/', '/sent-in/', '/map/', '/board/', '/contribute/', '/about/', '/finds/', '/notes/', '/run/', '/run/tablet/', '/run/latin/', '/run/batch/', '/run/cape/', '/run/egypt/', '/queue/', '/read/', ...reads.map((r) => `/read/${r.slug}/`), '/scribebench/', ...problems.map((p) => `/problems/${p.slug}/`),
   ...packs.flatMap((k) => [`/packs/${k.slug}/`, ...k.runs.map((r) => `/packs/${k.slug}/runs/${r.run}/`)])];
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
