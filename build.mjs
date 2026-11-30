@@ -179,7 +179,7 @@ ${body}
 </main>
 <footer class="foot">
   <p><a href="https://ultra-normal.com">Support this and other Ultra-Normal missions.</a> <a href="https://ko-fi.com/ultranormal">Give on Ko-fi</a></p>
-  <p>Free. No tracking, no ads. The list lives in a <a href="${REPO}">public repository</a>, and corrections are welcome. Questions: <a href="mailto:info@ultra-normal.com">info@ultra-normal.com</a>.</p>
+  <p>Free. No tracking, no ads. The list lives in a <a href="${REPO}">public repository</a>, and corrections are welcome. Know of an earlier English translation of anything here? Please <a href="mailto:info@ultra-normal.com?subject=${encodeURIComponent('An earlier translation')}">tell us</a>, and we'll correct the page. Questions: <a href="mailto:info@ultra-normal.com">info@ultra-normal.com</a>.</p>
 </footer>
 </body>
 </html>
@@ -221,7 +221,7 @@ const home = page({
   <h1>Help put the past into English.</h1>
   <p class="lead">Archives hold more than the world's experts can ever read. Use the AI you already have to draft a first English reading of a 4,000-year-old tablet, a line of hieroglyphs or a 350-year-old letter. Five minutes, no sign-up. Every draft is published with a label saying how far it's been checked.</p>
   <p class="status">${fmt(qTablets)} Sumerian tablets, ${fmt(eSents.length)} lines of Egyptian hieroglyphs and ${fmt(cPages.length)} pages of letters from the Cape of Good Hope are waiting.</p>
-  <p class="status counter"><b>${fmt(UR3_TOTAL)}</b> tablets from the Ur III state are in the Oracc set. <b>${UR3_ENGLISH}</b> have English there. First known English drafts made here so far: <b id="uh-n" data-n="${qDrafts}">${fmt(qDrafts)}</b>. <a href="/run/tablet/">Add one tonight</a>, or <a href="/map/">see the map</a>.</p>
+  <p class="status counter"><b>${fmt(UR3_TOTAL)}</b> tablets from the Ur III state are in the Oracc set. <b>${UR3_ENGLISH}</b> have English there. English drafts made here so far: <b id="uh-n" data-n="${qDrafts}">${fmt(qDrafts)}</b>. <a href="/run/tablet/">Add one tonight</a>, or <a href="/map/">see the map</a>.</p>
   <script>fetch('/api/submissions?kind=tablet&limit=200').then(function(r){return r.json()}).then(function(d){var e=document.getElementById('uh-n');if(d.ok&&e)e.textContent=(Number(e.dataset.n)+d.submissions.filter(function(s){return s.status!=='wrong'}).length).toLocaleString()}).catch(function(){});</script>
   <p class="cta"><a class="btn" href="/run/">Start here</a><a class="btn btn-quiet" href="/read/">Read what we've found</a></p>
   </div>
@@ -1216,8 +1216,8 @@ const mapPage = page({
 </section>
 <section class="band about">
   <h2>The flagship: the tablets of the Ur III state</h2>
-  <p>About 4,000 years ago, a state based at Ur in southern Iraq wrote down nearly everything it moved: sheep, barley, silver, workers. The Oracc set we indexed holds <b>${fmt(UR3_TOTAL)}</b> of its tablets. Scholars have read them and turned the signs into sounds. Only <b>${UR3_ENGLISH}</b> have English there. Some may be translated in print or in other databases, and we're checking.</p>
-  <p>Our queue holds ${fmt(qTablets)} of them. Each circle is a place where tablets in the queue were found. The bigger the circle, the more tablets. The number after the slash is how many have a first known English draft from a volunteer's AI.</p>
+  <p>About 4,000 years ago, a state based at Ur in southern Iraq wrote down nearly everything it moved: sheep, barley, silver, workers. The Oracc set we indexed holds <b>${fmt(UR3_TOTAL)}</b> of its tablets. Scholars have read them and turned the signs into sounds. Only <b>${UR3_ENGLISH}</b> have English there. Some may be translated in print or in other databases, and we're checking. <a href="/checks/#first">When we say "first."</a></p>
+  <p>Our queue holds ${fmt(qTablets)} of them. Each circle is a place where tablets in the queue were found. The bigger the circle, the more tablets. The number after the slash is how many now have an English draft from a volunteer's AI.</p>
   <svg class="sitemap" viewBox="0 0 760 600" role="img" aria-label="Map of southern Iraq showing where the tablets in the queue were found">
     ${SITES.map(([k, label, lat, lon]) => { const n = bySite[k] || 0, d = doneBySite[k] || 0, r = Math.max(5, Math.sqrt(n) * 0.5); const left = k === 'Nippur' || k === 'Umma' || k === 'Susa' || k === 'Puzriš-Dagan'; return `<g><circle class="site" cx="${mx(lon)}" cy="${my(lat)}" r="${r.toFixed(1)}"/>${d ? `<circle class="site-done" cx="${mx(lon)}" cy="${my(lat)}" r="${Math.max(3, r * Math.sqrt(d / n)).toFixed(1)}"/>` : ''}<text x="${+mx(lon) + (left ? -r - 8 : r + 8)}" y="${+my(lat) + (k === 'Nippur' ? -32 : k === 'Girsu' ? 30 : k === 'Puzriš-Dagan' ? 22 : 5)}"${left ? ' text-anchor="end"' : ''}><tspan class="site-name">${esc(label)}</tspan> ${fmt(d)} / ${fmt(n)}</text></g>`; }).join('\n    ')}
   </svg>
@@ -1278,6 +1278,15 @@ const checksPage = page({
   </ul>
   <p>What we don't know yet is how good the <i>translations</i> are. No specialist has graded them. The fix is simple: one reader per field grades 50 drafts chosen at random, and their grades go on this page, good or bad.</p>
 
+  <h2 id="first">When we say "first"</h2>
+  <p>Nobody can prove that a translation exists nowhere. So we never say plain "first" or "unread." We use three levels, and each has to be earned.</p>
+  <dl class="ladder">
+    <div><dt>No English in the database</dt><dd>The source database we drew from (Oracc, for the tablets) holds no English for this text. That's all it means. Every queue item starts here.</dd></div>
+    <div><dt>No English found after a search</dt><dd>We've also checked the other main database for the field and the text's publication record, and found none.</dd></div>
+    <div><dt>First known English</dt><dd>A specialist who knows the literature has looked and agrees that no earlier English is known. Their name goes on the claim.</dd></div>
+  </dl>
+  <p>Every claim stays open to challenge. If you know of an earlier translation, <a href="mailto:info@ultra-normal.com?subject=${encodeURIComponent('An earlier translation')}">tell us</a>. We'll credit you and correct the page in public.</p>
+
   <h2>Where the AIs go wrong</h2>
   <p>Mistakes readers have caught. Each one teaches volunteers what to watch for.</p>
   <ul class="why">${AIERRORS.map((e) => `<li><b>${esc(e.field)}:</b> ${esc(e.what)} <span class="meta">${esc(e.model)}, caught by ${esc(e.who)}, ${esc(e.date)}.</span></li>`).join('')}</ul>
@@ -1330,7 +1339,7 @@ for (const k of packs) {
 writeFileSync('dist/404.html', notFound);
 cpSync('static', 'dist', { recursive: true });
 for (const r of reads) for (const [, f] of r.files || []) cpSync(`read/${r.slug}/${f}`, `dist/read/${r.slug}/${f}`);
-const urls = ['/', '/checks/', '/specialists/', '/sent-in/', '/map/', '/board/', '/contribute/', '/about/', '/finds/', '/notes/', '/run/', '/run/tablet/', '/run/latin/', '/run/batch/', '/run/cape/', '/run/egypt/', '/queue/', '/read/', ...reads.map((r) => `/read/${r.slug}/`), '/scribebench/', ...problems.map((p) => `/problems/${p.slug}/`),
+const urls = [...PILOTS.map((p) => `/pilots/${p.slug}/`), '/', '/checks/', '/specialists/', '/sent-in/', '/map/', '/board/', '/contribute/', '/about/', '/finds/', '/notes/', '/run/', '/run/tablet/', '/run/latin/', '/run/batch/', '/run/cape/', '/run/egypt/', '/queue/', '/read/', ...reads.map((r) => `/read/${r.slug}/`), '/scribebench/', ...problems.map((p) => `/problems/${p.slug}/`),
   ...packs.flatMap((k) => [`/packs/${k.slug}/`, ...k.runs.map((r) => `/packs/${k.slug}/runs/${r.run}/`)])];
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
