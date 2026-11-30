@@ -226,11 +226,16 @@ const home = page({
   <h2>Pick something to read</h2>
   <div class="run-cards">
     <a class="run-card" href="/run/tablet/"><span class="run-tool">Chat app · about 5 minutes</span><span class="run-title">Translate one tablet</span><span class="run-dek">A clay receipt, letter or contract from about 2000 BC, never put into English on Oracc.</span></a>
-    <a class="run-card" href="/run/egypt/"><span class="run-tool">Chat app · about 3 minutes</span><span class="run-title">Read a line of hieroglyphs</span><span class="run-dek">A real sentence carved or written in ancient Egypt, checked against the Egyptologists.</span></a>
+    <a class="run-card" href="/run/egypt/"><span class="run-tool">Chat app · about 3 minutes</span><span class="run-title">Can your AI read hieroglyphs?</span><span class="run-dek">A real sentence carved or written in ancient Egypt, checked against the Egyptologists.</span></a>
     <a class="run-card" href="/run/cape/"><span class="run-tool">Chat app · about 5 minutes</span><span class="run-title">Read a letter from the 1600s</span><span class="run-dek">A handwritten page from the Dutch East India Company's letters from the Cape of Good Hope.</span></a>
     <a class="run-card" href="/run/batch/"><span class="run-tool">Coding tool · one sentence</span><span class="run-title">Run a whole batch</span><span class="run-dek">Let Claude Code, Codex or Gemini CLI take 25 tablets or 10 letter pages from a queue.</span></a>
   </div>
   <p><b>So far:</b> ${fmt(qDone + cDone + eDone)} batches finished by volunteers. <a href="/queue/">See the queues</a>. Every draft is checked as far as we can check it: <a href="/checks/">how we check</a>.</p>
+</section>
+
+<section class="band" id="readers">
+  <h2>Do you read Sumerian, Egyptian, Latin or 17th-century Dutch?</h2>
+  <p>We're looking for specialists, and students, to check what the AIs draft. Your name goes on everything you check. <a href="/specialists/">Specialists wanted</a>.</p>
 </section>
 
 <section class="band" id="found">
@@ -910,7 +915,7 @@ const runHub = page({
   <p class="lead-small">There are ${fmt(qTablets)} Sumerian clay tablets with no English translation on Oracc, ${fmt(eSents.length)} lines of Egyptian hieroglyphs waiting for an English reading, and ${fmt(cPages.length)} pages of 1660s letters from the Cape of Good Hope that, as far as we know, have never been put into English. Your AI can help. Pick what fits the tool you have.</p>
   <div class="run-cards">
     <a class="run-card" href="/run/tablet/"><span class="run-tool">Chat app · about 5 minutes</span><span class="run-title">Translate one tablet</span><span class="run-dek">Copy a tablet into ChatGPT, Claude or Gemini, paste the answer back, and compare it with the dictionary. Send it to us and it becomes a new draft.</span></a>
-    <a class="run-card" href="/run/egypt/"><span class="run-tool">Chat app · about 3 minutes</span><span class="run-title">Read a line of hieroglyphs</span><span class="run-dek">A real sentence from ancient Egypt. Your AI puts it into English, then checks itself against the Egyptologists.</span></a>
+    <a class="run-card" href="/run/egypt/"><span class="run-tool">Chat app · about 3 minutes</span><span class="run-title">Can your AI read hieroglyphs?</span><span class="run-dek">A real sentence from ancient Egypt. Your AI puts it into English, then checks itself against the Egyptologists.</span></a>
     <a class="run-card" href="/run/cape/"><span class="run-tool">Chat app · about 5 minutes</span><span class="run-title">Read a letter from the 1600s</span><span class="run-dek">A handwritten page from the Dutch East India Company's letters from the Cape. Your AI translates it; you check it against the scan.</span></a>
     <a class="run-card" href="/run/batch/"><span class="run-tool">Coding tool · one sentence to start</span><span class="run-title">Run a whole batch</span><span class="run-dek">In Claude Code, Codex or Gemini CLI, your AI takes 25 tablets, 25 lines of hieroglyphs or 10 letter pages from a queue, translates them, checks itself, and sends them back.</span></a>
     <a class="run-card" href="/run/latin/"><span class="run-tool">Chat app · practice · 2 minutes</span><span class="run-title">Restore a word on a Roman stone</span><span class="run-dek">A word is hidden on a real Latin inscription. Can your AI guess it? You'll see the answer right away.</span></a>
@@ -919,8 +924,8 @@ const runHub = page({
   <p><b>Sumerian tablets:</b> ${fmt(qDone)} of ${fmt(qBatches.length)} batches done, ${fmt(qDrafts)} new English drafts.<br><b>Egyptian:</b> ${fmt(eDone)} of ${fmt(eBatches.length)} batches done, ${fmt(eDrafts)} English drafts checked against the Egyptologists.<br><b>Cape letters:</b> ${fmt(cDone)} of ${fmt(cBatches.length)} batches done, ${fmt(cRead)} pages in English. <a href="/queue/">See the queues</a>.</p>
   <h2>What happens to your work</h2>
   <p>Everything is published, labeled <i>unverified</i>, with the model and the person who ran it. For the Sumerian tablets, a script checks every word against the dictionary. Specialists are invited to correct the drafts. Nothing here asks for your password, and nothing ever will.</p>
-  <h2>Read Sumerian, Latin or 17th-century Dutch?</h2>
-  <p>Correct a draft. Every page on <a href="/read/">Read with us</a> and every queue page has a link for corrections, and they go on the record with your name.</p>
+  <h2>Read Sumerian, Egyptian, Latin or 17th-century Dutch?</h2>
+  <p><b>We're looking for you.</b> <a href="/specialists/">Specialists wanted</a>. Or just correct a draft. Every page on <a href="/read/">Read with us</a> and every queue page has a link for corrections, and they go on the record with your name.</p>
 </section>`,
 });
 
@@ -939,13 +944,14 @@ const runTablet = page({
 
 const runEgyptPage = page({
   path: '/run/egypt/',
-  title: 'Read a line of hieroglyphs',
+  title: 'Can your AI read hieroglyphs?',
   description: 'A real sentence from ancient Egypt, in hieroglyphs. Your chat app puts it into English, then checks itself against the Egyptologists\' translation. About three minutes.',
   image: `/images/read/${MET[0].file}`,
   body: `<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Egyptian+Hieroglyphs&family=Gentium+Plus:ital@0;1&family=Noto+Serif:ital@0;1&display=swap" rel="stylesheet"><section class="band first">
   <p class="find-kind"><a href="/run/">Start here</a></p>
-  <h1>Read a line of hieroglyphs</h1>
-  <p class="lead-small">A real sentence, carved or written in ancient Egypt between about 2500 and 1000 BCE. Your chat app puts it into English. Then, because Egyptologists have already translated every one of these sentences into German, your AI can check itself against the experts.</p>
+  <h1>Can your AI read hieroglyphs?</h1>
+  <p class="lead-small">A real sentence, carved or written in ancient Egypt between about 2500 and 1000 BCE. Egyptologists have already translated every one of these sentences. So this isn't new translation: it's a test. Your chat app puts the sentence into English, then checks itself against the experts, and we learn which AIs can really read Egyptian and where they all go wrong.</p>
+  <p class="unverified"><strong>The AIs get Egyptian wrong a lot.</strong> One of our first readers, a student of Egyptian, caught ChatGPT reading ꜥḥꜥ.n as "stood" when it means "then." <a href="/checks/">See where the AIs go wrong</a>. If you read Egyptian, <a href="/specialists/">we need you</a>.</p>
   <div class="met-strip">${MET.slice(0, 4).map((m) => `<figure><a href="${esc(m.record)}"><img src="/images/read/${esc(m.file)}" alt="${esc(m.title)}" loading="lazy"></a><figcaption>${esc(m.title)}, ${esc(m.date.replace(/\.$/, ""))}. The Met, ${esc(m.number)}, public domain.</figcaption></figure>`).join('')}</div>
   ${trialBlock('egypt', '/run/egypt.json', '')}
   <p class="meta">Sentences: <a href="https://thesaurus-linguae-aegyptiae.de">Thesaurus Linguae Aegyptiae</a> (Berlin-Brandenburg Academy of Sciences and Humanities; Saxon Academy of Sciences, Leipzig), CC BY-SA 4.0. Photographs: The Metropolitan Museum of Art, Open Access, public domain. The objects shown are not the sources of these sentences.</p>
@@ -1079,6 +1085,37 @@ const queueBatchPages = Object.entries(qRuns).map(([b, rs]) => [`/queue/${b}/`, 
 </section>`,
 })]);
 
+const FIELDS = [
+  ['Sumerian and Akkadian', 'Read Ur III receipts, letters and contracts from about 2000 BCE, with more periods to come.', '/queue/'],
+  ['Egyptian', 'Check English readings of hieroglyphic sentences against the Egyptologists\' German, and tell us where the AIs go wrong.', '/run/egypt/'],
+  ['17th-century Dutch', 'Read the Dutch East India Company\'s letters from the Cape of Good Hope, 1651 to 1680, against the scans.', '/run/cape/'],
+  ['Latin epigraphy', 'Judge restorations of damaged Roman inscriptions.', '/packs/latin-inscriptions/'],
+];
+const specialistsPage = page({
+  path: '/specialists/',
+  title: 'Specialists wanted',
+  description: 'Unsolved Humanities is looking for people who read Sumerian, Akkadian, Egyptian, 17th-century Dutch or Latin, including students, to check AI drafts and be credited by name.',
+  body: `<section class="band first about">
+  <h1>Specialists wanted</h1>
+  <p class="lead-small">Volunteers' AIs are drafting English readings of tablets, hieroglyphs and letters faster than anyone can check them. The drafts are only as good as the people who read them. If you can read any of these, we need you, and students are as welcome as professors.</p>
+  <dl class="ladder fields">${FIELDS.map(([f, d, u]) => `<div><dt><b>${esc(f)}</b></dt><dd>${esc(d)} <a href="${u}">See the material</a>.</dd></div>`).join('')}</dl>
+  <h2>What you'd do</h2>
+  <ul class="why">
+    <li><b>Spot an error.</b> Any draft, any time, using the correction link on its page. One word is enough.</li>
+    <li><b>Grade a sample.</b> Fifty drafts chosen at random, marked right, close or wrong. About an hour. Your grades go on <a href="/checks/">How we check</a>, good or bad, so everyone can see how far to trust the drafts.</li>
+    <li><b>Sign off.</b> Raise a draft to <i>Reviewed</i> or <i>Corrected</i>. Your name goes on it.</li>
+    <li><b>Shape the queues.</b> Tell us which material matters most, and which mistakes to warn volunteers about.</li>
+  </ul>
+  <h2>What you get</h2>
+  <p>Credit by name on every item you check, a place on the list of readers below, and the chance to see what thousands of AI runs turn up in material you care about. Nothing here is paid, and nothing you do here claims a scholarly result: drafts stay drafts until scholars publish them.</p>
+  <p class="cta"><a class="btn" href="mailto:info@ultra-normal.com?subject=${encodeURIComponent('Reader for Unsolved Humanities')}">Write to us</a></p>
+  <p class="meta">info@ultra-normal.com. Tell us what you read, and how you'd like to be credited.</p>
+  <h2>Readers so far</h2>
+  <p>${REVIEWS.length ? [...new Set(REVIEWS.map((r) => r.reviewer))].map(esc).join(', ') : 'None yet. The first reader to sign off will be listed here.'}</p>
+</section>`,
+});
+const AIERRORS = JSON.parse(readFileSync('data/ai-errors.json', 'utf8'));
+
 const checksPage = page({
   path: '/checks/',
   title: 'How we check',
@@ -1107,8 +1144,11 @@ const checksPage = page({
   </ul>
   <p>What we don't know yet is how good the <i>translations</i> are. No specialist has graded them. The fix is simple: one reader per field grades 50 drafts chosen at random, and their grades go on this page, good or bad.</p>
 
+  <h2>Where the AIs go wrong</h2>
+  <p>Mistakes readers have caught. Each one teaches volunteers what to watch for.</p>
+  <ul class="why">${AIERRORS.map((e) => `<li><b>${esc(e.field)}:</b> ${esc(e.what)} <span class="meta">${esc(e.model)}, caught by ${esc(e.who)}, ${esc(e.date)}.</span></li>`).join('')}</ul>
   <h2>Become a reviewer</h2>
-  <p>If you read Sumerian, 17th-century Dutch, Latin or Egyptian, you can raise a draft to <i>reviewed</i> or <i>corrected</i>. Use the correction link on any draft, or write to <a href="mailto:info@ultra-normal.com?subject=${encodeURIComponent('Reviewing for Unsolved Humanities')}">info@ultra-normal.com</a>. Reviewers are credited by name on every item they check.</p>
+  <p>If you read Sumerian, Akkadian, Egyptian, 17th-century Dutch or Latin, you can raise a draft to <i>reviewed</i> or <i>corrected</i>, and students are welcome. <a href="/specialists/">See what readers do</a>.</p>
 
   <h2>The practice sets</h2>
   <p>${packs.map((k) => `<a href="/packs/${esc(k.slug)}/">${esc(k.title)}</a>`).join(', ')}. Each has a known answer key and every run's raw files, failures included.</p>
@@ -1129,6 +1169,7 @@ put('/notes/', notesPage);
 put('/read/', readIndex);
 put('/run/', runHub);
 put('/checks/', checksPage);
+put('/specialists/', specialistsPage);
 put('/run/tablet/', runTablet);
 put('/run/latin/', runLatinPage);
 put('/run/cape/', runCapePage);
@@ -1152,7 +1193,7 @@ for (const k of packs) {
 writeFileSync('dist/404.html', notFound);
 cpSync('static', 'dist', { recursive: true });
 for (const r of reads) for (const [, f] of r.files || []) cpSync(`read/${r.slug}/${f}`, `dist/read/${r.slug}/${f}`);
-const urls = ['/', '/checks/', '/board/', '/contribute/', '/about/', '/finds/', '/notes/', '/run/', '/run/tablet/', '/run/latin/', '/run/batch/', '/run/cape/', '/run/egypt/', '/queue/', '/read/', ...reads.map((r) => `/read/${r.slug}/`), '/scribebench/', ...problems.map((p) => `/problems/${p.slug}/`),
+const urls = ['/', '/checks/', '/specialists/', '/board/', '/contribute/', '/about/', '/finds/', '/notes/', '/run/', '/run/tablet/', '/run/latin/', '/run/batch/', '/run/cape/', '/run/egypt/', '/queue/', '/read/', ...reads.map((r) => `/read/${r.slug}/`), '/scribebench/', ...problems.map((p) => `/problems/${p.slug}/`),
   ...packs.flatMap((k) => [`/packs/${k.slug}/`, ...k.runs.map((r) => `/packs/${k.slug}/runs/${r.run}/`)])];
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
