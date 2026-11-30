@@ -237,8 +237,7 @@ const home = page({
 
 <section class="band" id="readers">
   <h2>Do you read Sumerian, Egyptian, Latin or 17th-century Dutch?</h2>
-  <p><b>Welcome, Alex Johnson,</b> our first reader. On the first night the Egyptian page was live, Alex, a Yale undergraduate who reads Egyptian, caught ChatGPT mistranslating a line of hieroglyphs and sent in the correction. That's exactly how this is meant to work.</p>
-  <p>We're looking for more specialists, and students, to check what the AIs draft. Your name goes on everything you check. <a href="/specialists/">Specialists wanted</a>.</p>
+  <p>We're looking for specialists, and students, to check what the AIs draft. Your name goes on everything you check. <a href="/specialists/">Specialists wanted</a>.</p>
 </section>
 
 <section class="band" id="found">
@@ -880,6 +879,7 @@ const readIndex = page({
   body: `<section class="band first">
   <h1>Read with us</h1>
   <p class="lead-small">Some of what our runs read is worth sitting with: a letter, a receipt, a list of names. Here we show the page itself, what it says, and who is in it, so anyone can stand a little closer to the people who wrote it and the people it was written about.</p>
+  <aside class="welcome"><h2>Welcome, Alex Johnson</h2><p>Our first reader. On the first night the Egyptian page was live, Alex, a Yale undergraduate who studies ancient Egyptian, tried it, caught ChatGPT misreading a line of hieroglyphs (it took ꜥḥꜥ.n, "then," for "stood"), and sent in the correction. That's exactly how this is meant to work: the AI drafts, people who know the language check, and everyone gets credit. <a href="/checks/">See where the AIs go wrong</a>. Know an ancient language? <a href="/specialists/">Join Alex</a>.</p></aside>
   <p class="unverified"><strong>Always labeled.</strong> Each reading says who read it, what we checked, and what no specialist has confirmed yet. Specialists are invited to correct us on the page.</p>
   <div class="read-grid">${reads.map((r) => `<a class="read-card" href="/read/${esc(r.slug)}/">${r.kind === 'object' ? `<img src="/images/read/thumb-${esc(r.objects[0].image)}" alt="" loading="lazy">` : `<img src="/images/read/NL-HaNA_1.04.02_3998_0015.jpg" alt="" loading="lazy">`}<span class="read-card-title">${esc(r.title)}</span><span class="read-card-dek">${esc(r.dek)}</span></a>`).join('')}</div>
 </section>`,
@@ -954,7 +954,7 @@ const runEgyptPage = page({
   <p class="find-kind"><a href="/run/">Start here</a></p>
   <h1>Can your AI read hieroglyphs?</h1>
   <p class="lead-small">A real sentence, carved or written in ancient Egypt between about 2500 and 1000 BCE. Egyptologists have already translated every one of these sentences. So this isn't new translation: it's a test. Your chat app puts the sentence into English, then checks itself against the experts, and we learn which AIs can really read Egyptian and where they all go wrong.</p>
-  <p class="unverified"><strong>The AIs get Egyptian wrong a lot.</strong> Our first reader, Alex Johnson, a Yale undergraduate who reads Egyptian, caught ChatGPT reading ꜥḥꜥ.n as "stood" when here it means "then." <a href="/checks/">See where the AIs go wrong</a>. If you read Egyptian, <a href="/specialists/">join Alex</a>.</p>
+  <p class="unverified"><strong>The AIs get Egyptian wrong a lot.</strong> Our first reader, Alex Johnson, a Yale undergraduate who studies ancient Egyptian, caught ChatGPT reading ꜥḥꜥ.n as "stood" when here it means "then." <a href="/checks/">See where the AIs go wrong</a>. If you know Egyptian, <a href="/specialists/">join Alex</a>.</p>
   <div class="met-strip">${MET.slice(0, 4).map((m) => `<figure><a href="${esc(m.record)}"><img src="/images/read/${esc(m.file)}" alt="${esc(m.title)}" loading="lazy"></a><figcaption>${esc(m.title)}, ${esc(m.date.replace(/\.$/, ""))}. The Met, ${esc(m.number)}, public domain.</figcaption></figure>`).join('')}</div>
   ${trialBlock('egypt', '/run/egypt.json', '')}
   <p class="meta">Sentences: <a href="https://thesaurus-linguae-aegyptiae.de">Thesaurus Linguae Aegyptiae</a> (Berlin-Brandenburg Academy of Sciences and Humanities; Saxon Academy of Sciences, Leipzig), CC BY-SA 4.0. Photographs: The Metropolitan Museum of Art, Open Access, public domain. The objects shown are not the sources of these sentences.</p>
