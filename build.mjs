@@ -80,6 +80,17 @@ const latKey = Object.fromEntries(readFileSync('packs/latin-inscriptions/tasks/a
 const runLatin = readFileSync('packs/latin-inscriptions/tasks/tasks.jsonl', 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l))
   .filter((t) => latKey[t.id].answer !== latKey[t.id].answer.toUpperCase()).map((t) => ({ id: t.id, letters: t.letters, text: t.text, answer: latKey[t.id].answer, source: latKey[t.id].source }));
 const fmt = (n) => n.toLocaleString('en-US');
+// Verification ladder. reviews.json: [{"item": "queue/B0001/P123456" | "read/two-bear-cubs", "status": "reviewed" | "corrected", "reviewer": "...", "date": "YYYY-MM-DD", "note": "..."}]
+const REVIEWS = JSON.parse(readFileSync('reviews.json', 'utf8'));
+const LADDER = [
+  ['draft', 'Machine draft', 'One AI run that passed the automatic checks.'],
+  ['cross', 'Cross-checked', 'Two runs by different AI models both passed the checks.'],
+  ['reviewed', 'Reviewed', 'A named specialist has read it and signed off.'],
+  ['corrected', 'Corrected', 'A specialist changed it. The change is logged.'],
+];
+const badge = (level, extra = '') => { const l = LADDER.find((x) => x[0] === level) || LADDER[0]; return `<span class="badge badge-${l[0]}" title="${esc(l[2])}">${esc(l[1])}${extra}</span>`; };
+const reviewFor = (item) => REVIEWS.filter((r) => r.item === item).sort((a, b) => b.date.localeCompare(a.date))[0];
+const levelFor = (item, models) => { const r = reviewFor(item); if (r) return [r.status, r]; return [new Set(models).size >= 2 ? 'cross' : 'draft', null]; };
 const CDIR = 'packs/cape-letters';
 const cBatches = JSON.parse(readFileSync(`${CDIR}/queue/batches.json`, 'utf8')).batches;
 const cPages = gunzipSync(readFileSync(`${CDIR}/queue/pages.jsonl.gz`)).toString('utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
@@ -97,6 +108,7 @@ const runCape = cPages.filter((p) => !cDoneSet.has(p.batch) && p.lines.length >=
   .sort((a, b) => hash(a.scan) - hash(b.scan)).slice(0, 500)
   .map((p) => ({ id: p.scan, label: `Scan ${p.n} of inventory 3998. Queue batch ${p.batch}`, image: p.record, lines: p.lines.map((l) => l[1]) }));
 
+const reads = existsSync('read') ? readdirSync('read', { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => JSON.parse(readFileSync(`read/${d.name}/entry.json`, 'utf8'))).sort((a, b) => b.date.localeCompare(a.date) || (a.order || 99) - (b.order || 99)) : [];
 const tagFor = (p) => (p.queue ? ' <span class="tag tag-ready">Queue open</span>' : '') + (p.pack === 'ready' ? ' <span class="tag tag-ready">Ready</span>' : p.pack ? ' <span class="tag">first packs</span>' : '');
 // Banner photo: dual-licensed on Commons as CC BY-SA 3.0 and CC0; used under CC0, credited anyway.
 const HERO_CREDIT = '<a href="https://commons.wikimedia.org/wiki/File:Celsus_Library,_Ephesus.jpg">The Library of Celsus, Ephesus</a>, 15 May 2010. Photo: Austrian Archaeological Institute, via Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. Cropped and converted to black and white.';
@@ -137,7 +149,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="/">Unsolved Humanities</a>
-  <nav aria-label="Main"><a href="/run/" class="nav-start">Start here</a><a href="/board/">The board</a><a href="/#rubric">The three questions</a><a href="/finds/">Finds</a><a href="/read/">Read with us</a><a href="/contribute/">Contribute</a><a href="/about/">About</a></nav>
+  <nav aria-label="Main"><a href="/run/" class="nav-start">Start here</a><a href="/read/">Read with us</a><a href="/queue/">The queues</a><a href="/board/">The board</a><a href="/checks/">How we check</a><a href="/about/">About</a></nav>
 </header>
 <main id="main">
 ${body}
@@ -179,19 +191,34 @@ const copyScript = `<script>document.addEventListener('click',function(e){var b=
 const home = page({
   path: '/',
   title: 'Unsolved Humanities',
-  description: 'A public list of humanities problems a machine can help with, rated on three questions: corpus, check, chunk. Volunteers lend spare AI capacity. Scholars check the answers.',
+  description: 'Help read the unread past with the AI you already use: Sumerian tablets nobody has put into English, 1660s letters from the Cape of Good Hope, and a public list of humanities problems. Every draft is labeled and checked.',
   jsonld: { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Unsolved Humanities', url: SITE, publisher: { '@type': 'Organization', name: 'Ultra-Normal LLC', url: 'https://ultra-normal.com' } },
   body: `<section class="hero">
   <div class="hero-text">
-  <h1>We turn spare AI capacity into public scholarship.</h1>
-  <p class="lead">Archives outrun the people trained to read them. Volunteers lend the part of their AI plan they weren't going to use. Scholars set the problems and check the answers. Everything is published, including what failed.</p>
-  <p class="status">The board is open and ${problems.length} problems are on it. ${packs.length ? `${packs.length === 1 ? 'One pack is' : `${['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'][packs.length] || packs.length} packs are`} live, and ${fmt(qTablets)} Sumerian tablets with no English on Oracc are waiting in the queue. Anyone with an AI chat app can help today.` : 'The first problem packs are in preparation.'}</p>
-  <p class="cta"><a class="btn" href="/board/">See the board</a><a class="btn btn-quiet" href="/run/">Start here: help translate</a></p>
+  <h1>Help read the unread past.</h1>
+  <p class="lead">Archives hold more than the world's experts can ever read. Use the AI you already have to draft a first English reading of a 4,000-year-old tablet or a 360-year-old letter. Five minutes, no sign-up. Every draft is published with a label saying how far it's been checked.</p>
+  <p class="status">${fmt(qTablets)} Sumerian tablets and ${fmt(cPages.length)} pages of letters from the Cape of Good Hope are waiting.</p>
+  <p class="cta"><a class="btn" href="/run/">Start here</a><a class="btn btn-quiet" href="/read/">Read what we've found</a></p>
   </div>
   <p class="hero-credit">${HERO_CREDIT}</p>
 </section>
 
-${packs.map(packBand).join('')}
+<section class="band" id="help">
+  <h2>Pick something to read</h2>
+  <div class="run-cards">
+    <a class="run-card" href="/run/tablet/"><span class="run-tool">Chat app · about 5 minutes</span><span class="run-title">Translate one tablet</span><span class="run-dek">A clay receipt, letter or contract from about 2000 BC, never put into English on Oracc.</span></a>
+    <a class="run-card" href="/run/cape/"><span class="run-tool">Chat app · about 5 minutes</span><span class="run-title">Read a page from 1663</span><span class="run-dek">A handwritten page from the Dutch East India Company's letters from the Cape of Good Hope.</span></a>
+    <a class="run-card" href="/run/batch/"><span class="run-tool">Coding tool · one sentence</span><span class="run-title">Run a whole batch</span><span class="run-dek">Let Claude Code, Codex or Gemini CLI take 25 tablets or 10 letter pages from a queue.</span></a>
+  </div>
+  <p><b>So far:</b> ${fmt(qDone + cDone)} batches finished by volunteers. <a href="/queue/">See the queues</a>. Every draft is checked as far as we can check it: <a href="/checks/">how we check</a>.</p>
+</section>
+
+<section class="band" id="found">
+  <h2>What we've found</h2>
+  <div class="read-grid">${reads.slice(0, 4).map((r) => `<a class="read-card" href="/read/${esc(r.slug)}/">${r.kind === 'object' ? `<img src="/images/read/thumb-${esc(r.objects[0].image)}" alt="" loading="lazy">` : `<img src="/images/read/NL-HaNA_1.04.02_3998_0015.jpg" alt="" loading="lazy">`}<span class="read-card-title">${esc(r.title)}</span><span class="read-card-dek">${esc(r.dek)}</span></a>`).join('')}</div>
+  <p><a href="/read/">All of Read with us</a></p>
+</section>
+
 <section class="band" id="unsolved">
   <h2>What "unsolved" means here</h2>
   <p>A question with an answer we don't have yet. A tablet nobody has translated. Two halves of a letter in two libraries. A name that appears in five ledgers and no index. The humanities are full of them, and until now nobody kept the list.</p>
@@ -299,7 +326,7 @@ const contribute = page({
   <h2>Volunteers: start here</h2>
   <p>The simplest way in is <a href="/run/">Start here</a>: translate one 4,000-year-old tablet in your chat app in about five minutes, or run a batch of 25 with a coding tool. ${fmt(qTablets)} tablets are waiting.</p>
   <p class="cta"><a class="btn" href="/run/">Start here</a></p>
-  <p>The other packs are tests with known answers, for measuring a model before trusting it: ${packs.map((k) => `<a href="/packs/${esc(k.slug)}/">${esc(k.title)}</a>`).join(', ')}. Each pack page explains how to run it with a coding tool.</p>
+  <p>The practice sets have known answers, for measuring a model before trusting it: ${packs.map((k) => `<a href="/packs/${esc(k.slug)}/">${esc(k.title)}</a>`).join(', ')}. Each pack page explains how to run it with a coding tool.</p>
   <p><b>Never hand your subscription login to any other tool, including one of ours.</b> We will never ask for it.</p>
 
   <h2>Read the language? Correct a draft</h2>
@@ -392,7 +419,6 @@ function packPage(k) {
   <p>Any model, any agent. Point it at the pack folder and tell it to follow <a href="${tree}/AGENT.md">AGENT.md</a>. It does the recall test, then the 200 tasks, then scores itself with a script. Send the run folder as a pull request, and a check rescores it before it goes on this page. Every run you send is published, labeled unverified.</p>
   <p><b>Use your AI company's own app.</b> Run the pack inside the official tool your plan comes with, such as Claude Code, Codex or Gemini CLI, with you at the keyboard. Don't hand your subscription login to any other tool, including one of ours. We will never ask for it. Each company sets its own terms, and they change, so read yours.</p>
   <p class="cta"><a class="btn" href="${REPO}/tree/main/packs/${k.slug}">Open the pack</a></p>
-  <p>This pack is also the public practice set for <a href="/scribebench/">ScribeBench</a>, a benchmark in development.</p>
   <h2>The data</h2>
   <p>The <a href="https://edh.ub.uni-heidelberg.de/">Epigraphic Database Heidelberg</a>: about 81,000 Latin and bilingual inscriptions of the Roman Empire, recorded from 1993 to 2021 by the Heidelberg Academy of Sciences and Humanities and now kept by Heidelberg University Library. It is open under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, and so is everything this pack derives from it. Scholars there did the work that makes this checkable.</p>
   <h2>Tell people</h2>
@@ -648,7 +674,7 @@ const about = page({
   <h2>Who runs it</h2>
   <p>Unsolved Humanities is a project of <a href="https://ultra-normal.com">Ultra-Normal LLC</a>, founded by Justin Neuman, who teaches literary studies at Eugene Lang College, The New School. It is free, with no tracking and no ads. Write to us at <a href="mailto:info@ultra-normal.com">info@ultra-normal.com</a>.</p>
   <h2>What is open and what is closed</h2>
-  <p>Everything in Unsolved Humanities is public: the list, the packs, the runs, the failures. We are also developing <a href="/scribebench/">ScribeBench</a>, a benchmark for AI developers. Its test questions will be private, because a test with public answers measures nothing. The two are run by the same people and kept apart.</p>
+  <p>Everything in Unsolved Humanities is public: the list, the queues, the drafts, the runs and the failures. <a href="/checks/">How we check the work</a>.</p>
   <h2>How it is built</h2>
   <p>AI assistants built this site and the first pack, working under one person's direction. We say so because the project asks for trust. Every claim on a problem page carries a source, and every result carries its raw files. No scholar has reviewed the entries or the results yet. When one does, we will say who and what they found.</p>
   <h2>How results are labeled</h2>
@@ -746,7 +772,6 @@ const notesPage = page({
 
 // Read with us: one entry per folder in read/, each with entry.json and the run's files.
 const NA_VIEW = (id) => { const [, inv] = id.match(/_(\d+)_\d+$/) || []; return `https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/${inv}/file/${id}`; };
-const reads = existsSync('read') ? readdirSync('read', { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => JSON.parse(readFileSync(`read/${d.name}/entry.json`, 'utf8'))).sort((a, b) => b.date.localeCompare(a.date) || (a.order || 99) - (b.order || 99)) : [];
 
 const objectPage = (r) => {
   const base = `/read/${r.slug}/`;
@@ -764,7 +789,7 @@ const objectPage = (r) => {
   <p class="find-kind"><a href="/read/">Read with us</a></p>
   <h1>${esc(r.title)}</h1>
   <p class="lead-small">${esc(r.dek)}</p>
-  <p class="unverified"><strong>${esc(r.disclosure.split('. ')[0])}.</strong> ${esc(r.disclosure.split('. ').slice(1).join('. '))}</p>
+  <p class="unverified">${(() => { const [lv, rv] = levelFor(`read/${r.slug}`, []); return badge(lv, rv ? `: ${esc(rv.reviewer)}` : ''); })()} <strong>${esc(r.disclosure.split('. ')[0])}.</strong> ${esc(r.disclosure.split('. ').slice(1).join('. '))} <a href="/checks/">How we check</a>.</p>
   ${r.objects.map(one).join('')}
   <h2>What it means</h2>
   ${r.explain.map((p) => `<p>${esc(p)}</p>`).join('')}
@@ -799,7 +824,7 @@ const readPages = reads.map((r) => {
   <p class="find-kind"><a href="/read/">Read with us</a></p>
   <h1>${esc(r.title)}</h1>
   <p class="lead-small">${esc(r.dek)}</p>
-  <p class="unverified"><strong>${esc(r.disclosure.split('. ')[0])}.</strong> ${esc(r.disclosure.split('. ').slice(1).join('. '))}</p>
+  <p class="unverified">${(() => { const [lv, rv] = levelFor(`read/${r.slug}`, []); return badge(lv, rv ? `: ${esc(rv.reviewer)}` : ''); })()} <strong>${esc(r.disclosure.split('. ')[0])}.</strong> ${esc(r.disclosure.split('. ').slice(1).join('. '))} <a href="/checks/">How we check</a>.</p>
   <div class="scans">${r.scans.map(scanFig).join('')}</div>
   <h2>What the letter says</h2>
   ${r.parts.map((pt) => `<h3>${esc(pt.heading)}</h3>${pt.paras.map((p) => `<p>${esc(p)}</p>`).join('')}`).join('')}
@@ -977,7 +1002,7 @@ const capeBatchPages = Object.entries(cRuns).map(([b, rs]) => [`/queue/${b}/`, p
   <h1>Cape letters, batch ${b}</h1>
   <p class="unverified"><strong>Unverified drafts.</strong> Not yet reviewed by a reader of 17th-century Dutch.</p>
   ${rs.map((r) => `<h2>${esc(r.model)}, run by ${esc(r.operator)}, ${esc(r.date)}</h2><p>${r.read} of ${r.pages} pages read into English. ${r.people} people, ${r.places} places, ${r.corrections} corrections to the machine transcription.</p>
-  ${r.rows.map((p) => `<article class="tablet-card"><h3>Scan ${esc(p.scan.slice(-4))} <span class="meta">${esc(p.status)}${p.repeat_of ? ` of ${esc(p.repeat_of.slice(-4))}` : ''}. <a href="https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/3998/file/${esc(p.scan)}">The scan</a></span></h3>${p.summary ? `<p><b>${esc(p.summary)}</b></p>` : ''}${p.english ? `<p class="draft">${esc(p.english)}</p>` : ''}<p class="meta"><a href="${REPO}/issues/new?title=${encodeURIComponent(`Correction: ${b} ${p.scan}`)}">Send a correction</a>.</p></article>`).join('')}`).join('')}
+  ${r.rows.map((p) => { const ms = rs.filter((x) => x.rows.some((y) => y.scan === p.scan && y.status === 'read')).map((x) => x.model); const [lv, rv] = levelFor(`queue/${b}/${p.scan}`, ms); return `<article class="tablet-card"><p>${badge(lv, rv ? `: ${esc(rv.reviewer)}` : '')}</p><h3>Scan ${esc(p.scan.slice(-4))} <span class="meta">${esc(p.status)}${p.repeat_of ? ` of ${esc(p.repeat_of.slice(-4))}` : ''}. <a href="https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/3998/file/${esc(p.scan)}">The scan</a></span></h3>${p.summary ? `<p><b>${esc(p.summary)}</b></p>` : ''}${p.english ? `<p class="draft">${esc(p.english)}</p>` : ''}<p class="meta"><a href="${REPO}/issues/new?title=${encodeURIComponent(`Correction: ${b} ${p.scan}`)}">Send a correction</a>.</p></article>`; }).join('')}`).join('')}
 </section>`,
 })]);
 const queueBatchPages = Object.entries(qRuns).map(([b, rs]) => [`/queue/${b}/`, page({
@@ -989,10 +1014,46 @@ const queueBatchPages = Object.entries(qRuns).map(([b, rs]) => [`/queue/${b}/`, 
   <h1>Batch ${b}</h1>
   <p class="unverified"><strong>Unverified drafts.</strong> Not yet reviewed by an Assyriologist. Word glosses are checked by code against the Sumerian dictionary; the translations are not.</p>
   ${rs.map((r) => `<h2>${esc(r.model)}, run by ${esc(r.operator)}, ${esc(r.date)}</h2><p>${r.drafts} drafts. ${r.matched}/${r.words} word readings match the dictionary (${Math.round(r.match_rate * 100)}%).</p>
-  ${r.rows.map((t) => `<article class="tablet-card"><h3>${esc(t.designation || t.pid)} <span class="meta">${esc(t.place || '')}. <a href="${esc(t.cdli)}">CDLI</a>, <a href="${esc(t.oracc)}">Oracc</a></span></h3><div class="tablet">${t.lines.map((ln) => `<div><span class="ln">${esc(ln.label)}</span> ${esc(ln.words.map((w) => w[1]).join(' '))}</div>`).join('')}</div><p class="draft">${esc(t.translation || '(no draft)')}</p><p class="meta">${t.matched}/${t.total} words match the dictionary. <a href="${REPO}/issues/new?title=${encodeURIComponent(`Correction: ${b} ${t.pid}`)}">Send a correction</a>.</p></article>`).join('')}`).join('')}
+  ${r.rows.map((t) => { const ms = rs.filter((x) => x.rows.some((y) => y.pid === t.pid && y.translation && y.total && y.matched / y.total >= 0.9)).map((x) => x.model); const [lv, rv] = levelFor(`queue/${b}/${t.pid}`, ms); return `<article class="tablet-card"><p>${badge(lv, rv ? `: ${esc(rv.reviewer)}` : '')}</p><h3>${esc(t.designation || t.pid)} <span class="meta">${esc(t.place || '')}. <a href="${esc(t.cdli)}">CDLI</a>, <a href="${esc(t.oracc)}">Oracc</a></span></h3><div class="tablet">${t.lines.map((ln) => `<div><span class="ln">${esc(ln.label)}</span> ${esc(ln.words.map((w) => w[1]).join(' '))}</div>`).join('')}</div><p class="draft">${esc(t.translation || '(no draft)')}</p><p class="meta">${t.matched}/${t.total} words match the dictionary. <a href="${REPO}/issues/new?title=${encodeURIComponent(`Correction: ${b} ${t.pid}`)}">Send a correction</a>.</p></article>`; }).join('')}`).join('')}
 </section>`,
 })]);
 
+const checksPage = page({
+  path: '/checks/',
+  title: 'How we check',
+  description: 'Every draft on Unsolved Humanities was made by an AI. Here is how we check it, how good the models have proved so far, and how far each draft has been checked.',
+  body: `<section class="band first about">
+  <h1>How we check</h1>
+  <p class="lead-small">Every draft on this site was made by an AI. AI is fast and often right, and it is also confidently wrong. So nothing here is presented as fact. Every draft carries a label saying how far it has been checked, and you can see the raw work behind it.</p>
+
+  <h2>The four labels</h2>
+  <dl class="ladder">${LADDER.map(([k, l, d]) => `<div><dt>${badge(k)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl>
+  <p>Almost everything is a machine draft today. That is the honest starting point. Labels only go up when the checking has actually happened, and the reviewer's name goes on the page.</p>
+
+  <h2>What the automatic checks do</h2>
+  <ul class="why">
+    <li><b>Sumerian tablets.</b> Every word the AI reads is checked against the Sumerian dictionary's own reading (ePSD2, on Oracc). A tablet counts as passing when at least 90% of its words match. The English sentence itself isn't checked by code.</li>
+    <li><b>Cape letters.</b> There is no answer key, because nobody has put these pages into English. The check makes sure every page has an entry, that blank and repeated pages are marked, and that nothing is invented for a page with no text. People, places, dates and ships are listed so a reader can test the English against the photograph.</li>
+    <li><b>Two different AIs.</b> When a second model reads the same tablet or page and also passes, the draft is cross-checked. Two models agreeing doesn't make a draft right, but where they disagree is where to look first.</li>
+  </ul>
+
+  <h2>How good are the models?</h2>
+  <p>We test them on material scholars have already read, where the right answer is known. These are our practice sets. So far:</p>
+  <ul class="why">
+    <li><b>Reading Sumerian receipts</b> (100 tablets): Claude Opus 5.5's word readings matched the dictionary 1,448 times out of 1,522 (95%). It got all 263 numbers right.</li>
+    <li><b>Reading Sumerian letters and contracts</b> (60 texts): 1,039 of 1,289 word readings matched (81%). It got all 136 numbers right.</li>
+    <li><b>Restoring a hidden word in Latin inscriptions</b> (200 stones): right on the first guess 91 times (46%), and in its top three 99 times.</li>
+  </ul>
+  <p>What we don't know yet is how good the <i>translations</i> are. No specialist has graded them. The fix is simple: one reader per field grades 50 drafts chosen at random, and their grades go on this page, good or bad.</p>
+
+  <h2>Become a reviewer</h2>
+  <p>If you read Sumerian, 17th-century Dutch, Latin or Egyptian, you can raise a draft to <i>reviewed</i> or <i>corrected</i>. Use the correction link on any draft, or write to <a href="mailto:info@ultra-normal.com?subject=${encodeURIComponent('Reviewing for Unsolved Humanities')}">info@ultra-normal.com</a>. Reviewers are credited by name on every item they check.</p>
+
+  <h2>The practice sets</h2>
+  <p>${packs.map((k) => `<a href="/packs/${esc(k.slug)}/">${esc(k.title)}</a>`).join(', ')}. Each has a known answer key and every run's raw files, failures included.</p>
+  <p>Possible errors we find in other people's databases go on our <a href="/notes/">notes for editors</a>, which we send in batches.</p>
+</section>`,
+});
 const notFound = page({ path: '/404', title: 'Page not found', description: 'That page is not on the board.', body: `<section class="band first"><h1>That page is not here</h1><p>The address may have changed. <a href="/board/">Go to the board.</a></p></section>` });
 
 // ---------- write ----------
@@ -1006,6 +1067,7 @@ put('/finds/', findsPage);
 put('/notes/', notesPage);
 put('/read/', readIndex);
 put('/run/', runHub);
+put('/checks/', checksPage);
 put('/run/tablet/', runTablet);
 put('/run/latin/', runLatinPage);
 put('/run/cape/', runCapePage);
@@ -1026,7 +1088,7 @@ for (const k of packs) {
 writeFileSync('dist/404.html', notFound);
 cpSync('static', 'dist', { recursive: true });
 for (const r of reads) for (const [, f] of r.files || []) cpSync(`read/${r.slug}/${f}`, `dist/read/${r.slug}/${f}`);
-const urls = ['/', '/board/', '/contribute/', '/about/', '/finds/', '/notes/', '/run/', '/run/tablet/', '/run/latin/', '/run/batch/', '/run/cape/', '/queue/', '/read/', ...reads.map((r) => `/read/${r.slug}/`), '/scribebench/', ...problems.map((p) => `/problems/${p.slug}/`),
+const urls = ['/', '/checks/', '/board/', '/contribute/', '/about/', '/finds/', '/notes/', '/run/', '/run/tablet/', '/run/latin/', '/run/batch/', '/run/cape/', '/queue/', '/read/', ...reads.map((r) => `/read/${r.slug}/`), '/scribebench/', ...problems.map((p) => `/problems/${p.slug}/`),
   ...packs.flatMap((k) => [`/packs/${k.slug}/`, ...k.runs.map((r) => `/packs/${k.slug}/runs/${r.run}/`)])];
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);

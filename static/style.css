@@ -209,3 +209,10 @@ mark { background: var(--gold); color: var(--ink); padding: 0 0.15rem; }
 .prompt-box code { flex: 1 1 20rem; font-size: 0.95rem; white-space: normal; }
 .big-steps li { margin: 1.2rem 0; }
 .htr { font-family: var(--serif, "Source Serif 4", Georgia, serif); font-style: italic; line-height: 1.6; }
+.badge { display: inline-block; font: 600 0.8rem var(--display); padding: 0.15rem 0.55rem; border-radius: 999px; border: 1.5px solid currentColor; white-space: nowrap; vertical-align: middle; }
+.badge-draft { color: #6b5b1e; background: #fff6df; }
+.badge-cross { color: #1f4e8c; background: #e8f0fb; }
+.badge-reviewed { color: #1d6b2f; background: #e6f4ea; }
+.badge-corrected { color: #6a2a8a; background: #f3e9f8; }
+.ladder > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; align-items: baseline; margin: 0.6rem 0; max-width: var(--measure); }
+.ladder dd { margin: 0; }
