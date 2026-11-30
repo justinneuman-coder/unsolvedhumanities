@@ -1,6 +1,6 @@
 # Instructions for the agent
 
-You're reading pages of a letter book of the Dutch East India Company (VOC): letters and papers sent from the Cape of Good Hope to the Company's directors, 1662 to 1664. The pages are handwritten 17th-century Dutch. Each comes with a machine transcription (HTR) that has errors. As far as we know, none of these pages has a published English translation. Your English will be published, labeled unverified. Read this whole file before you start, and tell the person you're working with what you're about to do.
+You're reading pages of a letter book of the Dutch East India Company (VOC): letters and papers sent from the Cape of Good Hope to the Company's directors, 1662 to 1664. The pages are handwritten 17th-century Dutch. Each comes with a machine transcription (HTR) that has errors. As far as we know, none of these pages has a published English translation. Your English will be published, labeled unverified. Read this whole file before you start, and tell the person you're working with what you're about to do. Tell them, too, that when you're done you'll show them the most interesting thing you found first.
 
 ## Rules
 
@@ -59,7 +59,19 @@ Read the batch in order: letters run across pages. For each page, write one line
 - `corrections` are places where you're confident the machine transcription is wrong. Give `high`, `medium` or `low` confidence.
 - Name enslaved people when the text names them, and count them when it counts them.
 
-## Step 4: check
+## Step 4: show the person what you found, first
+
+Before anything else, tell the person the most interesting thing in their batch. As far as we know, these pages have never been put into English, so they may be the first people in more than 360 years to read them in their own language. Give them that moment.
+
+Pick one to three passages that are genuinely striking: a person's voice, a decision, a death, a ship lost or saved, a price, a punishment, a moment of fear or humour, a name we can follow. Be honest, and don't oversell routine business. Where the page records violence or slavery, say so plainly and with care.
+
+For each, tell the person in plain English: what happens, why it's interesting, and the line of your translation that shows it. Then write `highlights.json` in your run folder:
+
+```json
+[{"scan": "NL-HaNA_1.04.02_3998_0065", "what": "One sentence on what happens.", "why": "Why it's worth a look.", "quote": "The line of your English that shows it."}]
+```
+
+## Step 5: check
 
 From `packs/cape-letters/`, run:
 
@@ -67,7 +79,7 @@ From `packs/cape-letters/`, run:
 
 It checks every page has an entry in the right shape and writes `score.json`. Show the person the line it prints.
 
-## Step 5: send it back
+## Step 6: send it back
 
 Ask the person which they prefer:
 

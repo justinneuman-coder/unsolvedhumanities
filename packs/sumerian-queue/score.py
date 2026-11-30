@@ -70,6 +70,21 @@ def load(path):
         return [json.loads(line) for line in fh if line.strip()]
 
 
+
+def highlights(d, valid):
+    p = os.path.join(d, 'highlights.json')
+    if not os.path.exists(p):
+        return []
+    h = json.load(open(p, encoding='utf-8'))
+    if not isinstance(h, list):
+        raise ValueError(f'{d}: highlights.json must be a list')
+    out = []
+    for x in h[:3]:
+        if x.get('id') not in valid:
+            raise ValueError(f'{d}: highlight for unknown item {x.get("id")}')
+        out.append({k: str(x.get(k, '')) for k in ('id', 'what', 'why', 'quote')})
+    return out
+
 def score_run(d, bid):
     run = json.load(open(os.path.join(d, 'run.json'), encoding='utf-8'))
     for k in ('model', 'agent', 'operator', 'date'):
@@ -103,7 +118,7 @@ def score_run(d, bid):
                      'words': words, 'matched': sum(w['ok'] for w in words), 'total': len(words)})
     m = sum(v[0] for v in tot.values())
     n = sum(v[1] for v in tot.values())
-    return {'batch': bid, 'run': os.path.basename(d), 'label': LABEL, **run,
+    return {'batch': bid, 'run': os.path.basename(d), 'label': LABEL, **run, 'highlights': highlights(d, set(tasks)),
             'tablets': len(tasks), 'drafts': drafts, 'words': n, 'matched': m, 'match_rate': round(m / n, 3) if n else 0,
             'matched_first': first, 'first_rate': round(first / n, 3) if n else 0,
             'by_kind': {k: {'matched': v[0], 'total': v[1], 'rate': round(v[0] / v[1], 3) if v[1] else None} for k, v in tot.items()},

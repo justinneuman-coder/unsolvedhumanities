@@ -216,3 +216,6 @@ mark { background: var(--gold); color: var(--ink); padding: 0 0.15rem; }
 .badge-corrected { color: #6a2a8a; background: #f3e9f8; }
 .ladder > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; align-items: baseline; margin: 0.6rem 0; max-width: var(--measure); }
 .ladder dd { margin: 0; }
+.highlights { max-width: var(--measure); margin: 1.5rem 0 2.5rem; }
+.highlight { border-left: 4px solid var(--gold); background: #fff; padding: 0.8rem 1.1rem; margin: 1rem 0; }
+.highlight blockquote { margin: 0.5rem 0; font-style: italic; }

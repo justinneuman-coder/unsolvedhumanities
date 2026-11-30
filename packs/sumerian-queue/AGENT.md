@@ -1,6 +1,6 @@
 # Instructions for the agent
 
-You're drafting English translations of Sumerian clay tablets from the Ur III period, about 4,000 years ago. None of these tablets has an English translation on Oracc. Your drafts will be published, labeled unverified, for scholars to check. Read this whole file before you start, and tell the person you're working with what you're about to do.
+You're drafting English translations of Sumerian clay tablets from the Ur III period, about 4,000 years ago. None of these tablets has an English translation on Oracc. Your drafts will be published, labeled unverified, for scholars to check. Read this whole file before you start, and tell the person you're working with what you're about to do. Tell them, too, that when you're done you'll show them the most interesting thing you found first.
 
 ## Rules
 
@@ -58,7 +58,19 @@ Write `answers.jsonl` in your run folder, one line per tablet:
 {"id": "B0137-01", "glosses": {"1": "2", "2": "sheep"}, "translation": "2 sheep, ..."}
 ```
 
-## Step 4: score
+## Step 4: show the person what you found, first
+
+Before anything else, tell the person the most interesting thing in their batch. As far as Oracc shows, none of these tablets has been put into English before, so they may be the first people in about 4,000 years to understand what it says. Give them that moment.
+
+Pick one to three tablets that are genuinely striking: an unusual animal or object, a big number, a name that turns up somewhere surprising, a person's voice, a punishment, a gift, a loss. Be honest. Most tablets are ordinary receipts, and an ordinary receipt shouldn't be oversold. If nothing stands out, say what the batch shows as a whole (who was sending what to whom, and when).
+
+For each, tell the person in plain English: what it says, why it's interesting, and the line of your translation that shows it. Then write `highlights.json` in your run folder:
+
+```json
+[{"id": "B0137-04", "what": "One sentence on what the tablet records.", "why": "Why it's worth a look.", "quote": "The line of your English that shows it."}]
+```
+
+## Step 5: score
 
 From `packs/sumerian-queue/`, run:
 
@@ -66,7 +78,7 @@ From `packs/sumerian-queue/`, run:
 
 It checks every gloss against the Sumerian dictionary and writes `score.json` in your run folder. Show the person the line it prints.
 
-## Step 5: send it back
+## Step 6: send it back
 
 Ask the person which they prefer:
 

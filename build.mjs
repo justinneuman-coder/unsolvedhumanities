@@ -963,6 +963,7 @@ const runBatch = page({
       <div class="prompt-box"><code>${esc(cPrompt)}</code><button type="button" class="btn btn-quiet" data-copy="${esc(cPrompt)}">Copy</button></div>
     </li>
     <li><b>Let it work.</b> It downloads the queue, picks an open batch at random, does the work, and checks its own output. It will ask your name for the credit line.</li>
+    <li><b>See what you found.</b> Before anything else, your AI shows you the most interesting thing in your batch. You may be the first person in thousands of years to understand it.</li>
     <li><b>Send it back.</b> Your AI will offer two ways: open a pull request on GitHub, or zip the results for you to email to <a href="mailto:info@ultra-normal.com">info@ultra-normal.com</a>.</li>
   </ol>
   <p>That's it. Your batch goes on <a href="/queue/">the queue page</a>, labeled unverified, with your name and your model.</p>
@@ -993,6 +994,7 @@ const queuePage = page({
   <p>The tablets come from many places. The biggest groups are receipts from the royal livestock center at Puzriš-Dagan (${fmt(qBatches.filter((b) => b.place === 'Puzriš-Dagan').length)} batches), from Umma (${fmt(qBatches.filter((b) => b.place === 'Umma').length)}) and from Girsu (${fmt(qBatches.filter((b) => b.place === 'Girsu').length)}). Transliterations and dictionary readings: <a href="https://oracc.museum.upenn.edu/epsd2/admin/ur3/">Oracc, ePSD2 Ur III corpus</a>, CC0. <a href="${REPO}/blob/main/${QDIR}/METHOD.md">How the queue was made</a>.</p>
 </section>`,
 });
+const hl = (rs, key) => { const h = rs.flatMap((r) => (r.highlights || []).map((x) => ({ ...x, who: r.operator, model: r.model }))); return h.length ? `<section class="highlights"><h2>First seen in this batch</h2>${h.map((x) => `<article class="highlight"><p class="hl-what"><b>${esc(x.what)}</b></p>${x.quote ? `<blockquote>${esc(x.quote)}</blockquote>` : ''}<p>${esc(x.why)} <span class="meta">${esc(key === 'scan' ? `Scan ${x.scan.slice(-4)}` : x.id)}. Found by ${esc(x.who)} with ${esc(x.model)}.</span></p></article>`).join('')}</section>` : ''; };
 const capeBatchPages = Object.entries(cRuns).map(([b, rs]) => [`/queue/${b}/`, page({
   path: `/queue/${b}/`,
   title: `Cape letters, batch ${b}`,
@@ -1001,6 +1003,7 @@ const capeBatchPages = Object.entries(cRuns).map(([b, rs]) => [`/queue/${b}/`, p
   <p class="find-kind"><a href="/queue/">The queues</a></p>
   <h1>Cape letters, batch ${b}</h1>
   <p class="unverified"><strong>Unverified drafts.</strong> Not yet reviewed by a reader of 17th-century Dutch.</p>
+  ${hl(rs, 'scan')}
   ${rs.map((r) => `<h2>${esc(r.model)}, run by ${esc(r.operator)}, ${esc(r.date)}</h2><p>${r.read} of ${r.pages} pages read into English. ${r.people} people, ${r.places} places, ${r.corrections} corrections to the machine transcription.</p>
   ${r.rows.map((p) => { const ms = rs.filter((x) => x.rows.some((y) => y.scan === p.scan && y.status === 'read')).map((x) => x.model); const [lv, rv] = levelFor(`queue/${b}/${p.scan}`, ms); return `<article class="tablet-card"><p>${badge(lv, rv ? `: ${esc(rv.reviewer)}` : '')}</p><h3>Scan ${esc(p.scan.slice(-4))} <span class="meta">${esc(p.status)}${p.repeat_of ? ` of ${esc(p.repeat_of.slice(-4))}` : ''}. <a href="https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/3998/file/${esc(p.scan)}">The scan</a></span></h3>${p.summary ? `<p><b>${esc(p.summary)}</b></p>` : ''}${p.english ? `<p class="draft">${esc(p.english)}</p>` : ''}<p class="meta"><a href="${REPO}/issues/new?title=${encodeURIComponent(`Correction: ${b} ${p.scan}`)}">Send a correction</a>.</p></article>`; }).join('')}`).join('')}
 </section>`,
@@ -1013,6 +1016,7 @@ const queueBatchPages = Object.entries(qRuns).map(([b, rs]) => [`/queue/${b}/`, 
   <p class="find-kind"><a href="/queue/">The queue</a></p>
   <h1>Batch ${b}</h1>
   <p class="unverified"><strong>Unverified drafts.</strong> Not yet reviewed by an Assyriologist. Word glosses are checked by code against the Sumerian dictionary; the translations are not.</p>
+  ${hl(rs, 'id')}
   ${rs.map((r) => `<h2>${esc(r.model)}, run by ${esc(r.operator)}, ${esc(r.date)}</h2><p>${r.drafts} drafts. ${r.matched}/${r.words} word readings match the dictionary (${Math.round(r.match_rate * 100)}%).</p>
   ${r.rows.map((t) => { const ms = rs.filter((x) => x.rows.some((y) => y.pid === t.pid && y.translation && y.total && y.matched / y.total >= 0.9)).map((x) => x.model); const [lv, rv] = levelFor(`queue/${b}/${t.pid}`, ms); return `<article class="tablet-card"><p>${badge(lv, rv ? `: ${esc(rv.reviewer)}` : '')}</p><h3>${esc(t.designation || t.pid)} <span class="meta">${esc(t.place || '')}. <a href="${esc(t.cdli)}">CDLI</a>, <a href="${esc(t.oracc)}">Oracc</a></span></h3><div class="tablet">${t.lines.map((ln) => `<div><span class="ln">${esc(ln.label)}</span> ${esc(ln.words.map((w) => w[1]).join(' '))}</div>`).join('')}</div><p class="draft">${esc(t.translation || '(no draft)')}</p><p class="meta">${t.matched}/${t.total} words match the dictionary. <a href="${REPO}/issues/new?title=${encodeURIComponent(`Correction: ${b} ${t.pid}`)}">Send a correction</a>.</p></article>`; }).join('')}`).join('')}
 </section>`,

@@ -22,6 +22,21 @@ def load(path):
         return [json.loads(line) for line in fh if line.strip()]
 
 
+
+def highlights(d, valid):
+    p = os.path.join(d, 'highlights.json')
+    if not os.path.exists(p):
+        return []
+    h = json.load(open(p, encoding='utf-8'))
+    if not isinstance(h, list):
+        raise ValueError(f'{d}: highlights.json must be a list')
+    out = []
+    for x in h[:3]:
+        if x.get('scan') not in valid:
+            raise ValueError(f'{d}: highlight for unknown item {x.get("scan")}')
+        out.append({k: str(x.get(k, '')) for k in ('scan', 'what', 'why', 'quote')})
+    return out
+
 def score_run(d, bid):
     run = json.load(open(os.path.join(d, 'run.json'), encoding='utf-8'))
     for k in ('model', 'agent', 'operator', 'date'):
@@ -49,7 +64,7 @@ def score_run(d, bid):
         corrections += len(r.get('corrections') or [])
         words += len((r.get('english') or '').split())
         rows.append({k: r.get(k) for k in ('scan', 'status', 'summary', 'english', 'people', 'places', 'dates', 'ships', 'corrections', 'notes', 'repeat_of')})
-    return {'batch': bid, 'run': os.path.basename(d), 'label': LABEL, **run, 'pages': len(want), **counts,
+    return {'batch': bid, 'run': os.path.basename(d), 'label': LABEL, **run, 'highlights': highlights(d, set(want)), 'pages': len(want), **counts,
             'english_words': words, 'people': people, 'places': places, 'corrections': corrections, 'rows': rows}
 
 
