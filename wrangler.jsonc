@@ -1,9 +1,20 @@
 {
-  // Cloudflare Workers static-site settings. The build writes the site to dist/.
+  // Cloudflare Workers settings. The build writes the site to dist/.
+  // worker/index.js answers /api/* (the submission box); everything else is a static page.
   "name": "unsolvedhumanities",
+  "main": "worker/index.js",
   "compatibility_date": "2025-10-01",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "unsolvedhumanities",
+      "database_id": "9369f26e-27e7-48d1-99ce-223027b81a48"
+    }
+  ]
 }

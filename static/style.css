@@ -228,3 +228,28 @@ mark { background: var(--gold); color: var(--ink); padding: 0 0.15rem; }
 .met-strip figcaption { font-size: 0.8rem; margin-top: 0.3rem; }
 .welcome { max-width: var(--measure); background: #fff6df; border-left: 4px solid var(--gold); padding: 0.9rem 1.2rem; margin: 1.5rem 0; }
 .welcome h2 { margin: 0 0 0.4rem; }
+
+/* Submission box (trial pages) and Sent in */
+.t-send { margin-top: 1.5rem; padding: 1rem 1.1rem; border: 1px solid var(--rule, #ccc); border-radius: 6px; }
+.t-send h3 { margin-top: 0; }
+.t-send label { display: block; margin: .8rem 0; font-weight: 600; }
+.t-send input, .t-send textarea, .s-tools input, .s-keyform input { display: block; width: 100%; margin-top: .3rem; font: inherit; font-weight: 400; padding: .45rem .55rem; border: 1px solid #999; border-radius: 4px; box-sizing: border-box; }
+.t-send .t-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.t-sent b { color: #1d5c2e; }
+.s-filters { display: flex; flex-wrap: wrap; gap: .4rem; }
+.s-filter[aria-pressed="true"] { background: #222; color: #fff; }
+.s-card { border-top: 1px solid var(--rule, #ccc); padding: 1rem 0 1.2rem; }
+.s-card header { line-height: 1.5; }
+.s-card h4 { margin: .8rem 0 .2rem; font-size: .95rem; }
+.s-text { white-space: pre-wrap; overflow-wrap: anywhere; margin: .2rem 0; }
+.s-long summary { cursor: pointer; list-style: none; }
+.s-long summary::-webkit-details-marker { display: none; }
+.s-long[open] summary { display: none; }
+.s-open { text-decoration: underline; font-size: .9rem; }
+.s-badge { font-size: .8rem; }
+.s-right .s-badge { background: #d8efd9; } .s-close .s-badge { background: #f6ecc8; } .s-wrong .s-badge { background: #f4d6d2; } .s-hidden { opacity: .55; }
+.s-review { background: #f3f3f0; padding: .5rem .7rem; border-radius: 4px; }
+.s-tools { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin-top: .6rem; }
+.s-tools input { flex: 1 1 100%; }
+.s-hl { outline: 3px solid #e0b23c; outline-offset: 6px; }
+.s-keyform { display: flex; flex-wrap: wrap; gap: .5rem; align-items: end; }

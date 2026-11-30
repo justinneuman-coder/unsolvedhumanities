@@ -170,7 +170,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="/">Unsolved Humanities</a>
-  <nav aria-label="Main"><a href="/run/" class="nav-start">Start here</a><a href="/read/">Read with us</a><a href="/queue/">The queues</a><a href="/board/">The board</a><a href="/checks/">How we check</a><a href="/about/">About</a></nav>
+  <nav aria-label="Main"><a href="/run/" class="nav-start">Start here</a><a href="/read/">Read with us</a><a href="/sent-in/">Sent in</a><a href="/queue/">The queues</a><a href="/board/">The board</a><a href="/checks/">How we check</a><a href="/about/">About</a></nav>
 </header>
 <main id="main">
 ${body}
@@ -232,7 +232,7 @@ const home = page({
     <a class="run-card" href="/run/cape/"><span class="run-tool">Chat app · about 5 minutes</span><span class="run-title">Read a letter from the 1600s</span><span class="run-dek">A handwritten page from the Dutch East India Company's letters from the Cape of Good Hope.</span></a>
     <a class="run-card" href="/run/batch/"><span class="run-tool">Coding tool · one sentence</span><span class="run-title">Run a whole batch</span><span class="run-dek">Let Claude Code, Codex or Gemini CLI take 25 tablets or 10 letter pages from a queue.</span></a>
   </div>
-  <p><b>So far:</b> ${fmt(qDone + cDone + eDone)} batches finished by volunteers. <a href="/queue/">See the queues</a>. Every draft is checked as far as we can check it: <a href="/checks/">how we check</a>.</p>
+  <p><b>So far:</b> ${fmt(qDone + cDone + eDone)} batches finished by volunteers. <a href="/queue/">See the queues</a>, and see <a href="/sent-in/">every result sent in</a> from people's chat apps. Every draft is checked as far as we can check it: <a href="/checks/">how we check</a>.</p>
 </section>
 
 <section class="band" id="readers">
@@ -1105,6 +1105,7 @@ const specialistsPage = page({
   <h2>What you'd do</h2>
   <ul class="why">
     <li><b>Spot an error.</b> Any draft, any time, using the correction link on its page. One word is enough.</li>
+    <li><b>Check what's <a href="/sent-in/">sent in</a>.</b> Volunteers send results every day. With a reviewer key you mark each one right, close or wrong, right on the page, and your name goes on the mark.</li>
     <li><b>Grade a sample.</b> Fifty drafts chosen at random, marked right, close or wrong. About an hour. Your grades go on <a href="/checks/">How we check</a>, good or bad, so everyone can see how far to trust the drafts.</li>
     <li><b>Sign off.</b> Raise a draft to <i>Reviewed</i> or <i>Corrected</i>. Your name goes on it.</li>
     <li><b>Shape the queues.</b> Tell us which material matters most, and which mistakes to warn volunteers about.</li>
@@ -1119,6 +1120,24 @@ const specialistsPage = page({
 </section>`,
 });
 
+
+const sentInPage = page({
+  path: '/sent-in/',
+  title: 'Sent in',
+  description: 'Every result volunteers have sent from their own AI runs: Egyptian sentences, Sumerian tablets, Cape letters and Latin inscriptions. Each is labeled unverified until a reader checks it.',
+  body: `<section class="band first about" id="sentin">
+  <h1>Sent in</h1>
+  <p class="lead-small">Every result volunteers have sent from their own AI, newest first. Each one starts as <b>submitted, unverified</b>. When a reader checks it, it's marked right, close or wrong, with their name on the mark.</p>
+  <p class="s-counts meta" aria-live="polite"></p>
+  <p class="s-filters" role="group" aria-label="Show"><button type="button" class="btn btn-quiet s-filter" data-kind="" aria-pressed="true">Everything</button><button type="button" class="btn btn-quiet s-filter" data-kind="egypt" aria-pressed="false">Egyptian</button><button type="button" class="btn btn-quiet s-filter" data-kind="tablet" aria-pressed="false">Sumerian</button><button type="button" class="btn btn-quiet s-filter" data-kind="cape" aria-pressed="false">Cape letters</button><button type="button" class="btn btn-quiet s-filter" data-kind="latin" aria-pressed="false">Latin</button></p>
+  <div class="s-rev"></div>
+  <div class="s-list"><p class="s-empty">Loading…</p></div>
+  <p><button type="button" class="btn btn-quiet s-more" hidden>Show older</button></p>
+  <p class="meta">Unverified means unverified: these are AI drafts and volunteers' notes, not scholarship. Names appear only if the sender gave one; email addresses are never shown. Spot something wrong or unwelcome? Write to info@ultra-normal.com.</p>
+  <p class="cta"><a class="btn" href="/run/">Run one yourself</a></p>
+</section>
+<script src="/js/sentin.js" defer></script>`,
+});
 
 const checksPage = page({
   path: '/checks/',
@@ -1174,6 +1193,7 @@ put('/read/', readIndex);
 put('/run/', runHub);
 put('/checks/', checksPage);
 put('/specialists/', specialistsPage);
+put('/sent-in/', sentInPage);
 put('/run/tablet/', runTablet);
 put('/run/latin/', runLatinPage);
 put('/run/cape/', runCapePage);
@@ -1197,7 +1217,7 @@ for (const k of packs) {
 writeFileSync('dist/404.html', notFound);
 cpSync('static', 'dist', { recursive: true });
 for (const r of reads) for (const [, f] of r.files || []) cpSync(`read/${r.slug}/${f}`, `dist/read/${r.slug}/${f}`);
-const urls = ['/', '/checks/', '/specialists/', '/board/', '/contribute/', '/about/', '/finds/', '/notes/', '/run/', '/run/tablet/', '/run/latin/', '/run/batch/', '/run/cape/', '/run/egypt/', '/queue/', '/read/', ...reads.map((r) => `/read/${r.slug}/`), '/scribebench/', ...problems.map((p) => `/problems/${p.slug}/`),
+const urls = ['/', '/checks/', '/specialists/', '/sent-in/', '/board/', '/contribute/', '/about/', '/finds/', '/notes/', '/run/', '/run/tablet/', '/run/latin/', '/run/batch/', '/run/cape/', '/run/egypt/', '/queue/', '/read/', ...reads.map((r) => `/read/${r.slug}/`), '/scribebench/', ...problems.map((p) => `/problems/${p.slug}/`),
   ...packs.flatMap((k) => [`/packs/${k.slug}/`, ...k.runs.map((r) => `/packs/${k.slug}/runs/${r.run}/`)])];
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);

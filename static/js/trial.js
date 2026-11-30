@@ -79,9 +79,17 @@
         + '<p class="meta"><a href="' + esc(item.cdli) + '">See the tablet at CDLI</a>. ' + esc(item.label || '') + '</p>';
     }
     var app = ($('.t-app').value || '').trim();
-    var body = (kind === 'latin' ? 'Trial run: latin ' : kind === 'egypt' ? 'Egyptian sentence: ' : kind === 'cape' ? 'Cape page draft: ' : 'Tablet draft: ') + item.id + '\nAI app and model: ' + (app || '(not given)') + '\nResult: ' + verdict + '\n\nWhat the AI said:\n' + ans.slice(0, 1500);
-    html += '<p class="cta"><a class="btn" href="mailto:info@ultra-normal.com?subject=' + encodeURIComponent((kind === 'latin' ? 'Trial run: latin ' : kind === 'egypt' ? 'Egyptian sentence: ' : kind === 'cape' ? 'Cape page draft: ' : 'Tablet draft: ') + item.id) + '&body=' + encodeURIComponent(body) + '">Send us this result</a><button type="button" class="btn btn-quiet t-next2">Try another</button></p>'
-      + '<p class="meta">Sending opens your email with the result filled in. Nothing is sent until you press send there.</p>';
+    var mailBody = (kind === 'latin' ? 'Trial run: latin ' : kind === 'egypt' ? 'Egyptian sentence: ' : kind === 'cape' ? 'Cape page draft: ' : 'Tablet draft: ') + item.id + '\nAI app and model: ' + (app || '(not given)') + '\nResult: ' + verdict + '\n\nWhat the AI said:\n' + ans.slice(0, 1500);
+    last = { kind: kind, item: item.id, app: app, verdict: verdict, answer: ans, mail: mailBody };
+    var who = store.get('uh-name') || '', mail = store.get('uh-email') || '';
+    html += '<form class="t-send" novalidate><h3>Send it to us</h3>'
+      + '<p>It goes straight onto the site\'s <a href="/sent-in/">Sent in</a> page, labeled <b>submitted, unverified</b>, until a reader checks it. The whole answer is saved, however long.</p>'
+      + '<label>' + (kind === 'egypt' ? 'Anything to add? Paste your AI\'s self-check here, or your own correction' : 'Anything to add? A correction, a doubt, something you noticed') + ' <span class="meta">(optional, shown publicly)</span><textarea class="t-note" rows="4"></textarea></label>'
+      + '<label>Your name, for credit <span class="meta">(optional, shown publicly)</span><input class="t-name" autocomplete="name" value="' + esc(who) + '"></label>'
+      + '<label>Your email <span class="meta">(optional, never shown; only so we can write back)</span><input class="t-email" type="email" autocomplete="email" value="' + esc(mail) + '"></label>'
+      + '<input class="t-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">'
+      + '<p class="cta"><button type="submit" class="btn t-submit">Send us this result</button><button type="button" class="btn btn-quiet t-next2">Try another</button></p>'
+      + '<p class="t-sent meta" role="status"></p></form>';
     var brag = { latin: 'I just tested my AI on a real Roman inscription.', egypt: 'I just tested my AI on a real line of Egyptian hieroglyphs.', cape: 'I just read a page of a 1600s letter from the Cape of Good Hope with my AI.', tablet: 'I just helped put a 4,000-year-old clay tablet into English.' }[kind] + ' Try one:';
     var url = location.origin + location.pathname;
     var t = encodeURIComponent(brag + ' ' + url);
@@ -91,6 +99,27 @@
     $('.t-count').textContent = 'You\'ve tried ' + n + ' on this device.';
   }
 
+  var last = null;
+  root.addEventListener('submit', function (e) {
+    var f = e.target.closest('.t-send'); if (!f || !last) return;
+    e.preventDefault();
+    var btn = f.querySelector('.t-submit'), out = f.querySelector('.t-sent');
+    var name = f.querySelector('.t-name').value.trim(), email = f.querySelector('.t-email').value.trim();
+    store.set('uh-name', name); store.set('uh-email', email);
+    btn.disabled = true; btn.textContent = 'Sending…'; out.textContent = '';
+    fetch('/api/submit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: last.kind, item: last.item, app: last.app, verdict: last.verdict, answer: last.answer, note: f.querySelector('.t-note').value, name: name, email: email, website: f.querySelector('.t-hp').value }) })
+      .then(function (r) { return r.json().then(function (d) { return { r: r, d: d }; }); })
+      .then(function (x) {
+        if (!x.r.ok || !x.d.ok) throw new Error(x.d.error || 'failed');
+        btn.textContent = 'Sent';
+        out.innerHTML = '<b>Thank you. It\'s in, as number ' + x.d.id + '.</b> <a href="/sent-in/#s' + x.d.id + '">See it on the Sent in page</a>. A reader will mark it right, close or wrong.';
+        var n = (store.get('uh-sent') || 0) + 1; store.set('uh-sent', n);
+      })
+      .catch(function (err) {
+        btn.disabled = false; btn.textContent = 'Send us this result';
+        out.innerHTML = esc(err.message && err.message !== 'failed' && err.message !== 'Failed to fetch' ? err.message : 'That didn\'t go through.') + ' You can also <a href="mailto:info@ultra-normal.com?subject=' + encodeURIComponent('Result: ' + last.item) + '&body=' + encodeURIComponent(last.mail) + '">send it by email</a> (the email version is shortened).';
+      });
+  });
   root.addEventListener('click', function (e) {
     if (e.target.closest('.t-copy')) { var b = e.target.closest('.t-copy'); navigator.clipboard.writeText($('.t-prompt').value).then(function () { b.textContent = 'Copied. Now paste it into your chat app.'; setTimeout(function () { b.textContent = 'Copy the prompt'; }, 4000); }); }
     if (e.target.closest('.t-copy2')) { var c = e.target.closest('.t-copy2'); navigator.clipboard.writeText(c.dataset.text).then(function () { c.textContent = 'Copied. Paste it into the same chat.'; }); }

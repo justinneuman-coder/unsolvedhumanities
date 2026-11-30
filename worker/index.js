@@ -1,0 +1,114 @@
+// Unsolved Humanities: the submission box.
+// Static pages come from dist/ (the ASSETS binding). This Worker only answers /api/*.
+//
+//   POST /api/submit             save a trial-run result (no login; status "unverified")
+//   GET  /api/submissions        public list (newest first). ?item=E0370-17 ?kind=egypt ?limit=50
+//   GET  /api/submissions/:id    one submission
+//   POST /api/review             reviewer marks a submission. Needs a reviewer key (header X-Reviewer-Key).
+//   GET  /api/whoami             checks a reviewer key, returns the reviewer's name
+//
+// Emails are stored but never returned by any endpoint. Reviewer keys are stored only as SHA-256 hashes.
+
+const KINDS = new Set(['latin', 'tablet', 'cape', 'egypt', 'batch', 'other']);
+const STATUSES = new Set(['unverified', 'right', 'close', 'wrong', 'hidden']);
+const MAX = { answer: 60000, note: 8000, app: 200, name: 120, email: 200, item: 80, verdict: 200, review_note: 4000 };
+const PUBLIC_COLS = 'id, created_at, kind, item, app, verdict, answer, name, note, status, reviewer, review_note, reviewed_at';
+
+function json(data, status = 200, extra = {}) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...extra },
+  });
+}
+const err = (msg, status = 400) => json({ ok: false, error: msg }, status);
+const clip = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
+
+async function sha256(s) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function reviewerFor(request, env) {
+  const key = request.headers.get('x-reviewer-key') || '';
+  if (key.length < 16) return null;
+  return env.DB.prepare('SELECT name, field FROM reviewers WHERE key_hash = ?').bind(await sha256(key)).first();
+}
+
+async function submit(request, env) {
+  let b;
+  try { b = await request.json(); } catch { return err('Send JSON.'); }
+  if (b.website) return json({ ok: true, id: 0 }); // honeypot: bots fill every field
+  const kind = KINDS.has(b.kind) ? b.kind : 'other';
+  const item = clip(b.item, MAX.item);
+  const answer = clip(b.answer, MAX.answer);
+  if (!item) return err('Missing the task id.');
+  if (answer.length < 5) return err('Paste what your AI said before sending.');
+  const email = clip(b.email, MAX.email);
+  if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return err('That email address looks wrong. Leave it blank if you like.');
+
+  const ip = request.headers.get('cf-connecting-ip') || '';
+  const ipHash = ip ? (await sha256(ip + '|uh')).slice(0, 16) : '';
+  if (ipHash) {
+    const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM submissions WHERE ip_hash = ? AND created_at > strftime('%Y-%m-%dT%H:%M:%SZ','now','-1 hour')").bind(ipHash).first();
+    if (recent && recent.n >= 30) return err('That is a lot of sends in one hour. Try again a little later.', 429);
+  }
+  const r = await env.DB.prepare(
+    'INSERT INTO submissions (kind, item, app, verdict, answer, name, email, note, ip_hash) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
+  ).bind(kind, item, clip(b.app, MAX.app), clip(b.verdict, MAX.verdict), answer, clip(b.name, MAX.name), email, clip(b.note, MAX.note), ipHash).run();
+  return json({ ok: true, id: r.meta.last_row_id });
+}
+
+async function list(url, env, reviewer) {
+  const p = url.searchParams;
+  const limit = Math.max(1, Math.min(200, parseInt(p.get('limit') || '50', 10) || 50));
+  const where = [], args = [];
+  if (!(reviewer && p.get('all'))) where.push("status != 'hidden'");
+  if (p.get('item')) { where.push('item = ?'); args.push(p.get('item')); }
+  if (p.get('kind')) { where.push('kind = ?'); args.push(p.get('kind')); }
+  if (p.get('status')) { where.push('status = ?'); args.push(p.get('status')); }
+  if (p.get('before')) { where.push('id < ?'); args.push(parseInt(p.get('before'), 10) || 0); }
+  const sql = `SELECT ${PUBLIC_COLS} FROM submissions ${where.length ? 'WHERE ' + where.join(' AND ') : ''} ORDER BY id DESC LIMIT ${limit}`;
+  const rows = (await env.DB.prepare(sql).bind(...args).all()).results;
+  const counts = (await env.DB.prepare("SELECT status, COUNT(*) AS n FROM submissions WHERE status != 'hidden' GROUP BY status").all()).results;
+  return json({ ok: true, submissions: rows, counts: Object.fromEntries(counts.map((c) => [c.status, c.n])) });
+}
+
+async function review(request, env) {
+  const who = await reviewerFor(request, env);
+  if (!who) return err('That reviewer key is not recognised.', 403);
+  let b;
+  try { b = await request.json(); } catch { return err('Send JSON.'); }
+  const id = parseInt(b.id, 10);
+  if (!id) return err('Missing the submission number.');
+  if (!STATUSES.has(b.status)) return err('Status must be unverified, right, close, wrong or hidden.');
+  const r = await env.DB.prepare(
+    "UPDATE submissions SET status = ?, reviewer = ?, review_note = ?, reviewed_at = strftime('%Y-%m-%dT%H:%M:%SZ','now') WHERE id = ?"
+  ).bind(b.status, b.status === 'unverified' ? null : who.name, clip(b.note, MAX.review_note) || null, id).run();
+  if (!r.meta.changes) return err('No submission with that number.', 404);
+  return json({ ok: true, id, status: b.status, reviewer: who.name });
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
+    try {
+      const path = url.pathname.replace(/\/+$/, '');
+      if (path === '/api/submit' && request.method === 'POST') return await submit(request, env);
+      if (path === '/api/submissions' && request.method === 'GET') return await list(url, env, await reviewerFor(request, env));
+      const one = path.match(/^\/api\/submissions\/(\d+)$/);
+      if (one && request.method === 'GET') {
+        const row = await env.DB.prepare(`SELECT ${PUBLIC_COLS} FROM submissions WHERE id = ? AND status != 'hidden'`).bind(one[1]).first();
+        return row ? json({ ok: true, submission: row }) : err('Not found.', 404);
+      }
+      if (path === '/api/review' && request.method === 'POST') return await review(request, env);
+      if (path === '/api/whoami' && request.method === 'GET') {
+        const who = await reviewerFor(request, env);
+        return who ? json({ ok: true, reviewer: who }) : err('That reviewer key is not recognised.', 403);
+      }
+      return err('No such endpoint.', 404);
+    } catch (e) {
+      return err('Something went wrong on our side. Your text is still on your screen; try again in a minute.', 500);
+    }
+  },
+};
