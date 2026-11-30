@@ -1125,6 +1125,63 @@ const specialistsPage = page({
 });
 
 
+// ---------- pilots: small test packs for the planned archives ----------
+const PILOTS = [
+  { slug: 'spanish-colonial', dir: 'spanish-colonial-pilot', archive: 'Spain’s colonial archives', title: 'A Mexican town answers the King, 1579', lang: 'Spanish', sample: 'ameca-l94',
+    what: 'In 1579 the Spanish Crown sent a list of questions to every town in its American territories. This is the answer from Ameca, in what is now Jalisco, Mexico: who lived there, what they grew, what they ate, what languages they spoke. The text was transcribed by scholars of the Digging into Early Colonial Mexico project from René Acuña’s edition.',
+    tests: 'Whether AIs can turn 16th-century Spanish, full of Nahuatl words, into careful English. This is an edited transcription, not handwriting, so it does not yet test reading the original pages.',
+    caveats: ['Some of this account has been translated into English before. We haven’t confirmed which passages, so nothing here is called a first.', 'The account describes Indigenous communities in the words of a colonial official. Read its claims as his.', 'The transcription has a few scanning errors, which we’ve left as found.'] },
+  { slug: 'manchu', dir: 'manchu-pilot', archive: 'Qing archives in Manchu', title: 'Can an AI read Manchu?', lang: 'Manchu', sample: 'mnc-l461-s1-p1', script: 'mnc',
+    what: 'The opening of the Veritable Records of the Manchus, a chronicle of where the Manchu people and their ruling house came from. It begins with a legend set at a lake on Long White Mountain. The text is in Manchu script, typed out by Wikisource volunteers.',
+    tests: 'Whether AIs can read Manchu script at all. Nine of the 50 passages come from the opening story, which has a published English translation by the Manchu Studies Group, so those can be compared. This is typed text, so it does not test reading a manuscript page.',
+    caveats: ['This is not from the Qing archives themselves. It’s a first test of the language.', 'Part of this chronicle is already in English. We haven’t confirmed how much.', 'The Manchu script needs a font your device may not have. If you see empty boxes, that’s why.'] },
+  { slug: 'ottoman-turkish', dir: 'ottoman-turkish-pilot', archive: 'Ottoman archives', title: 'Late Ottoman sentences', lang: 'Ottoman Turkish', sample: 'jan_ae_50', alt: 'text_arabic',
+    what: '114 sentences from novels and essays printed between 1900 and 1928, in the last years of the Ottoman Empire. Each comes in two forms: the original Arabic-script spelling and a Latin-letter version. They were prepared by linguists at Boğaziçi University.',
+    tests: 'Whether AIs can read late Ottoman Turkish, with its Arabic and Persian vocabulary, well enough to draft English. One sentence, from Atatürk’s Address to the Turkish Youth, has a well-known English version and serves as a comparison.',
+    caveats: ['These are printed literary sentences, not documents from the Ottoman state archives. It’s a first test of the language.', 'Some of these works may have English translations. We haven’t confirmed which.'] },
+].map((p) => {
+  const dir = `packs/${p.dir}`;
+  const items = gunzipSync(readFileSync(`${dir}/queue/items.jsonl.gz`)).toString('utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+  return { ...p, items, batches: JSON.parse(readFileSync(`${dir}/queue/batches.json`, 'utf8')).batches, src: JSON.parse(readFileSync(`${dir}/SOURCE_MANIFEST.json`, 'utf8')) };
+});
+const pilotFor = (archive) => PILOTS.find((p) => p.archive === archive);
+const pilotPage = (p) => {
+  const it = p.items.find((i) => i.id === p.sample);
+  const cmp = p.items.filter((i) => i.comparison).length;
+  return page({
+    path: `/pilots/${p.slug}/`,
+    title: `${p.title} (pilot)`,
+    description: `A small test pack in ${p.lang}: ${p.items.length} passages in ${p.batches.length} batches. Pilot, not open yet.`,
+    body: `${p.script === 'mnc' ? '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Mongolian&display=swap">' : ''}<section class="band first about">
+  <p class="crumbs"><a href="/map/">The map</a> / ${esc(p.archive)}</p>
+  <h1>${esc(p.title)}</h1>
+  <p><span class="badge">Pilot. Not open yet.</span> ${p.items.length} passages in ${p.batches.length} batches · ${esc(p.lang)}${cmp ? ` · ${cmp} with published English to compare` : ''}</p>
+  <p class="lead-small">${p.what}</p>
+  <h2>What this pilot tests</h2>
+  <p>${p.tests}</p>
+  <h2>One passage</h2>
+  <blockquote class="pilot-sample${p.script ? ' ' + p.script : ''}"${p.script === 'mnc' ? ' lang="mnc"' : ''}>${esc(it.text)}</blockquote>
+  ${p.alt && it[p.alt] ? `<blockquote class="pilot-sample" dir="rtl" lang="ota">${esc(it[p.alt])}</blockquote>` : ''}
+  <p class="meta">${esc(it.locator)}. No English is shown here on purpose: drafting it is the test.</p>
+  <h2>What we don't know yet</h2>
+  <ul>${p.caveats.map((c) => `<li>${c}</li>`).join('')}<li>No one who reads ${esc(p.lang)} has checked any draft yet.</li></ul>
+  <h2>Checks so far</h2>
+  <ul>
+    <li>Every one of the ${p.items.length} passages was traced, word for word, to the downloaded source file.</li>
+    <li>The source file matches its recorded fingerprint, and the pack's own check passes.</li>
+    <li>The pack was built by one AI (ChatGPT), which reports a check by a second model. A different AI (Claude) then re-ran the tracing above. A reader's review is still to come.</li>
+  </ul>
+  <h2>Help test it</h2>
+  <p>This needs a coding tool (Claude Code, Codex or Gemini CLI). Paste this sentence:</p>
+  <pre class="t-prompt-static">Clone ${REPO} and follow packs/${p.dir}/AGENT.md. Ask me before anything leaves this computer.</pre>
+  <p>Your AI takes one batch, drafts the English and shows you the most interesting thing first. Then write to info@ultra-normal.com with the drafts file. Pilot drafts are not published until a reader has seen them.</p>
+  <p><b>Do you read ${esc(p.lang)}?</b> You're the person this pilot is waiting for. <a href="/specialists/">Become a reader</a>.</p>
+  <h2>Source and licence</h2>
+  <p>${esc(p.src.attribution)} <a href="${esc(p.src.source_url)}">Source</a>. Licence: <a href="${esc(p.src.license_url)}">${esc(p.src.license)}</a>. English drafts made from this text carry the same licence. Retrieved ${esc(p.src.retrieved_date)}.</p>
+</section>`,
+  });
+};
+
 // ---------- the map ----------
 const LAND = JSON.parse(readFileSync('data/world-land.json', 'utf8'));
 const xy = (lat, lon) => [((lon - LAND.l0) * LAND.s).toFixed(1), ((LAND.b1 - lat) * LAND.s).toFixed(1)];
@@ -1169,8 +1226,8 @@ const mapPage = page({
 </section>
 <section class="band about">
   <h2>Planned next</h2>
-  <p>Four very large archives in four languages. Each has far more pages than the people who can read it will ever get through, and little of it is in English. <b>None of these is open yet.</b> Before one opens, we confirm what the archive allows, find scholars who know it, and agree how to treat the real people its pages name.</p>
-  <dl class="ladder fields">${ARCHIVES.filter((a) => !a.open).map((a) => `<div><dt><b>${esc(a.name)}</b> <span class="meta">${esc(a.place)} · ${esc(a.lang)} · planned, not open yet</span></dt><dd>${a.note}</dd></div>`).join('')}</dl>
+  <p>Four very large archives in four languages. Each has far more pages than the people who can read it will ever get through, and little of it is in English. <b>None of these is open yet.</b> Three now have a small pilot pack, a first test of whether AIs can handle the language. Before one opens, we confirm what the archive allows, find scholars who know it, and agree how to treat the real people its pages name.</p>
+  <dl class="ladder fields">${ARCHIVES.filter((a) => !a.open).map((a) => `<div><dt><b>${esc(a.name)}</b> <span class="meta">${esc(a.place)} · ${esc(a.lang)} · planned, not open yet</span></dt><dd>${a.note}${pilotFor(a.name) ? ` <b>A first test pack is built:</b> <a href="/pilots/${pilotFor(a.name).slug}/">${esc(pilotFor(a.name).title)}</a>, ${pilotFor(a.name).items.length} passages.` : ''}</dd></div>`).join('')}</dl>
   <p>Do you read one of these languages, or work with one of these archives? <a href="/specialists/">We'd like to hear from you</a>.</p>
 </section>`,
 });
@@ -1249,6 +1306,7 @@ put('/checks/', checksPage);
 put('/specialists/', specialistsPage);
 put('/sent-in/', sentInPage);
 put('/map/', mapPage);
+for (const p of PILOTS) put(`/pilots/${p.slug}/`, pilotPage(p));
 put('/run/tablet/', runTablet);
 put('/run/latin/', runLatinPage);
 put('/run/cape/', runCapePage);
