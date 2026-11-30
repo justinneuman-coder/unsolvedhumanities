@@ -60,6 +60,10 @@ const QDIR = 'packs/sumerian-queue';
 const qBatches = JSON.parse(readFileSync(`${QDIR}/queue/batches.json`, 'utf8')).batches;
 const qSource = gunzipSync(readFileSync(`${QDIR}/queue/source.jsonl.gz`)).toString('utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
 const qTablets = qSource.length;
+// CDLI cross-check (data/cdli-status.json): CDLI's public text data of August 2022, joined by P-number.
+const CDLI = JSON.parse(readFileSync('data/cdli-status.json', 'utf8'));
+const cdliEn = new Set(CDLI.english), cdliMissing = new Set(CDLI.not_in_dump);
+const cdliNote = (pid) => cdliEn.has(pid) ? `<span class="first-lv cmp">CDLI already has English for this one. <a href="https://cdli.earth/${pid}">Compare</a>.</span>` : cdliMissing.has(pid) ? '<span class="first-lv">No English on Oracc. Not yet checked against CDLI.</span>' : '<span class="first-lv">No English on Oracc, or in CDLI\'s 2022 data. <a href="/checks/#first">What that means</a>.</span>';
 // Counts from the Oracc epsd2/admin/ur3 export we indexed (timestamp 2022-12-07): 80,181 texts, 3 with English.
 const UR3_TOTAL = 80181, UR3_ENGLISH = 3;
 const qRuns = {};
@@ -73,7 +77,7 @@ const qDone = Object.keys(qRuns).length;
 const qDrafts = Object.values(qRuns).reduce((n, rs) => n + rs[0].drafts, 0);
 const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; return h; };
 const doneSet = new Set(Object.keys(qRuns));
-const runTablets = qSource.filter((r) => !doneSet.has(r.batch) && ['Administrative', 'Letter', 'Legal'].includes(r.genre))
+const runTablets = qSource.filter((r) => !doneSet.has(r.batch) && !cdliEn.has(r.pid) && ['Administrative', 'Letter', 'Legal'].includes(r.genre))
   .filter((r) => { const n = r.lines.reduce((k, l) => k + l.words.length, 0); return n >= 6 && n <= 24 && !/seal/i.test(r.designation || '') && r.lines.every((l) => /^[or] /.test(l.label)); })
   .sort((a, b) => hash(a.pid) - hash(b.pid)).slice(0, 800)
   .map((r) => ({ id: r.pid, label: `${r.designation}. ${r.provenience}, ${String(r.genre).toLowerCase()}. Queue batch ${r.batch}`, cdli: `https://cdli.earth/${r.pid}`,
@@ -221,7 +225,7 @@ const home = page({
   <h1>Help put the past into English.</h1>
   <p class="lead">Archives hold more than the world's experts can ever read. Use the AI you already have to draft a first English reading of a 4,000-year-old tablet, a line of hieroglyphs or a 350-year-old letter. Five minutes, no sign-up. Every draft is published with a label saying how far it's been checked.</p>
   <p class="status">${fmt(qTablets)} Sumerian tablets, ${fmt(eSents.length)} lines of Egyptian hieroglyphs and ${fmt(cPages.length)} pages of letters from the Cape of Good Hope are waiting.</p>
-  <p class="status counter"><b>${fmt(UR3_TOTAL)}</b> tablets from the Ur III state are in the Oracc set. <b>${UR3_ENGLISH}</b> have English there. English drafts made here so far: <b id="uh-n" data-n="${qDrafts}">${fmt(qDrafts)}</b>. <a href="/run/tablet/">Add one tonight</a>, or <a href="/map/">see the map</a>.</p>
+  <p class="status counter"><b>${fmt(UR3_TOTAL)}</b> tablets from the Ur III state are in the Oracc set. <b>${UR3_ENGLISH}</b> have English there. CDLI, the field's main database, had English for 2,163 Ur III tablets in 2022. English drafts made here so far: <b id="uh-n" data-n="${qDrafts}">${fmt(qDrafts)}</b>. <a href="/run/tablet/">Add one tonight</a>, or <a href="/map/">see the map</a>.</p>
   <script>fetch('/api/submissions?kind=tablet&limit=200').then(function(r){return r.json()}).then(function(d){var e=document.getElementById('uh-n');if(d.ok&&e)e.textContent=(Number(e.dataset.n)+d.submissions.filter(function(s){return s.status!=='wrong'}).length).toLocaleString()}).catch(function(){});</script>
   <p class="cta"><a class="btn" href="/run/">Start here</a><a class="btn btn-quiet" href="/read/">Read what we've found</a></p>
   </div>
@@ -1088,7 +1092,7 @@ const queueBatchPages = Object.entries(qRuns).map(([b, rs]) => [`/queue/${b}/`, 
   <p class="unverified"><strong>Unverified drafts.</strong> Not yet reviewed by an Assyriologist. Word glosses are checked by code against the Sumerian dictionary; the translations are not.</p>
   ${hl(rs, 'id')}
   ${rs.map((r) => `<h2>${esc(r.model)}, run by ${esc(r.operator)}, ${esc(r.date)}</h2><p>${r.drafts} drafts. ${r.matched}/${r.words} word readings match the dictionary (${Math.round(r.match_rate * 100)}%).</p>
-  ${r.rows.map((t) => { const ms = rs.filter((x) => x.rows.some((y) => y.pid === t.pid && y.translation && y.total && y.matched / y.total >= 0.9)).map((x) => x.model); const [lv, rv] = levelFor(`queue/${b}/${t.pid}`, ms); return `<article class="tablet-card"><p>${badge(lv, rv ? `: ${esc(rv.reviewer)}` : '')}</p><h3>${esc(t.designation || t.pid)} <span class="meta">${esc(t.place || '')}. <a href="${esc(t.cdli)}">CDLI</a>, <a href="${esc(t.oracc)}">Oracc</a></span></h3><div class="tablet">${t.lines.map((ln) => `<div><span class="ln">${esc(ln.label)}</span> ${esc(ln.words.map((w) => w[1]).join(' '))}</div>`).join('')}</div><p class="draft">${esc(t.translation || '(no draft)')}</p><p class="meta">${t.matched}/${t.total} words match the dictionary. <a href="${REPO}/issues/new?title=${encodeURIComponent(`Correction: ${b} ${t.pid}`)}">Send a correction</a>.</p></article>`; }).join('')}`).join('')}
+  ${r.rows.map((t) => { const ms = rs.filter((x) => x.rows.some((y) => y.pid === t.pid && y.translation && y.total && y.matched / y.total >= 0.9)).map((x) => x.model); const [lv, rv] = levelFor(`queue/${b}/${t.pid}`, ms); return `<article class="tablet-card"><p>${badge(lv, rv ? `: ${esc(rv.reviewer)}` : '')} ${cdliNote(t.pid)}</p><h3>${esc(t.designation || t.pid)} <span class="meta">${esc(t.place || '')}. <a href="${esc(t.cdli)}">CDLI</a>, <a href="${esc(t.oracc)}">Oracc</a></span></h3><div class="tablet">${t.lines.map((ln) => `<div><span class="ln">${esc(ln.label)}</span> ${esc(ln.words.map((w) => w[1]).join(' '))}</div>`).join('')}</div><p class="draft">${esc(t.translation || '(no draft)')}</p><p class="meta">${t.matched}/${t.total} words match the dictionary. <a href="${REPO}/issues/new?title=${encodeURIComponent(`Correction: ${b} ${t.pid}`)}">Send a correction</a>.</p></article>`; }).join('')}`).join('')}
 </section>`,
 })]);
 
@@ -1216,8 +1220,8 @@ const mapPage = page({
 </section>
 <section class="band about">
   <h2>The flagship: the tablets of the Ur III state</h2>
-  <p>About 4,000 years ago, a state based at Ur in southern Iraq wrote down nearly everything it moved: sheep, barley, silver, workers. The Oracc set we indexed holds <b>${fmt(UR3_TOTAL)}</b> of its tablets. Scholars have read them and turned the signs into sounds. Only <b>${UR3_ENGLISH}</b> have English there. Some may be translated in print or in other databases, and we're checking. <a href="/checks/#first">When we say "first."</a></p>
-  <p>Our queue holds ${fmt(qTablets)} of them. Each circle is a place where tablets in the queue were found. The bigger the circle, the more tablets. The number after the slash is how many now have an English draft from a volunteer's AI.</p>
+  <p>About 4,000 years ago, a state based at Ur in southern Iraq wrote down nearly everything it moved: sheep, barley, silver, workers. The Oracc set we indexed holds <b>${fmt(UR3_TOTAL)}</b> of its tablets. Scholars have read them and turned the signs into sounds. Only <b>${UR3_ENGLISH}</b> have English there. CDLI, the field's main database, had English for 2,163 Ur III tablets as of August 2022. Others may be translated in print. <a href="/checks/#first">When we say "first."</a></p>
+  <p>Our queue holds ${fmt(qTablets)} of them. We checked every one against CDLI's 2022 data: ${fmt(qTablets - cdliEn.size - cdliMissing.size - CDLI.other.length)} have no translation there in any language, ${fmt(cdliEn.size)} already have English (we keep those to grade the AIs against), and ${fmt(cdliMissing.size)} couldn't be checked. Each circle is a place where tablets in the queue were found. The bigger the circle, the more tablets. The number after the slash is how many now have an English draft from a volunteer's AI.</p>
   <svg class="sitemap" viewBox="0 0 760 600" role="img" aria-label="Map of southern Iraq showing where the tablets in the queue were found">
     ${SITES.map(([k, label, lat, lon]) => { const n = bySite[k] || 0, d = doneBySite[k] || 0, r = Math.max(5, Math.sqrt(n) * 0.5); const left = k === 'Nippur' || k === 'Umma' || k === 'Susa' || k === 'Puzriš-Dagan'; return `<g><circle class="site" cx="${mx(lon)}" cy="${my(lat)}" r="${r.toFixed(1)}"/>${d ? `<circle class="site-done" cx="${mx(lon)}" cy="${my(lat)}" r="${Math.max(3, r * Math.sqrt(d / n)).toFixed(1)}"/>` : ''}<text x="${+mx(lon) + (left ? -r - 8 : r + 8)}" y="${+my(lat) + (k === 'Nippur' ? -32 : k === 'Girsu' ? 30 : k === 'Puzriš-Dagan' ? 22 : 5)}"${left ? ' text-anchor="end"' : ''}><tspan class="site-name">${esc(label)}</tspan> ${fmt(d)} / ${fmt(n)}</text></g>`; }).join('\n    ')}
   </svg>
@@ -1282,7 +1286,7 @@ const checksPage = page({
   <p>Nobody can prove that a translation exists nowhere. So we never say plain "first" or "unread." We use three levels, and each has to be earned.</p>
   <dl class="ladder">
     <div><dt>No English in the database</dt><dd>The source database we drew from (Oracc, for the tablets) holds no English for this text. That's all it means. Every queue item starts here.</dd></div>
-    <div><dt>No English found after a search</dt><dd>We've also checked the other main database for the field and the text's publication record, and found none.</dd></div>
+    <div><dt>No English found after a search</dt><dd>We've also checked the other main database for the field and the text's publication record, and found none. For the Sumerian queue we've done the first half: of ${fmt(qTablets)} tablets, ${fmt(qTablets - cdliEn.size - cdliMissing.size - CDLI.other.length)} have no translation in CDLI's public data of August 2022, ${fmt(cdliEn.size)} have English there, and ${fmt(cdliMissing.size)} weren't in that data. Print editions are not yet checked, so no tablet has reached this level.</dd></div>
     <div><dt>First known English</dt><dd>A specialist who knows the literature has looked and agrees that no earlier English is known. Their name goes on the claim.</dd></div>
   </dl>
   <p>Every claim stays open to challenge. If you know of an earlier translation, <a href="mailto:info@ultra-normal.com?subject=${encodeURIComponent('An earlier translation')}">tell us</a>. We'll credit you and correct the page in public.</p>
