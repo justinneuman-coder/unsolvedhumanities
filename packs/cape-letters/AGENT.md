@@ -61,7 +61,7 @@ Read the batch in order: letters run across pages. For each page, write one line
 
 ## Step 4: show the person what you found, first
 
-Before anything else, tell the person the most interesting thing in their batch. As far as we know, these pages have never been put into English, so they may be the first people in about 350 years to read them in their own language. Give them that moment.
+Before anything else, tell the person the most interesting thing in their batch. These pages are about 350 years old. Parts of the Cape records were summarised or translated into English long ago from other copies (Leibbrandt, Moodie, Thom), but most pages have no full English that we've found, and very few people have read these copies. Don't tell the person they are the first; tell them what they found. Give them that moment.
 
 Pick one to three passages that are genuinely striking: a person's voice, a decision, a death, a ship lost or saved, a price, a punishment, a moment of fear or humour, a name we can follow. Be honest, and don't oversell routine business. Where the page records violence or slavery, say so plainly and with care.
 
@@ -86,4 +86,4 @@ Ask the person which they prefer:
 - **A pull request**, if they have a GitHub account and the `gh` tool is set up: fork the repository, commit only your run folder, and open a pull request titled `Cape letters: <batch>`.
 - **Email**: zip the run folder and ask the person to send it to info@ultra-normal.com with the subject `Cape letters: <batch>`.
 
-Then tell the person what they did: they put pages of letters about 350 years old into English, probably for the first time. Thank them.
+Then tell the person what they did: they put pages of letters about 350 years old into English, and for most such pages we've found no earlier full English. Thank them.

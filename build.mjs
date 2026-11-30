@@ -919,7 +919,7 @@ const runHub = page({
   description: `Help put the past into English with the AI you already use. Translate a 4,000-year-old tablet in your chat app in five minutes, or run a batch of 25 with a coding tool. ${fmt(qTablets)} tablets are waiting.`,
   body: `<section class="band first">
   <h1>Start here</h1>
-  <p class="lead-small">There are ${fmt(qTablets)} Sumerian clay tablets with no English translation on Oracc, ${fmt(eSents.length)} lines of Egyptian hieroglyphs waiting for an English reading, and ${fmt(cPages.length)} pages of 1660s letters from the Cape of Good Hope that, as far as we know, have never been put into English. Your AI can help. Pick what fits the tool you have.</p>
+  <p class="lead-small">There are ${fmt(qTablets)} Sumerian clay tablets with no English translation on Oracc, ${fmt(eSents.length)} lines of Egyptian hieroglyphs waiting for an English reading, and ${fmt(cPages.length)} pages of 1600s letters and papers from the Cape of Good Hope, most with no full English that we've found. Your AI can help. Pick what fits the tool you have.</p>
   <div class="run-cards">
     <a class="run-card" href="/run/tablet/"><span class="run-tool">Chat app · about 5 minutes</span><span class="run-title">Translate one tablet</span><span class="run-dek">Copy a tablet into ChatGPT, Claude or Gemini, paste the answer back, and compare it with the dictionary. Send it to us and it becomes a new draft.</span></a>
     <a class="run-card" href="/run/egypt/"><span class="run-tool">Chat app · about 3 minutes</span><span class="run-title">Can your AI read hieroglyphs?</span><span class="run-dek">A real sentence from ancient Egypt. Your AI puts it into English, then checks itself against the Egyptologists.</span></a>
@@ -1188,7 +1188,7 @@ const xy = (lat, lon) => [((lon - LAND.l0) * LAND.s).toFixed(1), ((LAND.b1 - lat
 const ARCHIVES = [
   { name: 'Ur III tablets', place: 'southern Iraq', lat: 31.6, lon: 45.9, open: true, url: '/run/tablet/', lang: 'Sumerian', note: `${fmt(qTablets)} tablets in the queue, none with English on Oracc.`, dx: 10, dy: 4 },
   { name: 'Egyptian sentences', place: 'Egypt', lat: 26.5, lon: 31.8, open: true, url: '/run/egypt/', lang: 'Ancient Egyptian', note: `${fmt(eSents.length)} sentences, checked against Egyptologists' German.`, dx: -10, dy: 4, end: true },
-  { name: 'Cape letters', place: 'Cape of Good Hope', lat: -33.9, lon: 18.4, open: true, url: '/run/cape/', lang: '17th-century Dutch', note: `${fmt(cPages.length)} scanned pages, 1651 to 1680, with no English we know of.`, dx: 10, dy: 4 },
+  { name: 'Cape letters', place: 'Cape of Good Hope', lat: -33.9, lon: 18.4, open: true, url: '/run/cape/', lang: '17th-century Dutch', note: `${fmt(cPages.length)} scanned pages, 1651 to 1680. Some of this material has older English summaries or translations; most pages, as far as we've found, have no full English.`, dx: 10, dy: 4 },
   { name: 'Ukraine’s KGB archive', place: 'Kyiv', lat: 50.45, lon: 30.52, lang: 'Russian and Ukrainian', note: 'The archive of Ukraine’s security service has opened and digitised a large share of its Soviet-era files. Very little is in English. These files name real people, so nothing opens here without the archive and partner scholars.', dx: 10, dy: -6 },
   { name: 'Qing archives in Manchu', place: 'Beijing', lat: 39.9, lon: 116.4, lang: 'Manchu', note: 'The last Chinese dynasty kept much of its paperwork in Manchu, a language few people can now read. Most of it is not on the open web. We’ll start by testing whether AIs can read printed Manchu at all.', dx: -10, dy: -6, end: true },
   { name: 'Spain’s colonial archives', place: 'Seville', lat: 37.39, lon: -5.99, lang: 'Spanish', note: 'Spain’s archive portal shows millions of scanned pages for free, including the Archive of the Indies: letters and ledgers from Florida to the Philippines. The handwriting is hard and little is in English.', dx: 10, dy: 14 },
@@ -1265,7 +1265,7 @@ const checksPage = page({
   <h2>What the automatic checks do</h2>
   <ul class="why">
     <li><b>Sumerian tablets.</b> Every word the AI reads is checked against the Sumerian dictionary's own reading (ePSD2, on Oracc). A tablet counts as passing when at least 90% of its words match. The English sentence itself isn't checked by code.</li>
-    <li><b>Cape letters.</b> There is no answer key, because, as far as we know, nobody has put these pages into English. The check makes sure every page has an entry, that blank and repeated pages are marked, and that nothing is invented for a page with no text. People, places, dates and ships are listed so a reader can test the English against the photograph.</li>
+    <li><b>Cape letters.</b> There is no answer key. Older English versions exist for parts of these records (see below), but none was made from these pages, and we haven't yet matched them page by page. The check makes sure every page has an entry, that blank and repeated pages are marked, and that nothing is invented for a page with no text. People, places, dates and ships are listed so a reader can test the English against the photograph.</li>
     <li><b>Two different AIs.</b> When a second model reads the same tablet or page and also passes, the draft is cross-checked. Two models agreeing doesn't make a draft right, but where they disagree is where to look first.</li>
   </ul>
 
@@ -1286,6 +1286,16 @@ const checksPage = page({
     <div><dt>First known English</dt><dd>A specialist who knows the literature has looked and agrees that no earlier English is known. Their name goes on the claim.</dd></div>
   </dl>
   <p>Every claim stays open to challenge. If you know of an earlier translation, <a href="mailto:info@ultra-normal.com?subject=${encodeURIComponent('An earlier translation')}">tell us</a>. We'll credit you and correct the page in public.</p>
+
+  <h2 id="cape-earlier">Earlier English for the Cape records</h2>
+  <p>We checked on November 30, 2026. The Cape papers in our queue are the copies sent home to the Netherlands. Copies of many of the same documents stayed in Cape Town, and English versions were made from those:</p>
+  <ul>
+    <li><b>The daily journal, December 1651 to 1674, and 1676.</b> H.C.V. Leibbrandt's <i>Precis of the Archives of the Cape of Good Hope</i> (1896 to 1906), partly translation and partly summary. For 1651 to 1662 there is also a full translation, H.B. Thom's <i>Journal of Jan van Riebeeck</i> (1952 to 1958).</li>
+    <li><b>Letters sent from the Cape, 1652 to 1662.</b> Leibbrandt again.</li>
+    <li><b>Selected extracts across the whole period.</b> Donald Moodie's <i>The Record</i> (1838 to 1841), chosen for what they say about the Cape's indigenous people.</li>
+    <li><b>Council resolutions, 1651 to 1687.</b> G.M. Theal's English abstract (1881), a summary.</li>
+  </ul>
+  <p>We found no published English for letters sent from the Cape in 1663 to 1680, for the journal of 1675 and 1677 to 1680, or for the muster rolls, court papers and ship papers bundled with them. That's where a first known English is most likely, and each claim still has to be checked page by page. We have not found any English made from the Hague copies themselves. This was a search of catalogues and online copies, not a full reading, so tell us what we missed.</p>
 
   <h2>Where the AIs go wrong</h2>
   <p>Mistakes readers have caught. Each one teaches volunteers what to watch for.</p>
