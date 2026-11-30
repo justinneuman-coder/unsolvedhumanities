@@ -102,6 +102,25 @@ for (const b of existsSync(`${CDIR}/results`) ? readdirSync(`${CDIR}/results`, {
   }
 }
 const cDone = Object.keys(cRuns).length;
+const EDIR = 'packs/egyptian-queue';
+const eBatches = JSON.parse(readFileSync(`${EDIR}/queue/batches.json`, 'utf8')).batches;
+const eSents = gunzipSync(readFileSync(`${EDIR}/queue/sentences.jsonl.gz`)).toString('utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+const eRuns = {};
+for (const b of existsSync(`${EDIR}/results`) ? readdirSync(`${EDIR}/results`, { withFileTypes: true }).filter((d) => d.isDirectory()) : []) {
+  for (const r of readdirSync(`${EDIR}/results/${b.name}`, { withFileTypes: true }).filter((d) => d.isDirectory())) {
+    const p = `${EDIR}/results/${b.name}/${r.name}/score.json`;
+    if (existsSync(p)) (eRuns[b.name] ||= []).push(JSON.parse(readFileSync(p, 'utf8')));
+  }
+}
+const eDone = Object.keys(eRuns).length;
+const eDrafts = Object.values(eRuns).reduce((n, rs) => n + rs[0].drafts, 0);
+const yr = (y) => (y === '' || y == null ? '' : Number(y) < 0 ? `${-Number(y)} BCE` : `${y} CE`);
+const eDate = (s) => (s.from && s.to && s.from !== s.to ? `${yr(s.from)} to ${yr(s.to)}` : yr(s.from || s.to));
+const eDoneSet = new Set(Object.keys(eRuns));
+const runEgypt = eSents.filter((s) => !eDoneSet.has(s.batch) && s.transliteration.split(' ').length >= 4 && s.transliteration.split(' ').length <= 14)
+  .sort((a, b) => hash(a.id) - hash(b.id)).slice(0, 800)
+  .map((s) => ({ id: s.id, phase: s.phase, date: eDate(s), label: `${s.phase}, ${eDate(s)}. Queue batch ${s.batch}.`, hieroglyphs: s.hieroglyphs, transliteration: s.transliteration, glossing: s.glossing, german: s.de }));
+const MET = JSON.parse(readFileSync('data/met-egypt.json', 'utf8'));
 const cRead = Object.values(cRuns).reduce((n, rs) => n + rs[0].read, 0);
 const cDoneSet = new Set(Object.keys(cRuns));
 const runCape = cPages.filter((p) => !cDoneSet.has(p.batch) && p.lines.length >= 12 && p.lines.length <= 40)
@@ -197,7 +216,7 @@ const home = page({
   <div class="hero-text">
   <h1>Help read the unread past.</h1>
   <p class="lead">Archives hold more than the world's experts can ever read. Use the AI you already have to draft a first English reading of a 4,000-year-old tablet or a 360-year-old letter. Five minutes, no sign-up. Every draft is published with a label saying how far it's been checked.</p>
-  <p class="status">${fmt(qTablets)} Sumerian tablets and ${fmt(cPages.length)} pages of letters from the Cape of Good Hope are waiting.</p>
+  <p class="status">${fmt(qTablets)} Sumerian tablets, ${fmt(eSents.length)} lines of Egyptian hieroglyphs and ${fmt(cPages.length)} pages of letters from the Cape of Good Hope are waiting.</p>
   <p class="cta"><a class="btn" href="/run/">Start here</a><a class="btn btn-quiet" href="/read/">Read what we've found</a></p>
   </div>
   <p class="hero-credit">${HERO_CREDIT}</p>
@@ -207,10 +226,11 @@ const home = page({
   <h2>Pick something to read</h2>
   <div class="run-cards">
     <a class="run-card" href="/run/tablet/"><span class="run-tool">Chat app · about 5 minutes</span><span class="run-title">Translate one tablet</span><span class="run-dek">A clay receipt, letter or contract from about 2000 BC, never put into English on Oracc.</span></a>
+    <a class="run-card" href="/run/egypt/"><span class="run-tool">Chat app · about 3 minutes</span><span class="run-title">Read a line of hieroglyphs</span><span class="run-dek">A real sentence carved or written in ancient Egypt, checked against the Egyptologists.</span></a>
     <a class="run-card" href="/run/cape/"><span class="run-tool">Chat app · about 5 minutes</span><span class="run-title">Read a page from 1663</span><span class="run-dek">A handwritten page from the Dutch East India Company's letters from the Cape of Good Hope.</span></a>
     <a class="run-card" href="/run/batch/"><span class="run-tool">Coding tool · one sentence</span><span class="run-title">Run a whole batch</span><span class="run-dek">Let Claude Code, Codex or Gemini CLI take 25 tablets or 10 letter pages from a queue.</span></a>
   </div>
-  <p><b>So far:</b> ${fmt(qDone + cDone)} batches finished by volunteers. <a href="/queue/">See the queues</a>. Every draft is checked as far as we can check it: <a href="/checks/">how we check</a>.</p>
+  <p><b>So far:</b> ${fmt(qDone + cDone + eDone)} batches finished by volunteers. <a href="/queue/">See the queues</a>. Every draft is checked as far as we can check it: <a href="/checks/">how we check</a>.</p>
 </section>
 
 <section class="band" id="found">
@@ -861,7 +881,7 @@ const readIndex = page({
 
 const trialBlock = (kind, src, intro) => `<div id="trial" class="trial" data-kind="${kind}" data-src="${src}">
   ${intro}
-  <h2><span class="stepno">1</span> Here's your ${kind === 'latin' ? 'inscription' : kind === 'cape' ? 'page' : 'tablet'}</h2>
+  <h2><span class="stepno">1</span> Here's your ${kind === 'latin' ? 'inscription' : kind === 'cape' ? 'page' : kind === 'egypt' ? 'sentence' : 'tablet'}</h2>
   <p class="meta t-id"></p>
   <div class="t-text">Loading…</div>
   <p><button type="button" class="btn btn-quiet t-next">Give me a different one</button></p>
@@ -876,7 +896,7 @@ const trialBlock = (kind, src, intro) => `<div id="trial" class="trial" data-kin
   <input id="t-app" class="t-app" type="text" autocomplete="off">
   <label for="t-answer">Your AI's answer</label>
   <textarea id="t-answer" class="t-answer" rows="8"></textarea>
-  <p><button type="button" class="btn t-check">${kind === 'latin' ? 'Check the answer' : kind === 'cape' ? 'Show me how to check it' : 'Compare with the dictionary'}</button> <span class="meta t-count"></span></p>
+  <p><button type="button" class="btn t-check">${kind === 'latin' ? 'Check the answer' : kind === 'cape' ? 'Show me how to check it' : kind === 'egypt' ? 'Show me the experts\' version' : 'Compare with the dictionary'}</button> <span class="meta t-count"></span></p>
   <div class="t-result" tabindex="-1" aria-live="polite" hidden></div>
 </div>
 <script src="/js/trial.js" defer></script>`;
@@ -887,15 +907,16 @@ const runHub = page({
   description: `Help read the unread past with the AI you already use. Translate a 4,000-year-old tablet in your chat app in five minutes, or run a batch of 25 with a coding tool. ${fmt(qTablets)} tablets are waiting.`,
   body: `<section class="band first">
   <h1>Start here</h1>
-  <p class="lead-small">There are ${fmt(qTablets)} Sumerian clay tablets with no English translation on Oracc, and ${fmt(cPages.length)} pages of 1660s letters from the Cape of Good Hope that, as far as we know, have never been put into English. Your AI can help. Pick what fits the tool you have.</p>
+  <p class="lead-small">There are ${fmt(qTablets)} Sumerian clay tablets with no English translation on Oracc, ${fmt(eSents.length)} lines of Egyptian hieroglyphs waiting for an English reading, and ${fmt(cPages.length)} pages of 1660s letters from the Cape of Good Hope that, as far as we know, have never been put into English. Your AI can help. Pick what fits the tool you have.</p>
   <div class="run-cards">
     <a class="run-card" href="/run/tablet/"><span class="run-tool">Chat app · about 5 minutes</span><span class="run-title">Translate one tablet</span><span class="run-dek">Copy a tablet into ChatGPT, Claude or Gemini, paste the answer back, and compare it with the dictionary. Send it to us and it becomes a new draft.</span></a>
+    <a class="run-card" href="/run/egypt/"><span class="run-tool">Chat app · about 3 minutes</span><span class="run-title">Read a line of hieroglyphs</span><span class="run-dek">A real sentence from ancient Egypt. Your AI puts it into English, then checks itself against the Egyptologists.</span></a>
     <a class="run-card" href="/run/cape/"><span class="run-tool">Chat app · about 5 minutes</span><span class="run-title">Read a page from 1663</span><span class="run-dek">A handwritten page from the Dutch East India Company's letters from the Cape. Your AI translates it; you check it against the scan.</span></a>
-    <a class="run-card" href="/run/batch/"><span class="run-tool">Coding tool · one sentence to start</span><span class="run-title">Run a whole batch</span><span class="run-dek">In Claude Code, Codex or Gemini CLI, your AI takes 25 tablets or 10 letter pages from a queue, translates them, checks itself, and sends them back.</span></a>
+    <a class="run-card" href="/run/batch/"><span class="run-tool">Coding tool · one sentence to start</span><span class="run-title">Run a whole batch</span><span class="run-dek">In Claude Code, Codex or Gemini CLI, your AI takes 25 tablets, 25 lines of hieroglyphs or 10 letter pages from a queue, translates them, checks itself, and sends them back.</span></a>
     <a class="run-card" href="/run/latin/"><span class="run-tool">Chat app · practice · 2 minutes</span><span class="run-title">Restore a word on a Roman stone</span><span class="run-dek">A word is hidden on a real Latin inscription. Can your AI guess it? You'll see the answer right away.</span></a>
   </div>
   <h2>The queues so far</h2>
-  <p><b>Sumerian tablets:</b> ${fmt(qDone)} of ${fmt(qBatches.length)} batches done, ${fmt(qDrafts)} new English drafts.<br><b>Cape letters:</b> ${fmt(cDone)} of ${fmt(cBatches.length)} batches done, ${fmt(cRead)} pages in English. <a href="/queue/">See the queues</a>.</p>
+  <p><b>Sumerian tablets:</b> ${fmt(qDone)} of ${fmt(qBatches.length)} batches done, ${fmt(qDrafts)} new English drafts.<br><b>Egyptian:</b> ${fmt(eDone)} of ${fmt(eBatches.length)} batches done, ${fmt(eDrafts)} English drafts checked against the Egyptologists.<br><b>Cape letters:</b> ${fmt(cDone)} of ${fmt(cBatches.length)} batches done, ${fmt(cRead)} pages in English. <a href="/queue/">See the queues</a>.</p>
   <h2>What happens to your work</h2>
   <p>Everything is published, labeled <i>unverified</i>, with the model and the person who ran it. For the Sumerian tablets, a script checks every word against the dictionary. Specialists are invited to correct the drafts. Nothing here asks for your password, and nothing ever will.</p>
   <h2>Read Sumerian, Latin or 17th-century Dutch?</h2>
@@ -913,6 +934,21 @@ const runTablet = page({
   <p class="lead-small">A real clay receipt, letter or contract from about 4,000 years ago, transliterated by scholars and never put into English on Oracc. Your chat app drafts the English. You compare it with the dictionary, and if you like, send it to us.</p>
   ${trialBlock('tablet', '/run/tablets.json', '')}
   <p class="meta">Tablets: Oracc, ePSD2 Ur III corpus, CC0. Every draft is unverified until a reader of Sumerian has checked it.</p>
+</section>`,
+});
+
+const runEgyptPage = page({
+  path: '/run/egypt/',
+  title: 'Read a line of hieroglyphs',
+  description: 'A real sentence from ancient Egypt, in hieroglyphs. Your chat app puts it into English, then checks itself against the Egyptologists\' translation. About three minutes.',
+  image: `/images/read/${MET[0].file}`,
+  body: `<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Egyptian+Hieroglyphs&display=swap" rel="stylesheet"><section class="band first">
+  <p class="find-kind"><a href="/run/">Start here</a></p>
+  <h1>Read a line of hieroglyphs</h1>
+  <p class="lead-small">A real sentence, carved or written in ancient Egypt between about 2500 and 1000 BCE. Your chat app puts it into English. Then, because Egyptologists have already translated every one of these sentences into German, your AI can check itself against the experts.</p>
+  <div class="met-strip">${MET.slice(0, 4).map((m) => `<figure><a href="${esc(m.record)}"><img src="/images/read/${esc(m.file)}" alt="${esc(m.title)}" loading="lazy"></a><figcaption>${esc(m.title)}, ${esc(m.date.replace(/\.$/, ""))}. The Met, ${esc(m.number)}, public domain.</figcaption></figure>`).join('')}</div>
+  ${trialBlock('egypt', '/run/egypt.json', '')}
+  <p class="meta">Sentences: <a href="https://thesaurus-linguae-aegyptiae.de">Thesaurus Linguae Aegyptiae</a> (Berlin-Brandenburg Academy of Sciences and Humanities; Saxon Academy of Sciences, Leipzig), CC BY-SA 4.0. Photographs: The Metropolitan Museum of Art, Open Access, public domain. The objects shown are not the sources of these sentences.</p>
 </section>`,
 });
 
@@ -945,6 +981,7 @@ const runLatinPage = page({
 
 const qPrompt = `Clone ${REPO} and follow packs/sumerian-queue/AGENT.md. Ask me before anything leaves this computer.`;
 const cPrompt = `Clone ${REPO} and follow packs/cape-letters/AGENT.md. Ask me before anything leaves this computer.`;
+const ePrompt = `Clone ${REPO} and follow packs/egyptian-queue/AGENT.md. Ask me before anything leaves this computer.`;
 const runBatch = page({
   path: '/run/batch/',
   title: 'Run a whole batch',
@@ -952,13 +989,15 @@ const runBatch = page({
   body: `<section class="band first">
   <p class="find-kind"><a href="/run/">Start here</a></p>
   <h1>Run a whole batch</h1>
-  <p class="lead-small">Two queues are open. <b>Sumerian tablets:</b> ${fmt(qBatches.length - qDone)} batches of 25 tablets with no English on Oracc; your AI drafts English and checks every word against the dictionary. <b>Cape letters:</b> ${fmt(cBatches.length - cDone)} batches of up to 10 handwritten pages from 1662 to 1664; your AI corrects the machine transcription, translates each page, and lists the people, places, dates and ships.</p>
+  <p class="lead-small">Two queues are open. <b>Sumerian tablets:</b> ${fmt(qBatches.length - qDone)} batches of 25 tablets with no English on Oracc; your AI drafts English and checks every word against the dictionary. <b>Egyptian:</b> ${fmt(eBatches.length - eDone)} batches of 25 sentences in hieroglyphs; your AI translates blind, then grades itself against the Egyptologists' German. <b>Cape letters:</b> ${fmt(cBatches.length - cDone)} batches of up to 10 handwritten pages from 1662 to 1664; your AI corrects the machine transcription, translates each page, and lists the people, places, dates and ships.</p>
   <p class="unverified"><strong>You need a coding tool.</strong> Claude Code, Codex or Gemini CLI, the one your AI plan comes with, with you at the keyboard. Only have the chat app? <a href="/run/tablet/">Translate one tablet at a time</a> instead.</p>
   <ol class="steps big-steps">
     <li><b>Open your coding tool</b> in any empty folder on your computer.</li>
     <li><b>Paste one sentence,</b> for the queue you want.
       <p class="meta">Sumerian tablets:</p>
       <div class="prompt-box"><code>${esc(qPrompt)}</code><button type="button" class="btn btn-quiet" data-copy="${esc(qPrompt)}">Copy</button></div>
+      <p class="meta">Egyptian hieroglyphs:</p>
+      <div class="prompt-box"><code>${esc(ePrompt)}</code><button type="button" class="btn btn-quiet" data-copy="${esc(ePrompt)}">Copy</button></div>
       <p class="meta">Cape letters:</p>
       <div class="prompt-box"><code>${esc(cPrompt)}</code><button type="button" class="btn btn-quiet" data-copy="${esc(cPrompt)}">Copy</button></div>
     </li>
@@ -984,6 +1023,10 @@ const queuePage = page({
   <p>One volume of letters and papers the Dutch East India Company's commanders at the Cape of Good Hope sent home: ${fmt(cPages.length)} scans, machine-transcribed by GLOBALISE, in ${fmt(cBatches.length)} batches of up to ten pages.</p>
   <ul class="stats"><li><b>${fmt(cDone)}/${fmt(cBatches.length)}</b><span>batches with at least one run</span></li><li><b>${fmt(cRead)}</b><span>pages put into English</span></li><li><b>38</b><span>more Cape volumes, 1650 to 1679, listed for later queues</span></li></ul>
   ${cDone ? `<ul>${Object.entries(cRuns).sort().map(([b, rs]) => `<li><a href="/queue/${b}/">${b}</a>: scans ${esc(cBatches.find((x) => x.id === b).first)} to ${esc(cBatches.find((x) => x.id === b).last)}, ${rs.map((r) => esc(r.model)).join(', ')}</li>`).join('')}</ul>` : '<p>No batch has been run yet. Yours could be the first.</p>'}
+  <h2>Egyptian hieroglyphs</h2>
+  <p>${fmt(eSents.length)} intact sentences of Old, Middle and Late Egyptian from the Thesaurus Linguae Aegyptiae, in ${fmt(eBatches.length)} batches of 25. Egyptologists have translated every one into German; volunteers' AIs put them into English blind and grade themselves against the experts.</p>
+  <ul class="stats"><li><b>${fmt(eDone)}/${fmt(eBatches.length)}</b><span>batches with at least one run</span></li><li><b>${fmt(eDrafts)}</b><span>English drafts checked against the experts</span></li></ul>
+  ${eDone ? `<ul>${Object.entries(eRuns).sort().map(([b, rs]) => `<li><a href="/queue/${b}/">${b}</a>: ${rs.map((r) => `${esc(r.model)}${r.agree_rate != null ? `, ${Math.round(r.agree_rate * 100)}% same or close` : ''}`).join('; ')}</li>`).join('')}</ul>` : '<p>No batch has been run yet. Yours could be the first.</p>'}
   <h2>Sumerian tablets</h2>
   <p class="lead-small">Oracc's Ur III corpus holds 80,181 transliterated tablets. Three carry an English translation there. These ${fmt(qTablets)} are intact and fully glossed, so they're ready for a first English draft.</p>
   <ul class="stats"><li><b>${fmt(qDone)}/${fmt(qBatches.length)}</b><span>batches with at least one run</span></li><li><b>${fmt(qDrafts)}</b><span>new English drafts</span></li><li><b>${fmt(qTablets - qDrafts)}</b><span>tablets still waiting</span></li></ul>
@@ -1006,6 +1049,20 @@ const capeBatchPages = Object.entries(cRuns).map(([b, rs]) => [`/queue/${b}/`, p
   ${hl(rs, 'scan')}
   ${rs.map((r) => `<h2>${esc(r.model)}, run by ${esc(r.operator)}, ${esc(r.date)}</h2><p>${r.read} of ${r.pages} pages read into English. ${r.people} people, ${r.places} places, ${r.corrections} corrections to the machine transcription.</p>
   ${r.rows.map((p) => { const ms = rs.filter((x) => x.rows.some((y) => y.scan === p.scan && y.status === 'read')).map((x) => x.model); const [lv, rv] = levelFor(`queue/${b}/${p.scan}`, ms); return `<article class="tablet-card"><p>${badge(lv, rv ? `: ${esc(rv.reviewer)}` : '')}</p><h3>Scan ${esc(p.scan.slice(-4))} <span class="meta">${esc(p.status)}${p.repeat_of ? ` of ${esc(p.repeat_of.slice(-4))}` : ''}. <a href="https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/3998/file/${esc(p.scan)}">The scan</a></span></h3>${p.summary ? `<p><b>${esc(p.summary)}</b></p>` : ''}${p.english ? `<p class="draft">${esc(p.english)}</p>` : ''}<p class="meta"><a href="${REPO}/issues/new?title=${encodeURIComponent(`Correction: ${b} ${p.scan}`)}">Send a correction</a>.</p></article>`; }).join('')}`).join('')}
+</section>`,
+})]);
+const egyptBatchPages = Object.entries(eRuns).map(([b, rs]) => [`/queue/${b}/`, page({
+  path: `/queue/${b}/`,
+  title: `Egyptian, batch ${b}`,
+  description: `${rs[0].drafts} English drafts of ancient Egyptian sentences, each checked against an Egyptologist's German translation.`,
+  body: `<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Egyptian+Hieroglyphs&display=swap" rel="stylesheet"><section class="band first">
+  <p class="find-kind"><a href="/queue/">The queues</a></p>
+  <h1>Egyptian, batch ${b}</h1>
+  <p class="unverified"><strong>Unverified drafts.</strong> Each English sentence was written blind, then graded by an AI against the Egyptologists' German. No Egyptologist has reviewed the English yet.</p>
+  ${hl(rs, 'id')}
+  ${rs.map((r) => `<h2>${esc(r.model)}, run by ${esc(r.operator)}, ${esc(r.date)}</h2><p>Against the Egyptologists: ${r.same} same, ${r.close} close, ${r.different} different.</p>
+  ${r.rows.map((t) => { const ms = rs.filter((x) => x.rows.some((y) => y.id === t.id && (y.agreement === 'same' || y.agreement === 'close'))).map((x) => x.model); const [lv, rv] = levelFor(`queue/${b}/${t.id}`, ms); return `<article class="tablet-card"><p>${badge(lv, rv ? `: ${esc(rv.reviewer)}` : '')} ${t.agreement ? `<span class="meta">${esc(t.agreement)}${t.note ? `: ${esc(t.note)}` : ''}</span>` : ''}</p><p class="hiero" lang="egy">${esc(t.hieroglyphs)}</p><p class="translit">${esc(t.transliteration)}</p><p class="draft">${esc(t.english || '(no draft)')}</p><p class="meta">Egyptologists' German: <span lang="de">${esc(t.german)}</span>. ${esc(t.phase)}, ${esc(eDate(t))}. <a href="${REPO}/issues/new?title=${encodeURIComponent(`Correction: ${b} ${t.id}`)}">Send a correction</a>.</p></article>`; }).join('')}`).join('')}
+  <p class="meta">Source: Thesaurus Linguae Aegyptiae, CC BY-SA 4.0. English drafts: CC BY-SA 4.0.</p>
 </section>`,
 })]);
 const queueBatchPages = Object.entries(qRuns).map(([b, rs]) => [`/queue/${b}/`, page({
@@ -1075,6 +1132,9 @@ put('/checks/', checksPage);
 put('/run/tablet/', runTablet);
 put('/run/latin/', runLatinPage);
 put('/run/cape/', runCapePage);
+put('/run/egypt/', runEgyptPage);
+for (const [p, html] of egyptBatchPages) put(p, html);
+writeFileSync('dist/run/egypt.json', JSON.stringify(runEgypt));
 for (const [p, html] of capeBatchPages) put(p, html);
 writeFileSync('dist/run/cape.json', JSON.stringify(runCape));
 put('/run/batch/', runBatch);
@@ -1092,7 +1152,7 @@ for (const k of packs) {
 writeFileSync('dist/404.html', notFound);
 cpSync('static', 'dist', { recursive: true });
 for (const r of reads) for (const [, f] of r.files || []) cpSync(`read/${r.slug}/${f}`, `dist/read/${r.slug}/${f}`);
-const urls = ['/', '/checks/', '/board/', '/contribute/', '/about/', '/finds/', '/notes/', '/run/', '/run/tablet/', '/run/latin/', '/run/batch/', '/run/cape/', '/queue/', '/read/', ...reads.map((r) => `/read/${r.slug}/`), '/scribebench/', ...problems.map((p) => `/problems/${p.slug}/`),
+const urls = ['/', '/checks/', '/board/', '/contribute/', '/about/', '/finds/', '/notes/', '/run/', '/run/tablet/', '/run/latin/', '/run/batch/', '/run/cape/', '/run/egypt/', '/queue/', '/read/', ...reads.map((r) => `/read/${r.slug}/`), '/scribebench/', ...problems.map((p) => `/problems/${p.slug}/`),
   ...packs.flatMap((k) => [`/packs/${k.slug}/`, ...k.runs.map((r) => `/packs/${k.slug}/runs/${r.run}/`)])];
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);

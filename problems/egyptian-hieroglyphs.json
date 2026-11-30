@@ -1,0 +1,46 @@
+{
+ "title": "Egyptian hieroglyphs into English",
+ "mode": "translate",
+ "open": "Egyptologists have translated a great deal of Egyptian, but much of it only into German, French or specialist editions. The Thesaurus Linguae Aegyptiae publishes thousands of intact sentences in hieroglyphs with expert German translations; most readers can't use them.",
+ "corpus": {
+  "rating": "yes",
+  "note": "The Thesaurus Linguae Aegyptiae publishes hieroglyphs, transliteration, grammar tags and German translations under CC BY-SA 4.0."
+ },
+ "check": {
+  "rating": "yes",
+  "note": "Every sentence has an Egyptologist's German translation, so each English draft can be checked against it."
+ },
+ "chunk": {
+  "rating": "yes",
+  "note": "Work divides by sentence."
+ },
+ "pack": "planned",
+ "home": [
+  {
+   "name": "Thesaurus Linguae Aegyptiae (BBAW)",
+   "url": "https://thesaurus-linguae-aegyptiae.de"
+  }
+ ],
+ "sources": [
+  {
+   "title": "TLA Earlier Egyptian sentences, corpus v18 (Hugging Face dataset card)",
+   "url": "https://huggingface.co/datasets/thesaurus-linguae-aegyptiae/tla-Earlier_Egyptian_original-v18-premium"
+  },
+  {
+   "title": "TLA Late Egyptian sentences, corpus v19 (Hugging Face)",
+   "url": "https://huggingface.co/datasets/thesaurus-linguae-aegyptiae/tla-late_egyptian-v19-premium"
+  }
+ ],
+ "verified": "2026-11-29",
+ "image": {
+  "file": "egyptian-hieroglyphs.jpg",
+  "alt": "A carved limestone stela with columns of Egyptian hieroglyphs and a seated official.",
+  "credit": "Stela of the Steward Mentuwoser, ca. 1944 B.C. The Metropolitan Museum of Art, 12.184, Gift of Edward S. Harkness, 1912",
+  "license": "Public domain (CC0)",
+  "license_url": "https://www.metmuseum.org/hubs/open-access",
+  "source": "https://www.metmuseum.org/art/collection/search/544320",
+  "width": 1000,
+  "height": 1200
+ },
+ "queue": "/run/egypt/"
+}
