@@ -942,7 +942,7 @@ const runEgyptPage = page({
   title: 'Read a line of hieroglyphs',
   description: 'A real sentence from ancient Egypt, in hieroglyphs. Your chat app puts it into English, then checks itself against the Egyptologists\' translation. About three minutes.',
   image: `/images/read/${MET[0].file}`,
-  body: `<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Egyptian+Hieroglyphs&display=swap" rel="stylesheet"><section class="band first">
+  body: `<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Egyptian+Hieroglyphs&family=Gentium+Plus:ital@0;1&family=Noto+Serif:ital@0;1&display=swap" rel="stylesheet"><section class="band first">
   <p class="find-kind"><a href="/run/">Start here</a></p>
   <h1>Read a line of hieroglyphs</h1>
   <p class="lead-small">A real sentence, carved or written in ancient Egypt between about 2500 and 1000 BCE. Your chat app puts it into English. Then, because Egyptologists have already translated every one of these sentences into German, your AI can check itself against the experts.</p>
@@ -1055,7 +1055,7 @@ const egyptBatchPages = Object.entries(eRuns).map(([b, rs]) => [`/queue/${b}/`, 
   path: `/queue/${b}/`,
   title: `Egyptian, batch ${b}`,
   description: `${rs[0].drafts} English drafts of ancient Egyptian sentences, each checked against an Egyptologist's German translation.`,
-  body: `<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Egyptian+Hieroglyphs&display=swap" rel="stylesheet"><section class="band first">
+  body: `<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Egyptian+Hieroglyphs&family=Gentium+Plus:ital@0;1&family=Noto+Serif:ital@0;1&display=swap" rel="stylesheet"><section class="band first">
   <p class="find-kind"><a href="/queue/">The queues</a></p>
   <h1>Egyptian, batch ${b}</h1>
   <p class="unverified"><strong>Unverified drafts.</strong> Each English sentence was written blind, then graded by an AI against the Egyptologists' German. No Egyptologist has reviewed the English yet.</p>

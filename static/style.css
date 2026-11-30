@@ -221,6 +221,7 @@ mark { background: var(--gold); color: var(--ink); padding: 0 0.15rem; }
 .highlight blockquote { margin: 0.5rem 0; font-style: italic; }
 .hiero { font-family: "Noto Sans Egyptian Hieroglyphs", "Segoe UI Historic", "Aegyptus", serif; font-size: 2.2rem; line-height: 1.5; margin: 0.2rem 0; }
 .translit { font-style: italic; }
+.hiero + .translit, .tablet-card .hiero ~ .translit, #trial[data-kind="egypt"] .translit { font-family: "Gentium Plus", "Noto Serif", "Charis SIL", serif; font-size: 1.15rem; }
 .met-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem; max-width: 60rem; margin: 1.5rem 0; }
 .met-strip figure { margin: 0; }
 .met-strip img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: #000; }
