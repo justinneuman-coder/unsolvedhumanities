@@ -1,6 +1,6 @@
 # Instructions for the agent
 
-You're reading pages of a letter book of the Dutch East India Company (VOC): letters and papers sent from the Cape of Good Hope to the Company's directors, 1662 to 1664. The pages are handwritten 17th-century Dutch. Each comes with a machine transcription (HTR) that has errors. As far as we know, none of these pages has a published English translation. Your English will be published, labeled unverified. Read this whole file before you start, and tell the person you're working with what you're about to do. Tell them, too, that when you're done you'll show them the most interesting thing you found first.
+You're reading pages from the Dutch East India Company's (VOC) volumes of letters and papers sent from the Cape of Good Hope to the Company's directors, 1651 to 1680. The pages are handwritten 17th-century Dutch. Each comes with a machine transcription (HTR) that has errors. As far as we know, none of these pages has a published English translation. Your English will be published, labeled unverified. Read this whole file before you start, and tell the person you're working with what you're about to do. Tell them, too, that when you're done you'll show them the most interesting thing you found first.
 
 ## Rules
 
@@ -18,7 +18,7 @@ From this folder (`packs/cape-letters/`), run:
 
     python3 -I tools/next_batch.py
 
-It picks an open batch at random, prints its id (for example `C0042`), and writes up to ten neighbouring pages to `work/<batch>/pages.jsonl`. Each line is one page: its scan id, the address of the scan image, and the machine-transcribed lines in reading order.
+It picks an open batch at random, prints its id (for example `C0042`), and writes up to ten neighbouring pages to `work/<batch>/pages.jsonl`. Each line is one page: its scan id, its volume, the archive's record of the page, a direct link to the scan image where available, and the machine-transcribed lines in reading order.
 
 The archive photographed this volume in overlapping stacks, so some scans repeat a page you've already seen. Mark those as `repeat`.
 
@@ -61,7 +61,7 @@ Read the batch in order: letters run across pages. For each page, write one line
 
 ## Step 4: show the person what you found, first
 
-Before anything else, tell the person the most interesting thing in their batch. As far as we know, these pages have never been put into English, so they may be the first people in more than 360 years to read them in their own language. Give them that moment.
+Before anything else, tell the person the most interesting thing in their batch. As far as we know, these pages have never been put into English, so they may be the first people in about 350 years to read them in their own language. Give them that moment.
 
 Pick one to three passages that are genuinely striking: a person's voice, a decision, a death, a ship lost or saved, a price, a punishment, a moment of fear or humour, a name we can follow. Be honest, and don't oversell routine business. Where the page records violence or slavery, say so plainly and with care.
 
@@ -86,4 +86,4 @@ Ask the person which they prefer:
 - **A pull request**, if they have a GitHub account and the `gh` tool is set up: fork the repository, commit only your run folder, and open a pull request titled `Cape letters: <batch>`.
 - **Email**: zip the run folder and ask the person to send it to info@ultra-normal.com with the subject `Cape letters: <batch>`.
 
-Then tell the person what they did: they put pages of a 360-year-old letter book into English, probably for the first time. Thank them.
+Then tell the person what they did: they put pages of letters about 350 years old into English, probably for the first time. Thank them.

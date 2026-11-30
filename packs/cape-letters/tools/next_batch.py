@@ -21,6 +21,6 @@ d = os.path.join(q.PACK, 'work', bid)
 os.makedirs(d, exist_ok=True)
 with open(os.path.join(d, 'pages.jsonl'), 'w', encoding='utf-8') as fh:
     for p in q.pages(bid):
-        fh.write(json.dumps({'scan': p['scan'], 'image': p['record'], 'lines': [{'n': i + 1, 'region': k, 'text': t} for i, (k, t) in enumerate(p['lines'])]}, ensure_ascii=False) + '\n')
+        fh.write(json.dumps({'scan': p['scan'], 'volume': p.get('vol', '3998'), 'record': p['record'], 'image': p.get('image', p['record']), 'lines': [{'n': i + 1, 'region': k, 'text': t} for i, (k, t) in enumerate(p['lines'])]}, ensure_ascii=False) + '\n')
 print(bid)
 print(f'Wrote work/{bid}/pages.jsonl. Results go in results/{bid}/<run>/.')
