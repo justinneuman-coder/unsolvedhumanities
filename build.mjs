@@ -1201,7 +1201,9 @@ const ARCHIVES = [
 const SITES = [['Puzriš-Dagan', 'Drehem', 32.06, 45.29], ['Umma', 'Umma', 31.67, 45.89], ['Girsu', 'Girsu', 31.56, 46.18], ['Ur', 'Ur', 30.96, 46.1], ['Nippur', 'Nippur', 32.13, 45.23], ['Ešnunna', 'Eshnunna', 33.48, 44.73], ['Adab', 'Adab', 31.95, 45.62], ['Susa', 'Susa', 32.19, 48.26]];
 const bySite = {}, doneBySite = {};
 for (const r of qSource) { bySite[r.provenience] = (bySite[r.provenience] || 0) + 1; if (doneSet.has(r.batch)) doneBySite[r.provenience] = (doneBySite[r.provenience] || 0) + 1; }
-const mx = (lon) => ((lon - 44.2) * 185).toFixed(0), my = (lat) => ((33.85 - lat) * 185).toFixed(0);
+const IRAQ = JSON.parse(readFileSync('data/iraq-map.json', 'utf8'));
+const mx = (lon) => ((lon - IRAQ.l0) * IRAQ.s).toFixed(0), my = (lat) => ((IRAQ.b1 - lat) * IRAQ.s).toFixed(0);
+const archLink = (a) => a.open ? a.url : pilotFor(a.name) ? `/pilots/${pilotFor(a.name).slug}/` : '#planned';
 const mapped = new Set(SITES.map((s) => s[0]));
 const otherSites = Object.entries(bySite).filter(([k]) => !mapped.has(k)).sort((a, b) => b[1] - a[1]);
 const mapPage = page({
@@ -1210,10 +1212,10 @@ const mapPage = page({
   description: 'Where the documents come from: clay tablets from the cities of the Ur III state, Egyptian sentences, letters from the Cape, and four archives we plan to open next.',
   body: `<section class="band first about">
   <h1>The map</h1>
-  <p class="lead-small">Where the documents come from, and where we plan to go next. Filled dots are open now: you can read from them tonight. Hollow dots are planned and not open yet.</p>
+  <p class="lead-small">Where the documents come from, and where we plan to go next. Filled dots are open now: you can read from them tonight. Hollow dots are planned and not open yet. Click any dot.</p>
   <svg class="worldmap" viewBox="0 0 ${LAND.w} ${LAND.h}" role="img" aria-label="Map of Europe, Africa and Asia showing three open archives and four planned ones">
     <path class="land" d="${LAND.d}"/>
-    ${ARCHIVES.map((a) => { const [x, y] = xy(a.lat, a.lon); return `<g class="${a.open ? 'open' : 'planned'}"><circle cx="${x}" cy="${y}" r="7"/><text x="${+x + a.dx}" y="${+y + a.dy}"${a.end ? ' text-anchor="end"' : ''}>${esc(a.name)}</text></g>`; }).join('\n    ')}
+    ${ARCHIVES.map((a) => { const [x, y] = xy(a.lat, a.lon); return `<a href="${archLink(a)}" class="${a.open ? 'open' : 'planned'}"><title>${esc(a.name)}: ${a.open ? 'open now, read one' : 'planned, not open yet'}</title><circle class="hit" cx="${x}" cy="${y}" r="22"/><circle cx="${x}" cy="${y}" r="8"/><text x="${+x + a.dx}" y="${+y + a.dy}"${a.end ? ' text-anchor="end"' : ''}>${esc(a.name)}</text></a>`; }).join('\n    ')}
   </svg>
   <h2>Open now</h2>
   <dl class="ladder fields">${ARCHIVES.filter((a) => a.open).map((a) => `<div><dt><b>${esc(a.name)}</b> <span class="meta">${esc(a.place)} · ${esc(a.lang)}</span></dt><dd>${a.note} <a href="${a.url}">Read one now</a>.</dd></div>`).join('')}</dl>
@@ -1222,14 +1224,19 @@ const mapPage = page({
   <h2>The flagship: the tablets of the Ur III state</h2>
   <p>About 4,000 years ago, a state based at Ur in southern Iraq wrote down nearly everything it moved: sheep, barley, silver, workers. The Oracc set we indexed holds <b>${fmt(UR3_TOTAL)}</b> of its tablets. Scholars have read them and turned the signs into sounds. Only <b>${UR3_ENGLISH}</b> have English there. CDLI, the field's main database, had English for 2,163 Ur III tablets as of August 2022. Others may be translated in print. <a href="/checks/#first">When we say "first."</a></p>
   <p>Our queue holds ${fmt(qTablets)} of them. We checked every one against CDLI's 2022 data: ${fmt(qTablets - cdliEn.size - cdliMissing.size - CDLI.other.length)} have no translation there in any language, ${fmt(cdliEn.size)} already have English (we keep those to grade the AIs against), and ${fmt(cdliMissing.size)} couldn't be checked. Each circle is a place where tablets in the queue were found. The bigger the circle, the more tablets. The number after the slash is how many now have an English draft from a volunteer's AI.</p>
-  <svg class="sitemap" viewBox="0 0 760 600" role="img" aria-label="Map of southern Iraq showing where the tablets in the queue were found">
-    ${SITES.map(([k, label, lat, lon]) => { const n = bySite[k] || 0, d = doneBySite[k] || 0, r = Math.max(5, Math.sqrt(n) * 0.5); const left = k === 'Nippur' || k === 'Umma' || k === 'Susa' || k === 'Puzriš-Dagan'; return `<g><circle class="site" cx="${mx(lon)}" cy="${my(lat)}" r="${r.toFixed(1)}"/>${d ? `<circle class="site-done" cx="${mx(lon)}" cy="${my(lat)}" r="${Math.max(3, r * Math.sqrt(d / n)).toFixed(1)}"/>` : ''}<text x="${+mx(lon) + (left ? -r - 8 : r + 8)}" y="${+my(lat) + (k === 'Nippur' ? -32 : k === 'Girsu' ? 30 : k === 'Puzriš-Dagan' ? 22 : 5)}"${left ? ' text-anchor="end"' : ''}><tspan class="site-name">${esc(label)}</tspan> ${fmt(d)} / ${fmt(n)}</text></g>`; }).join('\n    ')}
+  <svg class="sitemap" viewBox="0 0 ${IRAQ.w} ${IRAQ.h}" role="img" aria-label="Map of southern Iraq, with the Tigris, the Euphrates and the head of the Persian Gulf, showing where the tablets in the queue were found">
+    <path class="land" d="${IRAQ.land}"/>
+    <path class="border" d="${IRAQ.borders}"/>
+    ${Object.entries(IRAQ.rivers).map(([n, d]) => `<path class="river${/Tigris|Euphrates|Shatt al Arab/.test(n) ? ' main' : ''}" d="${d}"/>`).join('')}
+    <text class="geo river-name" x="${mx(44.5)}" y="${my(33.95)}">Tigris</text><text class="geo river-name" x="${mx(43.65)}" y="${my(32.75)}">Euphrates</text><text class="geo sea" x="${mx(48.85)}" y="${my(29.72)}" text-anchor="end">Persian Gulf</text><text class="geo country" x="${mx(43.7)}" y="${my(30.7)}">IRAQ</text><text class="geo country" x="${mx(47.9)}" y="${my(33.4)}">IRAN</text><text class="geo country" x="${mx(47.2)}" y="${my(29.75)}">KUWAIT</text>
+    <g class="modern"><circle cx="${mx(44.37)}" cy="${my(33.31)}" r="3"/><text class="geo" x="${+mx(44.37) + 7}" y="${+my(33.31) + 4}">Baghdad</text><circle cx="${mx(47.78)}" cy="${my(30.51)}" r="3"/><text class="geo" x="${+mx(47.78) + 7}" y="${+my(30.51) + 4}">Basra</text></g>
+    ${SITES.map(([k, label, lat, lon]) => { const n = bySite[k] || 0, d = doneBySite[k] || 0, r = Math.max(5, Math.sqrt(n) * 0.36); const left = k === 'Nippur' || k === 'Umma' || k === 'Susa' || k === 'Puzriš-Dagan'; return `<a href="/queue/"><title>${esc(label)}: ${fmt(d)} of ${fmt(n)} tablets drafted. See the queue.</title><circle class="site" cx="${mx(lon)}" cy="${my(lat)}" r="${r.toFixed(1)}"/>${d ? `<circle class="site-done" cx="${mx(lon)}" cy="${my(lat)}" r="${Math.max(3, r * Math.sqrt(d / n)).toFixed(1)}"/>` : ''}<text x="${+mx(lon) + (left ? -r - 8 : r + 8)}" y="${+my(lat) + (k === 'Nippur' ? -24 : k === 'Girsu' ? 26 : k === 'Puzriš-Dagan' ? 20 : 5)}"${left ? ' text-anchor="end"' : ''}><tspan class="site-name">${esc(label)}</tspan> ${fmt(d)} / ${fmt(n)}</text></a>`; }).join('\n    ')}
   </svg>
-  <p class="meta">Positions are approximate. Drehem is the modern name for Puzrish-Dagan, the royal livestock depot, about 10 km from Nippur. Not on the map: ${otherSites.map(([k, n]) => `${esc(k)} (${fmt(n)})`).join(', ')}. The sites of Irisagrig and Garshana haven't been securely identified.</p>
+  <p class="meta">Rivers, coast and borders are today's; 4,000 years ago the rivers ran in different beds and the Gulf reached further inland. Tablet sites are approximate. Drehem is the modern name for Puzrish-Dagan, the royal livestock depot, about 10 km from Nippur. Not on the map: ${otherSites.map(([k, n]) => `${esc(k)} (${fmt(n)})`).join(', ')}. The sites of Irisagrig and Garshana haven't been securely identified.</p>
   <p class="cta"><a class="btn" href="/run/tablet/">Translate one tablet</a><a class="btn btn-quiet" href="/queue/">See the queue</a></p>
 </section>
 <section class="band about">
-  <h2>Planned next</h2>
+  <h2 id="planned">Planned next</h2>
   <p>Four very large archives in four languages. Each has far more pages than the people who can read it will ever get through, and little of it is in English. <b>None of these is open yet.</b> Three now have a small pilot pack, a first test of whether AIs can handle the language. Before one opens, we confirm what the archive allows, find scholars who know it, and agree how to treat the real people its pages name.</p>
   <dl class="ladder fields">${ARCHIVES.filter((a) => !a.open).map((a) => `<div><dt><b>${esc(a.name)}</b> <span class="meta">${esc(a.place)} · ${esc(a.lang)} · planned, not open yet</span></dt><dd>${a.note}${pilotFor(a.name) ? ` <b>A first test pack is built:</b> <a href="/pilots/${pilotFor(a.name).slug}/">${esc(pilotFor(a.name).title)}</a>, ${pilotFor(a.name).items.length} passages.` : ''}</dd></div>`).join('')}</dl>
   <p>Do you read one of these languages, or work with one of these archives? <a href="/specialists/">We'd like to hear from you</a>.</p>
