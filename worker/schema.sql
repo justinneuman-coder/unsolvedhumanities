@@ -13,3 +13,13 @@ CREATE TABLE IF NOT EXISTS reviewers (
   key_hash TEXT PRIMARY KEY, name TEXT NOT NULL, field TEXT,
   added_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
 );
+
+-- ScribeBench. Answer keys (sb_keys) are loaded straight into D1 and are not in this repository.
+CREATE TABLE IF NOT EXISTS sb_keys (form TEXT NOT NULL, n INTEGER NOT NULL, spec TEXT NOT NULL, PRIMARY KEY (form, n));
+CREATE TABLE IF NOT EXISTS sb_runs (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
+  form TEXT NOT NULL, model TEXT NOT NULL, score INTEGER NOT NULL, total INTEGER NOT NULL, bluffs INTEGER NOT NULL,
+  bits TEXT NOT NULL, answers TEXT, search TEXT, ip_hash TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_sbruns_model ON sb_runs(model);

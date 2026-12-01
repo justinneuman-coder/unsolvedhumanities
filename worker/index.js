@@ -9,6 +9,10 @@
 //
 // Emails are stored but never returned by any endpoint. Reviewer keys are stored only as SHA-256 hashes.
 
+import { grade } from './scribebench.js';
+import SB_SUX_A from '../data/scribebench-sux-a.json';
+
+const SB_FORMS = { 'sux-a': SB_SUX_A };
 const KINDS = new Set(['latin', 'tablet', 'cape', 'egypt', 'batch', 'other']);
 const STATUSES = new Set(['unverified', 'right', 'close', 'wrong', 'hidden']);
 const MAX = { answer: 60000, note: 8000, app: 200, name: 120, email: 200, item: 80, verdict: 200, review_note: 4000 };
@@ -88,6 +92,41 @@ async function review(request, env) {
   return json({ ok: true, id, status: b.status, reviewer: who.name });
 }
 
+// ---- ScribeBench: POST /api/scribebench/grade, GET /api/scribebench/run/:id ----
+async function sbGrade(request, env) {
+  let b;
+  try { b = await request.json(); } catch { return err('Send JSON.'); }
+  const form = SB_FORMS[b.form];
+  if (!form) return err('No such test form.');
+  const text = clip(b.answers, 8000);
+  if (text.length < 10) return err('Paste your AI\'s answers first.');
+  const rows = (await env.DB.prepare('SELECT n, spec FROM sb_keys WHERE form = ?').bind(b.form).all()).results;
+  if (rows.length !== form.items.length) return err('The answer key is not loaded yet. Try again shortly.', 503);
+  const keys = Object.fromEntries(rows.map((r) => [r.n, JSON.parse(r.spec)]));
+  const g = grade(keys, form.items, text);
+  if (g.answered < 3) return err('We could not find numbered answers in that text. Each line should look like "1: 22".');
+  const ip = request.headers.get('cf-connecting-ip') || '';
+  const ipHash = ip ? (await sha256(ip + '|uh')).slice(0, 16) : '';
+  if (ipHash) {
+    const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM sb_runs WHERE ip_hash = ? AND created_at > strftime('%Y-%m-%dT%H:%M:%SZ','now','-1 hour')").bind(ipHash).first();
+    if (recent && recent.n >= 40) return err('That is a lot of runs in one hour. Try again a little later.', 429);
+  }
+  const model = clip(b.model, 80) || 'Unnamed AI';
+  const search = ['off', 'on', 'unknown'].includes(b.search) ? b.search : 'unknown';
+  const bits = g.rows.map((r) => (r.ok ? '1' : r.bluff ? 'B' : '0')).join('');
+  const r = await env.DB.prepare('INSERT INTO sb_runs (form, model, score, total, bluffs, bits, answers, search, ip_hash) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
+    .bind(b.form, model, g.score, g.total, g.bluffs, bits, text, search, ipHash).run();
+  return json({ ok: true, id: r.meta.last_row_id, model, search, ...g });
+}
+async function sbRun(id, env) {
+  const row = await env.DB.prepare('SELECT id, created_at, form, model, score, total, bluffs, bits, search FROM sb_runs WHERE id = ?').bind(id).first();
+  if (!row) return err('Not found.', 404);
+  const form = SB_FORMS[row.form], rungs = {};
+  if (form) form.items.forEach((it, i) => { const x = rungs[it.rung] || (rungs[it.rung] = { ok: 0, of: 0 }); x.of++; if (row.bits[i] === '1') x.ok++; });
+  const band = row.score >= 10 && row.bluffs === 0 ? 'Master' : row.score >= 6 ? 'Scribe' : 'Apprentice';
+  return json({ ok: true, run: { ...row, rungs, band } });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -101,6 +140,9 @@ export default {
         const row = await env.DB.prepare(`SELECT ${PUBLIC_COLS} FROM submissions WHERE id = ? AND status != 'hidden'`).bind(one[1]).first();
         return row ? json({ ok: true, submission: row }) : err('Not found.', 404);
       }
+      if (path === '/api/scribebench/grade' && request.method === 'POST') return await sbGrade(request, env);
+      const sbr = path.match(/^\/api\/scribebench\/run\/(\d+)$/);
+      if (sbr && request.method === 'GET') return await sbRun(sbr[1], env);
       if (path === '/api/review' && request.method === 'POST') return await review(request, env);
       if (path === '/api/whoami' && request.method === 'GET') {
         const who = await reviewerFor(request, env);

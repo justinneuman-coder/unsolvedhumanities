@@ -289,3 +289,36 @@ mark { background: var(--gold); color: var(--ink); padding: 0 0.15rem; }
 .sitemap .modern circle { fill: #8a8f9c; }
 .sitemap a text { paint-order: stroke; stroke: #f1ead9; stroke-width: 3.5px; }
 .sitemap a:hover .site { stroke-width: 3; }
+
+/* ScribeBench */
+.sb-tablet { max-width: 40rem; }
+.sb-tablet > div { display: grid; grid-template-columns: 3.2rem 1fr 1fr; gap: .6rem; align-items: baseline; }
+.sb-en { color: #4a5068; font-size: .92em; }
+.sb-edge { border-top: 1px dashed #b9b09c; margin-top: .3rem; padding-top: .3rem; }
+.sb-gap { background: repeating-linear-gradient(135deg, #e8dcc0, #e8dcc0 6px, #dccfae 6px, #dccfae 12px); padding: 0 .4rem; border-radius: 3px; font-style: italic; }
+.sb-gap.revealed { background: #f2b136; font-style: normal; font-weight: 600; }
+.sb-try input { font: inherit; padding: .35rem .5rem; border: 1px solid #999; border-radius: 4px; }
+.sb-steps > li { margin: 1.1rem 0; }
+.sb-steps textarea, .sb-form input:not([type=checkbox]) { display: block; width: 100%; box-sizing: border-box; font: inherit; padding: .5rem .6rem; border: 1px solid #999; border-radius: 4px; margin-top: .3rem; }
+#sb-prompt, .sb-answers { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .85rem; }
+.sb-form label { display: block; margin: .8rem 0; font-weight: 600; }
+.sb-form .sb-check { font-weight: 400; }
+.sb-card { background: #16203f; color: #fff; border-radius: 10px; padding: 1.4rem 1.6rem; max-width: 30rem; margin: 1rem 0; }
+.sb-card-top, .sb-card-foot { font-size: .82rem; opacity: .75; margin: 0; }
+.sb-model { font: 600 1.35rem "Bricolage Grotesque", system-ui, sans-serif; margin: .5rem 0 0; }
+.sb-score { margin: .2rem 0 0; line-height: 1; }
+.sb-score b { font: 700 4.2rem "Bricolage Grotesque", system-ui, sans-serif; color: #f2b136; }
+.sb-score span { font-size: 1.6rem; opacity: .8; }
+.sb-band { font-weight: 600; margin: .3rem 0 .8rem; }
+.sb-card .sb-rungs { display: flex; gap: 1.2rem; list-style: none; padding: 0; margin: 0 0 .9rem; }
+.sb-card .sb-rungs li { display: flex; flex-direction: column; }
+.sb-card .sb-rungs b { font-size: 1.15rem; }
+.sb-card .sb-rungs span { font-size: .75rem; opacity: .8; }
+.sb-item { border-top: 1px solid var(--rule, #ccc); padding: .9rem 0; }
+.sb-item h4 { margin: 0 0 .3rem; }
+.sb-mark { font-size: .78rem; padding: .1rem .45rem; border-radius: 3px; margin-right: .3rem; }
+.sb-ok .sb-mark { background: #d8efd9; } .sb-miss .sb-mark { background: #f4d6d2; } .sb-bluff .sb-mark { background: #16203f; color: #fff; }
+.sb-q { color: #4a5068; margin: .2rem 0; }
+.sb-mine { border-collapse: collapse; margin: .5rem 0; }
+.sb-mine th, .sb-mine td { text-align: left; padding: .3rem .8rem .3rem 0; border-bottom: 1px solid var(--rule, #ccc); }
+.sb-card .sb-rungs span, .sb-card .sb-rungs b { color: #fff; }

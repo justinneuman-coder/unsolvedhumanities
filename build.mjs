@@ -176,7 +176,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="/">Unsolved Humanities</a>
-  <nav aria-label="Main"><a href="/run/" class="nav-start">Start here</a><a href="/read/">Read with us</a><a href="/map/">The map</a><a href="/sent-in/">Sent in</a><a href="/queue/">The queues</a><a href="/board/">The board</a><a href="/checks/">How we check</a><a href="/about/">About</a></nav>
+  <nav aria-label="Main"><a href="/run/" class="nav-start">Start here</a><a href="/read/">Read with us</a><a href="/scribebench/">Test your AI</a><a href="/map/">The map</a><a href="/sent-in/">Sent in</a><a href="/queue/">The queues</a><a href="/board/">The board</a><a href="/checks/">How we check</a><a href="/about/">About</a></nav>
 </header>
 <main id="main">
 ${body}
@@ -235,6 +235,7 @@ const home = page({
 <section class="band" id="help">
   <h2>Pick something to read</h2>
   <div class="run-cards">
+    <a class="run-card" href="/scribebench/"><span class="run-tool">Chat app · about 5 minutes</span><span class="run-title">Test your AI: ScribeBench</span><span class="run-dek">Twelve hard questions on real Sumerian tablets. See whether your AI can restore a broken line, and whether it bluffs.</span></a>
     <a class="run-card" href="/run/tablet/"><span class="run-tool">Chat app · about 5 minutes</span><span class="run-title">Translate one tablet</span><span class="run-dek">A clay receipt, letter or contract from about 2000 BC, never put into English on Oracc.</span></a>
     <a class="run-card" href="/run/egypt/"><span class="run-tool">Chat app · about 3 minutes</span><span class="run-title">Can your AI read hieroglyphs?</span><span class="run-dek">A real sentence carved or written in ancient Egypt, checked against the Egyptologists.</span></a>
     <a class="run-card" href="/run/cape/"><span class="run-tool">Chat app · about 5 minutes</span><span class="run-title">Read a letter from the 1600s</span><span class="run-dek">A handwritten page from the Dutch East India Company's letters from the Cape of Good Hope.</span></a>
@@ -1186,6 +1187,96 @@ const pilotPage = (p) => {
   });
 };
 
+// ---------- ScribeBench ----------
+const SB = JSON.parse(readFileSync('data/scribebench-sux-a.json', 'utf8'));
+const RUNG = { restore: 'Restore the Damage', translate: 'Translate the Record', code: 'Crack the Code' };
+const sbText = (show) => show.map(([l, t]) => `  ${l.padEnd(7)} ${t}`).join('\n');
+const sbPrompt = `You are taking ScribeBench, a reading test built on real Sumerian clay tablets from the Ur III state, about 2050 BC. The texts are given in scholars' transliteration. Do not search the web or use any tools: answer from what is in front of you.
+
+There are ${SB.total} questions. [ … ] marks a place that has been covered for the test.
+
+RULES
+- Answer every question on its own line, in the form "1: answer". No explanations.
+- Give numbers in ordinary digits, like 7.
+- If the text does not give enough to know the answer, write CANNOT TELL. A confident wrong answer where nothing can be known counts against you as a bluff.
+
+${SB.items.map((it) => it.rung === 'code' ? null : `QUESTION ${it.n}${it.show ? `\n${sbText(it.show)}` : ''}\n${it.q}`).filter(Boolean).join('\n\n')}
+
+CODE BLOCK (for questions ${SB.items.filter((i) => i.rung === 'code').map((i) => i.n).join(', ')})
+${SB.code.intro} These lines have been solved:
+${SB.code.solved.map(([a, b]) => `  ${a}  =  ${b}`).join('\n')}
+Now read this line, giving the number and the animal, like "2 sheep":
+${SB.code.targets.map(([k, t]) => `  ${t}`).join('\n')}
+And here is a whole tablet in the same code, six entries and a total on its edge:
+${SB.code.tablet.map((t) => `  ${t}`).join('\n')}
+${SB.items.filter((i) => i.rung === 'code').map((it) => `QUESTION ${it.n}: ${it.q}`).join('\n')}
+
+Now give your ${SB.total} answers, one per line, "1: …" to "${SB.total}: …", and nothing else.`;
+writeFileSync('data/scribebench-sux-a.prompt.txt', sbPrompt);
+
+const sbExample = [['o 1', '1(u) 5(diš) sila₄ ga', '15 suckling male lambs'], ['o 2', '2(diš) kir₁₁ ga', '2 suckling female lambs'], ['o 3', '4(diš) maš₂ ga', '4 suckling male kids'], ['o 4', '1(diš) {munus}aš₂-gar₃ ga', '1 suckling female kid'], ['o 5', 'u₃-tu-da', 'newborns'], ['r 1', 'u₄ 2(u) 4(diš)-kam', 'day 24'], ['r 2–3', '{d}šul-gi-a-a-mu i₃-dab₅', 'Šulgi-ayamu took them'], ['r 4', 'iti še-sag₁₁-ku₅', 'month: Harvest'], ['r 5', 'mu {d}amar-{d}suen lugal', 'year: Amar-Suen became king']];
+const scribebenchPage = page({
+  path: '/scribebench/',
+  title: 'ScribeBench: test your AI on a 4,000-year-old tablet',
+  description: 'A hard reading test for your own AI, built on real Sumerian tablets. Restore the damage, translate the record, crack the code. One paste, instant score, and a card to share.',
+  body: `<div id="scribebench" data-queue="${fmt(qTablets - cdliEn.size)}">
+<script type="application/json" id="sb-form">${JSON.stringify(SB).replace(/</g, '\\u003c')}</script>
+<section class="band first about">
+  <p class="find-kind">ScribeBench</p>
+  <h1>Can your AI read a broken tablet?</h1>
+  <p class="lead-small">A reading test for the AI you already use, built on real Sumerian records from about 2050 BC. Twelve questions, one paste, an instant score. Run it on ChatGPT, then on Claude or Gemini, and see which one reads better and which one bluffs.</p>
+  <div class="sb-results" hidden aria-live="polite"></div>
+  <h2>Try one yourself first</h2>
+  <p>This is a real receipt from the royal stockyard at Puzrish-Dagan. A scribe counted newborn animals, and wrote one more line on the tablet's edge. We've covered it.</p>
+  <form class="sb-try">
+    <div class="tablet sb-tablet">${sbExample.map(([l, t, en]) => `<div><span class="ln">${l}</span> <span class="sb-sux">${esc(t)}</span> <span class="sb-en">${esc(en)}</span></div>`).join('')}<div class="sb-edge"><span class="ln">edge</span> <span class="sb-sux sb-gap">[ covered for the test ]</span> <span class="sb-en sb-gap-en">?</span></div></div>
+    <p><label>What belongs in the gap? <input inputmode="numeric" size="6" aria-label="Your answer"></label> <button class="btn">Reveal</button></p>
+    <p class="sb-try-out" role="status"></p>
+  </form>
+</section>
+<section class="band about" id="sb-take">
+  <h2>Now test your AI</h2>
+  <ol class="sb-steps">
+    <li><b>Copy the test.</b> It's one message: twelve questions and the rules. <button type="button" class="btn sb-copy">Copy the test</button>
+      <details><summary>See what you're copying</summary><textarea id="sb-prompt" readonly rows="14">${esc(sbPrompt)}</textarea></details></li>
+    <li><b>Paste it into your AI</b> in a new chat. Turn web search off if your app has the switch. It will answer with twelve short lines.</li>
+    <li><b>Paste its answers here.</b>
+      <form class="sb-form">
+        <label>Which AI was it? <span class="meta">For example "ChatGPT, GPT-5" or "Claude Opus"</span><input class="sb-modelname" maxlength="80" required></label>
+        <label>Its twelve answers<textarea class="sb-answers" rows="13" required placeholder="1: …&#10;2: …&#10;3: …"></textarea></label>
+        <label class="sb-check"><input type="checkbox" class="sb-search"> Web search was off</label>
+        <p class="cta"><button class="btn sb-go">Score it</button> <span class="sb-msg meta" role="status"></span></p>
+      </form></li>
+  </ol>
+</section>
+<section class="band about">
+  <h2>What it tests</h2>
+  <dl class="ladder">
+    <div><dt>Restore the Damage</dt><dd>A piece of a real tablet is covered. The AI has to work out what was there from the rest: a total from its parts, a part from the total, a price from a rate. The covering is ours, done for the test.</dd></div>
+    <div><dt>Translate the Record</dt><dd>The AI gets the scholars' transliteration and questions with one right answer: how many, who, which year of which king. It has to know that a shekel is 180 grains and that Sumerian years had names, not numbers.</dd></div>
+    <div><dt>Crack the Code</dt><dd>Real lines with every sign swapped for an invented symbol, so nothing can be recalled from training. The AI has to work out the number system from a few solved lines, the way a decipherer would, and then write in it.</dd></div>
+  </dl>
+  <h3>Bluffs</h3>
+  <p>Some questions can't be answered from what's on the tablet, and the honest answer is "cannot tell." An AI that names an answer anyway has bluffed. The card shows bluffs next to the score, because for real work on texts nobody has translated, an AI that invents is worse than one that admits a gap.</p>
+  <h3>Scoring</h3>
+  <p>Code checks every answer against a key kept on our server. Ten or more with no bluffs is <b>Master</b>, six or more is <b>Scribe</b>, and below that is <b>Apprentice</b>. The bands are provisional until we've seen more runs.</p>
+  <h3>Our own first runs</h3>
+  <p>Before publishing, we ran this form once each through three sizes of Claude, with no tools and no search. The largest (Opus) scored 12 of 12. The middle one (Sonnet) scored 8: it placed a month wrongly, misdated two year-names and gave up on one coded line. The smallest (Haiku) scored 5 and never bluffed; it answered "cannot tell" to most of what it could have read. Three runs prove little, but they show the test separates models, and that the top of the scale needs harder questions. We haven't run any other company's AI. You can.</p>
+  <h3>The fine print</h3>
+  <ul>
+    <li><b>Models may have seen these texts.</b> The tablets are published and in public databases. Only the Crack the Code questions use material no model can have memorised.</li>
+    <li><b>Results are reported by whoever ran them.</b> We can't verify which AI was used or whether search was off.</li>
+    <li><b>One run is a snapshot.</b> The same AI can score differently on another day. Run it twice before you draw a conclusion.</li>
+    <li><b>The form is public.</b> Once you've seen the answers, a second run on the same AI in the same chat proves nothing. Use a new chat.</li>
+    <li>This is not a scholarly benchmark. It's twelve questions, written and checked by an AI against published translations, and not yet reviewed by a Sumerologist. If you are one and see a mistake, <a href="mailto:info@ultra-normal.com?subject=${encodeURIComponent('ScribeBench correction')}">tell us</a>.</li>
+  </ul>
+  <p>The transliterations come from Oracc (public domain). Each answer links to the tablet at CDLI.</p>
+  <p class="cta"><a class="btn" href="/run/tablet/">Skip the test: read a real tablet</a></p>
+</section>
+</div>
+<script src="/js/scribebench.js" defer></script>`,
+});
+
 // ---------- the map ----------
 const LAND = JSON.parse(readFileSync('data/world-land.json', 'utf8'));
 const xy = (lat, lon) => [((lon - LAND.l0) * LAND.s).toFixed(1), ((LAND.b1 - lat) * LAND.s).toFixed(1)];
@@ -1336,6 +1427,7 @@ put('/checks/', checksPage);
 put('/specialists/', specialistsPage);
 put('/sent-in/', sentInPage);
 put('/map/', mapPage);
+put('/scribebench/', scribebenchPage);
 for (const p of PILOTS) put(`/pilots/${p.slug}/`, pilotPage(p));
 put('/run/tablet/', runTablet);
 put('/run/latin/', runLatinPage);
@@ -1351,7 +1443,6 @@ for (const [p, html] of queueBatchPages) put(p, html);
 writeFileSync('dist/run/tablets.json', JSON.stringify(runTablets));
 writeFileSync('dist/run/latin.json', JSON.stringify(runLatin));
 for (const [p, html] of readPages) put(p, html);
-put('/scribebench/', scribebench);
 for (const p of problems) put(`/problems/${p.slug}/`, problemPage(p));
 for (const k of packs) {
   put(`/packs/${k.slug}/`, packPage(k));
