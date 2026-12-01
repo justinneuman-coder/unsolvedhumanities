@@ -11,8 +11,25 @@
 
 import { grade } from './scribebench.js';
 import SB_SUX_A from '../data/scribebench-sux-a.json';
+import SB_SUX_B from '../data/scribebench-sux-b.json';
+import SB_SUX_B_KEYS from '../data/scribebench-sux-b.keys.json';
 
-const SB_FORMS = { 'sux-a': SB_SUX_A };
+const SB_FORMS = { 'sux-a': SB_SUX_A, 'sux-b': SB_SUX_B };
+const SB_ENC = { 'sux-b': SB_SUX_B_KEYS };
+const b64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
+// Keys come from the sb_keys table, or from an encrypted file in the repo whose secret is in the sb_secret table.
+async function sbKeys(formId, env) {
+  const rows = (await env.DB.prepare('SELECT n, spec FROM sb_keys WHERE form = ?').bind(formId).all()).results;
+  if (rows.length) return Object.fromEntries(rows.map((r) => [r.n, JSON.parse(r.spec)]));
+  const enc = SB_ENC[formId];
+  if (!enc) return {};
+  const sec = await env.DB.prepare("SELECT v FROM sb_secret WHERE k = 'keys'").first();
+  if (!sec) return {};
+  const raw = Uint8Array.from(sec.v.match(/../g).map((h) => parseInt(h, 16)));
+  const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+  const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(enc.iv) }, key, b64(enc.data));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
 const KINDS = new Set(['latin', 'tablet', 'cape', 'egypt', 'batch', 'other']);
 const STATUSES = new Set(['unverified', 'right', 'close', 'wrong', 'hidden']);
 const MAX = { answer: 60000, note: 8000, app: 200, name: 120, email: 200, item: 80, verdict: 200, review_note: 4000 };
@@ -100,9 +117,8 @@ async function sbGrade(request, env) {
   if (!form) return err('No such test form.');
   const text = clip(b.answers, 8000);
   if (text.length < 10) return err('Paste your AI\'s answers first.');
-  const rows = (await env.DB.prepare('SELECT n, spec FROM sb_keys WHERE form = ?').bind(b.form).all()).results;
-  if (rows.length !== form.items.length) return err('The answer key is not loaded yet. Try again shortly.', 503);
-  const keys = Object.fromEntries(rows.map((r) => [r.n, JSON.parse(r.spec)]));
+  const keys = await sbKeys(b.form, env);
+  if (Object.keys(keys).length !== form.items.length) return err('The answer key is not loaded yet. Try again shortly.', 503);
   const g = grade(keys, form.items, text);
   if (g.answered < 3) return err('We could not find numbered answers in that text. Each line should look like "1: 22".');
   const ip = request.headers.get('cf-connecting-ip') || '';
@@ -116,7 +132,7 @@ async function sbGrade(request, env) {
   const bits = g.rows.map((r) => (r.ok ? '1' : r.bluff ? 'B' : '0')).join('');
   const r = await env.DB.prepare('INSERT INTO sb_runs (form, model, score, total, bluffs, bits, answers, search, ip_hash) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
     .bind(b.form, model, g.score, g.total, g.bluffs, bits, text, search, ipHash).run();
-  return json({ ok: true, id: r.meta.last_row_id, model, search, ...g });
+  return json({ ok: true, id: r.meta.last_row_id, form: b.form, model, search, ...g });
 }
 async function sbRun(id, env) {
   const row = await env.DB.prepare('SELECT id, created_at, form, model, score, total, bluffs, bits, search FROM sb_runs WHERE id = ?').bind(id).first();

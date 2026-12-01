@@ -23,3 +23,4 @@ CREATE TABLE IF NOT EXISTS sb_runs (
   bits TEXT NOT NULL, answers TEXT, search TEXT, ip_hash TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_sbruns_model ON sb_runs(model);
+CREATE TABLE IF NOT EXISTS sb_secret (k TEXT PRIMARY KEY, v TEXT NOT NULL);

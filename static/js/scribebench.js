@@ -2,12 +2,17 @@
 (function () {
   var root = document.getElementById('scribebench');
   if (!root) return;
-  var FORM = JSON.parse(document.getElementById('sb-form').textContent);
-  var RUNG = { restore: 'Restore the Damage', translate: 'Translate the Record', code: 'Crack the Code' };
+  var DATA = JSON.parse(document.getElementById('sb-form').textContent), FORMS = {};
+  DATA.forms.forEach(function (f) { FORMS[f.id] = f; });
+  var FORM = DATA.forms[0];
+  var RUNG = { restore: 'Restore the Damage', translate: 'Translate the Record', code: 'Crack the Code', signs: 'Read the Signs' };
   var $ = function (s) { return root.querySelector(s); };
   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var store = { get: function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
-  var qOf = {}; FORM.items.forEach(function (it) { qOf[it.n] = it; });
+  var qOf = {};
+  function pick(id) { FORM = FORMS[id] || FORM; qOf = {}; FORM.items.forEach(function (it) { qOf[it.n] = it; }); var ta = document.getElementById('sb-prompt'); if (ta) ta.value = DATA.prompts[FORM.id]; }
+  pick(FORM.id);
+  root.addEventListener('change', function (e) { if (e.target.name === 'sbform') pick(e.target.value); });
 
   // try-one example
   var ex = $('.sb-try');
@@ -37,37 +42,40 @@
     if (miss.length && miss.every(function (r) { return /cannot|can.t/i.test(r.given); })) return 'It never bluffed, but it gave up on ' + miss.length + ' it could have read.';
     return 'It read ' + d.score + ' of ' + d.total + ' and never bluffed.';
   }
+  var d_form = 'sux-a';
   function item(r) {
     var q = qOf[r.n], state = r.ok ? 'ok' : r.bluff ? 'bluff' : 'miss';
     return '<article class="sb-item sb-' + state + '"><h4><span class="sb-mark">' + (r.ok ? 'Right' : r.bluff ? 'Bluff' : r.blank ? 'No answer' : 'Missed') + '</span> ' + r.n + '. ' + esc(RUNG[r.rung]) + '</h4>'
-      + '<p class="sb-q">' + esc(q.q) + '</p>'
+      + (q.show ? lines(q.show) : '') + '<p class="sb-q">' + esc(q.q) + '</p>'
       + '<p><span class="meta">Your AI said</span> <b>' + esc(r.given || '(nothing)') + '</b> <span class="meta">· The answer</span> <b>' + esc(r.answer) + '</b></p>'
       + '<p>' + esc(r.clue) + '</p>'
-      + (r.orig ? '<details><summary>See the original</summary>' + lines(r.orig) + '</details>' : '')
+      + (r.orig ? '<details><summary>' + (d_form === 'sux-b' ? 'See the signs read out' : 'See the original') + '</summary>' + lines(r.orig) + '</details>' : '')
       + (r.src ? '<p class="meta">' + esc(r.src.name) + ', ' + esc(r.src.place) + '. <a href="' + esc(r.src.cdli) + '">The tablet at CDLI</a>.</p>' : '') + '</article>';
   }
   function card(d) {
     var rungs = Object.keys(d.rungs).map(function (k) { return '<li><b>' + d.rungs[k].ok + '/' + d.rungs[k].of + '</b><span>' + esc(RUNG[k] || k) + '</span></li>'; }).join('');
-    return '<div class="sb-card"><p class="sb-card-top">ScribeBench · ' + esc(FORM.title) + '</p><p class="sb-model">' + esc(d.model) + '</p>'
+    return '<div class="sb-card"><p class="sb-card-top">ScribeBench · ' + esc((FORMS[d.form] || FORM).title) + '</p><p class="sb-model">' + esc(d.model) + '</p>'
       + '<p class="sb-score"><b>' + d.score + '</b><span>/' + d.total + '</span></p><p class="sb-band">' + esc(d.band) + (d.bluffs ? ' · bluffed ' + (d.bluffs === 1 ? 'once' : d.bluffs + ' times') : ' · no bluffs') + '</p>'
       + '<ul class="stats sb-rungs">' + rungs + '</ul><p class="sb-card-foot">unsolvedhumanities.com/scribebench</p></div>';
   }
   function share(d) {
     var url = location.origin + '/scribebench/?run=' + d.id;
-    var text = d.model + ' scored ' + d.score + '/' + d.total + ' on ScribeBench, a reading test on real 4,000-year-old Sumerian tablets' + (d.bluffs ? ', and bluffed ' + (d.bluffs === 1 ? 'once' : d.bluffs + ' times') : ', with no bluffs') + '. Test your own AI:';
+    var text = d.model + ' scored ' + d.score + '/' + d.total + ' on ScribeBench' + (d.form === 'sux-b' ? ' (hard form), reading real 4,000-year-old Sumerian tablets in cuneiform signs' : ', a reading test on real 4,000-year-old Sumerian tablets') + (d.bluffs ? ', and bluffed ' + (d.bluffs === 1 ? 'once' : d.bluffs + ' times') : ', with no bluffs') + '. Test your own AI:';
     var e = encodeURIComponent;
     return '<p class="t-share">Share this card: <a href="https://bsky.app/intent/compose?text=' + e(text + ' ' + url) + '">Bluesky</a> <a href="https://www.linkedin.com/sharing/share-offsite/?url=' + e(url) + '">LinkedIn</a> <a href="https://www.facebook.com/sharer/sharer.php?u=' + e(url) + '">Facebook</a> <a href="https://twitter.com/intent/tweet?text=' + e(text) + '&url=' + e(url) + '">X</a> <button type="button" class="btn btn-quiet sb-copylink" data-t="' + esc(text + ' ' + url) + '">Copy the line</button></p>';
   }
   function mine() {
     var runs = store.get('sb-runs') || [];
     if (runs.length < 1) return '';
-    return '<h3>Your runs on this device</h3><table class="sb-mine"><tr><th>AI</th><th>Score</th><th>Bluffs</th>' + Object.keys(RUNG).map(function (k) { return '<th>' + RUNG[k].split(' ')[0] + '</th>'; }).join('') + '<th></th></tr>'
-      + runs.map(function (r) { return '<tr><td>' + esc(r.model) + '</td><td><b>' + r.score + '/' + r.total + '</b></td><td>' + r.bluffs + '</td>' + Object.keys(RUNG).map(function (k) { return '<td>' + (r.rungs[k] ? r.rungs[k].ok + '/' + r.rungs[k].of : '') + '</td>'; }).join('') + '<td><a href="/scribebench/?run=' + r.id + '">card</a></td></tr>'; }).join('')
+    return '<h3>Your runs on this device</h3><table class="sb-mine"><tr><th>AI</th><th>Score</th><th>Bluffs</th>' + '<th>Form</th><th></th></tr>'
+      + runs.map(function (r) { return '<tr><td>' + esc(r.model) + '</td><td><b>' + r.score + '/' + r.total + '</b></td><td>' + r.bluffs + '</td>' + '<td>' + (r.form === 'sux-b' ? 'Hard' : 'Standard') + '</td><td><a href="/scribebench/?run=' + r.id + '">card</a></td></tr>'; }).join('')
       + '</table><p class="meta">Run the same test on another AI and it lands in this table, side by side.</p>';
   }
   function show(d, full) {
     var out = $('.sb-results');
+    if (d.form && FORMS[d.form]) { FORM = FORMS[d.form]; qOf = {}; FORM.items.forEach(function (it) { qOf[it.n] = it; }); }
     var rows = d.rows ? d.rows.slice().sort(function (a, b) { return (a.ok ? 1 : 0) - (b.ok ? 1 : 0) || a.n - b.n; }) : [];
+    d_form = d.form || 'sux-a';
     out.hidden = false;
     out.innerHTML = '<h2>' + (full ? 'The result' : 'A shared result') + '</h2>' + card(d) + (full ? '<p class="lead-small">' + esc(tagline(d)) + '</p>' : '') + share(d)
       + '<p class="cta"><a class="btn" href="/run/tablet/">Now try a real tablet</a><a class="btn btn-quiet" href="#sb-take">' + (full ? 'Test another AI' : 'Test your own AI') + '</a></p>'
@@ -91,7 +99,7 @@
         btn.disabled = false; btn.textContent = 'Score it';
         if (!d.ok) { msg.textContent = d.error || 'That didn\'t work. Try again.'; return; }
         var runs = store.get('sb-runs') || [];
-        runs.unshift({ id: d.id, model: d.model, score: d.score, total: d.total, bluffs: d.bluffs, rungs: d.rungs });
+        runs.unshift({ id: d.id, form: d.form, model: d.model, score: d.score, total: d.total, bluffs: d.bluffs, rungs: d.rungs });
         store.set('sb-runs', runs.slice(0, 12));
         show(d, true);
       }).catch(function () { btn.disabled = false; btn.textContent = 'Score it'; msg.textContent = 'The scorer didn\'t answer. Your text is still in the box; try again in a minute.'; });

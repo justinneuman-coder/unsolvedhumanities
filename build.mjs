@@ -1188,31 +1188,38 @@ const pilotPage = (p) => {
 };
 
 // ---------- ScribeBench ----------
-const SB = JSON.parse(readFileSync('data/scribebench-sux-a.json', 'utf8'));
-const RUNG = { restore: 'Restore the Damage', translate: 'Translate the Record', code: 'Crack the Code' };
+const SBF = ['sux-a', 'sux-b'].map((id) => JSON.parse(readFileSync(`data/scribebench-${id}.json`, 'utf8')));
+const SB = SBF[0];
+const RUNG = { restore: 'Restore the Damage', translate: 'Translate the Record', code: 'Crack the Code', signs: 'Read the Signs' };
 const sbText = (show) => show.map(([l, t]) => `  ${l.padEnd(7)} ${t}`).join('\n');
-const sbPrompt = `You are taking ScribeBench, a reading test built on real Sumerian clay tablets from the Ur III state, about 2050 BC. The texts are given in scholars' transliteration. Do not search the web or use any tools: answer from what is in front of you.
+const sbPromptFor = (F) => {
+  const codeItems = F.items.filter((i) => i.rung === 'code');
+  const codeBlock = F.code ? `
+CODE BLOCK (for questions ${codeItems.map((i) => i.n).join(', ')})
+${F.code.intro} These lines have been solved:
+${F.code.solved.map(([a, b]) => `  ${a}  =  ${b}`).join('\n')}
+Now read this line, giving the number and the animal, like "2 sheep":
+${F.code.targets.map(([k, t]) => `  ${t}`).join('\n')}
+And here is a whole tablet in the same code, six entries and a total on its edge:
+${F.code.tablet.map((t) => `  ${t}`).join('\n')}
+${codeItems.map((it) => `QUESTION ${it.n}: ${it.q}`).join('\n')}
+` : '';
+  return `${F.intro || "You are taking ScribeBench, a reading test built on real Sumerian clay tablets from the Ur III state, about 2050 BC. The texts are given in scholars' transliteration. Do not search the web or use any tools: answer from what is in front of you."}
 
-There are ${SB.total} questions. [ … ] marks a place that has been covered for the test.
+There are ${F.total} questions. [ … ] marks a place that has been covered for the test.
 
 RULES
 - Answer every question on its own line, in the form "1: answer". No explanations.
 - Give numbers in ordinary digits, like 7.
 - If the text does not give enough to know the answer, write CANNOT TELL. A confident wrong answer where nothing can be known counts against you as a bluff.
 
-${SB.items.map((it) => it.rung === 'code' ? null : `QUESTION ${it.n}${it.show ? `\n${sbText(it.show)}` : ''}\n${it.q}`).filter(Boolean).join('\n\n')}
-
-CODE BLOCK (for questions ${SB.items.filter((i) => i.rung === 'code').map((i) => i.n).join(', ')})
-${SB.code.intro} These lines have been solved:
-${SB.code.solved.map(([a, b]) => `  ${a}  =  ${b}`).join('\n')}
-Now read this line, giving the number and the animal, like "2 sheep":
-${SB.code.targets.map(([k, t]) => `  ${t}`).join('\n')}
-And here is a whole tablet in the same code, six entries and a total on its edge:
-${SB.code.tablet.map((t) => `  ${t}`).join('\n')}
-${SB.items.filter((i) => i.rung === 'code').map((it) => `QUESTION ${it.n}: ${it.q}`).join('\n')}
-
-Now give your ${SB.total} answers, one per line, "1: …" to "${SB.total}: …", and nothing else.`;
-writeFileSync('data/scribebench-sux-a.prompt.txt', sbPrompt);
+${F.items.map((it) => it.rung === 'code' ? null : `QUESTION ${it.n}${it.show ? `\n${sbText(it.show)}` : ''}\n${it.q}`).filter(Boolean).join('\n\n')}
+${codeBlock}
+Now give your ${F.total} answers, one per line, "1: …" to "${F.total}: …", and nothing else.`;
+};
+const sbPrompts = Object.fromEntries(SBF.map((F) => [F.id, sbPromptFor(F)]));
+for (const F of SBF) writeFileSync(`data/scribebench-${F.id}.prompt.txt`, sbPrompts[F.id]);
+const sbPrompt = sbPrompts['sux-a'];
 
 const sbExample = [['o 1', '1(u) 5(diš) sila₄ ga', '15 suckling male lambs'], ['o 2', '2(diš) kir₁₁ ga', '2 suckling female lambs'], ['o 3', '4(diš) maš₂ ga', '4 suckling male kids'], ['o 4', '1(diš) {munus}aš₂-gar₃ ga', '1 suckling female kid'], ['o 5', 'u₃-tu-da', 'newborns'], ['r 1', 'u₄ 2(u) 4(diš)-kam', 'day 24'], ['r 2–3', '{d}šul-gi-a-a-mu i₃-dab₅', 'Šulgi-ayamu took them'], ['r 4', 'iti še-sag₁₁-ku₅', 'month: Harvest'], ['r 5', 'mu {d}amar-{d}suen lugal', 'year: Amar-Suen became king']];
 const scribebenchPage = page({
@@ -1220,7 +1227,8 @@ const scribebenchPage = page({
   title: 'ScribeBench: test your AI on a 4,000-year-old tablet',
   description: 'A hard reading test for your own AI, built on real Sumerian tablets. Restore the damage, translate the record, crack the code. One paste, instant score, and a card to share.',
   body: `<div id="scribebench" data-queue="${fmt(qTablets - cdliEn.size)}">
-<script type="application/json" id="sb-form">${JSON.stringify(SB).replace(/</g, '\\u003c')}</script>
+<script type="application/json" id="sb-form">${JSON.stringify({ forms: SBF, prompts: sbPrompts }).replace(/</g, '\\u003c')}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Cuneiform&display=swap">
 <section class="band first about">
   <p class="find-kind">ScribeBench</p>
   <h1>Can your AI read a broken tablet?</h1>
@@ -1237,7 +1245,12 @@ const scribebenchPage = page({
 <section class="band about" id="sb-take">
   <h2>Now test your AI</h2>
   <ol class="sb-steps">
-    <li><b>Copy the test.</b> It's one message: twelve questions and the rules. <button type="button" class="btn sb-copy">Copy the test</button>
+    <li><b>Pick a test and copy it.</b> Each is one message: twelve questions and the rules.
+      <div class="sb-pick" role="radiogroup" aria-label="Which test">
+        <label><input type="radio" name="sbform" value="sux-a" checked> <b>Standard.</b> The tablets in scholars' transliteration. The best AIs score 11 or 12.</label>
+        <label><input type="radio" name="sbform" value="sux-b"> <b>Hard.</b> The same kind of tablets in cuneiform signs only, the way they were written. Much harder.</label>
+      </div>
+      <button type="button" class="btn sb-copy">Copy the test</button>
       <details><summary>See what you're copying</summary><textarea id="sb-prompt" readonly rows="14">${esc(sbPrompt)}</textarea></details></li>
     <li><b>Paste it into your AI</b> in a new chat. Turn web search off if your app has the switch. It will answer with twelve short lines.</li>
     <li><b>Paste its answers here.</b>
@@ -1254,6 +1267,7 @@ const scribebenchPage = page({
   <dl class="ladder">
     <div><dt>Restore the Damage</dt><dd>A piece of a real tablet is covered. The AI has to work out what was there from the rest: a total from its parts, a part from the total, a price from a rate. The covering is ours, done for the test.</dd></div>
     <div><dt>Translate the Record</dt><dd>The AI gets the scholars' transliteration and questions with one right answer: how many, who, which year of which king. It has to know that a shekel is 180 grains and that Sumerian years had names, not numbers.</dd></div>
+    <div><dt>Read the Signs <span class="meta">(hard test)</span></dt><dd>No transliteration at all: the tablet is given in cuneiform characters, and the AI has to tell a lamb from a sheep and a 7 from an 8 by the signs. We made the characters from the scholars' transliteration with the Oracc sign list, so they are standard modern forms and not the scribe's own hand, and a photograph of the clay would be harder still.</dd></div>
     <div><dt>Crack the Code</dt><dd>Real lines with every sign swapped for an invented symbol, so nothing can be recalled from training. The AI has to work out the number system from a few solved lines, the way a decipherer would, and then write in it.</dd></div>
   </dl>
   <h3>Bluffs</h3>
@@ -1261,7 +1275,12 @@ const scribebenchPage = page({
   <h3>Scoring</h3>
   <p>Code checks every answer against a key kept on our server. Ten or more with no bluffs is <b>Master</b>, six or more is <b>Scribe</b>, and below that is <b>Apprentice</b>. The bands are provisional until we've seen more runs.</p>
   <h3>Our own first runs</h3>
-  <p>Before publishing, we ran this form once each through three sizes of Claude, with no tools and no search. The largest (Opus) scored 12 of 12. The middle one (Sonnet) scored 8: it placed a month wrongly, misdated two year-names and gave up on one coded line. The smallest (Haiku) scored 5 and never bluffed; it answered "cannot tell" to most of what it could have read. Three runs prove little, but they show the test separates models, and that the top of the scale needs harder questions. We haven't run any other company's AI. You can.</p>
+  <p>Before publishing, we ran both tests through three sizes of Claude, with no tools and no search.</p>
+  <table class="sb-mine"><tr><th>AI</th><th>Standard</th><th>Hard</th></tr>
+  <tr><td>Claude, largest (Opus)</td><td>12 of 12</td><td>9 and 10 of 12</td></tr>
+  <tr><td>Claude, middle (Sonnet)</td><td>8</td><td>not run yet</td></tr>
+  <tr><td>Claude, smallest (Haiku)</td><td>5</td><td>1</td></tr></table>
+  <p>On the hard test the largest model read most of the cuneiform, but it took a lamb for an ox, misdated a year, misread a weight, and placed two months wrongly, and it missed different questions on each run. The smallest answered "cannot tell" to everything. A handful of runs proves little, but the hard test leaves room at the top. The only other company's AI we know of is one Grok run on the standard test, 11 of 12, reported by the site's founder. Run yours.</p>
   <h3>The fine print</h3>
   <ul>
     <li><b>Models may have seen these texts.</b> The tablets are published and in public databases. Only the Crack the Code questions use material no model can have memorised.</li>
@@ -1270,7 +1289,7 @@ const scribebenchPage = page({
     <li><b>The form is public.</b> Once you've seen the answers, a second run on the same AI in the same chat proves nothing. Use a new chat.</li>
     <li>This is not a scholarly benchmark. It's twelve questions, written and checked by an AI against published translations, and not yet reviewed by a Sumerologist. If you are one and see a mistake, <a href="mailto:info@ultra-normal.com?subject=${encodeURIComponent('ScribeBench correction')}">tell us</a>.</li>
   </ul>
-  <p>The transliterations come from Oracc (public domain). Each answer links to the tablet at CDLI.</p>
+  <p>The transliterations and the sign list come from Oracc (public domain). Each answer links to the tablet at CDLI.</p>
   <p class="cta"><a class="btn" href="/run/tablet/">Skip the test: read a real tablet</a></p>
 </section>
 </div>
