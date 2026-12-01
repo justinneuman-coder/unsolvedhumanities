@@ -1278,9 +1278,9 @@ const scribebenchPage = page({
   <p>Before publishing, we ran both tests through three sizes of Claude, with no tools and no search.</p>
   <table class="sb-mine"><tr><th>AI</th><th>Standard</th><th>Hard</th></tr>
   <tr><td>Claude, largest (Opus)</td><td>12 of 12</td><td>9 and 10 of 12</td></tr>
-  <tr><td>Claude, middle (Sonnet)</td><td>8</td><td>not run yet</td></tr>
+  <tr><td>Claude, middle (Sonnet)</td><td>8</td><td>7</td></tr>
   <tr><td>Claude, smallest (Haiku)</td><td>5</td><td>1</td></tr></table>
-  <p>On the hard test the largest model read most of the cuneiform, but it took a lamb for an ox, misdated a year, misread a weight, and placed two months wrongly, and it missed different questions on each run. The smallest answered "cannot tell" to everything. A handful of runs proves little, but the hard test leaves room at the top. The only other company's AI we know of is one Grok run on the standard test, 11 of 12, reported by the site's founder. Run yours.</p>
+  <p>On the hard test the largest model read most of the cuneiform, but it took a lamb for an ox, misdated a year, misread a weight, and placed two months wrongly, and it missed different questions on each run. The middle model read the dead animals as meant for lions (the tablet says dogs) and the brewer as a runner. The smallest answered "cannot tell" to everything. A handful of runs proves little, but the hard test leaves room at the top. The only other company's AI we know of is one Grok run on the standard test, 11 of 12, reported by the site's founder. Run yours.</p>
   <h3>The fine print</h3>
   <ul>
     <li><b>Models may have seen these texts.</b> The tablets are published and in public databases. Only the Crack the Code questions use material no model can have memorised.</li>
