@@ -327,3 +327,46 @@ mark { background: var(--gold); color: var(--ink); padding: 0 0.15rem; }
 .sb-item .tablet, .sb-results .tablet { font-family: "Noto Sans Cuneiform", "Source Serif 4", serif; }
 .sb-item, .sb-item p, #sb-prompt, .sb-results .tablet { font-family: "Source Serif 4", "Noto Sans Cuneiform", serif; }
 #sb-prompt { font-family: ui-monospace, Menlo, Consolas, "Noto Sans Cuneiform", monospace; }
+
+/* ---------- ScribeBench Ladder ---------- */
+.ld-rungs { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0 .6rem; }
+.ld-rung { font: 700 1.25rem "Bricolage Grotesque", system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; min-width: 3.6rem; padding: .45rem .6rem .35rem; border: 2px solid var(--ink); border-radius: 6px; background: #fff; color: var(--ink); cursor: pointer; line-height: 1; }
+.ld-rung span { font: 400 .72rem "Source Serif 4", Georgia, serif; margin-top: .2rem; }
+.ld-rung[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.ld-rung:hover { background: var(--gold); color: var(--ink); }
+.ld-rung:focus-visible, .ld-tab:focus-visible, .ld-code select:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.ld-play.loading .ld-ai, .ld-play.loading .ld-human { opacity: .4; }
+.ld-tabs { display: flex; gap: 0; margin: 1.2rem 0 .8rem; border-bottom: 2px solid var(--ink); }
+.ld-tab { font: 600 1rem "Bricolage Grotesque", system-ui, sans-serif; padding: .6rem 1rem; border: 0; background: transparent; color: var(--ink); cursor: pointer; border-radius: 6px 6px 0 0; }
+.ld-tab[aria-selected="true"] { background: var(--ink); color: #fff; }
+#ld-prompt, .ld-answers { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .85rem; }
+.ld-codes { display: grid; grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); gap: .5rem .8rem; margin: 1rem 0 .4rem; max-width: 62rem; }
+.ld-code { display: flex; align-items: center; gap: .5rem; padding: .35rem .5rem; background: #fff; border: 1px solid var(--rule); border-radius: 6px; }
+.ld-code span { font: 700 .9rem ui-monospace, Menlo, Consolas, monospace; color: var(--ink); min-width: 2.6rem; }
+.ld-code select { flex: 1; font: inherit; font-size: .95rem; padding: .25rem .3rem; border: 1px solid #999; border-radius: 4px; background: #fff; min-width: 0; }
+.ld-code.dup { border-color: #b3261e; background: #fbeceb; }
+.ld-progress { margin: .4rem 0 1rem; }
+.ld-clues { list-style: none; padding: 0; margin: 0 0 1rem; max-width: 62rem; counter-reset: clue; }
+.ld-clue { counter-increment: clue; display: grid; grid-template-columns: 1.6rem 2rem 1fr; grid-template-areas: "st n line" "st n rule"; column-gap: .4rem; padding: .55rem .6rem; border-left: 4px solid var(--rule); background: #fff; margin: .35rem 0; border-radius: 0 6px 6px 0; }
+.ld-clue::before { content: counter(clue) "."; grid-area: n; color: #4a5068; font-size: .9rem; padding-top: .1rem; }
+.ld-st { grid-area: st; font-weight: 700; text-align: center; }
+.ld-line { grid-area: line; font-family: "Source Serif 4", Georgia, serif; }
+.ld-rule { grid-area: rule; color: #4a5068; font-size: .93rem; }
+.ld-x { font: 700 .85rem ui-monospace, Menlo, Consolas, monospace; background: #e8edf6; color: var(--ink); padding: 0 .2rem; border-radius: 3px; }
+.ld-x.hl { background: var(--gold); }
+.ld-clue.ok { border-left-color: #2e7d32; } .ld-clue.ok .ld-st { color: #2e7d32; }
+.ld-clue.bad { border-left-color: #b3261e; background: #fbeceb; } .ld-clue.bad .ld-st { color: #b3261e; }
+.ld-submit-human.ready { box-shadow: 0 0 0 3px #2e7d32; }
+.ld-results { margin-top: 1.5rem; }
+.ld-results .btn.ghost { background: transparent; box-shadow: inset 0 0 0 2px var(--ink); }
+.ld-reveal { border-collapse: collapse; margin: .5rem 0; max-width: 62rem; width: 100%; }
+.ld-reveal th, .ld-reveal td { text-align: left; padding: .35rem .8rem .35rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.ld-reveal tr.ok td:nth-child(2) { color: #2e7d32; } .ld-reveal tr.wrong td:nth-child(2) { color: #b3261e; } .ld-reveal tr.skip td:nth-child(2) { color: #4a5068; font-style: italic; }
+.ld-lemma { font-style: italic; }
+@media (max-width: 640px) {
+  .ld-reveal thead { display: none; }
+  .ld-reveal tr { display: grid; grid-template-columns: 3.5rem 1fr 1fr; padding: .4rem 0; border-bottom: 1px solid var(--rule); }
+  .ld-reveal td { border: 0; padding: .1rem .4rem .1rem 0; }
+  .ld-reveal td:nth-child(4), .ld-reveal td:nth-child(5) { grid-column: 2 / 4; font-size: .88rem; }
+  .ld-tab { flex: 1; padding: .6rem .4rem; }
+}

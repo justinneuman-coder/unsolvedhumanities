@@ -5,6 +5,7 @@
 //   GET  /api/submissions        public list (newest first). ?item=E0370-17 ?kind=egypt ?limit=50
 //   GET  /api/submissions/:id    one submission
 //   POST /api/review             reviewer marks a submission. Needs a reviewer key (header X-Reviewer-Key).
+//   POST /api/scribebench/ladder/grade   grade a Ladder puzzle; GET /api/scribebench/ladder/run/:id
 //   GET  /api/whoami             checks a reviewer key, returns the reviewer's name
 //
 // Emails are stored but never returned by any endpoint. Reviewer keys are stored only as SHA-256 hashes.
@@ -13,11 +14,19 @@ import { grade } from './scribebench.js';
 import SB_SUX_A from '../data/scribebench-sux-a.json';
 import SB_SUX_B from '../data/scribebench-sux-b.json';
 import SB_SUX_B_KEYS from '../data/scribebench-sux-b.keys.json';
+import { parseLadder, gradeLadder } from './ladder.js';
+import LADDER_KEYS from '../data/ladder-keys.enc.json';
 
 const SB_FORMS = { 'sux-a': SB_SUX_A, 'sux-b': SB_SUX_B };
 const SB_ENC = { 'sux-b': SB_SUX_B_KEYS };
 const b64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
 // Keys come from the sb_keys table, or from an encrypted file in the repo whose secret is in the sb_secret table.
+async function sbSecret(env) {
+  const sec = await env.DB.prepare("SELECT v FROM sb_secret WHERE k = 'keys'").first();
+  if (!sec) return null;
+  const raw = Uint8Array.from(sec.v.match(/../g).map((h) => parseInt(h, 16)));
+  return crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+}
 async function sbKeys(formId, env) {
   const rows = (await env.DB.prepare('SELECT n, spec FROM sb_keys WHERE form = ?').bind(formId).all()).results;
   if (rows.length) return Object.fromEntries(rows.map((r) => [r.n, JSON.parse(r.spec)]));
@@ -143,6 +152,50 @@ async function sbRun(id, env) {
   return json({ ok: true, run: { ...row, rungs, band } });
 }
 
+// ---- ScribeBench Ladder: POST /api/scribebench/ladder/grade, GET /api/scribebench/ladder/run/:id ----
+async function ladderKey(id, env) {
+  const e = LADDER_KEYS.items[id];
+  if (!e) return null;
+  const key = await sbSecret(env);
+  if (!key) return null;
+  const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(e.iv) }, key, b64(e.data));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+async function ladderGrade(request, env) {
+  let b;
+  try { b = await request.json(); } catch { return err('Send JSON.'); }
+  const id = String(b.puzzle || '').slice(0, 40);
+  const k = await ladderKey(id, env);
+  if (!k) return err('That puzzle is not in our pool. Load a new one.', 404);
+  const codes = Object.keys(k.key);
+  const mode = b.mode === 'human' ? 'human' : 'ai';
+  let answers;
+  if (b.answers && typeof b.answers === 'object') answers = parseLadder(JSON.stringify(b.answers), codes);
+  else answers = parseLadder(clip(b.answers, 20000), codes);
+  if (Object.keys(answers).length < Math.min(2, codes.length)) return err('We could not find answers in that text. Each line should look like "X001: river".');
+  const g = gradeLadder(k.key, k.choices, answers);
+  const ip = request.headers.get('cf-connecting-ip') || '';
+  const ipHash = ip ? (await sha256(ip + '|uh')).slice(0, 16) : '';
+  if (ipHash) {
+    const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM sb_ladder_runs WHERE ip_hash = ? AND created_at > strftime('%Y-%m-%dT%H:%M:%SZ','now','-1 hour')").bind(ipHash).first();
+    if (recent && recent.n >= 60) return err('That is a lot of runs in one hour. Try again a little later.', 429);
+  }
+  const model = mode === 'human' ? 'A person' : (clip(b.model, 80) || 'Unnamed AI');
+  const bits = g.rows.map((r) => (r.status === 'ok' ? '1' : r.status === 'skip' ? '?' : '0')).join('');
+  const r = await env.DB.prepare('INSERT INTO sb_ladder_runs (puzzle, n, mode, model, score, total, wrong, skipped, bits, answers, ip_hash) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+    .bind(id, g.total, mode, model, g.score, g.total, g.wrong, g.skipped, bits, JSON.stringify(answers), ipHash).run();
+  return json({ ok: true, id: r.meta.last_row_id, puzzle: id, mode, model, ...g });
+}
+async function ladderRun(id, env) {
+  const row = await env.DB.prepare('SELECT id, created_at, puzzle, n, mode, model, score, total, wrong, skipped, answers FROM sb_ladder_runs WHERE id = ?').bind(id).first();
+  if (!row) return err('Not found.', 404);
+  const k = await ladderKey(row.puzzle, env);
+  if (!k) return err('That puzzle is no longer in our pool.', 404);
+  const g = gradeLadder(k.key, k.choices, JSON.parse(row.answers || '{}'));
+  const { answers, ...pub } = row;
+  return json({ ok: true, run: { ...pub, rows: g.rows } });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -157,6 +210,9 @@ export default {
         return row ? json({ ok: true, submission: row }) : err('Not found.', 404);
       }
       if (path === '/api/scribebench/grade' && request.method === 'POST') return await sbGrade(request, env);
+      if (path === '/api/scribebench/ladder/grade' && request.method === 'POST') return await ladderGrade(request, env);
+      const lr = path.match(/^\/api\/scribebench\/ladder\/run\/(\d+)$/);
+      if (lr && request.method === 'GET') return await ladderRun(lr[1], env);
       const sbr = path.match(/^\/api\/scribebench\/run\/(\d+)$/);
       if (sbr && request.method === 'GET') return await sbRun(sbr[1], env);
       if (path === '/api/review' && request.method === 'POST') return await review(request, env);

@@ -236,6 +236,7 @@ const home = page({
   <h2>Pick something to read</h2>
   <div class="run-cards">
     <a class="run-card" href="/scribebench/"><span class="run-tool">Chat app · about 5 minutes</span><span class="run-title">Test your AI: ScribeBench</span><span class="run-dek">Twelve hard questions on real Sumerian tablets. See whether your AI can restore a broken line, and whether it bluffs.</span></a>
+    <a class="run-card" href="/scribebench/ladder/"><span class="run-tool">Browser or chat app · 5 to 30 minutes</span><span class="run-title">The Ladder: find the hidden words</span><span class="run-dek">A logic puzzle on real 4,000-year-old tablet lines. Solve it yourself or give it to your AI. Exactly one answer, checked by code.</span></a>
     <a class="run-card" href="/run/tablet/"><span class="run-tool">Chat app · about 5 minutes</span><span class="run-title">Translate one tablet</span><span class="run-dek">A clay receipt, letter or contract from about 2000 BC, never put into English on Oracc.</span></a>
     <a class="run-card" href="/run/egypt/"><span class="run-tool">Chat app · about 3 minutes</span><span class="run-title">Can your AI read hieroglyphs?</span><span class="run-dek">A real sentence carved or written in ancient Egypt, checked against the Egyptologists.</span></a>
     <a class="run-card" href="/run/cape/"><span class="run-tool">Chat app · about 5 minutes</span><span class="run-title">Read a letter from the 1600s</span><span class="run-dek">A handwritten page from the Dutch East India Company's letters from the Cape of Good Hope.</span></a>
@@ -1263,6 +1264,11 @@ const scribebenchPage = page({
   </ol>
 </section>
 <section class="band about">
+  <h2>Want a puzzle instead?</h2>
+  <p><a href="/scribebench/ladder/"><b>The Ladder</b></a> hides Sumerian words in real tablet lines and gives clues to find them. Every puzzle has exactly one answer, there's a fresh one every time, and you can solve it yourself or hand it to your AI and see which rung it reaches.</p>
+  <p class="cta"><a class="btn" href="/scribebench/ladder/">Climb the Ladder</a></p>
+</section>
+<section class="band about">
   <h2>What it tests</h2>
   <dl class="ladder">
     <div><dt>Restore the Damage</dt><dd>A piece of a real tablet is covered. The AI has to work out what was there from the rest: a total from its parts, a part from the total, a price from a rate. The covering is ours, done for the test.</dd></div>
@@ -1294,6 +1300,81 @@ const scribebenchPage = page({
 </section>
 </div>
 <script src="/js/scribebench.js" defer></script>`,
+});
+
+// ---------- ScribeBench Ladder ----------
+const LADDER_RUNGS = [6, 8, 10, 12, 16, 20, 24, 30].filter((n) => existsSync(`static/ladder/pool-${n}.json`));
+const LADDER_COUNT = LADDER_RUNGS.reduce((a, n) => a + JSON.parse(readFileSync(`static/ladder/pool-${n}.json`, 'utf8')).puzzles.length, 0);
+const LADDER_MINE = JSON.parse(readFileSync('data/ladder-our-runs.json', 'utf8'));
+const ladderPage = page({
+  path: '/scribebench/ladder/',
+  title: 'The Ladder: find the hidden Sumerian words',
+  description: 'A logic puzzle built from real 4,000-year-old Sumerian tablets. Give it to your AI or solve it yourself. Every puzzle has exactly one answer, and each rung is harder than the last.',
+  body: `<div id="ladder" data-rungs="${JSON.stringify(LADDER_RUNGS)}">
+<section class="band first about">
+  <p class="find-kind"><a href="/scribebench/">ScribeBench</a></p>
+  <h1>The Ladder</h1>
+  <p class="lead-small">Real lines from Sumerian tablets, with some of the words hidden behind codes. You get the English meanings and a set of clues. Match every code to its meaning. Each puzzle has exactly one answer, and each rung up the ladder hides more words.</p>
+  <p>Give the puzzle to your AI and see how high it climbs, or solve it yourself with a pencil and some patience. A computer checks every answer, so nobody has to take anyone's word for a score.</p>
+</section>
+<section class="band about ld-play">
+  <h2>Pick a rung</h2>
+  <div class="ld-rungs" role="group" aria-label="How many hidden words">${LADDER_RUNGS.map((n) => `<button type="button" class="ld-rung" data-n="${n}" aria-pressed="false">${n}<span>words</span></button>`).join('')}</div>
+  <p class="ld-pid meta" aria-live="polite">Loading a puzzle…</p>
+  <p><button type="button" class="btn btn-quiet ld-new">Give me a different puzzle</button></p>
+  <div class="ld-tabs" role="tablist"><button type="button" role="tab" class="ld-tab" data-mode="ai" aria-selected="true">Give it to your AI</button><button type="button" role="tab" class="ld-tab" data-mode="human" aria-selected="false">Solve it yourself</button></div>
+  <div class="ld-ai">
+    <ol class="sb-steps">
+      <li><b>Copy the puzzle.</b> It's one message with the rules, the clues and the answer format.
+        <p><button type="button" class="btn ld-copy">Copy the puzzle</button></p>
+        <details><summary>See what you're copying</summary><textarea id="ld-prompt" readonly rows="16"></textarea></details></li>
+      <li><b>Paste it into your AI</b> in a new chat. If your app can run code, say whether you let it: a program can solve these in a second, so a code-assisted score is a different kind of result.</li>
+      <li><b>Paste its answer here.</b>
+        <form class="ld-form sb-form">
+          <label>Which AI was it? <span class="meta">For example "ChatGPT, GPT-5" or "Claude Opus"</span><input class="ld-modelname" maxlength="80" required></label>
+          <label>Its answer<textarea class="ld-answers" rows="12" required placeholder="X001: …&#10;X002: …"></textarea></label>
+          <p class="cta"><button class="btn">Score it</button> <span class="ld-msg meta" role="status"></span></p>
+        </form></li>
+    </ol>
+  </div>
+  <div class="ld-human" hidden>
+    <p>Choose a meaning for each code. Each clue turns green when your choices fit it and red when they can't. When every clue is green, you've found the answer: there's only one.</p>
+    <div class="ld-codes"></div>
+    <p class="ld-progress meta" aria-live="polite"></p>
+    <ol class="ld-clues"></ol>
+    <p class="cta"><button type="button" class="btn ld-submit-human">Show me the answers</button> <span class="ld-hmsg meta" role="status"></span></p>
+  </div>
+  <div class="ld-results" hidden aria-live="polite"></div>
+</section>
+<section class="band about">
+  <h2>How a clue works</h2>
+  <p>Take a clue like this one:</p>
+  <div class="tablet"><div>6(diš) sila₄ 2(diš) <b>X003</b> <b>X007</b></div></div>
+  <p><i>Exactly 1 of X003 and X007 means brewer, farmer, sheep, child or administrator.</i></p>
+  <p>The line is real: "6 lambs, 2 …" from a livestock receipt, with two nouns hidden. The clue says one of the two hidden words has a meaning on that shortlist and the other doesn't. No single clue gives a word away. Put enough of them together and only one arrangement fits.</p>
+  <p>You don't need to read Sumerian. It helps a little: a scholar may guess that a word after "2" on a livestock receipt is probably an animal. But the puzzle is made so that logic alone is enough.</p>
+</section>
+<section class="band about">
+  <h2>What it tests</h2>
+  <p>Our <a href="/scribebench/">reading test</a> asks what an AI knows about Sumerian. The Ladder asks something else: can it hold a dozen constraints in mind at once, keep track of what it has ruled out, and stop when it's unsure instead of guessing? That's the everyday work of decipherment. A reader with a damaged text has partial evidence from many places and has to find the one reading consistent with all of it.</p>
+  <p>Each rung hides more words, with more clues to juggle. The small rungs are a warm-up. On the top one, a careless solver breaks a clue somewhere and never notices.</p>
+  <h3>Wrong versus left open</h3>
+  <p>There's exactly one answer, so a wrong word always means some clue doesn't fit. An AI that hands back a complete but wrong answer has claimed a solution it didn't check. The card shows wrong words and words left open separately, because for real work on unread texts, that difference matters more than the score.</p>
+  <h3>Our own first runs</h3>
+  ${LADDER_MINE.html}
+  <h3>The fine print</h3>
+  <ul>
+    <li><b>Every puzzle has exactly one answer.</b> A computer proved it for each puzzle by trying every possible arrangement. We also strip out every clue that isn't needed, so nothing is given away twice.</li>
+    <li><b>Puzzles come from a fixed pool</b> of ${fmt(LADDER_COUNT)}, and the answers to one are shown after you submit. If you've seen a puzzle's answers, ask for a different one.</li>
+    <li><b>Code solves these instantly.</b> If your AI wrote and ran a program, it's a test of its programming, not its reasoning. Say so when you share.</li>
+    <li><b>Results are reported by whoever ran them.</b> We can't check which AI was used.</li>
+    <li><b>The words are real.</b> The lines and the meanings come from the ePSD2/CDLI Ur III corpus at Oracc, released into the public domain (CC0). Each answer links to its tablet at CDLI. The meanings are dictionary headwords, not full translations.</li>
+    <li>The puzzle format started as a design drafted with ChatGPT. We rebuilt the puzzle maker so it scales to bigger rungs and trims every clue that isn't needed.</li>
+  </ul>
+  <p class="cta"><a class="btn" href="/scribebench/">Take the reading test</a> <a class="btn btn-quiet" href="/run/tablet/">Read a real tablet</a></p>
+</section>
+</div>
+<script src="/js/ladder.js" defer></script>`,
 });
 
 // ---------- the map ----------
@@ -1447,6 +1528,7 @@ put('/specialists/', specialistsPage);
 put('/sent-in/', sentInPage);
 put('/map/', mapPage);
 put('/scribebench/', scribebenchPage);
+put('/scribebench/ladder/', ladderPage);
 for (const p of PILOTS) put(`/pilots/${p.slug}/`, pilotPage(p));
 put('/run/tablet/', runTablet);
 put('/run/latin/', runLatinPage);
@@ -1470,7 +1552,7 @@ for (const k of packs) {
 writeFileSync('dist/404.html', notFound);
 cpSync('static', 'dist', { recursive: true });
 for (const r of reads) for (const [, f] of r.files || []) cpSync(`read/${r.slug}/${f}`, `dist/read/${r.slug}/${f}`);
-const urls = [...PILOTS.map((p) => `/pilots/${p.slug}/`), '/', '/checks/', '/specialists/', '/sent-in/', '/map/', '/board/', '/contribute/', '/about/', '/finds/', '/notes/', '/run/', '/run/tablet/', '/run/latin/', '/run/batch/', '/run/cape/', '/run/egypt/', '/queue/', '/read/', ...reads.map((r) => `/read/${r.slug}/`), '/scribebench/', ...problems.map((p) => `/problems/${p.slug}/`),
+const urls = [...PILOTS.map((p) => `/pilots/${p.slug}/`), '/', '/checks/', '/specialists/', '/sent-in/', '/map/', '/board/', '/contribute/', '/about/', '/finds/', '/notes/', '/run/', '/run/tablet/', '/run/latin/', '/run/batch/', '/run/cape/', '/run/egypt/', '/queue/', '/read/', ...reads.map((r) => `/read/${r.slug}/`), '/scribebench/', '/scribebench/ladder/', ...problems.map((p) => `/problems/${p.slug}/`),
   ...packs.flatMap((k) => [`/packs/${k.slug}/`, ...k.runs.map((r) => `/packs/${k.slug}/runs/${r.run}/`)])];
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);

@@ -24,3 +24,13 @@ CREATE TABLE IF NOT EXISTS sb_runs (
 );
 CREATE INDEX IF NOT EXISTS idx_sbruns_model ON sb_runs(model);
 CREATE TABLE IF NOT EXISTS sb_secret (k TEXT PRIMARY KEY, v TEXT NOT NULL);
+
+-- ScribeBench Ladder runs. Puzzles are public; keys are encrypted in data/ladder-keys.enc.json.
+CREATE TABLE IF NOT EXISTS sb_ladder_runs (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
+  puzzle TEXT NOT NULL, n INTEGER NOT NULL, mode TEXT NOT NULL, model TEXT NOT NULL,
+  score INTEGER NOT NULL, total INTEGER NOT NULL, wrong INTEGER NOT NULL, skipped INTEGER NOT NULL,
+  bits TEXT NOT NULL, answers TEXT, ip_hash TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_ladder_ip ON sb_ladder_runs(ip_hash, created_at);
