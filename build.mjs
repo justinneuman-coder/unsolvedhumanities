@@ -86,6 +86,7 @@ const latKey = Object.fromEntries(readFileSync('packs/latin-inscriptions/tasks/a
 const runLatin = readFileSync('packs/latin-inscriptions/tasks/tasks.jsonl', 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l))
   .filter((t) => latKey[t.id].answer !== latKey[t.id].answer.toUpperCase()).map((t) => ({ id: t.id, letters: t.letters, text: t.text, answer: latKey[t.id].answer, source: latKey[t.id].source }));
 const fmt = (n) => n.toLocaleString('en-US');
+const NEWS = JSON.parse(readFileSync('data/news.json', 'utf8')).sort((a, b) => b.date.localeCompare(a.date));
 // Verification ladder. reviews.json: [{"item": "queue/B0001/P123456" | "read/two-bear-cubs", "status": "reviewed" | "corrected", "reviewer": "...", "date": "YYYY-MM-DD", "note": "..."}]
 const REVIEWS = JSON.parse(readFileSync('reviews.json', 'utf8'));
 const READERS = JSON.parse(readFileSync('data/readers.json', 'utf8'));
@@ -182,7 +183,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script
 ${body}
 </main>
 <footer class="foot">
-  <p><a href="https://ultra-normal.com">Support this and other Ultra-Normal missions.</a> <a href="https://ko-fi.com/ultranormal">Give on Ko-fi</a></p>
+  <p><a href="/news/">News</a>. <a href="https://ultra-normal.com">Support this and other Ultra-Normal missions.</a> <a href="https://ko-fi.com/ultranormal">Give on Ko-fi</a></p>
   <p>Free. No tracking, no ads. The list lives in a <a href="${REPO}">public repository</a>, and corrections are welcome. Know of an earlier English translation of anything here? Please <a href="mailto:info@ultra-normal.com?subject=${encodeURIComponent('An earlier translation')}">tell us</a>, and we'll correct the page. Questions: <a href="mailto:info@ultra-normal.com">info@ultra-normal.com</a>.</p>
 </footer>
 </body>
@@ -220,7 +221,7 @@ const home = page({
   title: 'Unsolved Humanities',
   description: 'Help put the past into English with the AI you already use: Sumerian tablets with no English we know of, 1600s letters from the Cape of Good Hope, Egyptian hieroglyphs, and a public list of humanities problems. Every draft is labeled and checked.',
   jsonld: { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Unsolved Humanities', url: SITE, publisher: { '@type': 'Organization', name: 'Ultra-Normal LLC', url: 'https://ultra-normal.com' } },
-  body: `<section class="hero">
+  body: `${NEWS[0] ? `<p class="news-strip"><a href="/news/${NEWS[0].slug}/">${esc(NEWS[0].banner)} <b>Read what we found</b></a></p>` : ''}<section class="hero">
   <div class="hero-text">
   <h1>Help put the past into English.</h1>
   <p class="lead">Archives hold more than the world's experts can ever read. Use the AI you already have to draft a first English reading of a 4,000-year-old tablet, a line of hieroglyphs or a 350-year-old letter. Five minutes, no sign-up. Every draft is published with a label saying how far it's been checked.</p>
@@ -1523,6 +1524,31 @@ put('/contribute/', contribute);
 put('/about/', about);
 put('/finds/', findsPage);
 put('/notes/', notesPage);
+
+// ---------- News ----------
+const newsDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+for (const n of NEWS) {
+  put(`/news/${n.slug}/`, page({
+    path: `/news/${n.slug}/`, title: n.title, description: n.description, image: n.image,
+    body: `<section class="band first about news-post">
+  <p class="find-kind"><a href="/news/">News</a> · ${esc(newsDate(n.date))}</p>
+  <h1>${esc(n.title)}</h1>
+  <p class="lead-small">${esc(n.lead)}</p>
+  ${n.body.map((t) => `<p>${esc(t)}</p>`).join('')}
+  <h2>What we found</h2>
+  <ol class="news-finds">${n.finds.map(([h, t]) => `<li><b>${esc(h)}</b> ${esc(t)}</li>`).join('')}</ol>
+  ${n.after.map((t) => `<p>${t}</p>`).join('')}
+  <p class="cta">${n.links.map(([t, u], i) => `<a class="btn${i ? ' btn-quiet' : ''}" href="${u}">${esc(t)}</a>`).join(' ')}</p>
+  <p>${n.help}</p>
+</section>`,
+  }));
+}
+put('/news/', page({
+  path: '/news/', title: 'News', description: 'What has happened on Unsolved Humanities: new drafts, finds and tools.',
+  body: `<section class="band first about"><h1>News</h1>
+  ${NEWS.map((n) => `<article class="find"><p class="meta">${esc(newsDate(n.date))}</p><h2><a href="/news/${n.slug}/">${esc(n.title)}</a></h2><p>${esc(n.lead)}</p></article>`).join('')}
+</section>`,
+}));
 put('/read/', readIndex);
 put('/run/', runHub);
 put('/checks/', checksPage);
@@ -1554,7 +1580,7 @@ for (const k of packs) {
 writeFileSync('dist/404.html', notFound);
 cpSync('static', 'dist', { recursive: true });
 for (const r of reads) for (const [, f] of r.files || []) cpSync(`read/${r.slug}/${f}`, `dist/read/${r.slug}/${f}`);
-const urls = [...PILOTS.map((p) => `/pilots/${p.slug}/`), '/', '/checks/', '/specialists/', '/sent-in/', '/map/', '/board/', '/contribute/', '/about/', '/finds/', '/notes/', '/run/', '/run/tablet/', '/run/latin/', '/run/batch/', '/run/cape/', '/run/egypt/', '/queue/', '/read/', ...reads.map((r) => `/read/${r.slug}/`), '/scribebench/', '/scribebench/ladder/', ...problems.map((p) => `/problems/${p.slug}/`),
+const urls = [...PILOTS.map((p) => `/pilots/${p.slug}/`), '/', '/checks/', '/specialists/', '/sent-in/', '/map/', '/board/', '/contribute/', '/about/', '/finds/', '/notes/', '/news/', ...NEWS.map((n) => `/news/${n.slug}/`), '/run/', '/run/tablet/', '/run/latin/', '/run/batch/', '/run/cape/', '/run/egypt/', '/queue/', '/read/', ...reads.map((r) => `/read/${r.slug}/`), '/scribebench/', '/scribebench/ladder/', ...problems.map((p) => `/problems/${p.slug}/`),
   ...packs.flatMap((k) => [`/packs/${k.slug}/`, ...k.runs.map((r) => `/packs/${k.slug}/runs/${r.run}/`)])];
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
