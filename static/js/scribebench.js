@@ -42,7 +42,7 @@
     if (miss.length && miss.every(function (r) { return /cannot|can.t/i.test(r.given); })) return 'It never bluffed, but it gave up on ' + miss.length + ' it could have read.';
     return 'It read ' + d.score + ' of ' + d.total + ' and never bluffed.';
   }
-  var d_form = 'sux-a';
+  var d_form = 'sux-a', lastCard = null;
   function item(r) {
     var q = qOf[r.n], state = r.ok ? 'ok' : r.bluff ? 'bluff' : 'miss';
     return '<article class="sb-item sb-' + state + '"><h4><span class="sb-mark">' + (r.ok ? 'Right' : r.bluff ? 'Bluff' : r.blank ? 'No answer' : 'Missed') + '</span> ' + r.n + '. ' + esc(RUNG[r.rung]) + '</h4>'
@@ -59,10 +59,12 @@
       + '<ul class="stats sb-rungs">' + rungs + '</ul><p class="sb-card-foot">unsolvedhumanities.com/scribebench</p></div>';
   }
   function share(d) {
-    var url = location.origin + '/scribebench/?run=' + d.id;
-    var text = d.model + ' scored ' + d.score + '/' + d.total + ' on ScribeBench' + (d.form === 'sux-b' ? ' (hard form), reading real 4,000-year-old Sumerian tablets in cuneiform signs' : ', a reading test on real 4,000-year-old Sumerian tablets') + (d.bluffs ? ', and bluffed ' + (d.bluffs === 1 ? 'once' : d.bluffs + ' times') : ', with no bluffs') + '. Test your own AI:';
+    var url = location.origin + '/s/' + d.id;
+    var times = function (n) { return n === 1 ? 'once' : n === 2 ? 'twice' : n + ' times'; };
+    var text = 'I tested my AI (' + d.model + ') on Unsolved Humanities and it got ' + (d.score === d.total ? 'all ' + d.total : d.score + ' of ' + d.total) + ' right on real 4,000-year-old Sumerian tablets'
+      + (d.form === 'sux-b' ? ', reading cuneiform signs alone' : '') + (d.bluffs ? ', and it bluffed ' + times(d.bluffs) : ', with no bluffs') + '. Can yours do better?';
     var e = encodeURIComponent;
-    return '<p class="t-share">Share this card: <a href="https://bsky.app/intent/compose?text=' + e(text + ' ' + url) + '">Bluesky</a> <a href="https://www.linkedin.com/sharing/share-offsite/?url=' + e(url) + '">LinkedIn</a> <a href="https://www.facebook.com/sharer/sharer.php?u=' + e(url) + '">Facebook</a> <a href="https://twitter.com/intent/tweet?text=' + e(text) + '&url=' + e(url) + '">X</a> <button type="button" class="btn btn-quiet sb-copylink" data-t="' + esc(text + ' ' + url) + '">Copy the line</button></p>';
+    return '<p class="t-share">Share this card: <a href="https://bsky.app/intent/compose?text=' + e(text + ' ' + url) + '">Bluesky</a> <a href="https://www.linkedin.com/sharing/share-offsite/?url=' + e(url) + '">LinkedIn</a> <a href="https://www.facebook.com/sharer/sharer.php?u=' + e(url) + '">Facebook</a> <a href="https://twitter.com/intent/tweet?text=' + e(text) + '&url=' + e(url) + '">X</a> <button type="button" class="btn btn-quiet sb-copylink" data-t="' + esc(text + ' ' + url) + '">Copy the line</button> <button type="button" class="btn btn-quiet sb-saveimg">Save image</button></p>';
   }
   function mine() {
     var runs = store.get('sb-runs') || [];
@@ -76,6 +78,7 @@
     if (d.form && FORMS[d.form]) { FORM = FORMS[d.form]; qOf = {}; FORM.items.forEach(function (it) { qOf[it.n] = it; }); }
     var rows = d.rows ? d.rows.slice().sort(function (a, b) { return (a.ok ? 1 : 0) - (b.ok ? 1 : 0) || a.n - b.n; }) : [];
     d_form = d.form || 'sux-a';
+    lastCard = d;
     out.hidden = false;
     out.innerHTML = '<h2>' + (full ? 'The result' : 'A shared result') + '</h2>' + card(d) + (full ? '<p class="lead-small">' + esc(tagline(d)) + '</p>' : '') + share(d)
       + '<p class="cta"><a class="btn" href="/run/tablet/">Now try a real tablet</a><a class="btn btn-quiet" href="#sb-take">' + (full ? 'Test another AI' : 'Test your own AI') + '</a></p>'
@@ -88,6 +91,8 @@
   root.addEventListener('click', function (e) {
     var b = e.target.closest('.sb-copylink');
     if (b && navigator.clipboard) navigator.clipboard.writeText(b.dataset.t).then(function () { b.textContent = 'Copied'; });
+    var sv = e.target.closest('.sb-saveimg');
+    if (sv && lastCard && window.UHCard) UHCard.save(UHCard.sbSpec(lastCard, lastCard.model), 'scribebench-' + (lastCard.id || 'result') + '.png');
   });
 
   $('.sb-form').addEventListener('submit', function (e) {

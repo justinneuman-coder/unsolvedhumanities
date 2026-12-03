@@ -196,8 +196,53 @@ async function ladderRun(id, env) {
   return json({ ok: true, run: { ...pub, rows: g.rows } });
 }
 
+// ---- Share links: /s/:id (reading test) and /s/L:id (Ladder) ----
+// Crawlers read the preview tags; people are sent straight on to the result.
+const hx = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const twice = (n) => (n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`);
+async function sharePage(code, url, env) {
+  const origin = url.origin;
+  let title, desc, img, to;
+  if (code.startsWith('L')) {
+    const r = await env.DB.prepare('SELECT id, puzzle, mode, model, score, total, wrong FROM sb_ladder_runs WHERE id = ?').bind(code.slice(1)).first();
+    if (!r) return null;
+    const who = r.mode === 'human' ? 'Someone' : r.model;
+    title = r.score === r.total ? `${who} found all ${r.total} hidden Sumerian words` : `${who} found ${r.score} of ${r.total} hidden Sumerian words`;
+    if (r.wrong) title += `, with ${r.wrong} wrong`;
+    desc = 'The Ladder at Unsolved Humanities: a logic puzzle built from real 4,000-year-old Sumerian tablets. Exactly one answer, checked by code. Try it yourself or give it to your AI.';
+    img = `/og/ladder/${r.total}-${Math.min(r.score, r.total)}-${r.wrong ? 1 : 0}.png`;
+    to = `/scribebench/ladder/?run=${r.id}`;
+  } else {
+    const r = await env.DB.prepare('SELECT id, form, model, score, total, bluffs FROM sb_runs WHERE id = ?').bind(code).first();
+    if (!r) return null;
+    const f = r.form === 'sux-b' ? 'b' : 'a';
+    title = `${r.model} got ${r.score} of ${r.total} on real Sumerian tablets` + (r.bluffs ? `, and bluffed ${twice(r.bluffs)}` : ', with no bluffs');
+    desc = (f === 'b' ? 'ScribeBench hard form, cuneiform signs only. ' : 'ScribeBench, ') + 'a reading test on real 4,000-year-old Sumerian records at Unsolved Humanities. Test your own AI in a few minutes.';
+    img = `/og/sb/${f}-${Math.max(0, Math.min(12, r.score))}-${Math.min(3, r.bluffs)}.png`;
+    to = `/scribebench/?run=${r.id}`;
+  }
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${hx(title)} | Unsolved Humanities</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="${hx(desc)}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Unsolved Humanities">
+<meta property="og:title" content="${hx(title)}"><meta property="og:description" content="${hx(desc)}">
+<meta property="og:url" content="${origin}/s/${hx(code)}">
+<meta property="og:image" content="${origin}${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${hx(title)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${hx(title)}"><meta name="twitter:description" content="${hx(desc)}"><meta name="twitter:image" content="${origin}${img}">
+<meta http-equiv="refresh" content="0; url=${to}">
+</head><body><p><a href="${to}">See the result</a></p><script>location.replace(${JSON.stringify(to)})</script></body></html>`;
+  return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300' } });
+}
+
 export default {
   async fetch(request, env) {
+    const su = new URL(request.url);
+    const sm = su.pathname.match(/^\/s\/(L?\d{1,9})\/?$/);
+    if (sm && request.method === 'GET') {
+      try { const r = await sharePage(sm[1], su, env); if (r) return r; } catch (e) { /* fall through */ }
+      return Response.redirect(su.origin + '/scribebench/', 302);
+    }
     const url = new URL(request.url);
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
     try {

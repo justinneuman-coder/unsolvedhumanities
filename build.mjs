@@ -1299,6 +1299,7 @@ const scribebenchPage = page({
   <p class="cta"><a class="btn" href="/run/tablet/">Skip the test: read a real tablet</a></p>
 </section>
 </div>
+<script src="/js/sharecard.js" defer></script>
 <script src="/js/scribebench.js" defer></script>`,
 });
 
@@ -1374,6 +1375,7 @@ const ladderPage = page({
   <p class="cta"><a class="btn" href="/scribebench/">Take the reading test</a> <a class="btn btn-quiet" href="/run/tablet/">Read a real tablet</a></p>
 </section>
 </div>
+<script src="/js/sharecard.js" defer></script>
 <script src="/js/ladder.js" defer></script>`,
 });
 

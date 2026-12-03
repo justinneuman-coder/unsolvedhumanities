@@ -165,9 +165,16 @@
     if (d.wrong) return 'In a puzzle with one right answer, any wrong word means some clue doesn\'t fit. An answer that breaks a clue was a guess presented as a solution.';
     return 'Partly solved, with the rest honestly left open.';
   }
+  function shareLine(d) {
+    var url = location.origin + '/s/L' + d.id, e = encodeURIComponent;
+    var found = d.score === d.total ? 'all ' + d.total : d.score + ' of ' + d.total;
+    var text = d.mode === 'human'
+      ? 'I took on the Ladder at Unsolved Humanities and found ' + found + ' hidden Sumerian words in a logic puzzle built from real 4,000-year-old tablets' + (d.wrong ? ', with ' + d.wrong + ' wrong' : '') + '. Can you?'
+      : 'I tested my AI (' + d.model + ') on Unsolved Humanities and it found ' + found + ' hidden Sumerian words in a logic puzzle built from real 4,000-year-old tablets' + (d.wrong ? ', with ' + d.wrong + ' wrong' : '') + '. Can yours climb higher?';
+    return '<p class="t-share">Share this card: <a href="https://bsky.app/intent/compose?text=' + e(text + ' ' + url) + '">Bluesky</a> <a href="https://www.linkedin.com/sharing/share-offsite/?url=' + e(url) + '">LinkedIn</a> <a href="https://www.facebook.com/sharer/sharer.php?u=' + e(url) + '">Facebook</a> <a href="https://twitter.com/intent/tweet?text=' + e(text) + '&url=' + e(url) + '">X</a> <button type="button" class="btn btn-quiet ld-copyline" data-t="' + esc(text + ' ' + url) + '">Copy the line</button> <button type="button" class="btn btn-quiet ld-saveimg">Save image</button></p>';
+  }
   function show(d) {
     var box = $('.ld-results'), next = RUNGS[RUNGS.indexOf(d.total) + 1];
-    var share = location.origin + '/scribebench/ladder/?run=' + d.id;
     box.innerHTML =
       '<div class="sb-card"><p class="sb-card-top">ScribeBench Ladder · ' + words(d.total) + ' · puzzle ' + esc(d.puzzle) + '</p>' +
       '<p class="sb-model">' + esc(d.model) + '</p><p class="sb-score"><b>' + d.score + '</b><span> of ' + d.total + '</span></p>' +
@@ -177,7 +184,7 @@
       '<p class="cta">' + (d.score === d.total && next ? '<button type="button" class="btn ld-go" data-n="' + next + '">Next rung: ' + next + ' words</button> ' : '') +
       '<button type="button" class="btn ld-go ghost" data-n="' + d.total + '">Another ' + d.total + '-word puzzle</button> ' +
       '<button type="button" class="btn ghost ld-same" data-n="' + d.total + '" data-p="' + esc(d.puzzle) + '">' + (d.mode === 'human' ? 'Give this puzzle to an AI' : 'Same puzzle, another AI') + '</button></p>' +
-      '<p class="meta">Share this result: <a href="' + share + '">' + share.replace(/^https?:\/\//, '') + '</a></p>' +
+      shareLine(d) +
       '<h3>The answers</h3><table class="ld-reveal"><thead><tr><th>Code</th><th>Answered</th><th>Meaning</th><th>Sumerian word</th><th>Seen in</th></tr></thead><tbody>' +
       d.rows.map(function (r) {
         return '<tr class="' + r.status + '"><td>' + r.code + '</td><td>' + (r.status === 'ok' ? '✓ ' : r.status === 'wrong' ? '✗ ' : '') + esc(r.given || 'left open') + '</td><td><b>' + esc(r.gloss) + '</b></td><td class="ld-lemma">' + esc(r.lemma) + '</td><td>' +
@@ -187,6 +194,10 @@
     box.hidden = false;
     box.scrollIntoView({ behavior: 'smooth', block: 'start' });
     box.querySelectorAll('.ld-go').forEach(function (b) { b.addEventListener('click', function () { setRung(+b.getAttribute('data-n')).then(function () { $('.ld-play').scrollIntoView({ behavior: 'smooth' }); }); }); });
+    var cl = box.querySelector('.ld-copyline');
+    if (cl) cl.addEventListener('click', function () { if (navigator.clipboard) navigator.clipboard.writeText(cl.getAttribute('data-t')).then(function () { cl.textContent = 'Copied'; }); });
+    var si = box.querySelector('.ld-saveimg');
+    if (si) si.addEventListener('click', function () { if (window.UHCard) UHCard.save(UHCard.ladderSpec(d, d.mode === 'human' ? '' : d.model), 'ladder-' + d.id + '.png'); });
     var same = box.querySelector('.ld-same');
     if (same) same.addEventListener('click', function () { setRung(+same.getAttribute('data-n'), same.getAttribute('data-p')).then(function () { setMode('ai'); $('.ld-play').scrollIntoView({ behavior: 'smooth' }); }); });
   }
