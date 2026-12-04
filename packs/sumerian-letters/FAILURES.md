@@ -19,3 +19,6 @@ What went wrong, and what the runs turned up. Newest first.
 **Model errors.** In L025, `dumu-da-ba`, `sag-tag-ga` and `dumu-gu₄-gur` are categories of agricultural workers. The model read them as personal names, and that letter's draft is wrong because of it. In L018, `geme₂ dingir-ra` may be "the god's female worker," not a slave woman of a man named Dingira, so that draft may misidentify a person. Several drafts are marked [?] where the model was unsure. They should be read as guesses.
 
 **Run caveat: not independent, and not blind to the receipts.** The same Claude session built this pack, and had already seen the receipts pack's scored misses (for example, that `mar-sa` is "shipyard"). That knowledge can only have helped. The answer key was written by script and not opened before scoring, and the recall test came before any text was shown.
+
+
+**Rescored 4 December 2026.** After an outside audit, name matching no longer accepts a short fragment of a longer name, a number gloss must lead with the right number, and a list of more than six guesses no longer counts. New result: 1,034 of 1,289 (80.2%); names 297 of 340 (was 302). Numbers and other words unchanged. The earlier figure above is kept as it was reported.

@@ -1532,8 +1532,8 @@ const checksPage = page({
   <h2>How good are the models?</h2>
   <p>We test them on material scholars have already read, where the right answer is known. These are our practice sets. So far:</p>
   <ul class="why">
-    <li><b>Reading Sumerian receipts</b> (100 tablets): Claude Opus 5.5's word readings matched the dictionary 1,448 times out of 1,522 (95%). It got all 263 numbers right.</li>
-    <li><b>Reading Sumerian letters and contracts</b> (60 texts): 1,039 of 1,289 word readings matched (81%). It got all 136 numbers right.</li>
+    <li><b>Reading Sumerian receipts</b> (100 tablets): Claude Opus 5.5's word readings agreed with the dictionary 1,431 times out of 1,522 (94%), under the stricter matching of 4 December 2026. It got all 263 numbers right.</li>
+    <li><b>Reading Sumerian letters and contracts</b> (60 texts): 1,034 of 1,289 word readings agreed with the dictionary (80%), under the stricter matching of 4 December 2026. It got all 136 numbers right.</li>
     <li><b>Restoring a hidden word in Latin inscriptions</b> (200 stones): right on the first guess 91 times (46%), and in its top three 99 times.</li>
   </ul>
   <p>What we don't know yet is how good the <i>translations</i> are. No specialist has graded them. The fix is simple: one reader per field grades 50 drafts chosen at random, and their grades go on this page, good or bad.</p>

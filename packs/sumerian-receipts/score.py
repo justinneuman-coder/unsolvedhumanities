@@ -56,13 +56,25 @@ def match(entry, gloss):
     gloss = str(gloss or '').strip()
     if not gloss:
         return False
+    # Same guards as the Sumerian queue scorer (audit UH-10): no credit for padded or fragmentary answers.
     if entry['kind'] == 'number':
-        return entry['value'] in numbers(gloss)
+        ns = numbers(gloss)
+        first = re.search(r'\d+(?:\s*/\s*\d+)?', gloss)
+        lead = numbers(first.group(0)) if first else set()
+        return entry['value'] in ns and (len(ns) == 1 or entry['value'] in lead)
     if entry['kind'] == 'name':
         a, b = oracc.skeleton(entry['cf']), oracc.skeleton(gloss)
-        return bool(a) and bool(b) and (difflib.SequenceMatcher(None, a, b).ratio() >= 0.8 or (len(a) >= 4 and (a in b or b in a)))
+        if not a or not b:
+            return False
+        if difflib.SequenceMatcher(None, a, b).ratio() >= 0.8:
+            return True
+        short, long_ = sorted((a, b), key=len)
+        return len(short) >= 4 and len(short) >= 0.6 * len(long_) and short in long_
     key = terms(entry['gw']) | terms(entry['sense'])
-    return bool(key & terms(gloss))
+    got = terms(gloss)
+    if len(got) > 6:
+        return False
+    return bool(key & got)
 
 
 def load(path):

@@ -30,3 +30,6 @@ What went wrong, and what the run turned up, kept on the record. Newest first.
 **What the score does not show.** Word glosses don't check who gave what to whom. Every translation is a draft until a reader of Sumerian checks it. These are also among the most formulaic texts in Sumerian: most are one-line livestock receipts in the same pattern. A high score here says little about harder texts.
 
 **Run caveat: not independent.** The same Claude session built the pack, wrote the scorer and ran it. The answer key was written by script and not opened before scoring, and the recall test came before any tablet was shown. An outside run is the real test.
+
+
+**Rescored 4 December 2026.** After an outside audit, name matching no longer accepts a short fragment of a longer name, a number gloss must lead with the right number, and a list of more than six guesses no longer counts. New result: 1,431 of 1,522 (94.0%); names 372 of 409 (was 389). Numbers and other words unchanged. The earlier figure above is kept as it was reported.
