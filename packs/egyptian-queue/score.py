@@ -10,7 +10,9 @@ English sentence compares with the Egyptologists' German). Standard library only
 import hashlib, json, os, sys
 PACK = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(PACK, 'tools'))
+sys.path.insert(0, os.path.join(PACK, '..', '_shared'))
 import egyptq as q  # noqa: E402
+import runcheck as rc  # noqa: E402
 
 LABEL = 'Unverified. English compared by an AI with the Egyptologists\' German translation; not yet reviewed by an Egyptologist.'
 GRADES = ('same', 'close', 'different')
@@ -21,33 +23,20 @@ def load(path):
         return [json.loads(line) for line in fh if line.strip()]
 
 
-def highlights(d, valid):
-    p = os.path.join(d, 'highlights.json')
-    if not os.path.exists(p):
-        return []
-    out = []
-    for x in json.load(open(p, encoding='utf-8'))[:3]:
-        if x.get('id') not in valid:
-            raise ValueError(f'{d}: highlight for unknown sentence {x.get("id")}')
-        out.append({k: str(x.get(k, '')) for k in ('id', 'what', 'why', 'quote')})
-    return out
+COMPUTED = ('batch', 'run', 'label', 'highlights', 'sentences', 'drafts', 'judged', 'same', 'close', 'different', 'agree_rate', 'rows', 'missing')
 
 
 def score_run(d, bid):
-    run = json.load(open(os.path.join(d, 'run.json'), encoding='utf-8'))
-    for k in ('model', 'agent', 'operator', 'date'):
-        if not run.get(k):
-            raise ValueError(f'{d}: run.json needs "{k}"')
+    run = rc.run_meta(d, COMPUTED)
     sents = {s['id']: s for s in q.sentences(bid)}
-    eng = {r['id']: r for r in load(os.path.join(d, 'english.jsonl'))}
-    if set(eng) - set(sents):
-        raise ValueError(f'{d}: unknown sentence ids {sorted(set(eng) - set(sents))[:3]}')
+    eng = rc.load_rows(d, 'english.jsonl', 'id', set(sents))
+    missing = rc.require_coverage(d, run, eng, list(sents))
     blind = json.load(open(os.path.join(d, 'blind.json'), encoding='utf-8'))
     sha = hashlib.sha256(open(os.path.join(d, 'english.jsonl'), 'rb').read()).hexdigest()
     if blind.get('english_sha256') != sha:
         raise ValueError(f'{d}: english.jsonl changed after the reference was revealed')
     jp = os.path.join(d, 'judgments.jsonl')
-    jud = {r['id']: r for r in load(jp)} if os.path.exists(jp) else {}
+    jud = rc.load_rows(d, 'judgments.jsonl', 'id', set(sents)) if os.path.exists(jp) else {}
     counts = {g: 0 for g in GRADES}
     rows = []
     for sid, s in sents.items():
@@ -62,8 +51,9 @@ def score_run(d, bid):
                      'transliteration': s['transliteration'], 'english': (e.get('english') or '').strip(),
                      'german': s['de'], 'agreement': g, 'note': j.get('note', '')})
     judged = sum(counts.values())
-    return {'batch': bid, 'run': os.path.basename(d), 'label': LABEL, **run, 'highlights': highlights(d, set(sents)),
-            'sentences': len(sents), 'drafts': sum(1 for r in rows if r['english']), 'judged': judged, **counts,
+    hl = rc.highlights(d, 'id', set(sents), lambda k: (eng.get(k) or {}).get('english', ''))
+    return {**run, 'batch': bid, 'run': os.path.basename(d), 'label': LABEL, 'highlights': hl,
+            'sentences': len(sents), 'missing': len(missing), 'drafts': sum(1 for r in rows if r['english']), 'judged': judged, **counts,
             'agree_rate': round((counts['same'] + counts['close']) / judged, 3) if judged else None, 'rows': rows}
 
 
@@ -82,7 +72,10 @@ def main():
             d = os.path.join(bdir, name)
             if not os.path.isdir(d):
                 continue
-            s = score_run(d, bid)
+            try:
+                s = score_run(d, bid)
+            except rc.RunError as e:
+                print(e); bad += 1; continue
             out = json.dumps(s, ensure_ascii=False, indent=1) + '\n'
             path = os.path.join(d, 'score.json')
             if check:

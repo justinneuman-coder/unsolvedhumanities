@@ -23,7 +23,9 @@ import difflib, json, os, re, sys
 
 PACK = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(PACK, 'tools'))
+sys.path.insert(0, os.path.join(PACK, '..', '_shared'))
 import oracc  # noqa: E402
+import runcheck as rc  # noqa: E402
 import uhqueue as q  # noqa: E402
 
 LABEL = 'Unverified. Not yet reviewed by an Assyriologist.'
@@ -53,16 +55,30 @@ def numbers(s):
 
 
 def match(entry, gloss):
+    """Lexical agreement with ePSD2, a diagnostic only. Guards against padded or fragmentary answers."""
     gloss = str(gloss or '').strip()
     if not gloss:
         return False
     if entry['kind'] == 'number':
-        return entry['value'] in numbers(gloss)
+        ns = numbers(gloss)
+        # One number, or the first number given, must be the value: "3, 5 or 7" doesn't match 5.
+        first = re.search(r'\d+(?:\s*/\s*\d+)?', gloss)
+        lead = numbers(first.group(0)) if first else set()
+        return entry['value'] in ns and (len(ns) == 1 or entry['value'] in lead)
     if entry['kind'] == 'name':
         a, b = oracc.skeleton(entry['cf']), oracc.skeleton(gloss)
-        return bool(a) and bool(b) and (difflib.SequenceMatcher(None, a, b).ratio() >= 0.8 or (len(a) >= 4 and (a in b or b in a)))
+        if not a or not b:
+            return False
+        if difflib.SequenceMatcher(None, a, b).ratio() >= 0.8:
+            return True
+        short, long_ = sorted((a, b), key=len)
+        # A fragment counts only if it is most of the name, not two letters of it.
+        return len(short) >= 4 and len(short) >= 0.6 * len(long_) and short in long_
     key = terms(entry['gw']) | terms(entry['sense'])
-    return bool(key & terms(gloss))
+    got = terms(gloss)
+    if len(got) > 6:
+        return False  # a list of guesses is not a gloss
+    return bool(key & got)
 
 
 def load(path):
@@ -71,30 +87,15 @@ def load(path):
 
 
 
-def highlights(d, valid):
-    p = os.path.join(d, 'highlights.json')
-    if not os.path.exists(p):
-        return []
-    h = json.load(open(p, encoding='utf-8'))
-    if not isinstance(h, list):
-        raise ValueError(f'{d}: highlights.json must be a list')
-    out = []
-    for x in h[:3]:
-        if x.get('id') not in valid:
-            raise ValueError(f'{d}: highlight for unknown item {x.get("id")}')
-        out.append({k: str(x.get(k, '')) for k in ('id', 'what', 'why', 'quote')})
-    return out
+COMPUTED = ('batch', 'run', 'label', 'highlights', 'tablets', 'drafts', 'words', 'matched', 'match_rate', 'matched_first', 'first_rate', 'by_kind', 'rows', 'missing')
+
 
 def score_run(d, bid):
-    run = json.load(open(os.path.join(d, 'run.json'), encoding='utf-8'))
-    for k in ('model', 'agent', 'operator', 'date'):
-        if not run.get(k):
-            raise ValueError(f'{d}: run.json needs "{k}"')
+    run = rc.run_meta(d, COMPUTED)
     tasks = {t['id']: t for t in q.tasks(bid)}
     key = q.key(bid)
-    ans = {r['id']: r for r in load(os.path.join(d, 'answers.jsonl'))}
-    if set(ans) - set(tasks):
-        raise ValueError(f'{d}: unknown task ids {sorted(set(ans) - set(tasks))[:3]}')
+    ans = rc.load_rows(d, 'answers.jsonl', 'id', set(tasks))
+    missing = rc.require_coverage(d, run, ans, list(tasks))
     rows, tot, first, drafts = [], {'number': [0, 0], 'name': [0, 0], 'word': [0, 0]}, 0, 0
     for tid, t in tasks.items():
         a = ans.get(tid, {})
@@ -118,8 +119,9 @@ def score_run(d, bid):
                      'words': words, 'matched': sum(w['ok'] for w in words), 'total': len(words)})
     m = sum(v[0] for v in tot.values())
     n = sum(v[1] for v in tot.values())
-    return {'batch': bid, 'run': os.path.basename(d), 'label': LABEL, **run, 'highlights': highlights(d, set(tasks)),
-            'tablets': len(tasks), 'drafts': drafts, 'words': n, 'matched': m, 'match_rate': round(m / n, 3) if n else 0,
+    hl = rc.highlights(d, 'id', set(tasks), lambda k: (ans.get(k) or {}).get('translation', ''))
+    return {**run, 'batch': bid, 'run': os.path.basename(d), 'label': LABEL, 'highlights': hl,
+            'tablets': len(tasks), 'missing': len(missing), 'drafts': drafts, 'words': n, 'matched': m, 'match_rate': round(m / n, 3) if n else 0,
             'matched_first': first, 'first_rate': round(first / n, 3) if n else 0,
             'by_kind': {k: {'matched': v[0], 'total': v[1], 'rate': round(v[0] / v[1], 3) if v[1] else None} for k, v in tot.items()},
             'rows': rows}
@@ -140,7 +142,10 @@ def main():
             d = os.path.join(bdir, name)
             if not os.path.isdir(d):
                 continue
-            s = score_run(d, bid)
+            try:
+                s = score_run(d, bid)
+            except rc.RunError as e:
+                print(e); bad += 1; continue
             out = json.dumps(s, ensure_ascii=False, indent=1) + '\n'
             path = os.path.join(d, 'score.json')
             if check:
