@@ -73,8 +73,14 @@ for (const b of existsSync(`${QDIR}/results`) ? readdirSync(`${QDIR}/results`, {
     if (existsSync(p)) (qRuns[b.name] ||= []).push(JSON.parse(readFileSync(p, 'utf8')));
   }
 }
-const qDone = Object.keys(qRuns).length;
-const qDrafts = Object.values(qRuns).reduce((n, rs) => n + rs[0].drafts, 0);
+// Count items, not folders (audit UH-17): a batch is done only when a run covers all of it,
+// and totals count each item once however many runs drafted it.
+const isComplete = (r) => (r.coverage || 'complete') === 'complete' && !(r.missing > 0);
+const doneOf = (runs) => Object.keys(runs).filter((b) => runs[b].some(isComplete));
+const uniq = (runs, key, ok) => new Set(Object.values(runs).flatMap((rs) => rs.flatMap((r) => r.rows.filter(ok).map((x) => x[key])))).size;
+const qDone = doneOf(qRuns).length;
+const qPartial = Object.keys(qRuns).length - qDone;
+const qDrafts = uniq(qRuns, 'pid', (x) => (x.translation || '').trim());
 const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; return h; };
 const doneSet = new Set(Object.keys(qRuns));
 const runTablets = qSource.filter((r) => !doneSet.has(r.batch) && !cdliEn.has(r.pid) && ['Administrative', 'Letter', 'Legal'].includes(r.genre))
@@ -141,7 +147,8 @@ for (const b of existsSync(`${CDIR}/results`) ? readdirSync(`${CDIR}/results`, {
     if (existsSync(p)) (cRuns[b.name] ||= []).push(JSON.parse(readFileSync(p, 'utf8')));
   }
 }
-const cDone = Object.keys(cRuns).length;
+const cDone = doneOf(cRuns).length;
+const cPartial = Object.keys(cRuns).length - cDone;
 // Second-reader reviews: reviews/<batch>/<folder>/score.json
 const cReviews = {};
 for (const b of existsSync(`${CDIR}/reviews`) ? readdirSync(`${CDIR}/reviews`, { withFileTypes: true }).filter((d) => d.isDirectory()) : []) {
@@ -161,18 +168,19 @@ for (const b of existsSync(`${EDIR}/results`) ? readdirSync(`${EDIR}/results`, {
     if (existsSync(p)) (eRuns[b.name] ||= []).push(JSON.parse(readFileSync(p, 'utf8')));
   }
 }
-const eDone = Object.keys(eRuns).length;
-const eDrafts = Object.values(eRuns).reduce((n, rs) => n + rs[0].drafts, 0);
+const eDone = doneOf(eRuns).length;
+const ePartial = Object.keys(eRuns).length - eDone;
+const eDrafts = uniq(eRuns, 'id', (x) => (x.english || '').trim());
 const yr = (y) => (y === '' || y == null ? '' : Number(y) < 0 ? `${-Number(y)} BCE` : `${y} CE`);
 const eDate = (s) => (s.from && s.to && s.from !== s.to ? `${yr(s.from)} to ${yr(s.to)}` : yr(s.from || s.to));
-const eDoneSet = new Set(Object.keys(eRuns));
-const runEgypt = eSents.filter((s) => !eDoneSet.has(s.batch) && s.transliteration.split(' ').length >= 4 && s.transliteration.split(' ').length <= 14)
+const eDraftedIds = new Set(Object.values(eRuns).flatMap((rs) => rs.flatMap((r) => r.rows.filter((x) => (x.english || '').trim()).map((x) => x.id))));
+const runEgypt = eSents.filter((s) => !eDraftedIds.has(s.id) && s.transliteration.split(' ').length >= 4 && s.transliteration.split(' ').length <= 14)
   .sort((a, b) => hash(a.id) - hash(b.id)).slice(0, 800)
   .map((s) => ({ id: s.id, phase: s.phase, date: eDate(s), label: `${s.phase}, ${eDate(s)}. Queue batch ${s.batch}.`, hieroglyphs: s.hieroglyphs, transliteration: s.transliteration, glossing: s.glossing, german: s.de }));
 const MET = JSON.parse(readFileSync('data/met-egypt.json', 'utf8'));
-const cRead = Object.values(cRuns).reduce((n, rs) => n + rs[0].read, 0);
-const cDoneSet = new Set(Object.keys(cRuns));
-const runCape = cPages.filter((p) => !cDoneSet.has(p.batch) && p.lines.length >= 12 && p.lines.length <= 40)
+const cReadScans = new Set(Object.values(cRuns).flatMap((rs) => rs.flatMap((r) => r.rows.filter((x) => x.status === 'read').map((x) => x.scan))));
+const cRead = cReadScans.size;
+const runCape = cPages.filter((p) => !cReadScans.has(p.scan) && p.lines.length >= 12 && p.lines.length <= 40)
   .sort((a, b) => hash(a.scan) - hash(b.scan)).slice(0, 500)
   .map((p) => ({ id: p.scan, label: `Inventory ${p.vol || '3998'}, scan ${p.n}. Queue batch ${p.batch}`, image: p.image || p.record, lines: p.lines.map((l) => l[1]) }));
 
@@ -1081,18 +1089,18 @@ const queuePage = page({
   <p class="lead-small">Queues of real material, each labeled with what we know about earlier English. Every batch a volunteer's AI finishes is published here, labeled unverified.</p>
   <h2>Cape letters, 1651 to 1680</h2>
   <p>Twenty-eight volumes of letters and papers the Dutch East India Company's commanders at the Cape of Good Hope sent home, 1651 to 1680: ${fmt(cPages.length)} scans, machine-transcribed by GLOBALISE, in ${fmt(cBatches.length)} batches of up to ten pages.</p>
-  <ul class="stats"><li><b>${fmt(cDone)}/${fmt(cBatches.length)}</b><span>batches with at least one run</span></li><li><b>${fmt(cRead)}</b><span>pages put into English</span></li><li><b>28</b><span>volumes, 1651 to 1680</span></li></ul>
+  <ul class="stats"><li><b>${fmt(cDone)}/${fmt(cBatches.length)}</b><span>batches complete${cPartial ? `, ${fmt(cPartial)} partly done` : ''}</span></li><li><b>${fmt(cRead)}</b><span>pages drafted in English, each counted once</span></li><li><b>28</b><span>volumes, 1651 to 1680</span></li></ul>
   ${cDone ? `<ul>${Object.entries(cRuns).sort().map(([b, rs]) => `<li><a href="/queue/${b}/">${b}</a>: inventory ${esc(cBatches.find((x) => x.id === b).vol)}, scans ${esc(cBatches.find((x) => x.id === b).first)} to ${esc(cBatches.find((x) => x.id === b).last)}, ${rs.map((r) => esc(r.model)).join(', ')}</li>`).join('')}</ul>` : '<p>No batch has been run yet. Yours could be the first.</p>'}
   <h3 id="second-reader">Be the second reader</h3>
   <p>A draft read by one AI is a start. A different AI can check it: it reads short passages blind, then compares the draft with the Dutch and lists every point it disputes, with the draft's words and the Dutch side by side. Disputes go on the page, where a specialist can find them. <a href="${REPO}/blob/main/${CDIR}/SECOND-READER.md">The instructions</a>; point a coding agent such as Claude Code or Codex at them.</p>
   ${(() => { const waiting = Object.keys(cRuns).filter((b) => !(cReviews[b] || []).length).sort(); return waiting.length ? `<p><b>Waiting for a second reader:</b> ${waiting.map((b) => `<a href="/queue/${b}/">${b}</a> (${esc(cRuns[b].map((r) => r.model).join(', '))})`).join(', ')}.</p>` : '<p>Every Cape draft has a second reader for now.</p>'; })()}
   <h2>Egyptian hieroglyphs</h2>
   <p>${fmt(eSents.length)} intact sentences of Old, Middle and Late Egyptian from the Thesaurus Linguae Aegyptiae, in ${fmt(eBatches.length)} batches of 25. Egyptologists have translated every one into German; volunteers' AIs put them into English blind and grade themselves against the experts.</p>
-  <ul class="stats"><li><b>${fmt(eDone)}/${fmt(eBatches.length)}</b><span>batches with at least one run</span></li><li><b>${fmt(eDrafts)}</b><span>English drafts, each compared by its own AI with the experts' German</span></li></ul>
+  <ul class="stats"><li><b>${fmt(eDone)}/${fmt(eBatches.length)}</b><span>batches complete${ePartial ? `, ${fmt(ePartial)} partly done` : ''}</span></li><li><b>${fmt(eDrafts)}</b><span>English drafts, each compared by its own AI with the experts' German</span></li></ul>
   ${eDone ? `<ul>${Object.entries(eRuns).sort().map(([b, rs]) => `<li><a href="/queue/${b}/">${b}</a>: ${rs.map((r) => `${esc(r.model)}${r.agree_rate != null ? `, self-rated ${Math.round(r.agree_rate * 100)}% same or close to the German` : ''}`).join('; ')}</li>`).join('')}</ul>` : '<p>No batch has been run yet. Yours could be the first.</p>'}
   <h2>Sumerian tablets</h2>
   <p class="lead-small">Oracc's Ur III corpus holds 80,181 transliterated tablets. Three carry an English translation there. These ${fmt(qTablets)} are intact and fully glossed, so they're ready for an English draft. Some have English in CDLI or in print; Oracc's data is one source, not a literature search.</p>
-  <ul class="stats"><li><b>${fmt(qDone)}/${fmt(qBatches.length)}</b><span>batches with at least one run</span></li><li><b>${fmt(qDrafts)}</b><span>new English drafts</span></li><li><b>${fmt(qTablets - qDrafts)}</b><span>tablets still waiting</span></li></ul>
+  <ul class="stats"><li><b>${fmt(qDone)}/${fmt(qBatches.length)}</b><span>batches complete${qPartial ? `, ${fmt(qPartial)} partly done` : ''}</span></li><li><b>${fmt(qDrafts)}</b><span>tablets with an English draft, each counted once</span></li><li><b>${fmt(qTablets - qDrafts)}</b><span>tablets still waiting</span></li></ul>
   ${qDone ? `<h3>Done</h3><ul>${Object.entries(qRuns).sort().map(([b, rs]) => `<li><a href="/queue/${b}/">${b}</a>: ${esc(rs[0].genre || '')} ${rs.length} run${rs.length > 1 ? 's' : ''}, ${rs.map((r) => esc(r.model)).join(', ')}</li>`).join('')}</ul>` : '<p>No batch has been run yet. Yours could be the first.</p>'}
   <p class="cta"><a class="btn" href="/run/">Help with the queues</a></p>
   <h2>Where the material comes from</h2>
@@ -1632,7 +1640,7 @@ for (const k of packs) {
 writeFileSync('dist/404.html', notFound);
 cpSync('static', 'dist', { recursive: true });
 for (const r of reads) for (const [, f] of r.files || []) cpSync(`read/${r.slug}/${f}`, `dist/read/${r.slug}/${f}`);
-const urls = [...PILOTS.map((p) => `/pilots/${p.slug}/`), '/', '/checks/', '/specialists/', '/sent-in/', '/map/', '/board/', '/contribute/', '/about/', '/finds/', '/notes/', '/news/', ...NEWS.map((n) => `/news/${n.slug}/`), '/run/', '/run/tablet/', '/run/latin/', '/run/batch/', '/run/cape/', '/run/egypt/', '/queue/', '/read/', ...reads.map((r) => `/read/${r.slug}/`), '/scribebench/', '/scribebench/ladder/', ...problems.map((p) => `/problems/${p.slug}/`),
+const urls = [...PILOTS.map((p) => `/pilots/${p.slug}/`), ...[...Object.keys(qRuns), ...Object.keys(eRuns), ...Object.keys(cRuns)].map((b) => `/queue/${b}/`), '/queue/', '/scribebench/ladder/', '/', '/checks/', '/specialists/', '/sent-in/', '/map/', '/board/', '/contribute/', '/about/', '/finds/', '/notes/', '/news/', ...NEWS.map((n) => `/news/${n.slug}/`), '/run/', '/run/tablet/', '/run/latin/', '/run/batch/', '/run/cape/', '/run/egypt/', '/queue/', '/read/', ...reads.map((r) => `/read/${r.slug}/`), '/scribebench/', '/scribebench/ladder/', ...problems.map((p) => `/problems/${p.slug}/`),
   ...packs.flatMap((k) => [`/packs/${k.slug}/`, ...k.runs.map((r) => `/packs/${k.slug}/runs/${r.run}/`)])];
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
