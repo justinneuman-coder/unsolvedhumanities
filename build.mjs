@@ -232,7 +232,7 @@ ${body}
 </main>
 <footer class="foot">
   <p><a href="/news/">News</a>. <a href="https://ultra-normal.com">Support this and other Ultra-Normal missions.</a> <a href="https://ko-fi.com/ultranormal">Give on Ko-fi</a></p>
-  <p>Free. No tracking, no ads. The list lives in a <a href="${REPO}">public repository</a>, and corrections are welcome. Know of an earlier English translation of anything here? Please <a href="mailto:info@ultra-normal.com?subject=${encodeURIComponent('An earlier translation')}">tell us</a>, and we'll correct the page. Questions: <a href="mailto:info@ultra-normal.com">info@ultra-normal.com</a>.</p>
+  <p>Free. No ads, no analytics. <a href="/privacy/">What we store</a>. The list lives in a <a href="${REPO}">public repository</a>, and corrections are welcome. Know of an earlier English translation of anything here? Please <a href="mailto:info@ultra-normal.com?subject=${encodeURIComponent('An earlier translation')}">tell us</a>, and we'll correct the page. Questions: <a href="mailto:info@ultra-normal.com">info@ultra-normal.com</a>.</p>
 </footer>
 </body>
 </html>
@@ -1585,6 +1585,34 @@ put('/about/', about);
 put('/finds/', findsPage);
 put('/notes/', notesPage);
 
+// ---------- What we store ----------
+put('/privacy/', page({
+  path: '/privacy/',
+  title: 'What we store',
+  description: 'What Unsolved Humanities keeps when you send something, for how long, and how to have it removed.',
+  body: `<section class="band first about">
+  <h1>What we store</h1>
+  <p class="lead-small">No ads, no analytics, no tracking cookies. But the site does keep some things when you send something, and your browser keeps a few things on your device. Here's all of it.</p>
+  <h2>When you send a result</h2>
+  <ul>
+    <li><b>What you send is public:</b> your AI's answer, the task, the app you name, your note, and your name if you give one. It appears on <a href="/sent-in/">Sent in</a>, labeled unverified.</li>
+    <li><b>Your email address, if you give one, is never shown.</b> No page or API returns it. We keep it until you ask us to remove it, so we can reach you about your result.</li>
+    <li><b>A hashed form of your internet address.</b> We store a one-way hash of your IP address, so we can stop one sender from flooding the site within an hour. It isn't anonymous: the same address always gives the same hash. We delete it after 90 days, every day, automatically.</li>
+  </ul>
+  <h2>When you run ScribeBench or the Ladder</h2>
+  <p>We keep the AI's name you type, its answers and its score, so you can share the result. The same hashed address is kept for rate limits and deleted after 90 days.</p>
+  <h2>Reviews</h2>
+  <p>When a reader marks a result right, close or wrong, their name, the mark and a fingerprint of the exact text they judged go into a permanent history, which anyone can see under "Review history" on Sent in.</p>
+  <h2>On your device</h2>
+  <p>Your browser remembers a few things locally so you don't have to retype them: the name and email you last used in the send form, your recent ScribeBench and Ladder results, which puzzles you've seen, how many results you've sent, and, for reviewers, a reviewer key (for the session only, unless you tick "Remember on this device"). None of it is sent to us unless you send a form. Clearing your browser's site data removes it.</p>
+  <h2>Other services</h2>
+  <p>Pages load fonts from Google Fonts, so Google sees a request from your browser. The site runs on Cloudflare, which handles every request. Links to archives and museums take you to their sites and their policies.</p>
+  <h2>Removal and corrections</h2>
+  <p>Write to <a href="mailto:info@ultra-normal.com?subject=${encodeURIComponent('Remove or correct my data')}">info@ultra-normal.com</a> with the submission or result number. We'll remove your email address, your name, or the whole submission, and tell you when it's done. The review history keeps the record that a judgment was made, but not the text of a removed submission.</p>
+  <p class="meta">Last updated 4 December 2026.</p>
+</section>`,
+}));
+
 // ---------- News ----------
 const newsDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 for (const n of NEWS) {
@@ -1640,7 +1668,7 @@ for (const k of packs) {
 writeFileSync('dist/404.html', notFound);
 cpSync('static', 'dist', { recursive: true });
 for (const r of reads) for (const [, f] of r.files || []) cpSync(`read/${r.slug}/${f}`, `dist/read/${r.slug}/${f}`);
-const urls = [...PILOTS.map((p) => `/pilots/${p.slug}/`), ...[...Object.keys(qRuns), ...Object.keys(eRuns), ...Object.keys(cRuns)].map((b) => `/queue/${b}/`), '/queue/', '/scribebench/ladder/', '/', '/checks/', '/specialists/', '/sent-in/', '/map/', '/board/', '/contribute/', '/about/', '/finds/', '/notes/', '/news/', ...NEWS.map((n) => `/news/${n.slug}/`), '/run/', '/run/tablet/', '/run/latin/', '/run/batch/', '/run/cape/', '/run/egypt/', '/queue/', '/read/', ...reads.map((r) => `/read/${r.slug}/`), '/scribebench/', '/scribebench/ladder/', ...problems.map((p) => `/problems/${p.slug}/`),
+const urls = [...PILOTS.map((p) => `/pilots/${p.slug}/`), ...[...Object.keys(qRuns), ...Object.keys(eRuns), ...Object.keys(cRuns)].map((b) => `/queue/${b}/`), '/queue/', '/scribebench/ladder/', '/', '/checks/', '/specialists/', '/sent-in/', '/map/', '/board/', '/contribute/', '/about/', '/finds/', '/notes/', '/privacy/', '/news/', ...NEWS.map((n) => `/news/${n.slug}/`), '/run/', '/run/tablet/', '/run/latin/', '/run/batch/', '/run/cape/', '/run/egypt/', '/queue/', '/read/', ...reads.map((r) => `/read/${r.slug}/`), '/scribebench/', '/scribebench/ladder/', ...problems.map((p) => `/problems/${p.slug}/`),
   ...packs.flatMap((k) => [`/packs/${k.slug}/`, ...k.runs.map((r) => `/packs/${k.slug}/runs/${r.run}/`)])];
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);

@@ -317,4 +317,15 @@ export default {
       return err('Something went wrong on our side. Your text is still on your screen; try again in a minute.', 500);
     }
   },
+  // Daily: drop hashed IP addresses older than 90 days. They exist only for hourly rate limits (see /privacy/).
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(purgeIpHashes(env));
+  },
 };
+
+export async function purgeIpHashes(env) {
+  const cutoff = "strftime('%Y-%m-%dT%H:%M:%SZ','now','-90 days')";
+  for (const t of ['submissions', 'sb_runs', 'sb_ladder_runs']) {
+    await env.DB.prepare(`UPDATE ${t} SET ip_hash = NULL WHERE ip_hash IS NOT NULL AND created_at < ${cutoff}`).run();
+  }
+}

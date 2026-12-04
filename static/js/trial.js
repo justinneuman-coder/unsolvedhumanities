@@ -83,7 +83,7 @@
     last = { kind: kind, item: item.id, app: app, verdict: verdict, answer: ans, mail: mailBody };
     var who = store.get('uh-name') || '', mail = store.get('uh-email') || '';
     html += '<form class="t-send" novalidate><h3>Send it to us</h3>'
-      + '<p>It goes straight onto the site\'s <a href="/sent-in/">Sent in</a> page, labeled <b>submitted, unverified</b>. Answers up to 60,000 characters are saved whole; a longer one is refused with a message, never cut short.</p>'
+      + '<p>It goes straight onto the site\'s <a href="/sent-in/">Sent in</a> page, labeled <b>submitted, unverified</b>. Answers up to 60,000 characters are saved whole; a longer one is refused with a message, never cut short. <a href="/privacy/">What we store</a>.</p>'
       + '<label>' + (kind === 'egypt' ? 'Anything to add? Paste your AI\'s self-check here, or your own correction' : 'Anything to add? A correction, a doubt, something you noticed') + ' <span class="meta">(optional, shown publicly)</span><textarea class="t-note" rows="4"></textarea></label>'
       + '<label>Your name, for credit <span class="meta">(optional, shown publicly)</span><input class="t-name" autocomplete="name" value="' + esc(who) + '"></label>'
       + '<label>Your email <span class="meta">(optional, never shown; only so we can write back)</span><input class="t-email" type="email" autocomplete="email" value="' + esc(mail) + '"></label>'

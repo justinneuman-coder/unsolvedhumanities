@@ -10,6 +10,8 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*", "/s/*"]
   },
+  // Daily at 07:23 UTC: drop hashed IP addresses older than 90 days (worker/index.js, scheduled).
+  "triggers": { "crons": ["23 7 * * *"] },
   "d1_databases": [
     {
       "binding": "DB",
