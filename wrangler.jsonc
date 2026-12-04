@@ -18,5 +18,15 @@
       "database_name": "unsolvedhumanities",
       "database_id": "9369f26e-27e7-48d1-99ce-223027b81a48"
     }
-  ]
+  ],
+  // Branch previews use their own empty database, initialized from worker/schema.sql.
+  "previews": {
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "unsolvedhumanities-preview",
+        "database_id": "954af0c6-531a-48fc-aa3c-529c61c70bf9"
+      }
+    ]
+  }
 }

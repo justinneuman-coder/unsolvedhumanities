@@ -1,0 +1,505 @@
+{
+ "model": "OpenAI GPT-6",
+ "model_id": null,
+ "agent": "Codex",
+ "operator": "Justin Neuman",
+ "date": "2026-12-04",
+ "images": "yes",
+ "coverage": "complete",
+ "letter_date": "1665-04-19",
+ "context_date_scan": "NL-HaNA_1.04.02_3999_0073",
+ "image_checked_scans": [
+  "NL-HaNA_1.04.02_3999_0051",
+  "NL-HaNA_1.04.02_3999_0052",
+  "NL-HaNA_1.04.02_3999_0053",
+  "NL-HaNA_1.04.02_3999_0054",
+  "NL-HaNA_1.04.02_3999_0055",
+  "NL-HaNA_1.04.02_3999_0056",
+  "NL-HaNA_1.04.02_3999_0057",
+  "NL-HaNA_1.04.02_3999_0058",
+  "NL-HaNA_1.04.02_3999_0059",
+  "NL-HaNA_1.04.02_3999_0060"
+ ],
+ "notes": "Unverified continuation of the 19 April 1665 Cape letter, inventory 3999, scans 0051–0060. Six manuscript pages drafted; four overlapping photographs marked repeat. All ten batch images inspected; selected passages enlarged. The first two lines of context scan 0061 were also checked against its image to complete the injury report. Closing-date context 0073 is inherited from the preceding run's source transcription, not newly image-checked here. One model drafted and checked this reading; no independent model or specialist review. Exact model identifier unavailable. Justin Neuman is the requester/operator, not a human translator or specialist reviewer. No published edition or historical English translation was consulted. The unchanged repository next_batch.py selected C1592 from the queue, whose compressed source matches Git blob d69b0e10879083a0a66b25cc0c87eac9799cd025. Publication continues the operator's existing instruction to submit Dutch-letter work to Unsolved Humanities.",
+ "batch": "C1592",
+ "run": "2026-12-04-justin-neuman-gpt-6",
+ "label": "Unverified. Not yet reviewed by a reader of 17th-century Dutch.",
+ "highlights": [
+  {
+   "scan": "NL-HaNA_1.04.02_3999_0060",
+   "what": "Bursting gun barrels have injured twelve people, and the officials return 97 unserviceable barrels.",
+   "why": "A request for replacement equipment records the human cost of poor manufacturing. The next page, checked as context, specifies that five of the twelve had lost their thumbs. The injured people are unnamed; the passage does not report deaths.",
+   "quote": "12 people have suffered serious wounds to their heads and hands from bursting barrels within the past two years."
+  },
+  {
+   "scan": "NL-HaNA_1.04.02_3999_0057",
+   "what": "Soldiers say Cape construction work wears out their clothes at more than twice the rate of service in India.",
+   "why": "The officials ask for a coat, stockings and two pairs of shoes annually, or a small monthly increase in food allowance. The next page adds that exhausted workers still stand sentry for three or four hours each night. This is a reported complaint, not testimony written by the workers themselves.",
+   "quote": "They say that, with such heavy labour here in the Honourable Company's service, they wear out more than twice as many clothes, stockings and shoes as they would have done if they had gone on to India."
+  },
+  {
+   "scan": "NL-HaNA_1.04.02_3999_0058",
+   "what": "A carpenters' and wagon makers' shed has been converted into a bazaar.",
+   "why": "A 100-by-18-foot workshop becomes a public marketplace after its craftspeople receive temporary space in the new hospital. The following page describes daily food sales and a market master responsible for inspection, measures and weighing. The archive links ordinary civic arrangements to the Company's building programme.",
+   "quote": "But now that they have temporarily been allowed suitable working space in the new hospital, we have turned that shed into a bazaar or common marketplace, such as one has everywhere..."
+  },
+  {
+   "scan": "NL-HaNA_1.04.02_3999_0060",
+   "what": "Fishing boats bring Company supplies ashore to sell or barter with free burghers.",
+   "why": "Spirits, biscuit, rice and cordage are exchanged for grain, sheep and chickens. Officials call this smuggling and propose a river guardhouse, but admit that they cannot take on every task at once. The account gives the authorities' view; the traders' explanations are absent.",
+   "quote": "But so as not to take on everything at once, we shall see what time we have to spare for this in the period ahead."
+  }
+ ],
+ "pages": 10,
+ "read": 6,
+ "blank": 0,
+ "unreadable": 0,
+ "repeat": 4,
+ "missing": 0,
+ "english_words": 1289,
+ "people": 14,
+ "places": 6,
+ "corrections": 23,
+ "rows": [
+  {
+   "scan": "NL-HaNA_1.04.02_3999_0051",
+   "status": "read",
+   "summary": "Officials describe the outerwork begun on 7 November 1663, estimate another 5000 guilders to finish it, and ask for an early decision about replacing the fort's earthen ramparts with stone walls.",
+   "english": "...one and the same building, but at times four or five carpenters or masons at once have been taken off it and employed for a month, two or three, as need required, on other works or repairs to redoubts, guardhouses, stables and so forth. Nevertheless, with so few men and in so short a time, namely since 7 November 1663, when the first stone was laid, it has now been made into so solid an outerwork that all who inspect its height and thick walls, or walk upon them, must marvel at it.\nWe hope that everything still lacking will be completely finished and completed, outside and inside, within the two years, or before November comes. Yet, according to the estimate made, about 5000 guilders will still be needed and will have to be spent on fired bricks, roof tiles, planks, iron, lead and so forth.\nIf it should now be Your Honours' wish and pleasure to order us next year to begin on this fort as well, and to enclose these defective earthen ramparts all round with a strong stone wall according to the plan, or of whatever size Your Honours might desire, we would heartily wish to be told as soon as possible, so that all these workmen, who are now accustomed to the place, could immediately again... [continues on scan 0056; scans 0052–0055 repeat earlier pages]",
+   "people": [
+    {
+     "name": "unnamed carpenters and masons",
+     "role": "workers sometimes reassigned in groups of four or five for one to three months",
+     "line": 3
+    }
+   ],
+   "places": [],
+   "dates": [
+    {
+     "as_written": "7=en 9ber A„o 1663",
+     "normalized": "1663-11-07",
+     "line": 8
+    },
+    {
+     "as_written": "aleer November comt",
+     "normalized": "1665-11",
+     "line": 14
+    },
+    {
+     "as_written": "toecomende Iaer",
+     "normalized": "1666",
+     "line": 21
+    }
+   ],
+   "ships": [],
+   "corrections": [
+    {
+     "line": 25,
+     "htr": "onvangen",
+     "reading": "omvangen",
+     "confidence": "high",
+     "basis": "Manuscript image inspected in this run; see image-checks.json."
+    },
+    {
+     "line": 25,
+     "htr": "sar„",
+     "reading": "har„",
+     "confidence": "high",
+     "basis": "Manuscript image inspected in this run; see image-checks.json."
+    },
+    {
+     "line": 26,
+     "htr": "soe",
+     "reading": "hoe",
+     "confidence": "high",
+     "basis": "Manuscript image inspected in this run; see image-checks.json."
+    }
+   ],
+   "notes": "Unverified AI draft. The image was inspected. The opening continues scan 0050 in the preceding batch. 9ber means November. The two-year interval runs from the stated foundation date in 1663; November 1665 is an inferred year, and the text says before November, not a particular day. The 5000 guilders are a further estimate, not a total historical cost. No modern conversion is supplied. The proposed stone enclosure of the fort is conditional on the directors' authorization. Catchword wercq is not translated twice.",
+   "repeat_of": null
+  },
+  {
+   "scan": "NL-HaNA_1.04.02_3999_0052",
+   "status": "repeat",
+   "summary": "Another scan of the construction-cost page already drafted as scan 0050 in batch C1591.",
+   "english": "",
+   "people": [],
+   "places": [],
+   "dates": [],
+   "ships": [],
+   "corrections": [],
+   "notes": "The manuscript image and HTR were compared with scan 0050. Same page: 7401.18.1 in material expenditure, 318.16 in extra payments, total 7720.14.1, and the 14/15/9 craftsmen. Not counted as a new English page. The HTR's initial 17401 remains a machine-reading error; no new translation or correction count is duplicated here.",
+   "repeat_of": "NL-HaNA_1.04.02_3999_0050"
+  },
+  {
+   "scan": "NL-HaNA_1.04.02_3999_0053",
+   "status": "repeat",
+   "summary": "Repeated photograph of the page translated under scan 0051.",
+   "english": "",
+   "people": [],
+   "places": [],
+   "dates": [],
+   "ships": [],
+   "corrections": [],
+   "notes": "Image inspected. Same manuscript page numbered 20, with the 7 November 1663 foundation date and 5000-guilder estimate. Same text and ink features, although these are different image files.",
+   "repeat_of": "NL-HaNA_1.04.02_3999_0051"
+  },
+  {
+   "scan": "NL-HaNA_1.04.02_3999_0054",
+   "status": "repeat",
+   "summary": "Another photograph of the construction-cost page already drafted under scan 0050.",
+   "english": "",
+   "people": [],
+   "places": [],
+   "dates": [],
+   "ships": [],
+   "corrections": [],
+   "notes": "Image inspected. Same manuscript page as scans 0050 and 0052. Marked as a repeat of the existing reading, rather than of another repeat. No duplicate English or correction count.",
+   "repeat_of": "NL-HaNA_1.04.02_3999_0050"
+  },
+  {
+   "scan": "NL-HaNA_1.04.02_3999_0055",
+   "status": "repeat",
+   "summary": "A third photograph in this batch of the page translated under scan 0051.",
+   "english": "",
+   "people": [],
+   "places": [],
+   "dates": [],
+   "ships": [],
+   "corrections": [],
+   "notes": "Image inspected. Same manuscript page numbered 20 as scans 0051 and 0053, including the distinctive ink blot and the request to retain the trained workforce.",
+   "repeat_of": "NL-HaNA_1.04.02_3999_0051"
+  },
+  {
+   "scan": "NL-HaNA_1.04.02_3999_0056",
+   "status": "read",
+   "summary": "The officials contrast the cost of renewing rotten timber defences with a conditional three-year plan for a stone castle, requesting 200 additional soldiers and supplies.",
+   "english": "...be given work, or otherwise we could let some of them leave for Batavia. For Your Honours should know that, if the masonry work on it is not to begin next year but is postponed for some years longer, we shall necessarily have to put new defensive stakes all round the outside at the top of the rampart and an entirely new palisade below, around the berm. Each stake, 9 to 10 feet long, costs a heavy shilling. We must do this because the timbers in the ground have nearly all rotted away.\nBut we see a way in which this defective earthen fort could be turned into an excellent stone castle within three years, if, with Your Honours' permission, we might take another 200 soldiers ashore from passing ships to help us. We could then begin work in four places at once and could probably complete it in the stated time, since the work would consist simply of exterior masonry in stone, which splits very well and which we have now become skilled at handling.\nIn that event we also trust that Your Honours will provide us with more materials, supplies of brandy, tobacco, clothing and other necessities, as listed in the accompanying request, especially many coarse woollen coats, woollen stockings and... [continues on scan 0057]",
+   "people": [
+    {
+     "name": "200 additional soldiers",
+     "role": "proposed construction workforce to be taken ashore from passing ships if authorized",
+     "line": 16
+    }
+   ],
+   "places": [
+    {
+     "name": "batavia",
+     "line": 1
+    }
+   ],
+   "dates": [
+    {
+     "as_written": "toecomende Iaer",
+     "normalized": "1666",
+     "line": 3
+    }
+   ],
+   "ships": [],
+   "corrections": [
+    {
+     "line": 1,
+     "htr": "des neek",
+     "reading": "des neen",
+     "confidence": "high",
+     "basis": "Manuscript image inspected in this run; see image-checks.json."
+    },
+    {
+     "line": 11,
+     "htr": "souten",
+     "reading": "houten",
+     "confidence": "high",
+     "basis": "Manuscript image inspected in this run; see image-checks.json."
+    },
+    {
+     "line": 17,
+     "htr": "sulpe",
+     "reading": "hulpe",
+     "confidence": "high",
+     "basis": "Manuscript image inspected in this run; see image-checks.json."
+    }
+   ],
+   "notes": "Unverified AI draft. The image was inspected. Des neen means otherwise, in the alternative to providing further work. The 200 soldiers are requested additions, not the current garrison total. Three years is a conditional estimate, not a completed project or a calendar completion date. The 9–10 feet measures each palisade stake, not the height of the proposed castle wall. Heavy shilling is retained without currency conversion. Stormpalen and staket are rendered defensive stakes and palisade. The exact geological type of klipsteen is not identified. A stray HTR o at line 22 is not treated as prose.",
+   "repeat_of": null
+  },
+  {
+   "scan": "NL-HaNA_1.04.02_3999_0057",
+   "status": "read",
+   "summary": "Soldiers complain that Cape construction work wears out clothing at more than twice the rate of service in India. Officials propose annual clothing or a monthly increase in food allowance.",
+   "english": "...dry-leather shoes, since these necessities are worn out most of all among the workmen. This is what the ordinary soldiers complain about most. They say that, with such heavy labour here in the Honourable Company's service, they wear out more than twice as many clothes, stockings and shoes as they would have done if they had gone on to India. We do indeed find this to be so.\nThis gives us cause to request further, with all submission, that, if Your Honours consider that the aforesaid fortification should be undertaken as soon as possible and that all the aforesaid soldiers should be kept working on it, we may in Your Honours' name allow each man, every year, over and above his pay, one coarse woollen coat, one pair of stockings and two pairs of shoes, in recognition of such constant, grinding labour. Alternatively, we ask to grant them a small monthly increase in their food allowance, to give them better heart for such work.\nFor Your Honours can readily understand that it must be hard for some of these poor wretches, particularly those who have little standing to their credit, when they see that not only their monthly pay... [continues on scan 0058]",
+   "people": [
+    {
+     "name": "ordinary soldiers",
+     "role": "workers whose complaints about clothing and pay are reported by officials",
+     "line": 5
+    }
+   ],
+   "places": [
+    {
+     "name": "Jndia",
+     "line": 9
+    }
+   ],
+   "dates": [],
+   "ships": [],
+   "corrections": [
+    {
+     "line": 2,
+     "htr": "ten aenken",
+     "reading": "ten aensien",
+     "confidence": "high",
+     "basis": "Manuscript image inspected in this run; see image-checks.json."
+    },
+    {
+     "line": 22,
+     "htr": "versogingh",
+     "reading": "verhogingh",
+     "confidence": "high",
+     "basis": "Manuscript image inspected in this run; see image-checks.json."
+    },
+    {
+     "line": 26,
+     "htr": "Inckelaers",
+     "reading": "Suckelaers",
+     "confidence": "high",
+     "basis": "Manuscript image inspected in this run; see image-checks.json."
+    }
+   ],
+   "notes": "Unverified AI draft. The image was inspected, including the lower-page insertion. The interlinear niet in source line 27 belongs after die in line 28: die niet veel te goet en hebben. It means those with little pay standing to their credit; it must not become those with much credit. Meer als eens soo veel is read as more than twice as much. Dry-leather shoes closely retains drooglere schoenen without assigning a modern footwear type. Pije Rocq is a coarse woollen coat. Costgelt is food or board allowance, distinguished from ordinary pay. The annual clothing and monthly allowance increase are alternatives requested from the directors, not benefits already granted. Slavigen describes the drudgery of wage-earning soldiers here; it does not identify them as legally enslaved. The soldiers' own words reach us through the officials' report.",
+   "repeat_of": null
+  },
+  {
+   "scan": "NL-HaNA_1.04.02_3999_0058",
+   "status": "read",
+   "summary": "The same soldiers perform heavy daytime labour and three to four hours of sentry duty each night. Officials also describe new redoubts and a former workshop converted into a bazaar.",
+   "english": "...has mostly to be spent on clothes which they wear out in Your Honours' service, hauling timber out of the mountains, carrying shells on Robben Island, breaking stone, burning lime and doing similar heavy labour. Moreover, when they have come home weary and exhausted, they must still stand sentry here in the fort for three or four hours every night. Until now it has not been possible to arrange things otherwise. Yet we hope that Your Honours will give this proper consideration and in due course extend the usual kindness to these daily labourers as well.\nMeanwhile we shall divide the aforesaid craftsmen and, with the smaller half, begin the two redoubts laid out more than a year ago near Bosheuvel [?], at two suitable passages, together with a new cavalry guardhouse, and try to get them under a roof as soon as possible.\nLast year we had to put up a shed 100 feet long and 18 feet wide on the west side, about two stone's throws from the new work, close to the beach, so that our carpenters, wagon makers and others could work in it. But now that they have temporarily been allowed suitable working space in the new hospital, we have turned that shed into a bazaar or common marketplace, such as one has everywhere... [continues on scan 0059]",
+   "people": [
+    {
+     "name": "unnamed daily labourers",
+     "role": "soldiers doing heavy labour and nightly sentry duty",
+     "line": 6
+    },
+    {
+     "name": "unnamed craftsmen",
+     "role": "workforce to be divided, with the smaller portion assigned to redoubts and a cavalry guardhouse",
+     "line": 13
+    },
+    {
+     "name": "carpenters and wagon makers",
+     "role": "workers moved temporarily from a shed to the new hospital",
+     "line": 23
+    }
+   ],
+   "places": [
+    {
+     "name": "Robben Eijlandt",
+     "line": 3
+    },
+    {
+     "name": "bosheuvel [?]",
+     "line": 15
+    }
+   ],
+   "dates": [
+    {
+     "as_written": "verleden Jaer",
+     "normalized": "1664",
+     "line": 20
+    }
+   ],
+   "ships": [],
+   "corrections": [
+    {
+     "line": 15,
+     "htr": "bosseuvel",
+     "reading": "bosheuvel",
+     "confidence": "medium",
+     "basis": "Manuscript image inspected in this run; see image-checks.json."
+    },
+    {
+     "line": 18,
+     "htr": "niet den Eersten",
+     "reading": "met den Eersten",
+     "confidence": "high",
+     "basis": "Manuscript image inspected in this run; see image-checks.json."
+    },
+    {
+     "line": 20,
+     "htr": "Sij",
+     "reading": "Wij",
+     "confidence": "high",
+     "basis": "Manuscript image inspected in this run; see image-checks.json."
+    }
+   ],
+   "notes": "Unverified AI draft. The image was inspected. Met den Eersten means as soon as possible; the HTR niet would produce a false negation. Wij, not Sij, begins the shed paragraph, so the officials report their own action. Robben Island shell carrying is translated without inventing a production volume or claiming all the listed tasks took place there. Three to four hours is nightly sentry duty in addition to the described labour, not the working day. The smaller half is left unquantified. Bosheuvel is a tentative reading; no precise modern site or named redoubt has been assigned. The 100 by 18 feet describes the shed. The hospital workspace is explicitly temporary. The bazaar description continues on 0059.",
+   "repeat_of": null
+  },
+  {
+   "scan": "NL-HaNA_1.04.02_3999_0059",
+   "status": "read",
+   "summary": "A market master regulates the bazaar; two potters get a house and kiln; a finished watermill awaits installation because local horses cannot adequately power a horse mill. A guardhouse is proposed against smuggling.",
+   "english": "...in India, for the convenience of anyone who wishes to sell fresh meat, fish, vegetables and so forth there each day. We have appointed a supervisor or market master over it, and have also assigned him the duties of inspecting goods, checking measures and supervising weighing, so that better trade may be encouraged among these ignorant farmers and everything may proceed in good order.\nWe have finally also found two potters and taken them ashore. We are now having a suitable house with a kiln built for them. Time will show how it turns out.\nThe new watermill has meanwhile also been finished, but it is now lying dismantled in a loft in the outerwork. When the return fleet has departed, we shall have it erected at the place selected for it and give it a trial, because a horse mill cannot be worked satisfactorily here with these horses, which are too small and too weak for such heavy work.\nIt would also be very necessary to put a guardhouse on one side or the other at the front, on the beach at the Salt River, to prevent the smuggling carried on there between the free burghers and the Company's... [continues on scan 0060]",
+   "people": [
+    {
+     "name": "unnamed market master",
+     "role": "supervisor also charged with inspection, measures and weighing",
+     "line": 5
+    },
+    {
+     "name": "unnamed farmers",
+     "role": "the officials' disparagingly described market participants",
+     "line": 8
+    },
+    {
+     "name": "two unnamed potters",
+     "role": "craftsmen taken ashore, for whom a house and kiln are being built",
+     "line": 10
+    },
+    {
+     "name": "free burghers",
+     "role": "participants in the smuggling described across scans 0059–0060",
+     "line": 27
+    }
+   ],
+   "places": [
+    {
+     "name": "Jndia",
+     "line": 2
+    },
+    {
+     "name": "Zoute reviere",
+     "line": 25
+    }
+   ],
+   "dates": [],
+   "ships": [],
+   "corrections": [
+    {
+     "line": 3,
+     "htr": "pleijs",
+     "reading": "vleijs",
+     "confidence": "high",
+     "basis": "Manuscript image inspected in this run; see image-checks.json."
+    },
+    {
+     "line": 8,
+     "htr": "verweigt",
+     "reading": "verweckt",
+     "confidence": "high",
+     "basis": "Manuscript image inspected in this run; see image-checks.json."
+    },
+    {
+     "line": 12,
+     "htr": "over",
+     "reading": "oven",
+     "confidence": "high",
+     "basis": "Manuscript image inspected in this run; see image-checks.json."
+    },
+    {
+     "line": 16,
+     "htr": "dochheijt",
+     "reading": "doch leijt",
+     "confidence": "high",
+     "basis": "Manuscript image inspected in this run; see image-checks.json."
+    },
+    {
+     "line": 20,
+     "htr": "praeve",
+     "reading": "proeve",
+     "confidence": "high",
+     "basis": "Manuscript image inspected in this run; see image-checks.json."
+    },
+    {
+     "line": 24,
+     "htr": "Den wachthuijs",
+     "reading": "Een wachthuijs",
+     "confidence": "high",
+     "basis": "Manuscript image inspected in this run; see image-checks.json."
+    }
+   ],
+   "notes": "Unverified AI draft. The image was inspected. Ignorant farmers renders the officials' domme boeren and records their attitude, not this draft's judgment. The potters are unnamed and no ship of recruitment is specified. Oven is rendered kiln in the pottery context; it is not a kitchen oven supplied to the bazaar. Completion of the watermill does not mean it is operating: it is dismantled and awaits installation and a trial. No horsepower, output or mechanical design is inferred. The guardhouse is proposed, not already built. Salt River renders the named Zoute reviere. The reference to Company servants is completed on 0060.",
+   "repeat_of": null
+  },
+  {
+   "scan": "NL-HaNA_1.04.02_3999_0060",
+   "status": "read",
+   "summary": "Officials describe barter conducted through fishing boats, ship ivory and rhinoceros horns on Walcheren, and return 97 defective firearm barrels after bursting barrels have injured 12 people.",
+   "english": "...servants when ships are lying here. For we have often found that the boats which go fishing in the aforesaid river bring much strong drink, ship's biscuit, rice, small cordage and so forth ashore, and that these are sold to the aforesaid free burghers or bartered for grain, sheep, chickens and so forth. But so as not to take on everything at once, we shall see what time we have to spare for this in the period ahead.\nWe have had a chest shipped aboard the Walcheren containing 25 whole and half elephant tusks and 7 rhinoceros horns, which have from time to time been bartered from the Hottentots [the officials' colonial term for Indigenous people] and kept until now. Their weights and costs can be seen in the accompanying small invoice.\nWe have also had 97 old, unserviceable gun, musket and pistol barrels packed in a chest and sent with the same ship. In their place we humbly request that only 60 good, strong snaphaunce guns be sent to us next year, since those previously sent have proved lightly made, poor stuff. 12 people have suffered serious wounds to their heads and hands from bursting barrels within the past two years. Among them are five... [continues on scan 0061, outside this batch]",
+   "people": [
+    {
+     "name": "Company servants",
+     "role": "participants in trade the officials describe as smuggling",
+     "line": 1
+    },
+    {
+     "name": "free burghers",
+     "role": "buyers or barter partners for goods brought ashore in fishing boats",
+     "line": 5
+    },
+    {
+     "name": "hottentoosen",
+     "role": "the officials' colonial collective term for Indigenous people from whom tusks and horns were bartered",
+     "line": 13
+    },
+    {
+     "name": "12 unnamed injured people",
+     "role": "people wounded by bursting firearm barrels during the previous two years",
+     "line": 26
+    }
+   ],
+   "places": [],
+   "dates": [
+    {
+     "as_written": "anno aenstaende",
+     "normalized": "1666",
+     "line": 20
+    }
+   ],
+   "ships": [
+    {
+     "name": "walcheren",
+     "line": 10
+    }
+   ],
+   "corrections": [
+    {
+     "line": 8,
+     "htr": "salen",
+     "reading": "halen",
+     "confidence": "high",
+     "basis": "Manuscript image inspected in this run; see image-checks.json."
+    },
+    {
+     "line": 13,
+     "htr": "sottentoosen",
+     "reading": "hottentoosen",
+     "confidence": "high",
+     "basis": "Manuscript image inspected in this run; see image-checks.json."
+    },
+    {
+     "line": 15,
+     "htr": "dunnen",
+     "reading": "cunnen",
+     "confidence": "high",
+     "basis": "Manuscript image inspected in this run; see image-checks.json."
+    },
+    {
+     "line": 19,
+     "htr": "mutquet",
+     "reading": "musquet",
+     "confidence": "high",
+     "basis": "Manuscript image inspected in this run; see image-checks.json."
+    },
+    {
+     "line": 27,
+     "htr": "sanden",
+     "reading": "handen",
+     "confidence": "high",
+     "basis": "Manuscript image inspected in this run; see image-checks.json."
+    }
+   ],
+   "notes": "Unverified AI draft. The image was inspected, including the injury count and the heads/hands wording. 25 is the combined count of whole and half tusks, not 25 of each or 25 elephants. Seven is a count of horns, not necessarily animals. The 97 returned objects are barrels; the 60 requested replacements are guns. No exact date for any injury is given. The injured people are not named or expressly identified as soldiers in this passage. The phrase about five people is completed by scan 0061, lines 2–3: getelt werden, die daer mede hare duijmen / verloren hebben, meaning counted among them who thereby lost their thumbs. That continuation was checked against its image and is preserved as context-0061.json; it is not counted as a seventh translated page. No deaths are asserted. The colonial collective name is retained and identified in the English; no individual Indigenous trading partners are named.",
+   "repeat_of": null
+  }
+ ]
+}
