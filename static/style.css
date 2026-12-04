@@ -15,7 +15,11 @@ html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.125rem/1.6 var(--body); }
 a { color: var(--blue); text-underline-offset: 0.15em; }
 a:hover { color: var(--ink); }
-:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.no-js .needs-js { display: none !important; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 6px var(--gold); }
+.top :focus-visible, .foot :focus-visible { outline-color: var(--gold); box-shadow: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 1rem; top: 1rem; background: var(--paper); padding: 0.5rem; z-index: 2; }
@@ -324,9 +328,9 @@ mark { background: var(--gold); color: var(--ink); padding: 0 0.15rem; }
 .sb-card .sb-rungs span, .sb-card .sb-rungs b { color: #fff; }
 .sb-pick { margin: .6rem 0 .8rem; }
 .sb-pick label { display: block; margin: .35rem 0; }
-.sb-item .tablet, .sb-results .tablet { font-family: "Noto Sans Cuneiform", "Source Serif 4", serif; }
-.sb-item, .sb-item p, #sb-prompt, .sb-results .tablet { font-family: "Source Serif 4", "Noto Sans Cuneiform", serif; }
-#sb-prompt { font-family: ui-monospace, Menlo, Consolas, "Noto Sans Cuneiform", monospace; }
+.sb-item .tablet, .sb-results .tablet { font-family: "Noto Sans Cuneiform", "Segoe UI Historic", "Source Serif 4", serif; }
+.sb-item, .sb-item p, #sb-prompt, .sb-results .tablet { font-family: "Source Serif 4", "Noto Sans Cuneiform", "Segoe UI Historic", serif; }
+#sb-prompt { font-family: ui-monospace, Menlo, Consolas, "Noto Sans Cuneiform", "Segoe UI Historic", monospace; }
 
 /* ---------- ScribeBench Ladder ---------- */
 .ld-rungs { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0 .6rem; }
@@ -334,16 +338,16 @@ mark { background: var(--gold); color: var(--ink); padding: 0 0.15rem; }
 .ld-rung span { font: 400 .72rem "Source Serif 4", Georgia, serif; margin-top: .2rem; }
 .ld-rung[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .ld-rung:hover { background: var(--gold); color: var(--ink); }
-.ld-rung:focus-visible, .ld-tab:focus-visible, .ld-code select:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.ld-rung:focus-visible, .ld-tab:focus-visible, .ld-code select:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 6px var(--gold); }
 .ld-play.loading .ld-ai, .ld-play.loading .ld-human { opacity: .4; }
 .ld-tabs { display: flex; gap: 0; margin: 1.2rem 0 .8rem; border-bottom: 2px solid var(--ink); }
 .ld-tab { font: 600 1rem "Bricolage Grotesque", system-ui, sans-serif; padding: .6rem 1rem; border: 0; background: transparent; color: var(--ink); cursor: pointer; border-radius: 6px 6px 0 0; }
-.ld-tab[aria-selected="true"] { background: var(--ink); color: #fff; }
+.ld-tab[aria-pressed="true"] { background: var(--ink); color: #fff; }
 #ld-prompt, .ld-answers { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .85rem; }
 .ld-codes { display: grid; grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); gap: .5rem .8rem; margin: 1rem 0 .4rem; max-width: 62rem; }
 .ld-code { display: flex; align-items: center; gap: .5rem; padding: .35rem .5rem; background: #fff; border: 1px solid var(--rule); border-radius: 6px; }
 .ld-code span { font: 700 .9rem ui-monospace, Menlo, Consolas, monospace; color: var(--ink); min-width: 2.6rem; }
-.ld-code select { flex: 1; font: inherit; font-size: .95rem; padding: .25rem .3rem; border: 1px solid #999; border-radius: 4px; background: #fff; min-width: 0; }
+.ld-code select { flex: 1; font: inherit; font-size: .95rem; padding: .25rem .3rem; border: 1px solid #767676; border-radius: 4px; background: #fff; min-width: 0; }
 .ld-code.dup { border-color: #b3261e; background: #fbeceb; }
 .ld-progress { margin: .4rem 0 1rem; }
 .ld-clues { list-style: none; padding: 0; margin: 0 0 1rem; max-width: 62rem; counter-reset: clue; }
@@ -364,7 +368,7 @@ mark { background: var(--gold); color: var(--ink); padding: 0 0.15rem; }
 .ld-reveal tr.ok td:nth-child(2) { color: #2e7d32; } .ld-reveal tr.wrong td:nth-child(2) { color: #b3261e; } .ld-reveal tr.skip td:nth-child(2) { color: #4a5068; font-style: italic; }
 .ld-lemma { font-style: italic; }
 @media (max-width: 640px) {
-  .ld-reveal thead { display: none; }
+  .ld-reveal thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .ld-reveal tr { display: grid; grid-template-columns: 3.5rem 1fr 1fr; padding: .4rem 0; border-bottom: 1px solid var(--rule); }
   .ld-reveal td { border: 0; padding: .1rem .4rem .1rem 0; }
   .ld-reveal td:nth-child(4), .ld-reveal td:nth-child(5) { grid-column: 2 / 4; font-size: .88rem; }
@@ -390,3 +394,8 @@ mark { background: var(--gold); color: var(--ink); padding: 0 0.15rem; }
 .badge-disputed { color: #8a2a12; background: #fbe9e3; }
 .linklike { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
 .s-events { font-size: .92rem; margin: .3rem 0 .6rem 1.2rem; }
+
+.ld-orig { display: block; font-size: .85rem; color: #4a5068; }
+.s-card h2.s-title { font-size: 1rem; display: inline; margin: 0; }
+.s-card h3 { font-size: .95rem; }
+.copy-msg { display: inline-block; margin-left: .4rem; }

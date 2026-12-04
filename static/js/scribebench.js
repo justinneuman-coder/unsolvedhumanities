@@ -28,13 +28,11 @@
 
   // copy prompt
   $('.sb-copy').addEventListener('click', function () {
-    var ta = $('#sb-prompt'), b = this;
-    var done = function () { b.textContent = 'Copied. Paste it into your AI'; setTimeout(function () { b.textContent = 'Copy the test'; }, 4000); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(done, function () { ta.select(); document.execCommand('copy'); done(); });
-    else { ta.select(); document.execCommand('copy'); done(); }
+    var ta = $('#sb-prompt');
+    UHCopy(ta.value, ta, this.parentNode.querySelector('.copy-msg'), 'Copied. Paste it into your AI.');
   });
 
-  function lines(rows) { return '<div class="tablet">' + rows.map(function (r) { return '<div><span class="ln">' + esc(r[0]) + '</span> ' + esc(r[1]) + '</div>'; }).join('') + '</div>'; }
+  function lines(rows) { return '<div class="tablet" lang="' + (d_form === 'sux-b' ? 'sux-Xsux' : 'sux-Latn') + '">' + rows.map(function (r) { return '<div><span class="ln">' + esc(r[0]) + '</span> ' + esc(r[1]) + '</div>'; }).join('') + '</div>'; }
   function tagline(d) {
     var miss = d.rows.filter(function (r) { return !r.ok; });
     if (d.score === d.total) return 'A clean sheet. Now give it something nobody has an answer key for.';
@@ -80,17 +78,18 @@
     d_form = d.form || 'sux-a';
     lastCard = d;
     out.hidden = false;
-    out.innerHTML = '<h2>' + (full ? 'The result' : 'A shared result') + '</h2>' + card(d) + (full ? '<p class="lead-small">' + esc(tagline(d)) + '</p>' : '') + share(d)
+    out.innerHTML = '<h2 tabindex="-1">' + (full ? 'The result' : 'A shared result') + '</h2>' + card(d) + (full ? '<p class="lead-small">' + esc(tagline(d)) + '</p>' : '') + share(d)
       + '<p class="cta"><a class="btn" href="/run/tablet/">Now try a real tablet</a><a class="btn btn-quiet" href="#sb-take">' + (full ? 'Test another AI' : 'Test your own AI') + '</a></p>'
       + '<p class="meta">That was a test with known answers. The real work has none: ' + esc(root.dataset.queue) + ' tablets are waiting with no English on Oracc.</p>'
       + (full ? '<h3>Every question, misses first</h3>' + rows.map(item).join('') : '') + (full ? mine() : '')
       + '<p class="meta">Reported by the person who ran it: the AI\'s name and whether search was off are not verified. One run is a snapshot; the same AI can score differently tomorrow.</p>';
-    out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    UHScroll(out, { block: 'start' });
+    out.querySelector('h2').focus({ preventScroll: true });
   }
 
   root.addEventListener('click', function (e) {
     var b = e.target.closest('.sb-copylink');
-    if (b && navigator.clipboard) navigator.clipboard.writeText(b.dataset.t).then(function () { b.textContent = 'Copied'; });
+    if (b) { var m = b.parentNode.querySelector('.copy-msg'); if (!m) { m = document.createElement('span'); m.className = 'meta copy-msg'; m.setAttribute('role', 'status'); b.after(m); } UHCopy(b.dataset.t, null, m, 'Copied the line.'); }
     var sv = e.target.closest('.sb-saveimg');
     if (sv && lastCard && window.UHCard) UHCard.save(UHCard.sbSpec(lastCard, lastCard.model), 'scribebench-' + (lastCard.id || 'result') + '.png');
   });
@@ -98,16 +97,17 @@
   $('.sb-form').addEventListener('submit', function (e) {
     e.preventDefault();
     var btn = $('.sb-go'), msg = $('.sb-msg');
-    btn.disabled = true; btn.textContent = 'Scoring…'; msg.textContent = '';
+    if (btn.getAttribute('aria-disabled') === 'true') return;
+    btn.setAttribute('aria-disabled', 'true'); btn.textContent = 'Scoring…'; msg.textContent = '';
     fetch('/api/scribebench/grade', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ form: FORM.id, model: $('.sb-modelname').value, answers: $('.sb-answers').value, search: $('.sb-search').checked ? 'off' : 'unknown' }) })
       .then(function (r) { return r.json(); }).then(function (d) {
-        btn.disabled = false; btn.textContent = 'Score it';
+        btn.removeAttribute('aria-disabled'); btn.textContent = 'Score it';
         if (!d.ok) { msg.textContent = d.error || 'That didn\'t work. Try again.'; return; }
         var runs = store.get('sb-runs') || [];
         runs.unshift({ id: d.id, form: d.form, model: d.model, score: d.score, total: d.total, bluffs: d.bluffs, rungs: d.rungs });
         store.set('sb-runs', runs.slice(0, 12));
         show(d, true);
-      }).catch(function () { btn.disabled = false; btn.textContent = 'Score it'; msg.textContent = 'The scorer didn\'t answer. Your text is still in the box; try again in a minute.'; });
+      }).catch(function () { btn.removeAttribute('aria-disabled'); btn.textContent = 'Score it'; msg.textContent = 'The scorer didn\'t answer. Your text is still in the box; try again in a minute.'; });
   });
 
   var m = location.search.match(/[?&]run=(\d+)/);

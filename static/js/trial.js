@@ -26,10 +26,10 @@
 
   function show() {
     $('.t-id').textContent = item.id + (item.label ? ', ' + item.label : '');
-    $('.t-text').innerHTML = kind === 'egypt' ? '<p class="hiero" lang="egy">' + esc(item.hieroglyphs) + '</p><p class="translit">' + esc(item.transliteration) + '</p>'
+    $('.t-text').innerHTML = kind === 'egypt' ? '<p class="hiero" lang="egy-Egyp">' + esc(item.hieroglyphs) + '</p><p class="translit" lang="egy-Latn">' + esc(item.transliteration) + '</p>'
       : kind === 'cape' ? '<div class="htr">' + item.lines.map(esc).join('<br>') + '</div>'
       : kind === 'latin' ? esc(item.text).replace(/\[MASK:(\d+)\]/, '<mark>[MASK:$1]</mark>')
-      : '<table class="lines-table"><tbody>' + item.lines.map(function (l) { return '<tr><td>' + esc(l[0]) + '</td><td class="translit">' + esc(l[1]) + '</td></tr>'; }).join('') + '</tbody></table>';
+      : '<table class="lines-table"><thead><tr><th scope="col">Line</th><th scope="col">Sumerian</th></tr></thead><tbody>' + item.lines.map(function (l) { return '<tr><td>' + esc(l[0]) + '</td><td class="translit" lang="sux-Latn">' + esc(l[1]) + '</td></tr>'; }).join('') + '</tbody></table>';
     $('.t-prompt').value = prompt(item);
     $('.t-answer').value = '';
     $('.t-result').innerHTML = '';
@@ -74,7 +74,7 @@
       verdict = 'Draft translation';
       html = '<p class="t-verdict near"><b>Now compare.</b> Below is what the Sumerian dictionary says each word means. Did your AI get the numbers, the goods, the names and the verbs? Nobody has put this tablet into English on Oracc, so your AI\'s translation is a new draft. Send it to us and it joins the queue, labeled unverified.</p>'
         + '<table class="lines-table"><thead><tr><th>Line</th><th>Sumerian</th><th>Dictionary meanings</th></tr></thead><tbody>'
-        + item.lines.map(function (l) { return '<tr><td>' + esc(l[0]) + '</td><td class="translit">' + esc(l[1]) + '</td><td>' + esc(l[2]) + '</td></tr>'; }).join('') + '</tbody></table>'
+        + item.lines.map(function (l) { return '<tr><td>' + esc(l[0]) + '</td><td class="translit" lang="sux-Latn">' + esc(l[1]) + '</td><td>' + esc(l[2]) + '</td></tr>'; }).join('') + '</tbody></table>'
         + (item.draft ? '<p><b>Our first AI draft, for comparison:</b> ' + esc(item.draft) + ' <span class="meta">Also unverified.</span></p>' : '')
         + '<p class="meta"><a href="' + esc(item.cdli) + '">See the tablet at CDLI</a>. ' + esc(item.label || '') + '</p>';
     }
@@ -94,7 +94,8 @@
     var url = location.origin + location.pathname;
     var t = encodeURIComponent(brag + ' ' + url);
     html += '<div class="share"><p class="card-line">' + esc(brag) + '</p><p class="share-links"><a href="https://bsky.app/intent/compose?text=' + t + '">Post on Bluesky</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url) + '">Post on LinkedIn</a><a href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url) + '">Post on Facebook</a><a href="https://twitter.com/intent/tweet?text=' + t + '">Post on X</a></p></div>';
-    r.innerHTML = html; r.hidden = false; r.focus();
+    r.innerHTML = html; r.hidden = false;
+    var head = r.querySelector('.t-verdict, h3, p'); if (head) { head.setAttribute('tabindex', '-1'); head.focus({ preventScroll: true }); window.UHScroll && UHScroll(head, { block: 'start' }); }
     var n = (store.get('uh-count-' + kind) || 0) + 1; store.set('uh-count-' + kind, n);
     $('.t-count').textContent = 'You\'ve tried ' + n + ' on this device.';
   }
@@ -106,24 +107,25 @@
     var btn = f.querySelector('.t-submit'), out = f.querySelector('.t-sent');
     var name = f.querySelector('.t-name').value.trim(), email = f.querySelector('.t-email').value.trim();
     store.set('uh-name', name); store.set('uh-email', email);
-    btn.disabled = true; btn.textContent = 'Sending…'; out.textContent = '';
+    if (btn.getAttribute('aria-disabled') === 'true') return;
+    btn.setAttribute('aria-disabled', 'true'); btn.textContent = 'Sending…'; out.textContent = '';
     fetch('/api/submit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: last.kind, item: last.item, app: last.app, verdict: last.verdict, answer: last.answer, note: f.querySelector('.t-note').value, name: name, email: email, website: f.querySelector('.t-hp').value }) })
       .then(function (r) { return r.json().then(function (d) { return { r: r, d: d }; }); })
       .then(function (x) {
         if (!x.r.ok || !x.d.ok) throw new Error(x.d.error || 'failed');
-        btn.textContent = 'Sent';
+        btn.textContent = 'Sent'; out.setAttribute('tabindex', '-1');
         out.innerHTML = '<b>Thank you. It\'s in, as number ' + x.d.id + '.</b> <a href="/sent-in/#s' + x.d.id + '">See it on the Sent in page</a>. ' + (x.d.saved ? 'We saved all ' + x.d.saved.answer_chars.toLocaleString('en-US') + ' characters. ' : '') + 'If a reader checks it, they\'ll mark it right, close or wrong.';
-        var n = (store.get('uh-sent') || 0) + 1; store.set('uh-sent', n);
+        var n = (store.get('uh-sent') || 0) + 1; store.set('uh-sent', n); out.focus();
       })
       .catch(function (err) {
-        btn.disabled = false; btn.textContent = 'Send us this result';
+        btn.removeAttribute('aria-disabled'); btn.textContent = 'Send us this result';
         out.innerHTML = esc(err.message && err.message !== 'failed' && err.message !== 'Failed to fetch' ? err.message : 'That didn\'t go through.') + ' You can also <a href="mailto:info@ultra-normal.com?subject=' + encodeURIComponent('Result: ' + last.item) + '&body=' + encodeURIComponent(last.mail) + '">send it by email</a> (the email version is shortened).';
       });
   });
   root.addEventListener('click', function (e) {
-    if (e.target.closest('.t-copy')) { var b = e.target.closest('.t-copy'); navigator.clipboard.writeText($('.t-prompt').value).then(function () { b.textContent = 'Copied. Now paste it into your chat app.'; setTimeout(function () { b.textContent = 'Copy the prompt'; }, 4000); }); }
-    if (e.target.closest('.t-copy2')) { var c = e.target.closest('.t-copy2'); navigator.clipboard.writeText(c.dataset.text).then(function () { c.textContent = 'Copied. Paste it into the same chat.'; }); }
-    if (e.target.closest('.t-next') || e.target.closest('.t-next2')) { pick(); root.scrollIntoView({ behavior: 'smooth' }); }
+    if (e.target.closest('.t-copy')) UHCopy($('.t-prompt').value, $('.t-prompt'), $('.copy-msg'), 'Copied. Now paste it into your chat app.');
+    if (e.target.closest('.t-copy2')) { var c = e.target.closest('.t-copy2'), m = c.parentNode.querySelector('.copy-msg'); if (!m) { m = document.createElement('span'); m.className = 'meta copy-msg'; m.setAttribute('role', 'status'); c.after(m); } UHCopy(c.dataset.text, null, m, 'Copied. Paste it into the same chat.'); }
+    if (e.target.closest('.t-next') || e.target.closest('.t-next2')) { pick(); UHScroll(root); var id = $('.t-id'); id.setAttribute('tabindex', '-1'); id.focus({ preventScroll: true }); }
     if (e.target.closest('.t-check')) check();
   });
   fetch(root.dataset.src).then(function (r) { return r.json(); }).then(function (d) {

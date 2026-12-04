@@ -80,7 +80,7 @@
     var opts = '<option value="">choose</option>' + P.choices.slice().sort().map(function (g) { return '<option>' + esc(g) + '</option>'; }).join('');
     $('.ld-codes').innerHTML = P.codes.map(function (c) { return '<label class="ld-code"><span>' + c + '</span><select name="' + c + '">' + opts + '</select></label>'; }).join('');
     $('.ld-clues').innerHTML = P.clues.map(function (c, i) {
-      return '<li class="ld-clue" data-i="' + i + '"><span class="ld-st" aria-hidden="true"></span><span class="ld-line">' + esc(c.t).replace(/X\d{3}/g, function (x) { return '<b class="ld-x" data-x="' + x + '">' + x + '</b>'; }) + '</span>' +
+      return '<li class="ld-clue" data-i="' + i + '"><span class="ld-st"></span><span class="ld-line" lang="sux-Latn">' + esc(c.t).replace(/X\d{3}/g, function (x) { return '<b class="ld-x" data-x="' + x + '">' + x + '</b>'; }) + '</span>' +
         '<span class="ld-rule">Exactly <b>' + c.k + '</b> of ' + andList(c.c) + ' ' + (c.k === 1 || c.c.length === 1 ? 'means' : 'mean') + ' ' + esc(orList(c.g)) + '.</span></li>';
     }).join('');
     check();
@@ -89,29 +89,30 @@
     if (!P) return;
     var a = picks(), used = {}, dup = {};
     Object.keys(a).forEach(function (c) { var g = a[c]; if (!g) return; if (used[g]) { dup[g] = 1; } used[g] = 1; });
-    $$('.ld-code').forEach(function (l) { var s = l.querySelector('select'); l.classList.toggle('dup', !!dup[s.value]); l.querySelector('span').textContent = s.name + (s.value ? '' : ''); });
+    $$('.ld-code').forEach(function (l) { var s = l.querySelector('select'), d = !!dup[s.value]; l.classList.toggle('dup', d); s.setAttribute('aria-invalid', d ? 'true' : 'false'); l.querySelector('span').textContent = s.name + (d ? ' (used twice)' : ''); });
     var ok = 0, bad = 0;
     $$('.ld-clue').forEach(function (li) {
       var c = P.clues[+li.getAttribute('data-i')], have = 0, open = 0;
       c.c.forEach(function (x) { if (!a[x]) open++; else if (c.g.indexOf(a[x]) >= 0) have++; });
       var st = open ? (have <= c.k && c.k <= have + open ? 'open' : 'bad') : (have === c.k ? 'ok' : 'bad');
       li.className = 'ld-clue ' + st; if (st === 'ok') ok++; if (st === 'bad') bad++;
-      li.querySelector('.ld-st').textContent = st === 'ok' ? '✓' : st === 'bad' ? '✗' : '';
+      li.querySelector('.ld-st').innerHTML = st === 'ok' ? '<span aria-hidden="true">✓</span><span class="vh">Fits. </span>' : st === 'bad' ? '<span aria-hidden="true">✗</span><span class="vh">Broken. </span>' : '<span aria-hidden="true">·</span><span class="vh">Open. </span>';
     });
     var filled = Object.keys(a).filter(function (c) { return a[c]; }).length;
     var solved = filled === P.codes.length && !Object.keys(dup).length && ok === P.clues.length;
-    $('.ld-progress').textContent = filled + ' of ' + P.codes.length + ' words placed. ' + ok + ' of ' + P.clues.length + ' clues fit' + (bad ? ', ' + bad + ' broken' : '') + (Object.keys(dup).length ? '. A meaning is used twice' : '') + '.';
+    $('.ld-progress').textContent = filled + ' of ' + P.codes.length + ' words placed. ' + ok + ' of ' + P.clues.length + ' clues fit' + (bad ? ', ' + bad + ' broken' : '') + (Object.keys(dup).length ? '. Used twice: ' + Object.keys(dup).join(', ') : '') + '.';
     var btn = $('.ld-submit-human');
     btn.textContent = solved ? 'Every clue fits. Check it' : 'Show me the answers';
     btn.classList.toggle('ready', solved);
   }
   root.addEventListener('change', function (e) { if (e.target.closest('.ld-code')) check(); });
+  root.addEventListener('focusin', function (e) { var sel = e.target.closest('.ld-code select'); $$('.ld-x').forEach(function (b) { b.classList.toggle('hl', !!sel && b.getAttribute('data-x') === sel.name); }); });
   root.addEventListener('mouseover', function (e) { var x = e.target.closest('.ld-x'); $$('.ld-x').forEach(function (b) { b.classList.toggle('hl', !!x && b.getAttribute('data-x') === x.getAttribute('data-x')); }); });
 
   // ---------- modes ----------
   function setMode(m) {
     mode = m;
-    $$('.ld-tab').forEach(function (t) { t.setAttribute('aria-selected', String(t.getAttribute('data-mode') === m)); });
+    $$('.ld-tab').forEach(function (t) { t.setAttribute('aria-pressed', String(t.getAttribute('data-mode') === m)); });
     $('.ld-ai').hidden = m !== 'ai';
     $('.ld-human').hidden = m !== 'human';
   }
@@ -119,12 +120,7 @@
   $$('.ld-rung').forEach(function (b) { b.addEventListener('click', function () { setRung(+b.getAttribute('data-n')); }); });
   $('.ld-new').addEventListener('click', function () { setRung(N); });
 
-  $('.ld-copy').addEventListener('click', function () {
-    var ta = $('#ld-prompt'), b = this;
-    var done = function () { b.textContent = 'Copied. Paste it into your AI'; setTimeout(function () { b.textContent = 'Copy the puzzle'; }, 4000); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(done, function () { ta.select(); document.execCommand('copy'); done(); });
-    else { ta.select(); document.execCommand('copy'); done(); }
-  });
+  $('.ld-copy').addEventListener('click', function () { UHCopy($('#ld-prompt').value, $('#ld-prompt'), $('.ld-copymsg'), 'Copied. Paste it into your AI.'); });
 
   function send(body, msgEl) {
     msgEl.textContent = 'Checking…';
@@ -175,7 +171,7 @@
   }
   function show(d) {
     var box = $('.ld-results'), next = RUNGS[RUNGS.indexOf(d.total) + 1];
-    box.innerHTML =
+    box.innerHTML = '<h3 tabindex="-1" class="ld-result-h">Your result</h3>' +
       '<div class="sb-card"><p class="sb-card-top">ScribeBench Ladder · ' + words(d.total) + ' · puzzle ' + esc(d.puzzle) + '</p>' +
       '<p class="sb-model">' + esc(d.model) + '</p><p class="sb-score"><b>' + d.score + '</b><span> of ' + d.total + '</span></p>' +
       '<p class="sb-band">' + (d.wrong ? d.wrong + ' wrong' : 'None wrong') + (d.skipped ? ', ' + d.skipped + ' left open' : '') + '</p>' +
@@ -188,18 +184,18 @@
       '<h3>The answers</h3><table class="ld-reveal"><thead><tr><th>Code</th><th>Answered</th><th>Meaning</th><th>Sumerian word</th><th>Seen in</th></tr></thead><tbody>' +
       d.rows.map(function (r) {
         return '<tr class="' + r.status + '"><td>' + r.code + '</td><td>' + (r.status === 'ok' ? '✓ ' : r.status === 'wrong' ? '✗ ' : '') + esc(r.given || 'left open') + '</td><td><b>' + esc(r.gloss) + '</b></td><td class="ld-lemma">' + esc(r.lemma) + '</td><td>' +
-          r.refs.map(function (x) { return '<a href="https://cdli.earth/' + esc(x.doc) + '" title="' + esc(x.line) + '">' + esc(x.doc) + '</a>'; }).join(', ') + '</td></tr>';
+          r.refs.map(function (x) { return '<a href="https://cdli.earth/' + esc(x.doc) + '">' + esc(x.doc) + '</a><span class="ld-orig" lang="sux-Latn">' + esc(x.line) + '</span>'; }).join('') + '</td></tr>';
       }).join('') + '</tbody></table>' +
-      '<p class="meta">Hover a tablet number to see the original line. Links go to the tablet at CDLI.</p>';
+      '<p class="meta">Each tablet number is followed by its original line. Links go to the tablet at CDLI.</p>';
     box.hidden = false;
-    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    box.querySelectorAll('.ld-go').forEach(function (b) { b.addEventListener('click', function () { setRung(+b.getAttribute('data-n')).then(function () { $('.ld-play').scrollIntoView({ behavior: 'smooth' }); }); }); });
+    UHScroll(box, { block: 'start' }); box.querySelector('.ld-result-h').focus({ preventScroll: true });
+    box.querySelectorAll('.ld-go').forEach(function (b) { b.addEventListener('click', function () { setRung(+b.getAttribute('data-n')).then(function () { UHScroll($('.ld-play')); var p = $('.ld-pid'); p.setAttribute('tabindex', '-1'); p.focus({ preventScroll: true }); }); }); });
     var cl = box.querySelector('.ld-copyline');
-    if (cl) cl.addEventListener('click', function () { if (navigator.clipboard) navigator.clipboard.writeText(cl.getAttribute('data-t')).then(function () { cl.textContent = 'Copied'; }); });
+    if (cl) cl.addEventListener('click', function () { var m = cl.parentNode.querySelector('.copy-msg'); if (!m) { m = document.createElement('span'); m.className = 'meta copy-msg'; m.setAttribute('role', 'status'); cl.after(m); } UHCopy(cl.getAttribute('data-t'), null, m, 'Copied the line.'); });
     var si = box.querySelector('.ld-saveimg');
     if (si) si.addEventListener('click', function () { if (window.UHCard) UHCard.save(UHCard.ladderSpec(d, d.mode === 'human' ? '' : d.model), 'ladder-' + d.id + '.png'); });
     var same = box.querySelector('.ld-same');
-    if (same) same.addEventListener('click', function () { setRung(+same.getAttribute('data-n'), same.getAttribute('data-p')).then(function () { setMode('ai'); $('.ld-play').scrollIntoView({ behavior: 'smooth' }); }); });
+    if (same) same.addEventListener('click', function () { setRung(+same.getAttribute('data-n'), same.getAttribute('data-p')).then(function () { setMode('ai'); UHScroll($('.ld-play')); var p = $('.ld-pid'); p.setAttribute('tabindex', '-1'); p.focus({ preventScroll: true }); }); });
   }
 
   // ---------- start ----------

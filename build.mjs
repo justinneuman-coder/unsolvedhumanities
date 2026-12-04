@@ -204,9 +204,10 @@ function page({ path, title, description, body, jsonld, image }) {
   const url = SITE + path;
   const full = path === '/' ? 'Unsolved Humanities: spare AI capacity for public scholarship' : `${title} | Unsolved Humanities`;
   return `<!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.remove('no-js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(full)}</title>
 <meta name="description" content="${esc(description)}">
@@ -953,13 +954,14 @@ const readIndex = page({
 
 const trialBlock = (kind, src, intro) => `<div id="trial" class="trial" data-kind="${kind}" data-src="${src}">
   ${intro}
+  <noscript><p class="unverified">This activity needs JavaScript, which seems to be off or blocked. The rest of the site works without it.</p></noscript>
   <h2><span class="stepno">1</span> Here's your ${kind === 'latin' ? 'inscription' : kind === 'cape' ? 'page' : kind === 'egypt' ? 'sentence' : 'tablet'}</h2>
   <p class="meta t-id"></p>
   <div class="t-text">Loading…</div>
-  <p><button type="button" class="btn btn-quiet t-next">Give me a different one</button></p>
+  <p class="needs-js"><button type="button" class="btn btn-quiet t-next">Give me a different one</button></p>
   <h2><span class="stepno">2</span> Copy the prompt</h2>
   <p>This copies everything your AI needs: what to do, and the text itself.</p>
-  <p><button type="button" class="btn t-copy">Copy the prompt</button></p>
+  <p class="needs-js"><button type="button" class="btn t-copy">Copy the prompt</button> <span class="meta copy-msg" role="status"></span></p>
   <details><summary>See the prompt</summary><textarea class="t-prompt" rows="12" readonly></textarea></details>
   <h2><span class="stepno">3</span> Paste it into your chat app</h2>
   <p>Open <a href="https://claude.ai/new">Claude</a>, <a href="https://chatgpt.com/">ChatGPT</a> or <a href="https://gemini.google.com/">Gemini</a> in another tab, paste, and send. Then copy the whole answer.</p>
@@ -968,9 +970,10 @@ const trialBlock = (kind, src, intro) => `<div id="trial" class="trial" data-kin
   <input id="t-app" class="t-app" type="text" autocomplete="off">
   <label for="t-answer">Your AI's answer</label>
   <textarea id="t-answer" class="t-answer" rows="8"></textarea>
-  <p><button type="button" class="btn t-check">${kind === 'latin' ? 'Check the answer' : kind === 'cape' ? 'Show me how to check it' : kind === 'egypt' ? 'Show me the experts\' version' : 'Compare with the dictionary'}</button> <span class="meta t-count"></span></p>
-  <div class="t-result" tabindex="-1" aria-live="polite" hidden></div>
+  <p class="needs-js"><button type="button" class="btn t-check">${kind === 'latin' ? 'Check the answer' : kind === 'cape' ? 'Show me how to check it' : kind === 'egypt' ? 'Show me the experts\' version' : 'Compare with the dictionary'}</button> <span class="meta t-count"></span></p>
+  <div class="t-result" hidden></div>
 </div>
+<script src="/js/copy.js" defer></script>
 <script src="/js/trial.js" defer></script>`;
 
 const runHub = page({
@@ -1141,7 +1144,7 @@ const egyptBatchPages = Object.entries(eRuns).map(([b, rs]) => [`/queue/${b}/`, 
   ${secondSummary(eReviews, b, 'packs/egyptian-queue', 'sentences')}
   ${hl(rs, 'id')}
   ${rs.map((r) => `<h2>${esc(r.model)}, run by ${esc(r.operator)}, ${esc(r.date)}</h2><p>The AI's own comparison with the Egyptologists' German: ${r.same} same, ${r.close} close, ${r.different} different. This is a self-assessment, not a measure of accuracy.</p>
-  ${r.rows.map((t) => { const ms = rs.filter((x) => x.rows.some((y) => y.id === t.id && (y.agreement === 'same' || y.agreement === 'close'))).map((x) => x.model); const sec = secondIn(eReviews, b, 'id', t.id); const [lv, rv] = levelFor(`queue/${b}/${t.id}`, ms, sec); return `<article class="tablet-card" id="${esc(t.id)}"><p>${badge(lv, rv ? `: ${esc(rv.reviewer)}` : '')} ${t.agreement ? `<span class="meta">${esc(t.agreement)}${t.note ? `: ${esc(t.note)}` : ''}</span>` : ''}</p>${noveltyItem(t.id)}<p class="hiero" lang="egy">${esc(t.hieroglyphs)}</p><p class="translit">${esc(t.transliteration)}</p><p class="draft">${esc(t.english || '(no draft)')}</p>${secondHtml(sec)}<p class="meta">Egyptologists' German: <span lang="de">${esc(t.german)}</span>. ${esc(t.phase)}, ${esc(eDate(t))}. <a href="${REPO}/issues/new?title=${encodeURIComponent(`Correction: ${b} ${t.id}`)}">Send a correction</a>.</p></article>`; }).join('')}`).join('')}
+  ${r.rows.map((t) => { const ms = rs.filter((x) => x.rows.some((y) => y.id === t.id && (y.agreement === 'same' || y.agreement === 'close'))).map((x) => x.model); const sec = secondIn(eReviews, b, 'id', t.id); const [lv, rv] = levelFor(`queue/${b}/${t.id}`, ms, sec); return `<article class="tablet-card" id="${esc(t.id)}"><p>${badge(lv, rv ? `: ${esc(rv.reviewer)}` : '')} ${t.agreement ? `<span class="meta">${esc(t.agreement)}${t.note ? `: ${esc(t.note)}` : ''}</span>` : ''}</p>${noveltyItem(t.id)}<p class="hiero" lang="egy-Egyp">${esc(t.hieroglyphs)}</p><p class="translit" lang="egy-Latn">${esc(t.transliteration)}</p><p class="draft">${esc(t.english || '(no draft)')}</p>${secondHtml(sec)}<p class="meta">Egyptologists' German: <span lang="de">${esc(t.german)}</span>. ${esc(t.phase)}, ${esc(eDate(t))}. <a href="${REPO}/issues/new?title=${encodeURIComponent(`Correction: ${b} ${t.id}`)}">Send a correction</a>.</p></article>`; }).join('')}`).join('')}
   <p class="meta">Source: Thesaurus Linguae Aegyptiae, CC BY-SA 4.0. English drafts: CC BY-SA 4.0.</p>
 </section>`,
 })]);
@@ -1157,7 +1160,7 @@ const queueBatchPages = Object.entries(qRuns).map(([b, rs]) => [`/queue/${b}/`, 
   ${secondSummary(qReviews, b, 'packs/sumerian-queue', 'tablets')}
   ${hl(rs, 'id')}
   ${rs.map((r) => `<h2>${esc(r.model)}, run by ${esc(r.operator)}, ${esc(r.date)}</h2><p>${r.drafts} drafts. ${r.matched}/${r.words} word readings agree with the dictionary (${Math.round(r.match_rate * 100)}%). That is word-level agreement, a diagnostic: it can't catch who did what to whom, negation or tense.</p>
-  ${r.rows.map((t) => { const ms = rs.filter((x) => x.rows.some((y) => y.pid === t.pid && y.translation && y.total && y.matched / y.total >= 0.9)).map((x) => x.model); const sec = secondIn(qReviews, b, 'id', t.id); const [lv, rv] = levelFor(`queue/${b}/${t.pid}`, ms, sec); return `<article class="tablet-card" id="${esc(t.pid)}"><p>${badge(lv, rv ? `: ${esc(rv.reviewer)}` : '')} ${cdliNote(t.pid)}</p><h3>${esc(t.designation || t.pid)} <span class="meta">${esc(t.place || '')}. <a href="${esc(t.cdli)}">CDLI</a>, <a href="${esc(t.oracc)}">Oracc</a></span></h3><div class="tablet">${t.lines.map((ln) => `<div><span class="ln">${esc(ln.label)}</span> ${esc(ln.words.map((w) => w[1]).join(' '))}</div>`).join('')}</div><p class="draft">${esc(t.translation || '(no draft)')}</p>${secondHtml(sec)}<p class="meta">${t.matched}/${t.total} words match the dictionary. <a href="${REPO}/issues/new?title=${encodeURIComponent(`Correction: ${b} ${t.pid}`)}">Send a correction</a>.</p></article>`; }).join('')}`).join('')}
+  ${r.rows.map((t) => { const ms = rs.filter((x) => x.rows.some((y) => y.pid === t.pid && y.translation && y.total && y.matched / y.total >= 0.9)).map((x) => x.model); const sec = secondIn(qReviews, b, 'id', t.id); const [lv, rv] = levelFor(`queue/${b}/${t.pid}`, ms, sec); return `<article class="tablet-card" id="${esc(t.pid)}"><p>${badge(lv, rv ? `: ${esc(rv.reviewer)}` : '')} ${cdliNote(t.pid)}</p><h3>${esc(t.designation || t.pid)} <span class="meta">${esc(t.place || '')}. <a href="${esc(t.cdli)}">CDLI</a>, <a href="${esc(t.oracc)}">Oracc</a></span></h3><div class="tablet" lang="sux-Latn">${t.lines.map((ln) => `<div><span class="ln">${esc(ln.label)}</span> ${esc(ln.words.map((w) => w[1]).join(' '))}</div>`).join('')}</div><p class="draft">${esc(t.translation || '(no draft)')}</p>${secondHtml(sec)}<p class="meta">${t.matched}/${t.total} words match the dictionary. <a href="${REPO}/issues/new?title=${encodeURIComponent(`Correction: ${b} ${t.pid}`)}">Send a correction</a>.</p></article>`; }).join('')}`).join('')}
 </section>`,
 })]);
 
@@ -1297,7 +1300,8 @@ const scribebenchPage = page({
   <p class="find-kind">ScribeBench</p>
   <h1>Can your AI read a broken tablet?</h1>
   <p class="lead-small">A reading test for the AI you already use, built on real Sumerian records from about 2050 BC. Twelve questions, one paste, an instant score. Run it on ChatGPT, then on Claude or Gemini, and see which one reads better and which one bluffs.</p>
-  <div class="sb-results" hidden aria-live="polite"></div>
+  <noscript><p class="unverified">This needs JavaScript, which seems to be off or blocked. The rest of the site works without it.</p></noscript>
+  <div class="sb-results" hidden></div>
   <h2>Try one yourself first</h2>
   <p>This is a real receipt from the royal stockyard at Puzrish-Dagan. A scribe counted newborn animals, and wrote one more line on the tablet's edge. We've covered it.</p>
   <form class="sb-try">
@@ -1314,7 +1318,7 @@ const scribebenchPage = page({
         <label><input type="radio" name="sbform" value="sux-a" checked> <b>Standard.</b> The tablets in scholars' transliteration. The best AIs score 11 or 12.</label>
         <label><input type="radio" name="sbform" value="sux-b"> <b>Hard.</b> The same kind of tablets in cuneiform signs only, the way they were written. Much harder.</label>
       </div>
-      <button type="button" class="btn sb-copy">Copy the test</button>
+      <span class="needs-js"><button type="button" class="btn sb-copy">Copy the test</button> <span class="meta copy-msg" role="status"></span></span>
       <details><summary>See what you're copying</summary><textarea id="sb-prompt" readonly rows="14">${esc(sbPrompt)}</textarea></details></li>
     <li><b>Paste it into your AI</b> in a new chat. Turn web search off if your app has the switch. It will answer with twelve short lines.</li>
     <li><b>Paste its answers here.</b>
@@ -1322,7 +1326,7 @@ const scribebenchPage = page({
         <label>Which AI was it? <span class="meta">For example "ChatGPT, GPT-5" or "Claude Opus"</span><input class="sb-modelname" maxlength="80" required></label>
         <label>Its twelve answers<textarea class="sb-answers" rows="13" required placeholder="1: …&#10;2: …&#10;3: …"></textarea></label>
         <label class="sb-check"><input type="checkbox" class="sb-search"> Web search was off</label>
-        <p class="cta"><button class="btn sb-go">Score it</button> <span class="sb-msg meta" role="status"></span></p>
+        <p class="cta needs-js"><button class="btn sb-go">Score it</button> <span class="sb-msg meta" role="status"></span></p>
       </form></li>
   </ol>
 </section>
@@ -1362,6 +1366,7 @@ const scribebenchPage = page({
   <p class="cta"><a class="btn" href="/run/tablet/">Skip the test: read a real tablet</a></p>
 </section>
 </div>
+<script src="/js/copy.js" defer></script>
 <script src="/js/sharecard.js" defer></script>
 <script src="/js/scribebench.js" defer></script>`,
 });
@@ -1383,14 +1388,15 @@ const ladderPage = page({
 </section>
 <section class="band about ld-play">
   <h2>Pick a rung</h2>
-  <div class="ld-rungs" role="group" aria-label="How many hidden words">${LADDER_RUNGS.map((n) => `<button type="button" class="ld-rung" data-n="${n}" aria-pressed="false">${n}<span>words</span></button>`).join('')}</div>
+  <noscript><p class="unverified">This needs JavaScript, which seems to be off or blocked. The rest of the site works without it.</p></noscript>
+  <div class="ld-rungs needs-js" role="group" aria-label="How many hidden words">${LADDER_RUNGS.map((n) => `<button type="button" class="ld-rung" data-n="${n}" aria-pressed="false">${n}<span>words</span></button>`).join('')}</div>
   <p class="ld-pid meta" aria-live="polite">Loading a puzzle…</p>
-  <p><button type="button" class="btn btn-quiet ld-new">Give me a different puzzle</button></p>
-  <div class="ld-tabs" role="tablist"><button type="button" role="tab" class="ld-tab" data-mode="ai" aria-selected="true">Give it to your AI</button><button type="button" role="tab" class="ld-tab" data-mode="human" aria-selected="false">Solve it yourself</button></div>
+  <p class="needs-js"><button type="button" class="btn btn-quiet ld-new">Give me a different puzzle</button></p>
+  <div class="ld-tabs needs-js" role="group" aria-label="How to play"><button type="button" class="ld-tab" data-mode="ai" aria-pressed="true">Give it to your AI</button><button type="button" class="ld-tab" data-mode="human" aria-pressed="false">Solve it yourself</button></div>
   <div class="ld-ai">
     <ol class="sb-steps">
       <li><b>Copy the puzzle.</b> It's one message with the rules, the clues and the answer format.
-        <p><button type="button" class="btn ld-copy">Copy the puzzle</button></p>
+        <p class="needs-js"><button type="button" class="btn ld-copy">Copy the puzzle</button> <span class="meta ld-copymsg copy-msg" role="status"></span></p>
         <details><summary>See what you're copying</summary><textarea id="ld-prompt" readonly rows="16"></textarea></details></li>
       <li><b>Paste it into your AI</b> in a new chat. If your app can run code, say whether you let it: a program can solve these in a second, so a code-assisted score is a different kind of result.</li>
       <li><b>Paste its answer here.</b>
@@ -1408,12 +1414,12 @@ const ladderPage = page({
     <ol class="ld-clues"></ol>
     <p class="cta"><button type="button" class="btn ld-submit-human">Show me the answers</button> <span class="ld-hmsg meta" role="status"></span></p>
   </div>
-  <div class="ld-results" hidden aria-live="polite"></div>
+  <div class="ld-results" hidden></div>
 </section>
 <section class="band about">
   <h2>How a clue works</h2>
   <p>Take a clue like this one:</p>
-  <div class="tablet"><div>6(diš) sila₄ 2(diš) <b>X003</b> <b>X007</b></div></div>
+  <div class="tablet" lang="sux-Latn"><div>6(diš) sila₄ 2(diš) <b>X003</b> <b>X007</b></div></div>
   <p><i>Exactly 1 of X003 and X007 means brewer, farmer, sheep, child or administrator.</i></p>
   <p>The line is real: "6 lambs, 2 …" from a livestock receipt, with two nouns hidden. The clue says one of the two hidden words has a meaning on that shortlist and the other doesn't. No single clue gives a word away. Put enough of them together and only one arrangement fits.</p>
   <p>You don't need to read Sumerian. It helps a little: a scholar may guess that a word after "2" on a livestock receipt is probably an animal. But the puzzle is made so that logic alone is enough.</p>
@@ -1438,6 +1444,7 @@ const ladderPage = page({
   <p class="cta"><a class="btn" href="/scribebench/">Take the reading test</a> <a class="btn btn-quiet" href="/run/tablet/">Read a real tablet</a></p>
 </section>
 </div>
+<script src="/js/copy.js" defer></script>
 <script src="/js/sharecard.js" defer></script>
 <script src="/js/ladder.js" defer></script>`,
 });
@@ -1506,8 +1513,9 @@ const sentInPage = page({
   body: `<section class="band first about" id="sentin">
   <h1>Sent in</h1>
   <p class="lead-small">Every result volunteers have sent from their own AI, newest first. Each one starts as <b>submitted, unverified</b>. When a reader checks it, it's marked right, close or wrong, with their name on the mark.</p>
+  <noscript><p class="unverified">This page needs JavaScript, which seems to be off or blocked. The rest of the site works without it.</p></noscript>
   <p class="s-counts meta" aria-live="polite"></p>
-  <p class="s-filters" role="group" aria-label="Show"><button type="button" class="btn btn-quiet s-filter" data-kind="" aria-pressed="true">Everything</button><button type="button" class="btn btn-quiet s-filter" data-kind="egypt" aria-pressed="false">Egyptian</button><button type="button" class="btn btn-quiet s-filter" data-kind="tablet" aria-pressed="false">Sumerian</button><button type="button" class="btn btn-quiet s-filter" data-kind="cape" aria-pressed="false">Cape letters</button><button type="button" class="btn btn-quiet s-filter" data-kind="latin" aria-pressed="false">Latin</button></p>
+  <p class="s-filters needs-js" role="group" aria-label="Show"><button type="button" class="btn btn-quiet s-filter" data-kind="" aria-pressed="true">Everything</button><button type="button" class="btn btn-quiet s-filter" data-kind="egypt" aria-pressed="false">Egyptian</button><button type="button" class="btn btn-quiet s-filter" data-kind="tablet" aria-pressed="false">Sumerian</button><button type="button" class="btn btn-quiet s-filter" data-kind="cape" aria-pressed="false">Cape letters</button><button type="button" class="btn btn-quiet s-filter" data-kind="latin" aria-pressed="false">Latin</button></p>
   <div class="s-rev"></div>
   <div class="s-list"><p class="s-empty">Loading…</p></div>
   <p><button type="button" class="btn btn-quiet s-more" hidden>Show older</button></p>

@@ -20,15 +20,15 @@
 
   function card(s) {
     var h = '<article class="s-card s-' + esc(s.status) + '" id="s' + s.id + '">'
-      + '<header><span class="badge s-badge">' + esc(BADGE[s.status] || s.status) + '</span> <b>#' + s.id + '</b> · ' + esc(KIND[s.kind] || s.kind) + ' <b>' + esc(s.item) + '</b>'
+      + '<header><span class="badge s-badge">' + esc(BADGE[s.status] || s.status) + '</span> <h2 class="s-title">#' + s.id + ' · ' + esc(KIND[s.kind] || s.kind) + ' ' + esc(s.item) + '</h2>'
       + (RUN[s.kind] ? '' : '') + '<span class="meta"> · ' + esc(when(s.created_at)) + (s.app ? ' · ' + esc(s.app) : '') + (s.name ? ' · sent by ' + esc(s.name) : '') + '</span></header>'
       + (s.verdict ? '<p class="meta">Reported by the sender: ' + esc(s.verdict) + '. Names and apps are as the sender gave them.</p>' : '')
-      + '<h4>What the AI said</h4>' + long(s.answer, 600)
-      + (s.note ? '<h4>Added by the sender</h4>' + long(s.note, 400) : '')
+      + '<h3>What the AI said</h3>' + long(s.answer, 600)
+      + (s.note ? '<h3>Added by the sender</h3>' + long(s.note, 400) : '')
       + (s.reviewer ? '<p class="s-review"><b>' + esc(BADGE[s.status]) + '</b>, by ' + esc(s.reviewer) + (s.review_note ? ': ' + esc(s.review_note) : '.') + '</p>' : '')
-      + (s.reviewed_at ? '<p class="meta"><button type="button" class="linklike s-hist" data-id="' + s.id + '">Review history</button></p><div class="s-histlist" hidden></div>' : '');
-    if (reviewer) h += '<div class="s-tools" data-id="' + s.id + '"><input class="s-rnote" placeholder="Note for the record (optional)" value="' + esc(s.review_note || '') + '">'
-      + ['right', 'close', 'wrong', 'unverified', 'hidden'].map(function (st) { return '<button type="button" class="btn btn-quiet s-mark" data-status="' + st + '">' + { right: 'Right', close: 'Close', wrong: 'Wrong', unverified: 'Reset', hidden: 'Hide' }[st] + '</button>'; }).join('') + '<span class="meta s-msg"></span></div>';
+      + (s.reviewed_at ? '<p class="meta"><button type="button" class="linklike s-hist" data-id="' + s.id + '" aria-expanded="false" aria-controls="h' + s.id + '">Review history</button></p><div class="s-histlist" id="h' + s.id + '" hidden></div>' : '');
+    if (reviewer) h += '<div class="s-tools" data-id="' + s.id + '"><input class="s-rnote" aria-label="Note for the record on #' + s.id + ' (optional)" placeholder="Note for the record (optional)" value="' + esc(s.review_note || '') + '">'
+      + ['right', 'close', 'wrong', 'unverified', 'hidden'].map(function (st) { return '<button type="button" class="btn btn-quiet s-mark" data-status="' + st + '" aria-label="Mark #' + s.id + ' ' + { right: 'right', close: 'close', wrong: 'wrong', unverified: 'unverified again', hidden: 'hidden' }[st] + '">' + { right: 'Right', close: 'Close', wrong: 'Wrong', unverified: 'Reset', hidden: 'Hide' }[st] + '</button>'; }).join('') + '<span class="meta s-msg"></span></div>';
     return h + '</article>';
   }
 
@@ -51,7 +51,7 @@
   function setRev() {
     rev.innerHTML = reviewer
       ? '<p>Reviewing as <b>' + esc(reviewer.name) + '</b>' + (reviewer.role === 'editor' ? ' (editor)' : reviewer.field ? ' (' + esc(reviewer.field) + ')' : '') + '. Your marks are public, carry your name, and are kept in a permanent history. Hidden items are shown to you only. <button type="button" class="btn btn-quiet s-out">Stop reviewing on this device</button></p>'
-      : '<details><summary>I\'m a reader with a reviewer key</summary><form class="s-keyform"><label>Reviewer key <input class="s-key" type="password" autocomplete="off"></label> <label class="meta"><input type="checkbox" class="s-remember"> Remember on this device</label> <button class="btn btn-quiet">Start reviewing</button> <span class="meta s-keymsg"></span></form><p class="meta">Want to review? <a href="/specialists/">Here\'s how to become a reader</a>.</p></details>';
+      : '<details><summary>I\'m a reader with a reviewer key</summary><form class="s-keyform"><label>Reviewer key <input class="s-key" type="password" autocomplete="off"></label> <label class="meta"><input type="checkbox" class="s-remember"> Remember on this device</label> <button class="btn btn-quiet">Start reviewing</button> <span class="meta s-keymsg" role="status"></span></form><p class="meta">Want to review? <a href="/specialists/">Here\'s how to become a reader</a>.</p></details>';
   }
 
   function checkKey(k, done) {
@@ -81,16 +81,18 @@
         }).then(function (d) {
           var s = d.submissions[0], art = document.getElementById('s' + s.id);
           art.outerHTML = card(s);
+          var again = document.getElementById('s' + s.id).querySelector('.s-mark[data-status="' + s.status + '"]') || document.getElementById('s' + s.id).querySelector('.s-title');
+          if (again) { if (!again.matches('button')) again.setAttribute('tabindex', '-1'); again.focus(); }
         }).catch(function (err) { msg.textContent = err.message || 'Didn\'t save. Try again.'; });
     }
     if (e.target.closest('.s-out')) { keyStore.set(''); key = null; reviewer = null; setRev(); load(false); }
     var hb = e.target.closest('.s-hist');
     if (hb) {
       var box = hb.closest('.s-card').querySelector('.s-histlist');
-      if (!box.hidden) { box.hidden = true; return; }
+      if (!box.hidden) { box.hidden = true; hb.setAttribute('aria-expanded', 'false'); return; }
       fetch('/api/submissions/' + hb.dataset.id + '/history').then(function (r) { return r.json(); }).then(function (d) {
         box.innerHTML = d.events && d.events.length ? '<ol class="s-events">' + d.events.map(function (x) { return '<li>' + esc(when(x.at)) + ': ' + esc(x.reviewer) + ' (' + esc(x.role === 'editor' ? 'editor' : (x.field || 'reviewer')) + ') changed ' + esc(BADGE[x.prev_status] || x.prev_status) + ' to <b>' + esc(BADGE[x.new_status] || x.new_status) + '</b>' + (x.note ? ': ' + esc(x.note) : '') + ' <span class="meta">text ' + esc(x.text_fingerprint) + '</span></li>'; }).join('') + '</ol>' : '<p class="meta">No recorded judgments yet. Marks made before 4 December 2026 were not logged.</p>';
-        box.hidden = false;
+        box.hidden = false; hb.setAttribute('aria-expanded', 'true');
       });
     }
     if (e.target.closest('.s-more')) load(true);
