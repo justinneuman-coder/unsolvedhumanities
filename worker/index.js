@@ -40,6 +40,7 @@ async function sbKeys(formId, env) {
   const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(enc.iv) }, key, b64(enc.data));
   return JSON.parse(new TextDecoder().decode(plain));
 }
+const TERMS_VERSION = '2026-12-04'; // must match /terms/ in build.mjs
 const KINDS = new Set(['latin', 'tablet', 'cape', 'egypt', 'batch', 'other']);
 const STATUSES = new Set(['unverified', 'right', 'close', 'wrong', 'hidden']);
 const MAX = { answer: 60000, note: 8000, app: 200, name: 120, email: 200, item: 80, verdict: 200, review_note: 4000 };
@@ -130,8 +131,8 @@ async function submit(request, env) {
     if (recent && recent.n >= 30) return err('That is a lot of sends in one hour. Try again a little later.', 429);
   }
   const r = await env.DB.prepare(
-    'INSERT INTO submissions (kind, item, app, verdict, answer, name, email, note, ip_hash) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
-  ).bind(kind, item, clip(b.app, MAX.app), clip(b.verdict, MAX.verdict), answer, clip(b.name, MAX.name), email, clip(b.note, MAX.note), ipHash).run();
+    'INSERT INTO submissions (kind, item, app, verdict, answer, name, email, note, ip_hash, terms_version) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+  ).bind(kind, item, clip(b.app, MAX.app), clip(b.verdict, MAX.verdict), answer, clip(b.name, MAX.name), email, clip(b.note, MAX.note), ipHash, TERMS_VERSION).run();
   return json({ ok: true, id: r.meta.last_row_id, saved: { answer_chars: answer.length, answer_sha256: await sha256(answer) } });
 }
 

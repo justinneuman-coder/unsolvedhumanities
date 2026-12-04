@@ -88,7 +88,7 @@
       + '<label>Your name, for credit <span class="meta">(optional, shown publicly)</span><input class="t-name" autocomplete="name" value="' + esc(who) + '"></label>'
       + '<label>Your email <span class="meta">(optional, never shown; only so we can write back)</span><input class="t-email" type="email" autocomplete="email" value="' + esc(mail) + '"></label>'
       + '<input class="t-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">'
-      + '<p class="cta"><button type="submit" class="btn t-submit">Send us this result</button><button type="button" class="btn btn-quiet t-next2">Try another</button></p>'
+      + '<p class="meta">By sending, you publish this under <a href="/terms/">our terms</a> (CC BY-SA 4.0).</p>' + '<p class="cta"><button type="submit" class="btn t-submit">Send us this result</button><button type="button" class="btn btn-quiet t-next2">Try another</button></p>'
       + '<p class="t-sent meta" role="status"></p></form>';
     var brag = { latin: 'I just tested my AI on a real Roman inscription.', egypt: 'I just tested my AI on a real line of Egyptian hieroglyphs.', cape: 'I just read a page of a 1600s letter from the Cape of Good Hope with my AI.', tablet: 'I just helped put a 4,000-year-old clay tablet into English.' }[kind] + ' Try one:';
     var url = location.origin + location.pathname;

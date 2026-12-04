@@ -233,7 +233,7 @@ ${body}
 </main>
 <footer class="foot">
   <p><a href="/news/">News</a>. <a href="https://ultra-normal.com">Support this and other Ultra-Normal missions.</a> <a href="https://ko-fi.com/ultranormal">Give on Ko-fi</a></p>
-  <p>Free. No ads, no analytics. <a href="/privacy/">What we store</a>. The list lives in a <a href="${REPO}">public repository</a>, and corrections are welcome. Know of an earlier English translation of anything here? Please <a href="mailto:info@ultra-normal.com?subject=${encodeURIComponent('An earlier translation')}">tell us</a>, and we'll correct the page. Questions: <a href="mailto:info@ultra-normal.com">info@ultra-normal.com</a>.</p>
+  <p>Free. No ads, no analytics. <a href="/privacy/">What we store</a>. <a href="/terms/">Terms for what you send</a>. The list lives in a <a href="${REPO}">public repository</a>, and corrections are welcome. Know of an earlier English translation of anything here? Please <a href="mailto:info@ultra-normal.com?subject=${encodeURIComponent('An earlier translation')}">tell us</a>, and we'll correct the page. Questions: <a href="mailto:info@ultra-normal.com">info@ultra-normal.com</a>.</p>
 </footer>
 </body>
 </html>
@@ -1586,6 +1586,27 @@ put('/about/', about);
 put('/finds/', findsPage);
 put('/notes/', notesPage);
 
+// ---------- Terms for what people send ----------
+const TERMS_VERSION = '2026-12-04';
+put('/terms/', page({
+  path: '/terms/',
+  title: 'Terms for what you send',
+  description: 'How what you send to Unsolved Humanities is licensed and published.',
+  body: `<section class="band first about">
+  <h1>Terms for what you send</h1>
+  <p class="lead-small">Short, because the point is to share. Version ${TERMS_VERSION}. Each submission records which version applied.</p>
+  <ol>
+    <li><b>It's published, openly.</b> What you send through the site or by pull request (your AI's output, your notes, your corrections and your name if you give one) is published on this site and in its public repository, and you license it under <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0</a> (CC BY-SA 4.0). Anyone may reuse it with credit, under the same licence.</li>
+    <li><b>The sources' terms come with it.</b> Drafts are made from other people's data: the Thesaurus Linguae Aegyptiae and the Epigraphic Database Heidelberg (CC BY-SA 4.0), Oracc and ePSD2, GLOBALISE (CC0) and archive scans. Their credit and licence travel with anything built on them, and each page names them.</li>
+    <li><b>Only send what you may share.</b> Check that your AI provider's terms let you share its output, and don't send anything you don't have the right to share, or anyone's personal information.</li>
+    <li><b>Credit is as you give it.</b> If you give a name, we credit you by it. We can't check names or which AI was used, and we say so on the page.</li>
+    <li><b>We may hide or remove things.</b> Spam, personal information, abuse, or anything that breaks these terms. Removal requests from you are always honoured: <a href="/privacy/">what we store and how to ask</a>.</li>
+    <li><b>No warranty.</b> Everything here is an unverified draft until a named reader checks it, and even then it's offered as is.</li>
+  </ol>
+  <p class="meta">If these terms change, the new version applies only to what is sent after the change.</p>
+</section>`,
+}));
+
 // ---------- What we store ----------
 put('/privacy/', page({
   path: '/privacy/',
@@ -1675,7 +1696,7 @@ for (const k of packs) {
 writeFileSync('dist/404.html', notFound);
 cpSync('static', 'dist', { recursive: true });
 for (const r of reads) for (const [, f] of r.files || []) cpSync(`read/${r.slug}/${f}`, `dist/read/${r.slug}/${f}`);
-const urls = [...PILOTS.map((p) => `/pilots/${p.slug}/`), ...[...Object.keys(qRuns), ...Object.keys(eRuns), ...Object.keys(cRuns)].map((b) => `/queue/${b}/`), '/queue/', '/scribebench/ladder/', '/', '/checks/', '/specialists/', '/sent-in/', '/map/', '/board/', '/contribute/', '/about/', '/finds/', '/notes/', '/privacy/', '/news/', ...NEWS.map((n) => `/news/${n.slug}/`), '/run/', '/run/tablet/', '/run/latin/', '/run/batch/', '/run/cape/', '/run/egypt/', '/queue/', '/read/', ...reads.map((r) => `/read/${r.slug}/`), '/scribebench/', '/scribebench/ladder/', ...problems.map((p) => `/problems/${p.slug}/`),
+const urls = [...PILOTS.map((p) => `/pilots/${p.slug}/`), ...[...Object.keys(qRuns), ...Object.keys(eRuns), ...Object.keys(cRuns)].map((b) => `/queue/${b}/`), '/queue/', '/scribebench/ladder/', '/', '/checks/', '/specialists/', '/sent-in/', '/map/', '/board/', '/contribute/', '/about/', '/finds/', '/notes/', '/privacy/', '/terms/', '/news/', ...NEWS.map((n) => `/news/${n.slug}/`), '/run/', '/run/tablet/', '/run/latin/', '/run/batch/', '/run/cape/', '/run/egypt/', '/queue/', '/read/', ...reads.map((r) => `/read/${r.slug}/`), '/scribebench/', '/scribebench/ladder/', ...problems.map((p) => `/problems/${p.slug}/`),
   ...packs.flatMap((k) => [`/packs/${k.slug}/`, ...k.runs.map((r) => `/packs/${k.slug}/runs/${r.run}/`)])];
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);

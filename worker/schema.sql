@@ -51,3 +51,6 @@ CREATE TABLE IF NOT EXISTS review_events (
 CREATE INDEX IF NOT EXISTS idx_review_events_sub ON review_events(submission_id);
 CREATE TRIGGER IF NOT EXISTS review_events_no_update BEFORE UPDATE ON review_events BEGIN SELECT RAISE(ABORT, 'review history is append-only'); END;
 CREATE TRIGGER IF NOT EXISTS review_events_no_delete BEFORE DELETE ON review_events BEGIN SELECT RAISE(ABORT, 'review history is append-only'); END;
+
+-- Which version of /terms/ applied to each submission (added 4 December 2026; run once).
+ALTER TABLE submissions ADD COLUMN terms_version TEXT;
