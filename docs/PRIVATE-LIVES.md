@@ -17,4 +17,8 @@ One task is one account, letter or diary entry: small enough for one sitting. Th
 
 ## First pilot (proposed)
 
-Ten consecutive relations of faith from First Congregational Church, Middleborough, Massachusetts, in New England's Hidden Histories (Congregational Library & Archives). The library already runs a volunteer transcription program and requires permission to publish, so this pilot is proposed as a partnership: their licence (CC BY-NC-SA) and, ideally, their review. Not started until they agree.
+Ten relations of faith from First Church, Haverhill, Massachusetts (RG5027) in New England's Hidden Histories (Congregational Library & Archives): 250 relations from 1717 to 1742, with a name index in the finding aid. The items checked on 4 December 2026 had no published transcription. Leave out Hannah Duston's and Jonathan Emerson's 1724 relations, printed in full by Winiarski (2009).
+
+Middleborough, first proposed, is out: it was the library's first volunteer transcription project (2012), and all 20 items checked already have published transcriptions. Scouting notes: `research/scout-nehh-2026-12-04.md`.
+
+The library runs its own volunteer transcription program, labels its images "In Copyright, Educational Use Permitted", and requires permission to publish. So this pilot is proposed as a partnership under their licence (CC BY-NC-SA) and, ideally, their review. Not started until they agree. Before launch: list every Haverhill item in a browser and check one page image for legibility.
