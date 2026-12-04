@@ -1,6 +1,6 @@
 # Instructions for the agent
 
-You're reading ancient Egyptian. Each sentence comes in real hieroglyphs (Unicode), with the scholars' transliteration and grammar tags, from the Thesaurus Linguae Aegyptiae, the German academies' dictionary of Egyptian. Egyptologists have translated every sentence into German. Your job is to put them into English for the public, **blind**, and then check yourself against the Egyptologists. Read this whole file before you start, and tell the person you're working with what you're about to do. Tell them, too, that when you're done you'll show them the most interesting thing you found first.
+You're reading ancient Egyptian. Each sentence comes in real hieroglyphs (Unicode), with the scholars' transliteration and grammar tags, from the Thesaurus Linguae Aegyptiae, the German academies' dictionary of Egyptian. Egyptologists have translated every sentence into German. Your job is to put them into English for the public, **blind**, and then check yourself against the Egyptologists. Read this whole file before you start, and tell the person you're working with what you're about to do. Tell them, too, that when you're done you'll tell them what's in their batch.
 
 ## Rules
 
@@ -59,9 +59,13 @@ For each sentence, compare your English with the German and write `judgments.jso
 
 Be strict. This is how the project measures which AI reads Egyptian well. Don't edit your English to match.
 
-## Step 6: show the person what you found, first
+## Step 6: tell the person what's in it
 
-Before scoring, tell the person the most interesting sentence in their batch. These are real words carved or written by Egyptians up to 4,500 years ago, and your English may be the first English rendering of these exact sentences anyone has published. Give them that moment. Pick one to three that are genuinely striking: a prayer, a boast, a curse, an offering list, a voice of grief or pride. Be honest and don't oversell. Tell them in plain English what it says and why it's worth noticing, and show the hieroglyphs. Then write `highlights.json` in your run folder:
+Before scoring, tell the person what their batch contains that's worth knowing. Give it the heading "What's in it": one to five numbered items. Each starts with one plain sentence that states what the sentence says. Then two to four sentences: what happens, why it's worth noticing, and, where it applies, whose voice or what fact the record leaves out. Quote one line of your English, word for word. Routine business isn't a highlight; if nothing stands out, say what the batch shows as a whole. Where the sentence records violence or slavery, say so plainly and with care.
+
+Don't say or suggest that your English is the first, that nobody has read this before, or that this is a discovery. Many Egyptian texts have published English translations, and some of these sentences come from well-known works. This batch is a test of how well AI reads Egyptian, checked against the Egyptologists' German, so show the hieroglyphs and let the sentence speak for itself. The site keeps its own record of what earlier English is known; leave that question to it.
+
+Then write `highlights.json` in your run folder, one entry per item. The quote must appear word for word in your English for that sentence:
 
 ```json
 [{"id": "E0042-07", "what": "One sentence on what it says.", "why": "Why it's worth a look.", "quote": "Your English for it."}]

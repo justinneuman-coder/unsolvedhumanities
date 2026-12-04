@@ -93,7 +93,7 @@ const READERS = JSON.parse(readFileSync('data/readers.json', 'utf8'));
 const AIERRORS = JSON.parse(readFileSync('data/ai-errors.json', 'utf8'));
 const LADDER = [
   ['draft', 'Machine draft', 'One AI run that passed the automatic checks.'],
-  ['cross', 'Cross-checked', 'Two runs by different AI models both passed the checks.'],
+  ['cross', 'Two readings', 'Two runs labeled with different AI models both passed the format checks. Nobody has compared the two translations yet.'],
   ['reviewed', 'Reviewed', 'A named specialist has read it and signed off.'],
   ['corrected', 'Corrected', 'A specialist changed it. The change is logged.'],
 ];
@@ -219,16 +219,16 @@ const copyScript = `<script>document.addEventListener('click',function(e){var b=
 const home = page({
   path: '/',
   title: 'Unsolved Humanities',
-  description: 'Help put the past into English with the AI you already use: Sumerian tablets with no English we know of, 1600s letters from the Cape of Good Hope, Egyptian hieroglyphs, and a public list of humanities problems. Every draft is labeled and checked.',
+  description: 'Help put the past into English with the AI you already use: Sumerian tablets with no English in Oracc\'s data, 1600s letters from the Cape of Good Hope, Egyptian hieroglyphs, and a public list of humanities problems. Every draft is labeled and checked.',
   jsonld: { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Unsolved Humanities', url: SITE, publisher: { '@type': 'Organization', name: 'Ultra-Normal LLC', url: 'https://ultra-normal.com' } },
-  body: `${NEWS[0] ? `<p class="news-strip"><a href="/news/${NEWS[0].slug}/">${esc(NEWS[0].banner)} <b>Read what we found</b></a></p>` : ''}<section class="hero">
+  body: `${NEWS[0] ? `<p class="news-strip"><a href="/news/${NEWS[0].slug}/">${esc(NEWS[0].banner)} <b>Read what's in it</b></a></p>` : ''}<section class="hero">
   <div class="hero-text">
   <h1>Help put the past into English.</h1>
-  <p class="lead">Archives hold more than the world's experts can ever read. Use the AI you already have to draft a first English reading of a 4,000-year-old tablet, a line of hieroglyphs or a 350-year-old letter. Five minutes, no sign-up. Every draft is published with a label saying how far it's been checked.</p>
+  <p class="lead">Archives hold more than the world's experts can ever read. Use the AI you already have to draft an English reading of a 4,000-year-old tablet, a line of hieroglyphs or a 350-year-old letter. Five minutes, no sign-up. Every draft is published with a label saying how far it's been checked.</p>
   <p class="status">${fmt(qTablets)} Sumerian tablets, ${fmt(eSents.length)} lines of Egyptian hieroglyphs and ${fmt(cPages.length)} pages of letters from the Cape of Good Hope are waiting.</p>
   <p class="status counter"><b>${fmt(UR3_TOTAL)}</b> tablets from the Ur III state are in the Oracc set. <b>${UR3_ENGLISH}</b> have English there. CDLI, the field's main database, had English for 2,163 Ur III tablets in 2022. English drafts made here so far: <b id="uh-n" data-n="${qDrafts}">${fmt(qDrafts)}</b>. <a href="/run/tablet/">Add one tonight</a>, or <a href="/map/">see the map</a>.</p>
   <script>fetch('/api/submissions?kind=tablet&limit=200').then(function(r){return r.json()}).then(function(d){var e=document.getElementById('uh-n');if(d.ok&&e)e.textContent=(Number(e.dataset.n)+d.submissions.filter(function(s){return s.status!=='wrong'}).length).toLocaleString()}).catch(function(){});</script>
-  <p class="cta"><a class="btn" href="/run/">Start here</a><a class="btn btn-quiet" href="/read/">Read what we've found</a></p>
+  <p class="cta"><a class="btn" href="/run/">Start here</a><a class="btn btn-quiet" href="/read/">Read with us</a></p>
   </div>
   <p class="hero-credit">${HERO_CREDIT}</p>
 </section>
@@ -238,7 +238,7 @@ const home = page({
   <div class="run-cards">
     <a class="run-card" href="/scribebench/"><span class="run-tool">Chat app · about 5 minutes</span><span class="run-title">Test your AI: ScribeBench</span><span class="run-dek">Twelve hard questions on real Sumerian tablets. See whether your AI can restore a broken line, and whether it bluffs.</span></a>
     <a class="run-card" href="/scribebench/ladder/"><span class="run-tool">Browser or chat app · 5 to 30 minutes</span><span class="run-title">The Ladder: find the hidden words</span><span class="run-dek">A logic puzzle on real 4,000-year-old tablet lines. Solve it yourself or give it to your AI. Exactly one answer, checked by code.</span></a>
-    <a class="run-card" href="/run/tablet/"><span class="run-tool">Chat app · about 5 minutes</span><span class="run-title">Translate one tablet</span><span class="run-dek">A clay receipt, letter or contract from about 2000 BC, never put into English on Oracc.</span></a>
+    <a class="run-card" href="/run/tablet/"><span class="run-tool">Chat app · about 5 minutes</span><span class="run-title">Translate one tablet</span><span class="run-dek">A clay receipt, letter or contract from about 2000 BC, with no English translation in Oracc's data.</span></a>
     <a class="run-card" href="/run/egypt/"><span class="run-tool">Chat app · about 3 minutes</span><span class="run-title">Can your AI read hieroglyphs?</span><span class="run-dek">A real sentence carved or written in ancient Egypt, checked against the Egyptologists.</span></a>
     <a class="run-card" href="/run/cape/"><span class="run-tool">Chat app · about 5 minutes</span><span class="run-title">Read a letter from the 1600s</span><span class="run-dek">A handwritten page from the Dutch East India Company's letters from the Cape of Good Hope.</span></a>
     <a class="run-card" href="/run/batch/"><span class="run-tool">Coding tool · one sentence</span><span class="run-title">Run a whole batch</span><span class="run-dek">Let Claude Code, Codex or Gemini CLI take 25 tablets or 10 letter pages from a queue.</span></a>
@@ -330,7 +330,7 @@ function problemPage(p) {
     body: `<article class="band first problem">
   <p class="crumb"><a href="/board/">The board</a> / ${MODES[p.mode][0]}</p>
   <h1>${esc(p.title)}</h1>
-  ${p.queue ? `<p class="unverified"><strong>A work queue is open.</strong> Material with no English we know of is waiting for volunteers' AIs. <a href="${p.queue}">Help now</a>, with the chat app you already use.</p>` : ''}
+  ${p.queue ? `<p class="unverified"><strong>A work queue is open.</strong> Real material is waiting for volunteers' AIs, each batch labeled with what we know about earlier English. <a href="${p.queue}">Help now</a>, with the chat app you already use.</p>` : ''}
   <p class="shelf">${p.pack === 'ready' ? `Shelf: Ready. ${packs.filter((k) => k.problem === p).map((k) => `<a href="/packs/${k.slug}/">${esc(k.title)}: live, with results.</a>`).join(' ')}` : `Shelf: Open${p.pack ? '. A pack is planned.' : '.'}`}</p>
   ${p.image ? `<figure class="plate"><img src="/images/${esc(p.image.file)}" alt="${esc(p.image.alt)}"${p.image.width ? ` width="${p.image.width}" height="${p.image.height}"` : ''}><figcaption>${esc(p.image.credit)}. ${p.image.license_url ? `<a href="${esc(p.image.license_url)}">${esc(p.image.license)}</a>` : esc(p.image.license)}. <a href="${esc(p.image.source)}">Source record</a></figcaption></figure>` : ''}
   <h2>What is open</h2>
@@ -693,7 +693,7 @@ const about = page({
     <li><b>We build a pack.</b> A pack is a batch of real texts with instructions, an answer key where one exists, and a scoring script. Some packs use material scholars have already read, so we can measure the AI before trusting it with material they haven't.</li>
     <li><b>Volunteers run it.</b> Anyone with Claude, ChatGPT or Gemini can open a pack in the app they already use. Nobody hands over a password. We will never ask for one.</li>
     <li><b>Code scores it, then people read it.</b> Results are scored automatically and published with every raw file, failures included. Each stays labeled <i>unverified</i> until a specialist has read it.</li>
-    <li><b>The best of it goes public.</b> Finds worth sitting with go on <a href="/read/">Read with us</a>, with the object, the text and a translation. Possible errors in scholarly databases go on our <a href="/notes/">notes for editors</a>, sent in batches.</li>
+    <li><b>The best of it goes public.</b> Texts worth sitting with go on <a href="/read/">Read with us</a>, with the object, the text and a translation. Possible errors in scholarly databases go on our <a href="/notes/">notes for editors</a>, sent in batches.</li>
   </ol>
 
   <h2>Why it works</h2>
@@ -707,7 +707,7 @@ const about = page({
 
   <h2>What it's for</h2>
   <p>The written record is how we know the people who came before us: what they ate, owed, feared and prayed for, and whose names they wrote down. Much of it has no translation that we know of. Much of it is by and about people history otherwise forgot: a worker who missed a shift, a shepherd behind on his sheep, a boy who left in the night with five deserters. Reading them is a way of paying attention.</p>
-  <p>AI is changing how people find and trust knowledge. It needs a social license to operate, and it won't earn one through promises. It earns one through public goods that people can see, check and take part in. Opening the unread archive to everyone, carefully and in public, is one of the best uses we know for this technology.</p>
+  <p>AI is changing how people find and trust knowledge. It needs a social license to operate, and it won't earn one through promises. It earns one through public goods that people can see, check and take part in. Opening little-read archives to everyone, carefully and in public, is one of the best uses we know for this technology.</p>
   <p><b>The goal: more of the human record read, by more people, with every claim open to checking.</b></p>
   <h2>Who runs it</h2>
   <p>Unsolved Humanities is a project of <a href="https://ultra-normal.com">Ultra-Normal LLC</a>, founded by Justin Neuman, who teaches literary studies at Eugene Lang College, The New School. It is free, with no tracking and no ads. Write to us at <a href="mailto:info@ultra-normal.com">info@ultra-normal.com</a>.</p>
@@ -723,7 +723,7 @@ const about = page({
   </ul>
   <p>Failures stay on the record. Each pack keeps a public log of what went wrong.</p>
   <h2>Where the images come from</h2>
-  <p>Problem pages show real objects from open-access collections, with the holder, the license and a link to the source record. No image is generated. Most of these collections are in the United States and Europe. The objects come from Iraq, Iran, Egypt, Crete, Peru, Tibet and elsewhere. That history is part of why so much of this material is unread, and we would rather say it than leave it out.</p>
+  <p>Problem pages show real objects from open-access collections, with the holder, the license and a link to the source record. No image is generated. Most of these collections are in the United States and Europe. The objects come from Iraq, Iran, Egypt, Crete, Peru, Tibet and elsewhere. That history is part of why so much of this material is little read, and we would rather say it than leave it out.</p>
   <h2>If we list your project</h2>
   <p>Projects on the board did the work that makes any of this possible. If we have described yours wrongly, or you would rather not be listed, <a href="${REPO}/issues/new">tell us</a> and we will fix it first.</p>
   <h2>Licenses</h2>
@@ -764,12 +764,12 @@ const finds = JSON.parse(readFileSync('finds.json', 'utf8'));
 for (const f of finds) for (const k of ['slug', 'date', 'kind', 'pack', 'headline', 'story', 'status', 'share']) if (!f[k]) throw new Error(`finds.json: ${f.slug || '?'} is missing ${k}`);
 const findsPage = page({
   path: '/finds/',
-  title: 'Finds',
+  title: 'From the runs',
   description: 'Odd, surprising and useful things turned up by AI runs on humanities problems. Every one is unverified until a specialist says otherwise.',
   body: `<section class="band first">
-  <h1>Finds</h1>
+  <h1>From the runs</h1>
   <p class="lead-small">Things the runs turned up: a scribe hiding in a dictionary, a stonecutter's spelling, a line about envy. Some may be useful to scholars. Some are just good stories.</p>
-  <p class="unverified"><strong>Every find is unverified</strong> until a specialist checks it. We'd rather post the interesting thing with its doubts attached than wait.</p>
+  <p class="unverified"><strong>Every item is unverified</strong> until a specialist checks it. We'd rather post the interesting thing with its doubts attached than wait.</p>
   ${finds.map((f) => {
     const url = `${SITE}/finds/#${f.slug}`;
     return `<article class="find" id="${esc(f.slug)}">
@@ -781,7 +781,7 @@ const findsPage = page({
     ${share(f.share, url)}
   </article>`;
   }).join('\n')}
-  <p>Finds that look like errors in someone else's database go on our <a href="/notes/">notes for editors</a>, which we send in batches.</p>
+  <p>Things that look like errors in someone else's database go on our <a href="/notes/">notes for editors</a>, which we send in batches.</p>
   <h2>Found something?</h2>
   <p>If a run of yours turns up something odd, or you're a specialist and one of these is wrong, <a href="${REPO}/issues/new">tell us</a>. Corrections get posted here too.</p>
 </section>
@@ -950,7 +950,7 @@ const runTablet = page({
   body: `<section class="band first">
   <p class="find-kind"><a href="/run/">Start here</a></p>
   <h1>Translate one tablet</h1>
-  <p class="lead-small">A real clay receipt, letter or contract from about 4,000 years ago, transliterated by scholars and never put into English on Oracc. Your chat app drafts the English. You compare it with the dictionary, and if you like, send it to us.</p>
+  <p class="lead-small">A real clay receipt, letter or contract from about 4,000 years ago, transliterated by scholars, with no English translation in Oracc's data. Your chat app drafts the English. You compare it with the dictionary, and if you like, send it to us.</p>
   ${trialBlock('tablet', '/run/tablets.json', '')}
   <p class="meta">Tablets: Oracc, ePSD2 Ur III corpus, CC0. Every draft is unverified until a reader of Sumerian has checked it.</p>
 </section>`,
@@ -1022,7 +1022,7 @@ const runBatch = page({
       <div class="prompt-box"><code>${esc(cPrompt)}</code><button type="button" class="btn btn-quiet" data-copy="${esc(cPrompt)}">Copy</button></div>
     </li>
     <li><b>Let it work.</b> It downloads the queue, picks an open batch at random, does the work, and checks its own output. It will ask your name for the credit line.</li>
-    <li><b>See what you found.</b> Before anything else, your AI shows you the most interesting thing in your batch. You may be the first person in thousands of years to understand it.</li>
+    <li><b>See what's in it.</b> Before anything else, your AI tells you what your batch contains that's worth knowing, with a line of its English for each.</li>
     <li><b>Send it back.</b> Your AI will offer two ways: open a pull request on GitHub, or zip the results for you to email to <a href="mailto:info@ultra-normal.com">info@ultra-normal.com</a>.</li>
   </ol>
   <p>That's it. Your batch goes on <a href="/queue/">the queue page</a>, labeled unverified, with your name and your model.</p>
@@ -1038,7 +1038,7 @@ const queuePage = page({
   description: `Real work, open to anyone with an AI: ${fmt(qTablets)} Sumerian tablets with no English on Oracc, and ${fmt(cPages.length)} pages of 1600s letters from the Cape of Good Hope.`,
   body: `<section class="band first">
   <h1>The work queues</h1>
-  <p class="lead-small">Queues of real material with no English we know of. Every batch a volunteer's AI finishes is published here, labeled unverified.</p>
+  <p class="lead-small">Queues of real material, each labeled with what we know about earlier English. Every batch a volunteer's AI finishes is published here, labeled unverified.</p>
   <h2>Cape letters, 1651 to 1680</h2>
   <p>Twenty-eight volumes of letters and papers the Dutch East India Company's commanders at the Cape of Good Hope sent home, 1651 to 1680: ${fmt(cPages.length)} scans, machine-transcribed by GLOBALISE, in ${fmt(cBatches.length)} batches of up to ten pages.</p>
   <ul class="stats"><li><b>${fmt(cDone)}/${fmt(cBatches.length)}</b><span>batches with at least one run</span></li><li><b>${fmt(cRead)}</b><span>pages put into English</span></li><li><b>28</b><span>volumes, 1651 to 1680</span></li></ul>
@@ -1048,7 +1048,7 @@ const queuePage = page({
   <ul class="stats"><li><b>${fmt(eDone)}/${fmt(eBatches.length)}</b><span>batches with at least one run</span></li><li><b>${fmt(eDrafts)}</b><span>English drafts checked against the experts</span></li></ul>
   ${eDone ? `<ul>${Object.entries(eRuns).sort().map(([b, rs]) => `<li><a href="/queue/${b}/">${b}</a>: ${rs.map((r) => `${esc(r.model)}${r.agree_rate != null ? `, ${Math.round(r.agree_rate * 100)}% same or close` : ''}`).join('; ')}</li>`).join('')}</ul>` : '<p>No batch has been run yet. Yours could be the first.</p>'}
   <h2>Sumerian tablets</h2>
-  <p class="lead-small">Oracc's Ur III corpus holds 80,181 transliterated tablets. Three carry an English translation there. These ${fmt(qTablets)} are intact and fully glossed, so they're ready for a first English draft.</p>
+  <p class="lead-small">Oracc's Ur III corpus holds 80,181 transliterated tablets. Three carry an English translation there. These ${fmt(qTablets)} are intact and fully glossed, so they're ready for an English draft. Some have English in CDLI or in print; Oracc's data is one source, not a literature search.</p>
   <ul class="stats"><li><b>${fmt(qDone)}/${fmt(qBatches.length)}</b><span>batches with at least one run</span></li><li><b>${fmt(qDrafts)}</b><span>new English drafts</span></li><li><b>${fmt(qTablets - qDrafts)}</b><span>tablets still waiting</span></li></ul>
   ${qDone ? `<h3>Done</h3><ul>${Object.entries(qRuns).sort().map(([b, rs]) => `<li><a href="/queue/${b}/">${b}</a>: ${esc(rs[0].genre || '')} ${rs.length} run${rs.length > 1 ? 's' : ''}, ${rs.map((r) => esc(r.model)).join(', ')}</li>`).join('')}</ul>` : '<p>No batch has been run yet. Yours could be the first.</p>'}
   <p class="cta"><a class="btn" href="/run/">Help with the queues</a></p>
@@ -1057,7 +1057,7 @@ const queuePage = page({
   <p>The tablets come from many places. The biggest groups are receipts from the royal livestock center at Puzriš-Dagan (${fmt(qBatches.filter((b) => b.place === 'Puzriš-Dagan').length)} batches), from Umma (${fmt(qBatches.filter((b) => b.place === 'Umma').length)}) and from Girsu (${fmt(qBatches.filter((b) => b.place === 'Girsu').length)}). Transliterations and dictionary readings: <a href="https://oracc.museum.upenn.edu/epsd2/admin/ur3/">Oracc, ePSD2 Ur III corpus</a>, CC0. <a href="${REPO}/blob/main/${QDIR}/METHOD.md">How the queue was made</a>.</p>
 </section>`,
 });
-const hl = (rs, key) => { const h = rs.flatMap((r) => (r.highlights || []).map((x) => ({ ...x, who: r.operator, model: r.model }))); return h.length ? `<section class="highlights"><h2>First seen in this batch</h2>${h.map((x) => `<article class="highlight"><p class="hl-what"><b>${esc(x.what)}</b></p>${x.quote ? `<blockquote>${esc(x.quote)}</blockquote>` : ''}<p>${esc(x.why)} <span class="meta">${esc(key === 'scan' ? `Scan ${x.scan.slice(-4)}` : x.id)}. Found by ${esc(x.who)} with ${esc(x.model)}.</span></p></article>`).join('')}</section>` : ''; };
+const hl = (rs, key) => { const h = rs.flatMap((r) => (r.highlights || []).map((x) => ({ ...x, who: r.operator, model: r.model }))); return h.length ? `<section class="highlights"><h2>What's in this batch</h2>${h.map((x) => `<article class="highlight"><p class="hl-what"><b>${esc(x.what)}</b></p>${x.quote ? `<blockquote>${esc(x.quote)}</blockquote>` : ''}<p>${esc(x.why)} <span class="meta">${esc(key === 'scan' ? `Scan ${x.scan.slice(-4)}` : x.id)}. Picked out by ${esc(x.who)} with ${esc(x.model)}, unverified.</span></p></article>`).join('')}</section>` : ''; };
 const capeBatchPages = Object.entries(cRuns).map(([b, rs]) => [`/queue/${b}/`, page({
   path: `/queue/${b}/`,
   title: `Cape letters, batch ${b}`,
@@ -1361,7 +1361,7 @@ const ladderPage = page({
   <p>Our <a href="/scribebench/">reading test</a> asks what an AI knows about Sumerian. The Ladder asks something else: can it hold a dozen constraints in mind at once, keep track of what it has ruled out, and stop when it's unsure instead of guessing? That's the everyday work of decipherment. A reader with a damaged text has partial evidence from many places and has to find the one reading consistent with all of it.</p>
   <p>Each rung hides more words, with more clues to juggle. The small rungs are a warm-up. On the top one, a careless solver breaks a clue somewhere and never notices.</p>
   <h3>Wrong versus left open</h3>
-  <p>There's exactly one answer, so a wrong word always means some clue doesn't fit. An AI that hands back a complete but wrong answer has claimed a solution it didn't check. The card shows wrong words and words left open separately, because for real work on unread texts, that difference matters more than the score.</p>
+  <p>There's exactly one answer, so a wrong word always means some clue doesn't fit. An AI that hands back a complete but wrong answer has claimed a solution it didn't check. The card shows wrong words and words left open separately, because for real work on difficult texts, that difference matters more than the score.</p>
   <h3>Our own first runs</h3>
   ${LADDER_MINE.html}
   <h3>The fine print</h3>
@@ -1471,7 +1471,7 @@ const checksPage = page({
   <ul class="why">
     <li><b>Sumerian tablets.</b> Every word the AI reads is checked against the Sumerian dictionary's own reading (ePSD2, on Oracc). A tablet counts as passing when at least 90% of its words match. The English sentence itself isn't checked by code.</li>
     <li><b>Cape letters.</b> There is no answer key. Older English versions exist for parts of these records (see below), but none was made from these pages, and we haven't yet matched them page by page. The check makes sure every page has an entry, that blank and repeated pages are marked, and that nothing is invented for a page with no text. People, places, dates and ships are listed so a reader can test the English against the photograph.</li>
-    <li><b>Two different AIs.</b> When a second model reads the same tablet or page and also passes, the draft is cross-checked. Two models agreeing doesn't make a draft right, but where they disagree is where to look first.</li>
+    <li><b>Two different AIs.</b> When a second model reads the same tablet or page and also passes the format checks, the page is marked <i>Two readings</i>. That only means two runs exist: nobody has compared them yet. A real comparison, where a second AI checks the first reading claim by claim and the disagreements stay visible, is being built. Two models agreeing still wouldn't make a draft right, but where they disagree is where a person should look first.</li>
   </ul>
 
   <h2>How good are the models?</h2>
@@ -1535,7 +1535,7 @@ for (const n of NEWS) {
   <h1>${esc(n.title)}</h1>
   <p class="lead-small">${esc(n.lead)}</p>
   ${n.body.map((t) => `<p>${esc(t)}</p>`).join('')}
-  <h2>What we found</h2>
+  <h2>What's in the letter</h2>
   <ol class="news-finds">${n.finds.map(([h, t]) => `<li><b>${esc(h)}</b> ${esc(t)}</li>`).join('')}</ol>
   ${n.after.map((t) => `<p>${t}</p>`).join('')}
   <p class="cta">${n.links.map(([t, u], i) => `<a class="btn${i ? ' btn-quiet' : ''}" href="${u}">${esc(t)}</a>`).join(' ')}</p>
@@ -1544,7 +1544,7 @@ for (const n of NEWS) {
   }));
 }
 put('/news/', page({
-  path: '/news/', title: 'News', description: 'What has happened on Unsolved Humanities: new drafts, finds and tools.',
+  path: '/news/', title: 'News', description: 'What has happened on Unsolved Humanities: new drafts, corrections and tools.',
   body: `<section class="band first about"><h1>News</h1>
   ${NEWS.map((n) => `<article class="find"><p class="meta">${esc(newsDate(n.date))}</p><h2><a href="/news/${n.slug}/">${esc(n.title)}</a></h2><p>${esc(n.lead)}</p></article>`).join('')}
 </section>`,

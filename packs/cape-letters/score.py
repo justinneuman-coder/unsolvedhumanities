@@ -3,9 +3,9 @@
     python3 -I score.py            check all runs, write results/<batch>/<run>/score.json
     python3 -I score.py --check    fail if any committed score.json is stale or a run is malformed
 
-There is no answer key: these pages have never been put into English. The check
+There is no answer key: we have no reference English for these pages. The check
 makes sure every page in the batch has an entry in the right shape, and counts
-what the run found. Whether the English is right is for a reader of
+what the run recorded. Whether the English is right is for a reader of
 17th-century Dutch to judge. Standard library only.
 """
 import json, os, sys
