@@ -190,7 +190,7 @@ Earlier Egyptian. Date interval supplied by the queue: 2287 to 2278 BCE. Source 
 
 **Supplied hieroglyphs**
 
-𓐍𓋴𓍙𓆑 𓅱 𓂋𓍿𓀀𓁐 𓇋𓂋 𓏘𓏘𓀁 𓏏𓏐 𓐍𓋴𓍙𓆑 𓎡 𓄿 𓉔𓄿𓅱 𓍹𓅇𓅓𓎃𓆑𓍺 𓍹𓇳𓌸𓂋𓈖𓍺 𓅓 <g>P30A</g> 𓎡 𓊪𓅱
+𓐍𓋴𓍙𓆑 𓅱 𓂋𓍿𓀀𓁐 𓇋𓂋 𓏘𓏘𓀁 𓏏𓏐 𓐍𓋴𓍙𓆑 𓎡 𓄿 𓉔𓄿𓅱 𓍹𓅇𓅓𓎃𓆑𓍺 𓍹𓇳𓌸𓂋𓈖𓍺 𓅓 &lt;g&gt;P30A&lt;/g&gt; 𓎡 𓊪𓅱
 
 **Supplied transliteration:** `ḫsf w r(m)ṯ.PL ꞽr wnm tʾ ḫsf =k ꜣ hꜣi̯.w nmt.ꞽ-m-zꜣ=f mr.n-rꜥw m wꞽꜣ =k pw`
 
@@ -270,7 +270,7 @@ Earlier Egyptian. Date interval supplied by the queue: 2278 to 2184 BCE. Source 
 
 **Supplied hieroglyphs**
 
-𓂜 𓇋𓃀<g>D118</g> 𓍹𓊪𓊪𓇋𓇋𓍺 𓍹𓇳𓄤𓂓𓍺 𓊪𓈖 𓅓 𓈙𓆄𓅱𓅆 𓂜 𓎛𓈎𓂋<g>D82</g> 𓍹𓊪𓊪𓇋𓇋𓍺 𓍹𓇳𓄤𓂓𓍺 𓅓 𓏏𓆑𓈖𓏏𓅆
+𓂜 𓇋𓃀&lt;g&gt;D118&lt;/g&gt; 𓍹𓊪𓊪𓇋𓇋𓍺 𓍹𓇳𓄤𓂓𓍺 𓊪𓈖 𓅓 𓈙𓆄𓅱𓅆 𓂜 𓎛𓈎𓂋&lt;g&gt;D82&lt;/g&gt; 𓍹𓊪𓊪𓇋𓇋𓍺 𓍹𓇳𓄤𓂓𓍺 𓅓 𓏏𓆑𓈖𓏏𓅆
 
 **Supplied transliteration:** `n ꞽbi̯ ppy nfr-kꜣ-rꜥw pn m šw n ḥqr ppy nfr-kꜣ-rꜥw m tfn.t`
 
@@ -430,7 +430,7 @@ Earlier Egyptian. Date interval supplied by the queue: 2278 to 2184 BCE. Source 
 
 **Supplied hieroglyphs**
 
-𓅃 𓍈𓏌𓅱 𓅓𓄡𓏌𓅱 <g>D207</g>𓏭 𓎡 𓇋𓐩𓈖𓆓 𓆑 𓍿𓅱
+𓅃 𓍈𓏌𓅱 𓅓𓄡𓏌𓅱 &lt;g&gt;D207&lt;/g&gt;𓏭 𓎡 𓇋𓐩𓈖𓆓 𓆑 𓍿𓅱
 
 **Supplied transliteration:** `ḥr.w nw (ꞽ)m(.ꞽ)-ẖnw ꜥ.DU =k ꞽ:nḏ =f ṯw`
 
@@ -471,7 +471,7 @@ Earlier Egyptian. Date interval supplied by the queue: 2345 to 2181 BCE. Source 
 
 **Supplied hieroglyphs**
 
-𓂓𓏏𓀋 𓅓 𓃭𓍋𓃀𓅱 𓇋𓈖 <g>T19A</g><g>T19A</g>
+𓂓𓏏𓀋 𓅓 𓃭𓍋𓃀𓅱 𓇋𓈖 &lt;g&gt;T19A&lt;/g&gt;&lt;g&gt;T19A&lt;/g&gt;
 
 **Supplied transliteration:** `kꜣ.t m rw-ꜣbw ꞽn qs.tꞽ`
 
