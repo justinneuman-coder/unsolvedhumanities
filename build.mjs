@@ -106,7 +106,7 @@ const noveltyBox = (queue, batch) => {
 const noveltyItem = (id) => {
   const it = NOV.items[id];
   if (!it) return '';
-  return `<p class="novelty-item"><b>${esc(NOV_STATUS[it.status])}.</b> ${esc(it.work || '')} ${it.prior ? it.prior.map((x) => `<a href="${esc(x.url)}">${esc(x.title)}</a> (${esc(x.where)}, ${esc(it.coverage || '')})`).join('; ') + '.' : ''} ${it.work_type ? `This item is an ${esc(NOV_WORK[it.work_type].toLowerCase())}.` : ''}</p>`;
+  return `<p class="novelty-item"><b>${esc(NOV_STATUS[it.status])}.</b> ${esc(it.work || '')} ${it.prior ? it.prior.map((x) => `<a href="${esc(x.url)}">${esc(x.title)}</a> (${esc(x.where)}, ${esc(it.coverage || '')})`).join('; ') + '.' : ''} ${it.work_type ? `Kind of work: ${esc(NOV_WORK[it.work_type])}.` : ''}</p>`;
 };
 // Verification ladder. reviews.json: [{"item": "queue/B0001/P123456" | "read/two-bear-cubs", "status": "reviewed" | "corrected", "reviewer": "...", "date": "YYYY-MM-DD", "note": "..."}]
 const REVIEWS = JSON.parse(readFileSync('reviews.json', 'utf8'));
