@@ -115,12 +115,22 @@ const AIERRORS = JSON.parse(readFileSync('data/ai-errors.json', 'utf8'));
 const LADDER = [
   ['draft', 'Machine draft', 'One AI run that passed the automatic checks.'],
   ['cross', 'Two readings', 'Two runs labeled with different AI models both passed the format checks. Nobody has compared the two translations yet.'],
+  ['agreed', 'Second reader agrees', 'A different AI read passages blind, then checked this draft against the Dutch and found nothing that changes the sense. Not a specialist review.'],
+  ['disputed', 'Disputed', 'A second AI disputes part of this draft, with evidence. A specialist should look here first.'],
   ['reviewed', 'Reviewed', 'A named specialist has read it and signed off.'],
   ['corrected', 'Corrected', 'A specialist changed it. The change is logged.'],
 ];
 const badge = (level, extra = '') => { const l = LADDER.find((x) => x[0] === level) || LADDER[0]; return `<span class="badge badge-${l[0]}" title="${esc(l[2])}">${esc(l[1])}${extra}</span>`; };
 const reviewFor = (item) => REVIEWS.filter((r) => r.item === item).sort((a, b) => b.date.localeCompare(a.date))[0];
-const levelFor = (item, models) => { const r = reviewFor(item); if (r) return [r.status, r]; return [new Set(models).size >= 2 ? 'cross' : 'draft', null]; };
+const levelFor = (item, models, second = []) => {
+  const r = reviewFor(item); if (r) return [r.status, r];
+  if (second.some((x) => x.row.verdict === 'dispute')) return ['disputed', null];
+  if (second.some((x) => x.row.verdict === 'agree' || x.row.verdict === 'minor')) return ['agreed', null];
+  return [new Set(models).size >= 2 ? 'cross' : 'draft', null];
+};
+const KIND_WORDS = { name: 'Name', number: 'Number', date: 'Date', negation: 'Negation', 'who-did-what': 'Who did what', omission: 'Left out', addition: 'Added', sense: 'Sense', transcription: 'Transcription' };
+const secondHtml = (sec) => sec.map(({ rv, row }) => `<div class="second"><p><b>Second reader, ${esc(rv.model)}:</b> ${esc({ agree: 'agrees', minor: 'agrees, with small points', dispute: 'disputes part of this page', 'cannot-tell': "can't judge this page" }[row.verdict])}. ${esc(row.summary)}</p>${row.disputes.length ? `<ul>${row.disputes.map((x) => `<li><b>${esc(KIND_WORDS[x.kind] || x.kind)}.</b> Draft: <q>${esc(x.draft)}</q>. Proposed: <q>${esc(x.proposed)}</q>. Dutch: <i lang="nl">${esc(x.dutch)}</i>.${x.why ? ` ${esc(x.why)}` : ''}${x.checked_image ? ' <span class="meta">Checked against the scan.</span>' : ''}</li>`).join('')}</ul>` : ''}</div>`).join('');
+
 const CDIR = 'packs/cape-letters';
 const cBatches = JSON.parse(readFileSync(`${CDIR}/queue/batches.json`, 'utf8')).batches;
 const cPages = gunzipSync(readFileSync(`${CDIR}/queue/pages.jsonl.gz`)).toString('utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
@@ -132,6 +142,15 @@ for (const b of existsSync(`${CDIR}/results`) ? readdirSync(`${CDIR}/results`, {
   }
 }
 const cDone = Object.keys(cRuns).length;
+// Second-reader reviews: reviews/<batch>/<folder>/score.json
+const cReviews = {};
+for (const b of existsSync(`${CDIR}/reviews`) ? readdirSync(`${CDIR}/reviews`, { withFileTypes: true }).filter((d) => d.isDirectory()) : []) {
+  for (const r of readdirSync(`${CDIR}/reviews/${b.name}`, { withFileTypes: true }).filter((d) => d.isDirectory())) {
+    const p = `${CDIR}/reviews/${b.name}/${r.name}/score.json`;
+    if (existsSync(p)) (cReviews[b.name] ||= []).push(JSON.parse(readFileSync(p, 'utf8')));
+  }
+}
+const secondFor = (b, scan) => (cReviews[b] || []).map((rv) => ({ rv, row: rv.rows.find((x) => x.scan === scan) })).filter((x) => x.row);
 const EDIR = 'packs/egyptian-queue';
 const eBatches = JSON.parse(readFileSync(`${EDIR}/queue/batches.json`, 'utf8')).batches;
 const eSents = gunzipSync(readFileSync(`${EDIR}/queue/sentences.jsonl.gz`)).toString('utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
@@ -1064,10 +1083,13 @@ const queuePage = page({
   <p>Twenty-eight volumes of letters and papers the Dutch East India Company's commanders at the Cape of Good Hope sent home, 1651 to 1680: ${fmt(cPages.length)} scans, machine-transcribed by GLOBALISE, in ${fmt(cBatches.length)} batches of up to ten pages.</p>
   <ul class="stats"><li><b>${fmt(cDone)}/${fmt(cBatches.length)}</b><span>batches with at least one run</span></li><li><b>${fmt(cRead)}</b><span>pages put into English</span></li><li><b>28</b><span>volumes, 1651 to 1680</span></li></ul>
   ${cDone ? `<ul>${Object.entries(cRuns).sort().map(([b, rs]) => `<li><a href="/queue/${b}/">${b}</a>: inventory ${esc(cBatches.find((x) => x.id === b).vol)}, scans ${esc(cBatches.find((x) => x.id === b).first)} to ${esc(cBatches.find((x) => x.id === b).last)}, ${rs.map((r) => esc(r.model)).join(', ')}</li>`).join('')}</ul>` : '<p>No batch has been run yet. Yours could be the first.</p>'}
+  <h3 id="second-reader">Be the second reader</h3>
+  <p>A draft read by one AI is a start. A different AI can check it: it reads short passages blind, then compares the draft with the Dutch and lists every point it disputes, with the draft's words and the Dutch side by side. Disputes go on the page, where a specialist can find them. <a href="${REPO}/blob/main/${CDIR}/SECOND-READER.md">The instructions</a>; point a coding agent such as Claude Code or Codex at them.</p>
+  ${(() => { const waiting = Object.keys(cRuns).filter((b) => !(cReviews[b] || []).length).sort(); return waiting.length ? `<p><b>Waiting for a second reader:</b> ${waiting.map((b) => `<a href="/queue/${b}/">${b}</a> (${esc(cRuns[b].map((r) => r.model).join(', '))})`).join(', ')}.</p>` : '<p>Every Cape draft has a second reader for now.</p>'; })()}
   <h2>Egyptian hieroglyphs</h2>
   <p>${fmt(eSents.length)} intact sentences of Old, Middle and Late Egyptian from the Thesaurus Linguae Aegyptiae, in ${fmt(eBatches.length)} batches of 25. Egyptologists have translated every one into German; volunteers' AIs put them into English blind and grade themselves against the experts.</p>
-  <ul class="stats"><li><b>${fmt(eDone)}/${fmt(eBatches.length)}</b><span>batches with at least one run</span></li><li><b>${fmt(eDrafts)}</b><span>English drafts checked against the experts</span></li></ul>
-  ${eDone ? `<ul>${Object.entries(eRuns).sort().map(([b, rs]) => `<li><a href="/queue/${b}/">${b}</a>: ${rs.map((r) => `${esc(r.model)}${r.agree_rate != null ? `, ${Math.round(r.agree_rate * 100)}% same or close` : ''}`).join('; ')}</li>`).join('')}</ul>` : '<p>No batch has been run yet. Yours could be the first.</p>'}
+  <ul class="stats"><li><b>${fmt(eDone)}/${fmt(eBatches.length)}</b><span>batches with at least one run</span></li><li><b>${fmt(eDrafts)}</b><span>English drafts, each compared by its own AI with the experts' German</span></li></ul>
+  ${eDone ? `<ul>${Object.entries(eRuns).sort().map(([b, rs]) => `<li><a href="/queue/${b}/">${b}</a>: ${rs.map((r) => `${esc(r.model)}${r.agree_rate != null ? `, self-rated ${Math.round(r.agree_rate * 100)}% same or close to the German` : ''}`).join('; ')}</li>`).join('')}</ul>` : '<p>No batch has been run yet. Yours could be the first.</p>'}
   <h2>Sumerian tablets</h2>
   <p class="lead-small">Oracc's Ur III corpus holds 80,181 transliterated tablets. Three carry an English translation there. These ${fmt(qTablets)} are intact and fully glossed, so they're ready for an English draft. Some have English in CDLI or in print; Oracc's data is one source, not a literature search.</p>
   <ul class="stats"><li><b>${fmt(qDone)}/${fmt(qBatches.length)}</b><span>batches with at least one run</span></li><li><b>${fmt(qDrafts)}</b><span>new English drafts</span></li><li><b>${fmt(qTablets - qDrafts)}</b><span>tablets still waiting</span></li></ul>
@@ -1088,9 +1110,10 @@ const capeBatchPages = Object.entries(cRuns).map(([b, rs]) => [`/queue/${b}/`, p
   <h1>Cape letters, batch ${b}</h1>
   <p class="unverified"><strong>Unverified drafts.</strong> Not yet reviewed by a reader of 17th-century Dutch.</p>
   ${noveltyBox('cape-letters', b)}
+  ${(cReviews[b] || []).length ? `<aside class="novelty"><p><b>Second reader.</b> ${cReviews[b].map((rv) => `${esc(rv.model)}, run by ${esc(rv.operator)} on ${esc(rv.date)}, checked ${esc(rv.reviews_model)}'s draft: ${rv.agree} pages agree, ${rv.minor} with small points, ${rv.dispute} disputed, ${rv['cannot-tell']} can't tell. ${rv.disputes} points raised, listed under each page.`).join(' ')}</p><p class="meta">${esc(cReviews[b][0].label)} <a href="${REPO}/blob/main/${CDIR}/SECOND-READER.md">How the check works</a>.</p></aside>` : `<aside class="novelty"><p><b>No second reader yet.</b> Have a different AI check this draft: <a href="${REPO}/blob/main/${CDIR}/SECOND-READER.md">the instructions</a>.</p></aside>`}
   ${hl(rs, 'scan')}
   ${rs.map((r) => `<h2>${esc(r.model)}, run by ${esc(r.operator)}, ${esc(r.date)}</h2><p>${r.read} of ${r.pages} pages read into English. ${r.people} people, ${r.places} places, ${r.corrections} corrections to the machine transcription.</p>
-  ${r.rows.map((p) => { const ms = rs.filter((x) => x.rows.some((y) => y.scan === p.scan && y.status === 'read')).map((x) => x.model); const [lv, rv] = levelFor(`queue/${b}/${p.scan}`, ms); return `<article class="tablet-card" id="${esc(p.scan)}"><p>${badge(lv, rv ? `: ${esc(rv.reviewer)}` : '')}</p><h3>Scan ${esc(p.scan.slice(-4))} <span class="meta">${esc(p.status)}${p.repeat_of ? ` of ${esc(p.repeat_of.slice(-4))}` : ''}. <a href="https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/${esc(p.scan.split('_')[2])}/file/${esc(p.scan)}">The scan</a></span></h3>${p.summary ? `<p><b>${esc(p.summary)}</b></p>` : ''}${p.english ? `<p class="draft">${esc(p.english)}</p>` : ''}<p class="meta"><a href="${REPO}/issues/new?title=${encodeURIComponent(`Correction: ${b} ${p.scan}`)}">Send a correction</a>.</p></article>`; }).join('')}`).join('')}
+  ${r.rows.map((p) => { const ms = rs.filter((x) => x.rows.some((y) => y.scan === p.scan && y.status === 'read')).map((x) => x.model); const sec = secondFor(b, p.scan); const [lv, rv] = levelFor(`queue/${b}/${p.scan}`, ms, sec); return `<article class="tablet-card" id="${esc(p.scan)}"><p>${badge(lv, rv ? `: ${esc(rv.reviewer)}` : '')}</p><h3>Scan ${esc(p.scan.slice(-4))} <span class="meta">${esc(p.status)}${p.repeat_of ? ` of ${esc(p.repeat_of.slice(-4))}` : ''}. <a href="https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/${esc(p.scan.split('_')[2])}/file/${esc(p.scan)}">The scan</a></span></h3>${p.summary ? `<p><b>${esc(p.summary)}</b></p>` : ''}${p.english ? `<p class="draft">${esc(p.english)}</p>` : ''}${secondHtml(sec)}<p class="meta"><a href="${REPO}/issues/new?title=${encodeURIComponent(`Correction: ${b} ${p.scan}`)}">Send a correction</a>.</p></article>`; }).join('')}`).join('')}
 </section>`,
 })]);
 const egyptBatchPages = Object.entries(eRuns).map(([b, rs]) => [`/queue/${b}/`, page({
@@ -1495,7 +1518,7 @@ const checksPage = page({
   <ul class="why">
     <li><b>Sumerian tablets.</b> Every word the AI reads is checked against the Sumerian dictionary's own reading (ePSD2, on Oracc). A tablet counts as passing when at least 90% of its words match. The English sentence itself isn't checked by code.</li>
     <li><b>Cape letters.</b> There is no answer key. Older English versions exist for parts of these records (see below), but none was made from these pages, and we haven't yet matched them page by page. The check makes sure every page has an entry, that blank and repeated pages are marked, and that nothing is invented for a page with no text. People, places, dates and ships are listed so a reader can test the English against the photograph.</li>
-    <li><b>Two different AIs.</b> When a second model reads the same tablet or page and also passes the format checks, the page is marked <i>Two readings</i>. That only means two runs exist: nobody has compared them yet. A real comparison, where a second AI checks the first reading claim by claim and the disagreements stay visible, is being built. Two models agreeing still wouldn't make a draft right, but where they disagree is where a person should look first.</li>
+    <li><b>Two different AIs.</b> When a second model reads the same tablet or page and also passes the format checks, the page is marked <i>Two readings</i>. That only means two runs exist: nobody has compared them yet. For the Cape letters there is now a real comparison: a <a href="/queue/#second-reader">second reader</a>, a different AI that reads passages blind, then checks the draft claim by claim. Its verdict shows as <i>Second reader agrees</i> or <i>Disputed</i>, and every dispute is listed with the draft's words and the Dutch. Two models agreeing still wouldn't make a draft right, but where they disagree is where a person should look first.</li>
   </ul>
 
   <h2>How good are the models?</h2>

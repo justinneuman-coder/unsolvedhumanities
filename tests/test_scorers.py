@@ -169,5 +169,64 @@ class SumerianMatchTests(unittest.TestCase):
         self.assertTrue(sumer.match(e, 'sheep'))
 
 
+class SecondReaderTests(Tmp):
+    BID = 'C1589'
+
+    def setUp(self):
+        super().setUp()
+        import hashlib, sys
+        sys.path.insert(0, os.path.join(ROOT, 'packs', 'cape-letters', 'tools'))
+        import second_reader as sr
+        self.sr = sr
+        rdir = os.path.join(ROOT, 'packs', 'cape-letters', 'results', self.BID)
+        self.target = sorted(os.listdir(rdir))[0]
+        self.draft = {}
+        with open(os.path.join(rdir, self.target, 'pages.jsonl'), encoding='utf-8') as fh:
+            for line in fh:
+                r = json.loads(line); self.draft[r['scan']] = r
+        self.read = [s for s, r in self.draft.items() if r.get('status') == 'read']
+        exp = sr.batch_passages(self.BID)
+        blind = [{'scan': s, 'passages': {x['id']: 'my reading' for x in exp.get(s, [])}} for s in self.read]
+        self.write('blind.jsonl', blind)
+        sha = hashlib.sha256(open(os.path.join(self.d, 'blind.jsonl'), 'rb').read()).hexdigest()
+        self.write('sealed.json', {'blind_sha256': sha})
+        self.meta = {'model': 'Reader Model 9', 'agent': 'test', 'operator': 'tester', 'date': '2026-12-04', 'reviews': self.target}
+
+    def agree_all(self):
+        return [{'scan': s, 'verdict': 'agree', 'summary': 'Fine.'} for s in self.read]
+
+    def test_clean_review_passes(self):
+        self.write('run.json', self.meta); self.write('verdicts.jsonl', self.agree_all())
+        s = cape.score_review(self.d, self.BID)
+        self.assertEqual(s['agree'], len(self.read))
+
+    def test_same_model_is_refused(self):
+        tm = json.load(open(os.path.join(ROOT, 'packs', 'cape-letters', 'results', self.BID, self.target, 'run.json')))
+        self.write('run.json', {**self.meta, 'model': tm['model'], 'model_id': tm.get('model_id', '')} if tm.get('model_id') else {**self.meta, 'model': tm['model']})
+        self.write('verdicts.jsonl', self.agree_all())
+        self.fails(cape.score_review, self.d, self.BID, contains='different model')
+
+    def test_blind_changed_after_seal_fails(self):
+        self.write('run.json', self.meta); self.write('verdicts.jsonl', self.agree_all())
+        with open(os.path.join(self.d, 'blind.jsonl'), 'a') as fh:
+            fh.write('\n')
+        self.fails(cape.score_review, self.d, self.BID, contains='changed after it was sealed')
+
+    def test_dispute_quote_must_be_in_draft(self):
+        v = self.agree_all(); s0 = self.read[0]
+        v[0] = {'scan': s0, 'verdict': 'dispute', 'disputes': [{'kind': 'number', 'draft': 'nine hundred dragons', 'proposed': 'x', 'dutch': 'x'}]}
+        self.write('run.json', self.meta); self.write('verdicts.jsonl', v)
+        self.fails(cape.score_review, self.d, self.BID, contains='word for word')
+
+    def test_agree_with_disputes_fails(self):
+        v = self.agree_all(); v[0]['disputes'] = [{'kind': 'sense', 'draft': 'a', 'proposed': 'b', 'dutch': 'c'}]
+        self.write('run.json', self.meta); self.write('verdicts.jsonl', v)
+        self.fails(cape.score_review, self.d, self.BID, contains='use "minor"')
+
+    def test_missing_verdict_fails(self):
+        self.write('run.json', self.meta); self.write('verdicts.jsonl', self.agree_all()[1:])
+        self.fails(cape.score_review, self.d, self.BID, contains='no verdict')
+
+
 if __name__ == '__main__':
     unittest.main()

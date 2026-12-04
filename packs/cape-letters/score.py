@@ -82,6 +82,142 @@ def score_run(d, bid):
             'english_words': words, 'people': people, 'places': places, 'corrections': corrections, 'rows': rows}
 
 
+# ---------- Second reader: reviews/<batch>/<folder>/ ----------
+VERDICTS = ('agree', 'minor', 'dispute', 'cannot-tell')
+KINDS = ('name', 'number', 'date', 'negation', 'who-did-what', 'omission', 'addition', 'sense', 'transcription')
+R_COMPUTED = ('batch', 'review', 'reviews_model', 'label', 'pages', 'agree', 'minor', 'dispute', 'cannot-tell', 'disputes', 'by_kind', 'rows')
+R_LABEL = 'A second AI\'s check of an AI draft. Not a specialist review.'
+
+
+def canon_model(m):
+    import re as _re
+    m = _re.sub(r'\(.*?\)', ' ', str(m or '').lower())
+    for w in ('openai', 'anthropic', 'google', 'chatgpt', 'codex', 'model', 'the'):
+        m = _re.sub(rf'\b{w}\b', ' ', m)
+    return _re.sub(r'[^a-z0-9]', '', m)
+
+
+def same_model(a, b):
+    if a.get('model_id') and b.get('model_id'):
+        return canon_model(a['model_id']) == canon_model(b['model_id'])
+    x, y = canon_model(a.get('model')), canon_model(b.get('model'))
+    return bool(x) and bool(y) and (x == y or x in y or y in x)
+
+
+def score_review(d, bid):
+    import hashlib, ast
+    meta = json.load(open(os.path.join(d, 'run.json'), encoding='utf-8'))
+    target = meta.get('reviews')
+    if not target:
+        raise rc.RunError(f'{d}: run.json needs "reviews": the results folder name of the run being checked')
+    tdir = os.path.join(PACK, 'results', bid, target)
+    if not os.path.isdir(tdir):
+        raise rc.RunError(f'{d}: no run {target} in results/{bid}')
+    extra = {k: v for k, v in meta.items() if k != 'reviews'}
+    tmp = dict(extra)
+    clash = sorted(set(tmp) & set(R_COMPUTED))
+    if clash:
+        raise rc.RunError(f'{d}: run.json may not set {clash}')
+    unknown = sorted(set(tmp) - rc.META)
+    if unknown:
+        raise rc.RunError(f'{d}: run.json has keys we do not accept: {unknown}')
+    for k in rc.REQUIRED:
+        if not str(tmp.get(k) or '').strip():
+            raise rc.RunError(f'{d}: run.json needs "{k}"')
+    tmeta = json.load(open(os.path.join(tdir, 'run.json'), encoding='utf-8'))
+    if same_model(tmp, tmeta):
+        raise rc.RunError(f'{d}: the second reader must be a different model from the first ({tmeta.get("model")})')
+    batch = q.pages(bid)
+    want = [p['scan'] for p in batch]
+    draft = rc.load_rows(tdir, 'pages.jsonl', 'scan', set(want))
+    readp = [s for s in want if (draft.get(s) or {}).get('status') == 'read']
+    htr = {}
+    for p in batch:
+        rows = ast.literal_eval(p['lines']) if isinstance(p['lines'], str) else p['lines']
+        htr[p['scan']] = ' '.join(str(r[1]) for r in rows if isinstance(r, (list, tuple)) and len(r) > 1)
+    sealed = os.path.join(d, 'sealed.json')
+    if not os.path.exists(sealed):
+        raise rc.RunError(f'{d}: no sealed.json. Run tools/second_reader.py seal before reading the draft')
+    sha = hashlib.sha256(open(os.path.join(d, 'blind.jsonl'), 'rb').read()).hexdigest()
+    if json.load(open(sealed, encoding='utf-8')).get('blind_sha256') != sha:
+        raise rc.RunError(f'{d}: blind.jsonl changed after it was sealed')
+    sys.path.insert(0, os.path.join(PACK, 'tools'))
+    import second_reader as sr
+    expect = sr.batch_passages(bid)
+    blind = rc.load_rows(d, 'blind.jsonl', 'scan', set(want))
+    for s in readp:
+        if expect.get(s) and s not in blind:
+            raise rc.RunError(f'{d}: blind.jsonl has no blind reading for {s}')
+        got = (blind.get(s) or {}).get('passages') or {}
+        for x in expect.get(s, []):
+            if not str(got.get(x['id']) or '').strip():
+                raise rc.RunError(f'{d}: blind.jsonl {s} is missing passage {x["id"]}')
+    ver = rc.load_rows(d, 'verdicts.jsonl', 'scan', set(readp))
+    missing = [s for s in readp if s not in ver]
+    if missing:
+        raise rc.RunError(f'{d}: no verdict for {missing[:5]}')
+    counts = {v: 0 for v in VERDICTS}
+    by_kind = {k: 0 for k in KINDS}
+    rows, total = [], 0
+    for s in readp:
+        v = ver[s]
+        vd = v.get('verdict')
+        if vd not in VERDICTS:
+            raise rc.RunError(f'{d}: {s} verdict must be one of {VERDICTS}')
+        ds = v.get('disputes') or []
+        if vd in ('minor', 'dispute') and not ds:
+            raise rc.RunError(f'{d}: {s} is "{vd}" but lists no disputes')
+        if vd == 'agree' and ds:
+            raise rc.RunError(f'{d}: {s} is "agree" but lists disputes; use "minor"')
+        out = []
+        for i, x in enumerate(ds, 1):
+            k = x.get('kind')
+            if k not in KINDS:
+                raise rc.RunError(f'{d}: {s} dispute {i}: kind must be one of {KINDS}')
+            if not rc.norm(x.get('draft')) or rc.norm(x.get('draft')).strip('"\'. ') not in rc.norm(draft[s].get('english')):
+                raise rc.RunError(f'{d}: {s} dispute {i}: "draft" must quote the draft\'s English word for word')
+            dutch = rc.norm(x.get('dutch')).replace(' / ', ' ').strip('"\'. ')
+            if not dutch or dutch not in rc.norm(htr[s]):
+                raise rc.RunError(f'{d}: {s} dispute {i}: "dutch" must quote the machine transcription word for word')
+            if not str(x.get('proposed') or '').strip():
+                raise rc.RunError(f'{d}: {s} dispute {i}: say what you would write instead')
+            by_kind[k] += 1
+            out.append({f: x.get(f) for f in ('kind', 'draft', 'proposed', 'dutch', 'why')} | {'checked_image': bool(x.get('checked_image'))})
+        counts[vd] += 1
+        total += len(out)
+        rows.append({'scan': s, 'verdict': vd, 'summary': str(v.get('summary') or ''), 'disputes': out})
+    return {**tmp, 'batch': bid, 'review': os.path.basename(d), 'reviews': target, 'reviews_model': tmeta.get('model'),
+            'label': R_LABEL, 'pages': len(readp), **counts, 'disputes': total, 'by_kind': by_kind, 'rows': rows}
+
+
+def walk_reviews(check):
+    root = os.path.join(PACK, 'reviews')
+    bad = 0
+    if not os.path.isdir(root):
+        return 0
+    for bid in sorted(os.listdir(root)):
+        bdir = os.path.join(root, bid)
+        if not os.path.isdir(bdir):
+            continue
+        for name in sorted(os.listdir(bdir)):
+            d = os.path.join(bdir, name)
+            if not os.path.isdir(d):
+                continue
+            try:
+                s = score_review(d, bid)
+            except rc.RunError as e:
+                print(e); bad += 1; continue
+            out = json.dumps(s, ensure_ascii=False, indent=1) + '\n'
+            path = os.path.join(d, 'score.json')
+            if check:
+                if not os.path.exists(path) or open(path, encoding='utf-8').read() != out:
+                    print(f'reviews/{bid}/{name}: score.json is missing or out of date. Run score.py and commit.'); bad += 1
+            else:
+                open(path, 'w', encoding='utf-8').write(out)
+                print(f"reviews/{bid}/{name}: second reader {s['model']} on {s['reviews_model']}: {s['agree']} agree, {s['minor']} minor, {s['dispute']} dispute, {s['cannot-tell']} can't tell; {s['disputes']} points raised.")
+    return bad
+
+
 def main():
     check = '--check' in sys.argv
     root = os.path.join(PACK, 'results')
@@ -109,6 +245,7 @@ def main():
             else:
                 open(path, 'w', encoding='utf-8').write(out)
                 print(f"{bid}/{name}: {s['read']} of {s['pages']} pages read into English, {s['people']} people, {s['places']} places, {s['corrections']} transcription corrections.")
+    bad += walk_reviews(check)
     sys.exit(1 if bad else 0)
 
 
