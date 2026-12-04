@@ -51,13 +51,13 @@ Compare the draft with the Dutch, the scan where you can, and your blind reading
 - `dispute`: at least one point that changes what the page says.
 - `cannot-tell`: you can't judge (bad transcription, missing context). Say why in the summary.
 
-For each point, record what kind it is: `name`, `number`, `date`, `negation`, `who-did-what`, `omission`, `addition`, `sense` or `transcription`. Write `verdicts.jsonl`, one line per page:
+For each point, record what kind it is: `name`, `number`, `date`, `negation`, `who-did-what`, `omission`, `addition`, `sense` or `transcription`. A wrong name, number, date, negation or who-did-what changes what the page says, so it always makes the page a `dispute`; if you mark it `minor`, the scorer records it as a dispute and keeps your verdict alongside. Write `verdicts.jsonl`, one line per page:
 
 ```json
 {"scan": "NL-HaNA_1.04.02_3999_0021", "verdict": "dispute", "summary": "One sentence on the page as a whole.", "disputes": [{"kind": "number", "draft": "exact words from the draft's English", "proposed": "what you would write", "dutch": "exact words from the machine transcription", "why": "One sentence.", "checked_image": true}]}
 ```
 
-`agree` pages have no disputes. `minor` and `dispute` pages need at least one. Keep `dutch` to the few words that matter, copied exactly as the transcription has them (line breaks become spaces).
+`agree` pages have no disputes. `minor` and `dispute` pages need at least one. You may call the transcription quote `source` instead of `dutch`. Keep it to the few words that matter, copied exactly as the transcription has them (line breaks become spaces).
 
 ## Step 5: check
 

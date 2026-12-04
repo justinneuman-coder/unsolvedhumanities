@@ -127,6 +127,39 @@ def score_run(d, bid):
             'rows': rows}
 
 
+# ---------- Second reader: reviews/<batch>/<folder>/ (rules in packs/_shared/second.py) ----------
+import ast  # noqa: E402
+import second  # noqa: E402
+
+
+def _lines(t):
+    ls = ast.literal_eval(t['lines']) if isinstance(t['lines'], str) else t['lines']
+    return [(ln['label'], ' '.join(w[1] for w in ln['words'])) for ln in ls]
+
+
+class SumerianAdapter(second.Adapter):
+    pack_dir = PACK
+    answers = 'answers.jsonl'
+    key = 'id'
+    source_name = 'transliteration'
+
+    def items(self, bid):
+        return [t['id'] for t in q.tasks(bid)]
+
+    def english(self, row):
+        return row.get('translation') or ''
+
+    def source(self, bid):
+        return {t['id']: ' '.join(x for _, x in _lines(t)) for t in q.tasks(bid)}
+
+    def passages(self, bid):
+        # Tablets are short: the reviewer reads the whole tablet blind.
+        return {t['id']: [{'id': 'P1', 'text': ' / '.join(f'{l}: {x}' for l, x in _lines(t))}] for t in q.tasks(bid)}
+
+
+ADAPTER = SumerianAdapter()
+
+
 def main():
     check = '--check' in sys.argv
     root = os.path.join(PACK, 'results')
@@ -154,6 +187,7 @@ def main():
             else:
                 open(path, 'w', encoding='utf-8').write(out)
                 print(f"{bid}/{name}: {s['drafts']}/{s['tablets']} drafts, {s['matched']}/{s['words']} word readings match the dictionary ({s['match_rate']:.0%}).")
+    bad += second.walk_reviews(ADAPTER, check)
     sys.exit(1 if bad else 0)
 
 

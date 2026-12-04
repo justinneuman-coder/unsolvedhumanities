@@ -228,5 +228,37 @@ class SecondReaderTests(Tmp):
         self.fails(cape.score_review, self.d, self.BID, contains='no verdict')
 
 
+    def test_substantive_minor_becomes_dispute(self):
+        s0 = self.read[0]
+        words = ' '.join(self.draft[s0]['english'].split()[:3])
+        src = cape.ADAPTER.source(self.BID)[s0].split()[:2]
+        v = self.agree_all()
+        v[0] = {'scan': s0, 'verdict': 'minor', 'disputes': [{'kind': 'who-did-what', 'draft': words, 'proposed': 'x', 'source': ' '.join(src)}]}
+        self.write('run.json', self.meta); self.write('verdicts.jsonl', v)
+        out = cape.score_review(self.d, self.BID)
+        row = [r for r in out['rows'] if r['scan'] == s0][0]
+        self.assertEqual(row['verdict'], 'dispute'); self.assertEqual(row['given_verdict'], 'minor')
+
+
+class EgyptSecondReaderTests(Tmp):
+    BID = 'E0002'
+
+    def test_clean_review_and_same_model(self):
+        import hashlib
+        ad = egypt.ADAPTER
+        rdir = os.path.join(ROOT, 'packs', 'egyptian-queue', 'results', self.BID)
+        target = sorted(os.listdir(rdir))[0]
+        ids = ad.items(self.BID)
+        self.write('blind.jsonl', [{'id': i, 'passages': {'P1': 'mine'}} for i in ids])
+        sha = hashlib.sha256(open(os.path.join(self.d, 'blind.jsonl'), 'rb').read()).hexdigest()
+        self.write('sealed.json', {'blind_sha256': sha})
+        self.write('verdicts.jsonl', [{'id': i, 'verdict': 'agree'} for i in ids])
+        self.write('run.json', {**RUN, 'model': 'Reader Model 9', 'reviews': target})
+        self.assertEqual(egypt.second.score_review(self.d, self.BID, ad)['agree'], len(ids))
+        tm = json.load(open(os.path.join(rdir, target, 'run.json')))
+        self.write('run.json', {**RUN, 'model': tm['model'], 'reviews': target})
+        self.fails(egypt.second.score_review, self.d, self.BID, ad, contains='different model')
+
+
 if __name__ == '__main__':
     unittest.main()

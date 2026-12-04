@@ -10,10 +10,10 @@
  "reviews": "2026-12-03-justin-neuman-gpt-6",
  "reviews_model": "OpenAI GPT-6 (Codex)",
  "label": "A second AI's check of an AI draft. Not a specialist review.",
- "pages": 10,
+ "items": 10,
  "agree": 6,
- "minor": 4,
- "dispute": 0,
+ "minor": 2,
+ "dispute": 2,
  "cannot-tell": 0,
  "disputes": 4,
  "by_kind": {
@@ -30,18 +30,19 @@
  "rows": [
   {
    "scan": "NL-HaNA_1.04.02_3999_0021",
-   "verdict": "minor",
+   "verdict": "dispute",
    "summary": "Accurate account of the English slaver Arent and the burghers' request; one sentence blurs who was expected with the remaining 200 slaves.",
    "disputes": [
     {
      "kind": "who-did-what",
      "draft": "He remained waiting here for his brother with the other 200, as they had agreed",
      "proposed": "His brother, with the remaining 200, was also to be expected here, as they had agreed",
-     "dutch": "bleef zijn voorsz broeder",
+     "source": "bleef zijn voorsz broeder",
      "why": "The Dutch makes the brother the subject (he 'remained to be expected' here with the 200); it does not say the captain stayed waiting, and he in fact left on the fourth day.",
      "checked_image": false
     }
-   ]
+   ],
+   "given_verdict": "minor"
   },
   {
    "scan": "NL-HaNA_1.04.02_3999_0022",
@@ -69,18 +70,19 @@
   },
   {
    "scan": "NL-HaNA_1.04.02_3999_0026",
-   "verdict": "minor",
+   "verdict": "dispute",
    "summary": "Faithful on Wreeden's command and the island distances; the yacht's name is silently emended from the transcription.",
    "disputes": [
     {
      "kind": "name",
      "draft": "those of Calff",
      "proposed": "those of 't Halff [Calff?]",
-     "dutch": "die van't halff",
+     "source": "die van't halff",
      "why": "The transcription reads 't halff here and on scans 0027 and 0030; the draft's 'Calff' may be right but is an unflagged emendation of a ship name.",
      "checked_image": false
     }
-   ]
+   ],
+   "given_verdict": "minor"
   },
   {
    "scan": "NL-HaNA_1.04.02_3999_0027",
@@ -91,7 +93,7 @@
      "kind": "transcription",
      "draft": "sometimes for three or four days together",
      "proposed": "sometimes for three or four days [HTR: 'months'] together",
-     "dutch": "3 a 4 maenden achter een",
+     "source": "3 a 4 maenden achter een",
      "why": "The transcription says months, which cannot fit within January; 'days' is the sensible reading but the emendation should be marked for a specialist to check against the scan.",
      "checked_image": false
     }
@@ -118,7 +120,7 @@
      "kind": "sense",
      "draft": "to send it back promptly [?]",
      "proposed": "to send it straight back (a droiture)",
-     "dutch": "'t selve advoicture wederom te senden",
+     "source": "'t selve advoicture wederom te senden",
      "why": "'advoicture' looks like a garbled 'a droiture', meaning directly, which also explains why a detour to Mauritius was ruled out.",
      "checked_image": false
     }

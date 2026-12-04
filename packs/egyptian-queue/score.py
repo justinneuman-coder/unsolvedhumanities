@@ -57,6 +57,36 @@ def score_run(d, bid):
             'agree_rate': round((counts['same'] + counts['close']) / judged, 3) if judged else None, 'rows': rows}
 
 
+# ---------- Second reader: reviews/<batch>/<folder>/ (rules in packs/_shared/second.py) ----------
+import second  # noqa: E402
+
+
+class EgyptianAdapter(second.Adapter):
+    pack_dir = PACK
+    answers = 'english.jsonl'
+    key = 'id'
+    source_name = 'transliteration or the Egyptologists\' German'
+
+    def items(self, bid):
+        return [x['id'] for x in q.sentences(bid)]
+
+    def english(self, row):
+        return row.get('english') or ''
+
+    def source(self, bid):
+        return {x['id']: f"{x['transliteration']} {x['de']}" for x in q.sentences(bid)}
+
+    def passages(self, bid):
+        # Blind means without the German, as in the original task.
+        return {x['id']: [{'id': 'P1', 'text': f"{x['hieroglyphs']} | {x['transliteration']} | {x['glossing']}"}] for x in q.sentences(bid)}
+
+    def reference(self, bid):
+        return {x['id']: f"Egyptologists' German: {x['de']}" for x in q.sentences(bid)}
+
+
+ADAPTER = EgyptianAdapter()
+
+
 def main():
     check = '--check' in sys.argv
     root = os.path.join(PACK, 'results')
@@ -84,6 +114,7 @@ def main():
             else:
                 open(path, 'w', encoding='utf-8').write(out)
                 print(f"{bid}/{name}: {s['drafts']}/{s['sentences']} English drafts; against the Egyptologists' German: {s['same']} same, {s['close']} close, {s['different']} different.")
+    bad += second.walk_reviews(ADAPTER, check)
     sys.exit(1 if bad else 0)
 
 
