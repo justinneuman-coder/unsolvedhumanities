@@ -83,7 +83,7 @@
     last = { kind: kind, item: item.id, app: app, verdict: verdict, answer: ans, mail: mailBody };
     var who = store.get('uh-name') || '', mail = store.get('uh-email') || '';
     html += '<form class="t-send" novalidate><h3>Send it to us</h3>'
-      + '<p>It goes straight onto the site\'s <a href="/sent-in/">Sent in</a> page, labeled <b>submitted, unverified</b>, until a reader checks it. The whole answer is saved, however long.</p>'
+      + '<p>It goes straight onto the site\'s <a href="/sent-in/">Sent in</a> page, labeled <b>submitted, unverified</b>. Answers up to 60,000 characters are saved whole; a longer one is refused with a message, never cut short.</p>'
       + '<label>' + (kind === 'egypt' ? 'Anything to add? Paste your AI\'s self-check here, or your own correction' : 'Anything to add? A correction, a doubt, something you noticed') + ' <span class="meta">(optional, shown publicly)</span><textarea class="t-note" rows="4"></textarea></label>'
       + '<label>Your name, for credit <span class="meta">(optional, shown publicly)</span><input class="t-name" autocomplete="name" value="' + esc(who) + '"></label>'
       + '<label>Your email <span class="meta">(optional, never shown; only so we can write back)</span><input class="t-email" type="email" autocomplete="email" value="' + esc(mail) + '"></label>'
@@ -112,7 +112,7 @@
       .then(function (x) {
         if (!x.r.ok || !x.d.ok) throw new Error(x.d.error || 'failed');
         btn.textContent = 'Sent';
-        out.innerHTML = '<b>Thank you. It\'s in, as number ' + x.d.id + '.</b> <a href="/sent-in/#s' + x.d.id + '">See it on the Sent in page</a>. A reader will mark it right, close or wrong.';
+        out.innerHTML = '<b>Thank you. It\'s in, as number ' + x.d.id + '.</b> <a href="/sent-in/#s' + x.d.id + '">See it on the Sent in page</a>. ' + (x.d.saved ? 'We saved all ' + x.d.saved.answer_chars.toLocaleString('en-US') + ' characters. ' : '') + 'If a reader checks it, they\'ll mark it right, close or wrong.';
         var n = (store.get('uh-sent') || 0) + 1; store.set('uh-sent', n);
       })
       .catch(function (err) {

@@ -52,6 +52,24 @@ function json(data, status = 200, extra = {}) {
 }
 const err = (msg, status = 400) => json({ ok: false, error: msg }, status);
 const clip = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
+// Read a JSON body, refusing anything over `limit` bytes before parsing it (audit UH-32).
+const BODY_LIMIT = { submit: 120000, review: 16000, grade: 64000, ladder: 64000 };
+async function readJSON(request, limit) {
+  const declared = parseInt(request.headers.get('content-length') || '0', 10);
+  if (declared > limit) throw Object.assign(new Error(`That is too big to send (${declared.toLocaleString('en-US')} bytes; the most is ${limit.toLocaleString('en-US')}).`), { status: 413 });
+  const text = await request.text();
+  const bytes = new TextEncoder().encode(text).length;
+  if (bytes > limit) throw Object.assign(new Error(`That is too big to send (${bytes.toLocaleString('en-US')} bytes; the most is ${limit.toLocaleString('en-US')}).`), { status: 413 });
+  try { return JSON.parse(text); } catch { throw Object.assign(new Error('Send JSON.'), { status: 400 }); }
+}
+// A field that is too long is refused with its length, never silently cut (audit UH-31).
+function tooLong(b, fields) {
+  for (const [k, label] of fields) {
+    const v = typeof b[k] === 'string' ? b[k].trim() : '';
+    if (v.length > MAX[k]) return `The ${label} is ${v.length.toLocaleString('en-US')} characters; the most we take is ${MAX[k].toLocaleString('en-US')}. Shorten it, or email it to info@ultra-normal.com.`;
+  }
+  return null;
+}
 
 async function sha256(s) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
@@ -66,8 +84,10 @@ async function reviewerFor(request, env) {
 
 async function submit(request, env) {
   let b;
-  try { b = await request.json(); } catch { return err('Send JSON.'); }
+  try { b = await readJSON(request, BODY_LIMIT.submit); } catch (e) { return err(e.message, e.status || 400); }
   if (b.website) return json({ ok: true, id: 0 }); // honeypot: bots fill every field
+  const long = tooLong(b, [['answer', 'answer'], ['note', 'note'], ['app', 'app name'], ['name', 'name'], ['email', 'email address'], ['item', 'task id'], ['verdict', 'verdict']]);
+  if (long) return err(long, 413);
   const kind = KINDS.has(b.kind) ? b.kind : 'other';
   const item = clip(b.item, MAX.item);
   const answer = clip(b.answer, MAX.answer);
@@ -85,7 +105,7 @@ async function submit(request, env) {
   const r = await env.DB.prepare(
     'INSERT INTO submissions (kind, item, app, verdict, answer, name, email, note, ip_hash) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
   ).bind(kind, item, clip(b.app, MAX.app), clip(b.verdict, MAX.verdict), answer, clip(b.name, MAX.name), email, clip(b.note, MAX.note), ipHash).run();
-  return json({ ok: true, id: r.meta.last_row_id });
+  return json({ ok: true, id: r.meta.last_row_id, saved: { answer_chars: answer.length, answer_sha256: await sha256(answer) } });
 }
 
 async function list(url, env, reviewer) {
@@ -107,7 +127,7 @@ async function review(request, env) {
   const who = await reviewerFor(request, env);
   if (!who) return err('That reviewer key is not recognised.', 403);
   let b;
-  try { b = await request.json(); } catch { return err('Send JSON.'); }
+  try { b = await readJSON(request, BODY_LIMIT.review); } catch (e) { return err(e.message, e.status || 400); }
   const id = parseInt(b.id, 10);
   if (!id) return err('Missing the submission number.');
   if (!STATUSES.has(b.status)) return err('Status must be unverified, right, close, wrong or hidden.');
@@ -121,9 +141,10 @@ async function review(request, env) {
 // ---- ScribeBench: POST /api/scribebench/grade, GET /api/scribebench/run/:id ----
 async function sbGrade(request, env) {
   let b;
-  try { b = await request.json(); } catch { return err('Send JSON.'); }
+  try { b = await readJSON(request, BODY_LIMIT.grade); } catch (e) { return err(e.message, e.status || 400); }
   const form = SB_FORMS[b.form];
   if (!form) return err('No such test form.');
+  if (typeof b.answers === 'string' && b.answers.length > 8000) return err(`That answer is ${b.answers.length.toLocaleString('en-US')} characters; the most we take is 8,000. Paste just the twelve answer lines.`, 413);
   const text = clip(b.answers, 8000);
   if (text.length < 10) return err('Paste your AI\'s answers first.');
   const keys = await sbKeys(b.form, env);
@@ -163,7 +184,7 @@ async function ladderKey(id, env) {
 }
 async function ladderGrade(request, env) {
   let b;
-  try { b = await request.json(); } catch { return err('Send JSON.'); }
+  try { b = await readJSON(request, BODY_LIMIT.ladder); } catch (e) { return err(e.message, e.status || 400); }
   const id = String(b.puzzle || '').slice(0, 40);
   const k = await ladderKey(id, env);
   if (!k) return err('That puzzle is not in our pool. Load a new one.', 404);
@@ -171,6 +192,7 @@ async function ladderGrade(request, env) {
   const mode = b.mode === 'human' ? 'human' : 'ai';
   let answers;
   if (b.answers && typeof b.answers === 'object') answers = parseLadder(JSON.stringify(b.answers), codes);
+  else if (typeof b.answers === 'string' && b.answers.length > 20000) return err('That answer is over 20,000 characters. Paste just the lines that look like "X001: river".', 413);
   else answers = parseLadder(clip(b.answers, 20000), codes);
   if (Object.keys(answers).length < Math.min(2, codes.length)) return err('We could not find answers in that text. Each line should look like "X001: river".');
   const g = gradeLadder(k.key, k.choices, answers);
