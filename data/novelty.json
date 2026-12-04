@@ -1,0 +1,132 @@
+{
+  "_about": "What we know about earlier English, and what kind of work each queue item is. The site writes its claims from this file, so it can never say more than the record supports. Novelty and quality are separate: an old text can be translated well, a new draft can be wrong. Add a search to 'searches' before changing any status beyond 'unknown'. Never set 'first-known' without a named specialist.",
+  "statuses": {
+    "unknown": "We don't know whether earlier English exists.",
+    "not-in-source": "The database we drew from has no English for it. That is a fact about one database, not a literature search.",
+    "prior-english": "Earlier English is known. See the coverage note and the link.",
+    "none-found": "No English turned up in a recorded search. The search is listed; it can't prove a translation exists nowhere.",
+    "first-known": "A named specialist who knows the literature agrees that no earlier English is known, within a stated scope."
+  },
+  "work_types": {
+    "new-ground": "A candidate for new English: material where we have reason to think little or none exists. Unconfirmed until searched.",
+    "access": "A reading aid for material that already has English somewhere: alignment, context, an accessible draft.",
+    "calibration": "A test of how well an AI reads, against a reference translation scholars have made.",
+    "data-repair": "A documented suggestion to correct someone else's data."
+  },
+  "queues": {
+    "cape-letters": {
+      "work_type": "new-ground",
+      "status": "unknown",
+      "note": "Leibbrandt, Thom, Theal and Moodie made English from Cape Town copies of some of these documents. Pages have not been matched one by one against that older English.",
+      "searches": [
+        "cape-2026-11-30"
+      ]
+    },
+    "sumerian-queue": {
+      "work_type": "new-ground",
+      "status": "not-in-source",
+      "scope": "Oracc Ur III data, 2022 export",
+      "note": "Some tablets have English in CDLI's August 2022 data or in print. Tablets with CDLI English are marked one by one.",
+      "searches": [
+        "cdli-2026-11-30"
+      ]
+    },
+    "egyptian-queue": {
+      "work_type": "calibration",
+      "status": "unknown",
+      "note": "Every sentence comes from the Thesaurus Linguae Aegyptiae with an Egyptologist's German translation. Many Egyptian texts also have published English, and some of these sentences come from well-known works. The English drafts are tests, not new translations.",
+      "searches": []
+    }
+  },
+  "batches": {
+    "C1588": {
+      "letter": "Cape to the directors, 19 April 1665",
+      "status": "unknown",
+      "searches": [
+        "cape-2026-11-30"
+      ],
+      "not_yet_searched": [
+        "Moodie's Record, for this letter's passages",
+        "the Cape Town copy of this letter"
+      ]
+    },
+    "C1589": {
+      "letter": "Cape to the directors, 19 April 1665",
+      "status": "unknown",
+      "searches": [
+        "cape-2026-11-30"
+      ],
+      "not_yet_searched": [
+        "Moodie's Record, for this letter's passages",
+        "the Cape Town copy of this letter"
+      ]
+    },
+    "C1590": {
+      "letter": "Cape to the directors, 19 April 1665",
+      "status": "unknown",
+      "searches": [
+        "cape-2026-11-30"
+      ],
+      "not_yet_searched": [
+        "Moodie's Record, for this letter's passages",
+        "the Cape Town copy of this letter"
+      ]
+    },
+    "C1591": {
+      "letter": "Cape to the directors, 19 April 1665",
+      "status": "unknown",
+      "searches": [
+        "cape-2026-11-30"
+      ],
+      "not_yet_searched": [
+        "Moodie's Record, for this letter's passages",
+        "the Cape Town copy of this letter"
+      ]
+    }
+  },
+  "items": {
+    "E0002-12": {
+      "status": "prior-english",
+      "work_type": "calibration",
+      "work": "Papyrus Chester Beatty I, verso C: the seven-stanza love-song cycle. This sentence is from the seventh stanza.",
+      "coverage": "full translation of the cycle",
+      "prior": [
+        {
+          "title": "Love songs, Papyrus Chester Beatty I",
+          "where": "Digital Egypt for Universities, University College London",
+          "url": "https://www.ucl.ac.uk/museums-static/digitalegypt/literature/lovesongs.html"
+        }
+      ],
+      "searches": [
+        "egypt-e0002-12-2026-12-04"
+      ],
+      "note": "Presented in chat on 3 December as an exciting find. It is a well-known poem with published English. The run remains useful as calibration."
+    }
+  },
+  "searches": {
+    "cape-2026-11-30": {
+      "date": "2026-11-30",
+      "by": "Claude (research agent), for Unsolved Humanities",
+      "where": "Catalogues and online copies: Leibbrandt's Precis, Thom's Journal of Jan van Riebeeck, Theal, Moodie's Record, library catalogues",
+      "scope": "Which Cape records have English and for which years. Not a page-by-page match.",
+      "result": "Letters sent from the Cape have English (Leibbrandt) for 1652 to 1662; journal English to 1674 and 1676; Moodie gives selected extracts for the whole period. No English found made from the Hague copies.",
+      "record": "research/cape-prior-english-2026-11-30.md"
+    },
+    "cdli-2026-11-30": {
+      "date": "2026-11-30",
+      "by": "Claude (research agent), for Unsolved Humanities",
+      "where": "CDLI public data, August 2022 snapshot, joined by P-number",
+      "scope": "Sumerian queue tablets only; CDLI's 2022 data, not current CDLI or print editions.",
+      "result": "Per-tablet results in data/cdli-status.json.",
+      "record": "research/cdli-crosscheck-2026-11-30.md"
+    },
+    "egypt-e0002-12-2026-12-04": {
+      "date": "2026-12-04",
+      "by": "Red-team audit (ChatGPT), recorded by Claude",
+      "where": "UCL Digital Egypt for Universities",
+      "scope": "The work containing sentence E0002-12.",
+      "result": "Full English translation of the cycle found.",
+      "record": "Unsolved_Humanities_Red_Team_Audit_2026-12-04 (shared with Justin Neuman)"
+    }
+  }
+}

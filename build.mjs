@@ -87,6 +87,27 @@ const runLatin = readFileSync('packs/latin-inscriptions/tasks/tasks.jsonl', 'utf
   .filter((t) => latKey[t.id].answer !== latKey[t.id].answer.toUpperCase()).map((t) => ({ id: t.id, letters: t.letters, text: t.text, answer: latKey[t.id].answer, source: latKey[t.id].source }));
 const fmt = (n) => n.toLocaleString('en-US');
 const NEWS = JSON.parse(readFileSync('data/news.json', 'utf8')).sort((a, b) => b.date.localeCompare(a.date));
+// What we know about earlier English, and what kind of work each item is (data/novelty.json).
+const NOV = JSON.parse(readFileSync('data/novelty.json', 'utf8'));
+const NOV_STATUS = { unknown: 'Earlier English: not yet known', 'not-in-source': 'No English in the source database', 'prior-english': 'Earlier English exists', 'none-found': 'No English found in our search', 'first-known': 'First known English' };
+const NOV_WORK = { 'new-ground': 'Possibly new English', access: 'Reading aid', calibration: 'AI reading test', 'data-repair': 'Data correction' };
+const novSearches = (ids) => (ids || []).map((id) => NOV.searches[id]).filter(Boolean);
+const noveltyBox = (queue, batch) => {
+  const qd = NOV.queues[queue] || { work_type: 'new-ground', status: 'unknown' };
+  const bd = NOV.batches[batch] || {};
+  const st = bd.status || qd.status, wt = bd.work_type || qd.work_type;
+  const ss = novSearches(bd.searches || qd.searches);
+  return `<aside class="novelty"><p><b>What kind of work this is:</b> ${esc(NOV_WORK[wt])}. ${esc(NOV.work_types[wt])}</p>
+  <p><b>${esc(NOV_STATUS[st])}${qd.scope && st === 'not-in-source' ? ` (${esc(qd.scope)})` : ''}.</b> ${esc(NOV.statuses[st])} ${esc(qd.note || '')}</p>
+  ${ss.length ? `<p class="meta">Searched: ${ss.map((x) => `${esc(x.where)}, ${esc(x.date)}. ${esc(x.scope)} <a href="${REPO}/blob/main/${esc(x.record)}">The record</a>.`).join(' ')}</p>` : ''}
+  ${bd.not_yet_searched ? `<p class="meta">Not yet searched: ${esc(bd.not_yet_searched.join('; '))}.</p>` : ''}
+  <p class="meta">Know of earlier English? <a href="mailto:info@ultra-normal.com?subject=${encodeURIComponent(`Earlier English: ${batch}`)}">Tell us</a>, and we'll correct this page in public.</p></aside>`;
+};
+const noveltyItem = (id) => {
+  const it = NOV.items[id];
+  if (!it) return '';
+  return `<p class="novelty-item"><b>${esc(NOV_STATUS[it.status])}.</b> ${esc(it.work || '')} ${it.prior ? it.prior.map((x) => `<a href="${esc(x.url)}">${esc(x.title)}</a> (${esc(x.where)}, ${esc(it.coverage || '')})`).join('; ') + '.' : ''} ${it.work_type ? `This item is an ${esc(NOV_WORK[it.work_type].toLowerCase())}.` : ''}</p>`;
+};
 // Verification ladder. reviews.json: [{"item": "queue/B0001/P123456" | "read/two-bear-cubs", "status": "reviewed" | "corrected", "reviewer": "...", "date": "YYYY-MM-DD", "note": "..."}]
 const REVIEWS = JSON.parse(readFileSync('reviews.json', 'utf8'));
 const READERS = JSON.parse(readFileSync('data/readers.json', 'utf8'));
@@ -1066,9 +1087,10 @@ const capeBatchPages = Object.entries(cRuns).map(([b, rs]) => [`/queue/${b}/`, p
   <p class="find-kind"><a href="/queue/">The queues</a></p>
   <h1>Cape letters, batch ${b}</h1>
   <p class="unverified"><strong>Unverified drafts.</strong> Not yet reviewed by a reader of 17th-century Dutch.</p>
+  ${noveltyBox('cape-letters', b)}
   ${hl(rs, 'scan')}
   ${rs.map((r) => `<h2>${esc(r.model)}, run by ${esc(r.operator)}, ${esc(r.date)}</h2><p>${r.read} of ${r.pages} pages read into English. ${r.people} people, ${r.places} places, ${r.corrections} corrections to the machine transcription.</p>
-  ${r.rows.map((p) => { const ms = rs.filter((x) => x.rows.some((y) => y.scan === p.scan && y.status === 'read')).map((x) => x.model); const [lv, rv] = levelFor(`queue/${b}/${p.scan}`, ms); return `<article class="tablet-card"><p>${badge(lv, rv ? `: ${esc(rv.reviewer)}` : '')}</p><h3>Scan ${esc(p.scan.slice(-4))} <span class="meta">${esc(p.status)}${p.repeat_of ? ` of ${esc(p.repeat_of.slice(-4))}` : ''}. <a href="https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/${esc(p.scan.split('_')[2])}/file/${esc(p.scan)}">The scan</a></span></h3>${p.summary ? `<p><b>${esc(p.summary)}</b></p>` : ''}${p.english ? `<p class="draft">${esc(p.english)}</p>` : ''}<p class="meta"><a href="${REPO}/issues/new?title=${encodeURIComponent(`Correction: ${b} ${p.scan}`)}">Send a correction</a>.</p></article>`; }).join('')}`).join('')}
+  ${r.rows.map((p) => { const ms = rs.filter((x) => x.rows.some((y) => y.scan === p.scan && y.status === 'read')).map((x) => x.model); const [lv, rv] = levelFor(`queue/${b}/${p.scan}`, ms); return `<article class="tablet-card" id="${esc(p.scan)}"><p>${badge(lv, rv ? `: ${esc(rv.reviewer)}` : '')}</p><h3>Scan ${esc(p.scan.slice(-4))} <span class="meta">${esc(p.status)}${p.repeat_of ? ` of ${esc(p.repeat_of.slice(-4))}` : ''}. <a href="https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/${esc(p.scan.split('_')[2])}/file/${esc(p.scan)}">The scan</a></span></h3>${p.summary ? `<p><b>${esc(p.summary)}</b></p>` : ''}${p.english ? `<p class="draft">${esc(p.english)}</p>` : ''}<p class="meta"><a href="${REPO}/issues/new?title=${encodeURIComponent(`Correction: ${b} ${p.scan}`)}">Send a correction</a>.</p></article>`; }).join('')}`).join('')}
 </section>`,
 })]);
 const egyptBatchPages = Object.entries(eRuns).map(([b, rs]) => [`/queue/${b}/`, page({
@@ -1078,10 +1100,11 @@ const egyptBatchPages = Object.entries(eRuns).map(([b, rs]) => [`/queue/${b}/`, 
   body: `<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Egyptian+Hieroglyphs&family=Gentium+Plus:ital@0;1&family=Noto+Serif:ital@0;1&display=swap" rel="stylesheet"><section class="band first">
   <p class="find-kind"><a href="/queue/">The queues</a></p>
   <h1>Egyptian, batch ${b}</h1>
-  <p class="unverified"><strong>Unverified drafts.</strong> Each English sentence was written blind, then graded by an AI against the Egyptologists' German. No Egyptologist has reviewed the English yet.</p>
+  <p class="unverified"><strong>Unverified drafts.</strong> Each English sentence was written without the reference, then the same AI compared it with the Egyptologists' German. That comparison is the AI's own judgment. No Egyptologist has reviewed the English yet.</p>
+  ${noveltyBox('egyptian-queue', b)}
   ${hl(rs, 'id')}
-  ${rs.map((r) => `<h2>${esc(r.model)}, run by ${esc(r.operator)}, ${esc(r.date)}</h2><p>Against the Egyptologists: ${r.same} same, ${r.close} close, ${r.different} different.</p>
-  ${r.rows.map((t) => { const ms = rs.filter((x) => x.rows.some((y) => y.id === t.id && (y.agreement === 'same' || y.agreement === 'close'))).map((x) => x.model); const [lv, rv] = levelFor(`queue/${b}/${t.id}`, ms); return `<article class="tablet-card"><p>${badge(lv, rv ? `: ${esc(rv.reviewer)}` : '')} ${t.agreement ? `<span class="meta">${esc(t.agreement)}${t.note ? `: ${esc(t.note)}` : ''}</span>` : ''}</p><p class="hiero" lang="egy">${esc(t.hieroglyphs)}</p><p class="translit">${esc(t.transliteration)}</p><p class="draft">${esc(t.english || '(no draft)')}</p><p class="meta">Egyptologists' German: <span lang="de">${esc(t.german)}</span>. ${esc(t.phase)}, ${esc(eDate(t))}. <a href="${REPO}/issues/new?title=${encodeURIComponent(`Correction: ${b} ${t.id}`)}">Send a correction</a>.</p></article>`; }).join('')}`).join('')}
+  ${rs.map((r) => `<h2>${esc(r.model)}, run by ${esc(r.operator)}, ${esc(r.date)}</h2><p>The AI's own comparison with the Egyptologists' German: ${r.same} same, ${r.close} close, ${r.different} different. This is a self-assessment, not a measure of accuracy.</p>
+  ${r.rows.map((t) => { const ms = rs.filter((x) => x.rows.some((y) => y.id === t.id && (y.agreement === 'same' || y.agreement === 'close'))).map((x) => x.model); const [lv, rv] = levelFor(`queue/${b}/${t.id}`, ms); return `<article class="tablet-card" id="${esc(t.id)}"><p>${badge(lv, rv ? `: ${esc(rv.reviewer)}` : '')} ${t.agreement ? `<span class="meta">${esc(t.agreement)}${t.note ? `: ${esc(t.note)}` : ''}</span>` : ''}</p>${noveltyItem(t.id)}<p class="hiero" lang="egy">${esc(t.hieroglyphs)}</p><p class="translit">${esc(t.transliteration)}</p><p class="draft">${esc(t.english || '(no draft)')}</p><p class="meta">Egyptologists' German: <span lang="de">${esc(t.german)}</span>. ${esc(t.phase)}, ${esc(eDate(t))}. <a href="${REPO}/issues/new?title=${encodeURIComponent(`Correction: ${b} ${t.id}`)}">Send a correction</a>.</p></article>`; }).join('')}`).join('')}
   <p class="meta">Source: Thesaurus Linguae Aegyptiae, CC BY-SA 4.0. English drafts: CC BY-SA 4.0.</p>
 </section>`,
 })]);
@@ -1092,10 +1115,11 @@ const queueBatchPages = Object.entries(qRuns).map(([b, rs]) => [`/queue/${b}/`, 
   body: `<section class="band first">
   <p class="find-kind"><a href="/queue/">The queue</a></p>
   <h1>Batch ${b}</h1>
-  <p class="unverified"><strong>Unverified drafts.</strong> Not yet reviewed by an Assyriologist. Word glosses are checked by code against the Sumerian dictionary; the translations are not.</p>
+  <p class="unverified"><strong>Unverified drafts.</strong> Not yet reviewed by an Assyriologist. Word glosses are compared by code with the Sumerian dictionary; the translations are not checked at all.</p>
+  ${noveltyBox('sumerian-queue', b)}
   ${hl(rs, 'id')}
-  ${rs.map((r) => `<h2>${esc(r.model)}, run by ${esc(r.operator)}, ${esc(r.date)}</h2><p>${r.drafts} drafts. ${r.matched}/${r.words} word readings match the dictionary (${Math.round(r.match_rate * 100)}%).</p>
-  ${r.rows.map((t) => { const ms = rs.filter((x) => x.rows.some((y) => y.pid === t.pid && y.translation && y.total && y.matched / y.total >= 0.9)).map((x) => x.model); const [lv, rv] = levelFor(`queue/${b}/${t.pid}`, ms); return `<article class="tablet-card"><p>${badge(lv, rv ? `: ${esc(rv.reviewer)}` : '')} ${cdliNote(t.pid)}</p><h3>${esc(t.designation || t.pid)} <span class="meta">${esc(t.place || '')}. <a href="${esc(t.cdli)}">CDLI</a>, <a href="${esc(t.oracc)}">Oracc</a></span></h3><div class="tablet">${t.lines.map((ln) => `<div><span class="ln">${esc(ln.label)}</span> ${esc(ln.words.map((w) => w[1]).join(' '))}</div>`).join('')}</div><p class="draft">${esc(t.translation || '(no draft)')}</p><p class="meta">${t.matched}/${t.total} words match the dictionary. <a href="${REPO}/issues/new?title=${encodeURIComponent(`Correction: ${b} ${t.pid}`)}">Send a correction</a>.</p></article>`; }).join('')}`).join('')}
+  ${rs.map((r) => `<h2>${esc(r.model)}, run by ${esc(r.operator)}, ${esc(r.date)}</h2><p>${r.drafts} drafts. ${r.matched}/${r.words} word readings agree with the dictionary (${Math.round(r.match_rate * 100)}%). That is word-level agreement, a diagnostic: it can't catch who did what to whom, negation or tense.</p>
+  ${r.rows.map((t) => { const ms = rs.filter((x) => x.rows.some((y) => y.pid === t.pid && y.translation && y.total && y.matched / y.total >= 0.9)).map((x) => x.model); const [lv, rv] = levelFor(`queue/${b}/${t.pid}`, ms); return `<article class="tablet-card" id="${esc(t.pid)}"><p>${badge(lv, rv ? `: ${esc(rv.reviewer)}` : '')} ${cdliNote(t.pid)}</p><h3>${esc(t.designation || t.pid)} <span class="meta">${esc(t.place || '')}. <a href="${esc(t.cdli)}">CDLI</a>, <a href="${esc(t.oracc)}">Oracc</a></span></h3><div class="tablet">${t.lines.map((ln) => `<div><span class="ln">${esc(ln.label)}</span> ${esc(ln.words.map((w) => w[1]).join(' '))}</div>`).join('')}</div><p class="draft">${esc(t.translation || '(no draft)')}</p><p class="meta">${t.matched}/${t.total} words match the dictionary. <a href="${REPO}/issues/new?title=${encodeURIComponent(`Correction: ${b} ${t.pid}`)}">Send a correction</a>.</p></article>`; }).join('')}`).join('')}
 </section>`,
 })]);
 
@@ -1490,6 +1514,11 @@ const checksPage = page({
     <div><dt>No English found after a search</dt><dd>We've also checked the other main database for the field and the text's publication record, and found none. For the Sumerian queue we've done the first half: of ${fmt(qTablets)} tablets, ${fmt(qTablets - cdliEn.size - cdliMissing.size - CDLI.other.length)} have no translation in CDLI's public data of August 2022, ${fmt(cdliEn.size)} have English there, and ${fmt(cdliMissing.size)} weren't in that data. Print editions are not yet checked, so no tablet has reached this level.</dd></div>
     <div><dt>First known English</dt><dd>A specialist who knows the literature has looked and agrees that no earlier English is known. Their name goes on the claim.</dd></div>
   </dl>
+  <h3>What kind of work each item is</h3>
+  <p>Separately from whether earlier English exists, every queue item carries one of four labels, kept in <a href="${REPO}/blob/main/data/novelty.json">a public record</a>. The site writes its claims from that record, so it can't say more than the record supports.</p>
+  <dl class="ladder">${Object.entries(NOV.work_types).map(([k, v]) => `<div><dt>${esc(NOV_WORK[k])}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+  <p>And on earlier English, every item has one of these, and moves up only with a recorded search:</p>
+  <dl class="ladder">${Object.entries(NOV.statuses).map(([k, v]) => `<div><dt>${esc(NOV_STATUS[k])}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
   <p>Every claim stays open to challenge. If you know of an earlier translation, <a href="mailto:info@ultra-normal.com?subject=${encodeURIComponent('An earlier translation')}">tell us</a>. We'll credit you and correct the page in public.</p>
 
   <h2 id="cape-earlier">Earlier English for the Cape records</h2>
