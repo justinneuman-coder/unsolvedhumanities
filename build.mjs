@@ -82,8 +82,9 @@ const qDone = doneOf(qRuns).length;
 const qPartial = Object.keys(qRuns).length - qDone;
 const qDrafts = uniq(qRuns, 'pid', (x) => (x.translation || '').trim());
 const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; return h; };
-const doneSet = new Set(Object.keys(qRuns));
-const runTablets = qSource.filter((r) => !doneSet.has(r.batch) && !cdliEn.has(r.pid) && ['Administrative', 'Letter', 'Legal'].includes(r.genre))
+const doneSet = new Set(Object.keys(qRuns).filter((b) => qRuns[b].some((r) => (r.coverage || 'complete') === 'complete' && !(r.missing > 0))));
+const qDraftedPids = new Set(Object.values(qRuns).flatMap((rs) => rs.flatMap((r) => r.rows.filter((x) => (x.translation || '').trim()).map((x) => x.pid))));
+const runTablets = qSource.filter((r) => !qDraftedPids.has(r.pid) && !cdliEn.has(r.pid) && ['Administrative', 'Letter', 'Legal'].includes(r.genre))
   .filter((r) => { const n = r.lines.reduce((k, l) => k + l.words.length, 0); return n >= 6 && n <= 24 && !/seal/i.test(r.designation || '') && r.lines.every((l) => /^[or] /.test(l.label)); })
   .sort((a, b) => hash(a.pid) - hash(b.pid)).slice(0, 800)
   .map((r) => ({ id: r.pid, label: `${r.designation}. ${r.provenience}, ${String(r.genre).toLowerCase()}. Queue batch ${r.batch}`, cdli: `https://cdli.earth/${r.pid}`,
@@ -1658,6 +1659,12 @@ put('/run/batch/', runBatch);
 put('/queue/', queuePage);
 for (const [p, html] of queueBatchPages) put(p, html);
 writeFileSync('dist/run/tablets.json', JSON.stringify(runTablets));
+// Every task id the server will accept, by kind (audit UH-30). The Worker reads this from the static assets.
+mkdirSync('dist/registry', { recursive: true });
+writeFileSync('dist/registry/tasks.json', JSON.stringify({
+  tablet: qSource.map((r) => r.pid), egypt: eSents.map((x) => x.id), cape: cPages.map((x) => x.scan), latin: runLatin.map((x) => x.id),
+  batch: [...qBatches.map((x) => x.id), ...eBatches.map((x) => x.id), ...cBatches.map((x) => x.id)],
+}));
 writeFileSync('dist/run/latin.json', JSON.stringify(runLatin));
 for (const [p, html] of readPages) put(p, html);
 for (const p of problems) put(`/problems/${p.slug}/`, problemPage(p));

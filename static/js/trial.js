@@ -61,7 +61,7 @@
         + '<p>The word on the stone: <b>' + esc(item.answer) + '</b>. <a href="' + esc(item.source) + '">See the inscription in the Epigraphic Database Heidelberg</a>.</p>'
         + '<p class="meta">In our first full test, Claude Opus 5.5 got 91 of these 200 right on its first guess. A miss is normal and still useful.</p>';
     } else if (kind === 'egypt') {
-      verdict = 'Checked against the Egyptologists';
+      verdict = 'Sender was shown the Egyptologists\' German';
       var check = 'Here is how Egyptologists of the Thesaurus Linguae Aegyptiae translated the same sentence, into German:\n\n' + item.german + '\n\nCompare it honestly with your English. Is the meaning the same, close (same gist, a real difference in a word, tense or person), or different? Say exactly what differs, in plain English, and translate their German into English so I can see it.';
       html = '<p class="t-verdict near"><b>Now check it against the experts.</b> Egyptologists have translated this sentence into German:</p><blockquote lang="de">' + esc(item.german) + '</blockquote>'
         + '<p>Don\'t read German? Copy this and paste it back into the same chat. Your AI will compare its own English with the experts\' German and tell you honestly how it did.</p>'

@@ -22,7 +22,7 @@
     var h = '<article class="s-card s-' + esc(s.status) + '" id="s' + s.id + '">'
       + '<header><span class="badge s-badge">' + esc(BADGE[s.status] || s.status) + '</span> <b>#' + s.id + '</b> · ' + esc(KIND[s.kind] || s.kind) + ' <b>' + esc(s.item) + '</b>'
       + (RUN[s.kind] ? '' : '') + '<span class="meta"> · ' + esc(when(s.created_at)) + (s.app ? ' · ' + esc(s.app) : '') + (s.name ? ' · sent by ' + esc(s.name) : '') + '</span></header>'
-      + (s.verdict ? '<p class="meta">' + esc(s.verdict) + '</p>' : '')
+      + (s.verdict ? '<p class="meta">Reported by the sender: ' + esc(s.verdict) + '. Names and apps are as the sender gave them.</p>' : '')
       + '<h4>What the AI said</h4>' + long(s.answer, 600)
       + (s.note ? '<h4>Added by the sender</h4>' + long(s.note, 400) : '')
       + (s.reviewer ? '<p class="s-review"><b>' + esc(BADGE[s.status]) + '</b>, by ' + esc(s.reviewer) + (s.review_note ? ': ' + esc(s.review_note) : '.') + '</p>' : '')

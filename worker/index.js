@@ -93,6 +93,18 @@ const mayReview = (who, kind, status) => {
   return !!FIELD_OF_KIND[kind] && f === FIELD_OF_KIND[kind];
 };
 
+// The task ids the site actually offers, by kind, written by the build (audit UH-30). Cached per isolate.
+let TASKS = null;
+async function taskSet(env, kind) {
+  if (!TASKS) {
+    const r = await env.ASSETS.fetch(new Request('https://assets.local/registry/tasks.json'));
+    if (!r.ok) return null;
+    const d = await r.json();
+    TASKS = Object.fromEntries(Object.entries(d).map(([k, v]) => [k, new Set(v)]));
+  }
+  return TASKS[kind] || null;
+}
+
 async function submit(request, env) {
   let b;
   try { b = await readJSON(request, BODY_LIMIT.submit); } catch (e) { return err(e.message, e.status || 400); }
@@ -103,6 +115,10 @@ async function submit(request, env) {
   const item = clip(b.item, MAX.item);
   const answer = clip(b.answer, MAX.answer);
   if (!item) return err('Missing the task id.');
+  if (kind !== 'other') {
+    const known = await taskSet(env, kind);
+    if (known && !known.has(item)) return err(`"${item}" isn't one of our ${kind} tasks. Copy the task again from the activity page.`);
+  }
   if (answer.length < 5) return err('Paste what your AI said before sending.');
   const email = clip(b.email, MAX.email);
   if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return err('That email address looks wrong. Leave it blank if you like.');
