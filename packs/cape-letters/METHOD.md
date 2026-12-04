@@ -14,7 +14,7 @@ There's no answer key. The check makes sure every page in a batch has an entry i
 ## What this can't tell you
 - The machine transcription has errors, and a model reading it inherits them. Runs that look at the scan images say so in run.json.
 - Many scans repeat a page photographed in an overlapping stack. Runs mark repeats.
-- "No published English translation" is to the best of our knowledge. Parts of the Cape records have been summarized or translated in print.
+- We make no first-English claim for any page. Parts of the Cape records were summarized or translated into English in print (Leibbrandt, Moodie, Thom), sometimes from other copies of the same letters, and these pages have not been checked against all of them. A page-level claim needs a recorded search.
 
 ## Labels
 Every page is published as: Unverified. Not yet reviewed by a reader of 17th-century Dutch.

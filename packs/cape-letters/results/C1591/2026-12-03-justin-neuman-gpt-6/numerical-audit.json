@@ -1,0 +1,99 @@
+{
+  "label": "Arithmetic checks on proposed image readings, not a translation accuracy score.",
+  "money_convention": "For these checks: 20 stuivers per guilder and 16 penningen per stuiver; no modern-currency conversion.",
+  "grain": [
+    {
+      "commodity": "wheat",
+      "components_mudden": [
+        "1925/8",
+        "18",
+        "65"
+      ],
+      "computed_mudden": "2589/8",
+      "stated_mudden": "2589/8",
+      "matches": true
+    },
+    {
+      "commodity": "rye",
+      "components_mudden": [
+        "1229/16",
+        "5"
+      ],
+      "computed_mudden": "1309/16",
+      "stated_mudden": "1309/16",
+      "matches": true
+    },
+    {
+      "commodity": "barley",
+      "components_mudden": [
+        "227/2",
+        "6",
+        "231/2"
+      ],
+      "computed_mudden": "235",
+      "stated_mudden": "235",
+      "matches": true
+    },
+    {
+      "commodity": "oats",
+      "components_mudden": [
+        "41/2",
+        "11/4"
+      ],
+      "computed_mudden": "93/4",
+      "stated_mudden": "93/4",
+      "matches": true
+    },
+    {
+      "commodity": "beans",
+      "components_mudden": [
+        "121/16",
+        "21/16"
+      ],
+      "computed_mudden": "71/8",
+      "stated_mudden": "71/8",
+      "matches": true
+    },
+    {
+      "commodity": "peas",
+      "components_mudden": [
+        "9/8"
+      ],
+      "computed_mudden": "9/8",
+      "stated_mudden": "9/8",
+      "matches": true
+    },
+    {
+      "commodity": "buckwheat",
+      "components_mudden": [
+        "203/16"
+      ],
+      "computed_mudden": "203/16",
+      "stated_mudden": "203/16",
+      "matches": true
+    }
+  ],
+  "station_deficit": {
+    "equation": "56455.6.4 - 39992.16.2 = 16462.10.2",
+    "matches": true
+  },
+  "small_returns": {
+    "equation": "216.5.8 + 1291.0.0 + 138.0.0 + 814.0.0 = 2459.5.8",
+    "matches": true
+  },
+  "construction": {
+    "equation": "7401.18.1 + 318.16.0 = 7720.14.1",
+    "matches": true,
+    "htr_17401_fails": true
+  },
+  "craftsmen": {
+    "equation": "14 + 15 + 9 = 38",
+    "matches": true
+  },
+  "unresolved": [
+    "The overwritten middle component of 6127.17.13 is not determined by a subtotal.",
+    "No modern conversion of mudden, lasten, kan or half-aams is checked.",
+    "The approximate grand total in lasten is retained without imposing a conversion factor.",
+    "The separate 13283.15.1 ship expense is a visual reading, not independently reconciled to the station account."
+  ]
+}
