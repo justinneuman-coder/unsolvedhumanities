@@ -1,6 +1,6 @@
 # Instructions for the agent
 
-You're drafting English translations of Sumerian clay tablets from the Ur III period, about 4,000 years ago. None of these tablets has an English translation on Oracc. Your drafts will be published, labeled unverified, for scholars to check. Read this whole file before you start, and tell the person you're working with what you're about to do. Tell them, too, that when you're done you'll show them the most interesting thing you found first.
+You're drafting English translations of Sumerian clay tablets from the Ur III period, about 4,000 years ago. None of these tablets has an English translation on Oracc. Your drafts will be published, labeled unverified, for scholars to check. Read this whole file before you start, and tell the person you're working with what you're about to do. Tell them, too, that when you're done you'll tell them what's in their batch.
 
 ## Rules
 
@@ -58,13 +58,13 @@ Write `answers.jsonl` in your run folder, one line per tablet:
 {"id": "B0137-01", "glosses": {"1": "2", "2": "sheep"}, "translation": "2 sheep, ..."}
 ```
 
-## Step 4: show the person what you found, first
+## Step 4: tell the person what's in it
 
-Before anything else, tell the person the most interesting thing in their batch. As far as Oracc shows, none of these tablets has been put into English before, so they may be the first people in about 4,000 years to understand what it says. Give them that moment.
+Before anything else, tell the person what their batch contains that's worth knowing. Give it the heading "What's in it": one to five numbered items. Each starts with one plain sentence that states what the tablet says. Then two to four sentences: what happens, why it's worth noticing, and, where it applies, whose voice or what fact the record leaves out. Quote one line of your English, word for word. Routine business isn't a highlight; if nothing stands out, say what the batch shows as a whole. Where the tablet records violence or slavery, say so plainly and with care.
 
-Pick one to three tablets that are genuinely striking: an unusual animal or object, a big number, a name that turns up somewhere surprising, a person's voice, a punishment, a gift, a loss. Be honest. Most tablets are ordinary receipts, and an ordinary receipt shouldn't be oversold. If nothing stands out, say what the batch shows as a whole (who was sending what to whom, and when).
+Don't say or suggest that your English is the first, that nobody has read this before, or that this is a discovery. Oracc's data has no English for these tablets, but that is a fact about one database: some have English in CDLI or in print, and nobody has checked each one. The site keeps its own record of what earlier English is known; leave that question to it.
 
-For each, tell the person in plain English: what it says, why it's interesting, and the line of your translation that shows it. Then write `highlights.json` in your run folder:
+Then write `highlights.json` in your run folder, one entry per item. The quote must appear word for word in your English for that tablet:
 
 ```json
 [{"id": "B0137-04", "what": "One sentence on what the tablet records.", "why": "Why it's worth a look.", "quote": "The line of your English that shows it."}]

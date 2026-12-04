@@ -120,7 +120,7 @@ def score_run(d, tasks, key, probe):
     m = sum(v[0] for v in tot.values())
     n = sum(v[1] for v in tot.values())
     return {
-        'run': os.path.basename(d), 'label': LABEL, **run,
+        **run, 'run': os.path.basename(d), 'label': LABEL,
         'tablets': len(tasks), 'drafts': drafts,
         'words': n, 'matched': m, 'match_rate': round(m / n, 3),
         'matched_first': first, 'first_rate': round(first / n, 3),

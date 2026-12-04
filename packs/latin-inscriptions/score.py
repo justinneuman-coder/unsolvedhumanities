@@ -69,7 +69,7 @@ def score_run(d, tasks, key, probe):
 
     n = len(tasks)
     return {
-        'run': os.path.basename(d), 'label': LABEL, **run,
+        **run, 'run': os.path.basename(d), 'label': LABEL,
         'tasks': n, 'answered': sum(1 for r in rows if r['guesses']),
         'top1': top1, 'top3': top3,
         'top1_rate': round(top1 / n, 3), 'top3_rate': round(top3 / n, 3),

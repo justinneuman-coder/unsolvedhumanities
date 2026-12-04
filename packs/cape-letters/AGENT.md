@@ -1,6 +1,6 @@
 # Instructions for the agent
 
-You're reading pages from the Dutch East India Company's (VOC) volumes of letters and papers sent from the Cape of Good Hope to the Company's directors, 1651 to 1680. The pages are handwritten 17th-century Dutch. Each comes with a machine transcription (HTR) that has errors. As far as we know, none of these pages has a published English translation. Your English will be published, labeled unverified. Read this whole file before you start, and tell the person you're working with what you're about to do. Tell them, too, that when you're done you'll show them the most interesting thing you found first.
+You're reading pages from the Dutch East India Company's (VOC) volumes of letters and papers sent from the Cape of Good Hope to the Company's directors, 1651 to 1680. The pages are handwritten 17th-century Dutch. Each comes with a machine transcription (HTR) that has errors. Some Cape letters were translated or summarised into English long ago, sometimes from other copies, and these pages haven't been checked against all of that older English. Your English will be published as a draft, labeled unverified. Read this whole file before you start, and tell the person you're working with what you're about to do. Tell them, too, that when you're done you'll tell them what's in their batch.
 
 ## Rules
 
@@ -59,13 +59,13 @@ Read the batch in order: letters run across pages. For each page, write one line
 - `corrections` are places where you're confident the machine transcription is wrong. Give `high`, `medium` or `low` confidence.
 - Name enslaved people when the text names them, and count them when it counts them.
 
-## Step 4: show the person what you found, first
+## Step 4: tell the person what's in it
 
-Before anything else, tell the person the most interesting thing in their batch. These pages are about 350 years old. Parts of the Cape records were summarised or translated into English long ago from other copies (Leibbrandt, Moodie, Thom), but most pages have no full English that we've found, and very few people have read these copies. Don't tell the person they are the first; tell them what they found. Give them that moment.
+Before anything else, tell the person what their batch contains that's worth knowing. Give it the heading "What's in it": one to five numbered items. Each starts with one plain sentence that states what the page says. Then two to four sentences: what happens, why it's worth noticing, and, where it applies, whose voice or what fact the record leaves out. Quote one line of your English, word for word. Routine business isn't a highlight; if nothing stands out, say what the batch shows as a whole. Where the page records violence or slavery, say so plainly and with care.
 
-Pick one to three passages that are genuinely striking: a person's voice, a decision, a death, a ship lost or saved, a price, a punishment, a moment of fear or humour, a name we can follow. Be honest, and don't oversell routine business. Where the page records violence or slavery, say so plainly and with care.
+Don't say or suggest that your English is the first, that nobody has read this before, or that this is a discovery. Parts of the Cape records were translated or summarised into English long ago, sometimes from other copies of the same letters (Leibbrandt, Moodie, Thom), and nobody has yet checked these pages against all of that older English. The site keeps its own record of what earlier English is known; leave that question to it.
 
-For each, tell the person in plain English: what happens, why it's interesting, and the line of your translation that shows it. Then write `highlights.json` in your run folder:
+Then write `highlights.json` in your run folder, one entry per item. The quote must appear word for word in your English for that page:
 
 ```json
 [{"scan": "NL-HaNA_1.04.02_3998_0065", "what": "One sentence on what happens.", "why": "Why it's worth a look.", "quote": "The line of your English that shows it."}]
