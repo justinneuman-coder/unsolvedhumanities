@@ -3,68 +3,82 @@
     python3 -I score.py            check all runs, write results/<batch>/<run>/score.json
     python3 -I score.py --check    fail if any committed score.json is stale or a run is malformed
 
-There is no answer key: these pages have never been put into English. The check
+There is no answer key: we have no reference English for these pages. The check
 makes sure every page in the batch has an entry in the right shape, and counts
-what the run found. Whether the English is right is for a reader of
+what the run recorded. Whether the English is right is for a reader of
 17th-century Dutch to judge. Standard library only.
 """
 import json, os, sys
 PACK = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(PACK, 'tools'))
+sys.path.insert(0, os.path.join(PACK, '..', '_shared'))
 import capequeue as q  # noqa: E402
+import runcheck as rc  # noqa: E402
+VOLS = {}
 
 LABEL = 'Unverified. Not yet reviewed by a reader of 17th-century Dutch.'
 STATUS = {'read', 'blank', 'unreadable', 'repeat'}
 
 
-def load(path):
-    with open(path, encoding='utf-8') as fh:
-        return [json.loads(line) for line in fh if line.strip()]
+COMPUTED = ('batch', 'run', 'label', 'highlights', 'pages', 'read', 'blank', 'unreadable', 'repeat', 'missing',
+            'english_words', 'people', 'places', 'corrections', 'rows')
 
 
+def repeat_targets(d, got, vol_scans):
+    """A repeat must point at a real scan in the same volume, not at itself, and repeats may not form a loop."""
+    nxt = {}
+    for s, r in got.items():
+        if r.get('status') != 'repeat':
+            continue
+        t = r.get('repeat_of')
+        if not t:
+            raise rc.RunError(f'{d}: {s} is marked repeat but has no repeat_of')
+        if t == s:
+            raise rc.RunError(f'{d}: {s} is marked as a repeat of itself')
+        if t not in vol_scans:
+            raise rc.RunError(f'{d}: {s} repeats {t}, which is not a scan in this volume')
+        nxt[s] = t
+    for s in nxt:
+        seen, cur = {s}, nxt[s]
+        while cur in nxt:
+            if cur in seen:
+                raise rc.RunError(f'{d}: repeats form a loop through {s}')
+            seen.add(cur); cur = nxt[cur]
 
-def highlights(d, valid):
-    p = os.path.join(d, 'highlights.json')
-    if not os.path.exists(p):
-        return []
-    h = json.load(open(p, encoding='utf-8'))
-    if not isinstance(h, list):
-        raise ValueError(f'{d}: highlights.json must be a list')
-    out = []
-    for x in h[:3]:
-        if x.get('scan') not in valid:
-            raise ValueError(f'{d}: highlight for unknown item {x.get("scan")}')
-        out.append({k: str(x.get(k, '')) for k in ('scan', 'what', 'why', 'quote')})
-    return out
 
 def score_run(d, bid):
-    run = json.load(open(os.path.join(d, 'run.json'), encoding='utf-8'))
-    for k in ('model', 'agent', 'operator', 'date'):
-        if not run.get(k):
-            raise ValueError(f'{d}: run.json needs "{k}"')
-    want = [p['scan'] for p in q.pages(bid)]
-    got = {r['scan']: r for r in load(os.path.join(d, 'pages.jsonl'))}
-    if set(got) - set(want):
-        raise ValueError(f'{d}: scans not in batch {bid}: {sorted(set(got) - set(want))[:3]}')
-    rows, counts = [], {'read': 0, 'blank': 0, 'unreadable': 0, 'repeat': 0, 'missing': 0}
+    run = rc.run_meta(d, COMPUTED)
+    batch = q.pages(bid)
+    want = [p['scan'] for p in batch]
+    got = rc.load_rows(d, 'pages.jsonl', 'scan', set(want))
+    missing = rc.require_coverage(d, run, got, want)
+    vol = batch[0]['vol'] if batch else ''
+    vol_scans = VOLS.setdefault(vol, {p['scan'] for p in q.pages() if p['vol'] == vol})
+    repeat_targets(d, got, vol_scans)
+    rows, counts = [], {'read': 0, 'blank': 0, 'unreadable': 0, 'repeat': 0, 'missing': len(missing)}
     people = places = corrections = words = 0
     for s in want:
         r = got.get(s)
         if not r:
-            counts['missing'] += 1
             continue
         st = r.get('status')
         if st not in STATUS:
-            raise ValueError(f'{d}: {s} status must be one of {sorted(STATUS)}')
+            raise rc.RunError(f'{d}: {s} status must be one of {sorted(STATUS)}')
+        eng = (r.get('english') or '').strip()
+        if st == 'read' and not eng:
+            raise rc.RunError(f'{d}: {s} is marked read but has no english')
+        if st in ('blank', 'repeat') and eng:
+            raise rc.RunError(f'{d}: {s} is marked {st} but has english; mark it read, or move the text to notes')
+        if st != 'repeat' and r.get('repeat_of'):
+            raise rc.RunError(f'{d}: {s} has repeat_of but is marked {st}')
         counts[st] += 1
-        if st == 'read' and not (r.get('english') or '').strip():
-            raise ValueError(f'{d}: {s} is marked read but has no english')
         people += len(r.get('people') or [])
         places += len(r.get('places') or [])
         corrections += len(r.get('corrections') or [])
-        words += len((r.get('english') or '').split())
+        words += len(eng.split())
         rows.append({k: r.get(k) for k in ('scan', 'status', 'summary', 'english', 'people', 'places', 'dates', 'ships', 'corrections', 'notes', 'repeat_of')})
-    return {'batch': bid, 'run': os.path.basename(d), 'label': LABEL, **run, 'highlights': highlights(d, set(want)), 'pages': len(want), **counts,
+    hl = rc.highlights(d, 'scan', set(want), lambda k: (got.get(k) or {}).get('english', ''))
+    return {**run, 'batch': bid, 'run': os.path.basename(d), 'label': LABEL, 'highlights': hl, 'pages': len(want), **counts,
             'english_words': words, 'people': people, 'places': places, 'corrections': corrections, 'rows': rows}
 
 
@@ -83,7 +97,10 @@ def main():
             d = os.path.join(bdir, name)
             if not os.path.isdir(d):
                 continue
-            s = score_run(d, bid)
+            try:
+                s = score_run(d, bid)
+            except rc.RunError as e:
+                print(e); bad += 1; continue
             out = json.dumps(s, ensure_ascii=False, indent=1) + '\n'
             path = os.path.join(d, 'score.json')
             if check:

@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "pages": 10,
+  "repeats": 0,
+  "blanks": 0,
+  "english_words": 2288,
+  "proposed_htr_corrections": 70,
+  "inspected_images": 10,
+  "source_jsonl_sha256": "d7bd4b98f63939f9e86d68cdc5370cf788ebc5e1c80fcf35d4f7ce5deb8f07c6",
+  "checks": [
+    "Exact consecutive source coverage and unique scans",
+    "Valid source links and UUID agreement",
+    "Source line bounds for entities, dates, corrections and reading-order notes",
+    "Exact original HTR snippets for every correction",
+    "Literal highlight quotations",
+    "Complete image provenance records",
+    "Seven exact grain subtotals",
+    "Three exact historical-money relations and the rejected HTR alternative",
+    "Explicit unresolved overwritten digit"
+  ],
+  "limitation": "Structural and arithmetic checks only. No answer key, independent model check or specialist review."
+}
