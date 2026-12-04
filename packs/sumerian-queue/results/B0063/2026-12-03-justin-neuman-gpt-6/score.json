@@ -1,7 +1,4 @@
 {
- "batch": "B0063",
- "run": "2026-12-03-justin-neuman-gpt-6",
- "label": "Unverified. Not yet reviewed by an Assyriologist.",
  "model": "OpenAI GPT-6",
  "model_id": null,
  "agent": "Codex",
@@ -9,6 +6,10 @@
  "date": "2026-12-03",
  "settings": "One model; no web search, dictionaries, databases, translations or other answer-bearing material consulted before freezing the first answers. Selected B0063 from genre/place metadata because it contains letters from Girsu, rather than choosing randomly. Exact model identifier unavailable.",
  "notes": "Unverified drafts from supplied scholarly transliterations, not direct readings of tablet photographs. Tasks selected with the unchanged repository next_batch.py. First answers and interpretation notes frozen before the repository dictionary scorer ran. No first-English claim: the queue reports no English on Oracc, which does not establish absence in print or elsewhere. Operator identifies the requester, not a human translator or verifier. After the first score, fourteen English translations received disclosed editorial revisions from dictionary feedback. All 267 scored glosses are unchanged. The original answers, notes, highlights and metadata are archived in blind/ with their verified pre-score hashes. See editorial-changes.json. No post-check English change is represented as part of the blind reading.",
+ "coverage": "complete",
+ "batch": "B0063",
+ "run": "2026-12-03-justin-neuman-gpt-6",
+ "label": "Unverified. Not yet reviewed by an Assyriologist.",
  "highlights": [
   {
    "id": "B0063-22",
@@ -30,12 +31,13 @@
   }
  ],
  "tablets": 25,
+ "missing": 0,
  "drafts": 25,
  "words": 267,
- "matched": 216,
- "match_rate": 0.809,
- "matched_first": 216,
- "first_rate": 0.809,
+ "matched": 215,
+ "match_rate": 0.805,
+ "matched_first": 215,
+ "first_rate": 0.805,
  "by_kind": {
   "number": {
    "matched": 14,
@@ -43,9 +45,9 @@
    "rate": 1.0
   },
   "name": {
-   "matched": 63,
+   "matched": 62,
    "total": 71,
-   "rate": 0.887
+   "rate": 0.873
   },
   "word": {
    "matched": 139,
@@ -937,8 +939,8 @@
      "kind": "name",
      "gloss": "Ur",
      "epsd2": "Urim",
-     "ok": true,
-     "ok_first": true
+     "ok": false,
+     "ok_first": false
     },
     {
      "n": 13,
@@ -1031,7 +1033,7 @@
      "ok_first": true
     }
    ],
-   "matched": 20,
+   "matched": 19,
    "total": 22
   },
   {
