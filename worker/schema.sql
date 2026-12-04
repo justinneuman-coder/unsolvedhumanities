@@ -34,3 +34,20 @@ CREATE TABLE IF NOT EXISTS sb_ladder_runs (
   bits TEXT NOT NULL, answers TEXT, ip_hash TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_ladder_ip ON sb_ladder_runs(ip_hash, created_at);
+
+-- Reviewer roles and key lifecycle (added 4 December 2026; the ALTERs run once). Editors can judge anything and hide;
+-- reviewers judge only their field. Revoked or expired keys stop working at once.
+ALTER TABLE reviewers ADD COLUMN role TEXT NOT NULL DEFAULT 'reviewer';
+ALTER TABLE reviewers ADD COLUMN revoked_at TEXT;
+ALTER TABLE reviewers ADD COLUMN expires_at TEXT;
+
+-- Every review judgment, appended and never edited. answer_sha256 fingerprints the exact text judged.
+CREATE TABLE IF NOT EXISTS review_events (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
+  submission_id INTEGER NOT NULL, reviewer TEXT NOT NULL, role TEXT, field TEXT,
+  prev_status TEXT, new_status TEXT NOT NULL, note TEXT, answer_sha256 TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_review_events_sub ON review_events(submission_id);
+CREATE TRIGGER IF NOT EXISTS review_events_no_update BEFORE UPDATE ON review_events BEGIN SELECT RAISE(ABORT, 'review history is append-only'); END;
+CREATE TRIGGER IF NOT EXISTS review_events_no_delete BEFORE DELETE ON review_events BEGIN SELECT RAISE(ABORT, 'review history is append-only'); END;

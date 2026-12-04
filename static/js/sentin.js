@@ -7,7 +7,12 @@
   var KIND = { egypt: 'Egyptian sentence', tablet: 'Sumerian tablet', cape: 'Cape letter page', latin: 'Latin inscription', batch: 'Batch', other: 'Other' };
   var RUN = { egypt: '/run/egypt/', tablet: '/run/tablet/', cape: '/run/cape/', latin: '/run/latin/' };
   var BADGE = { unverified: 'Submitted, unverified', right: 'Checked: right', close: 'Checked: close', wrong: 'Checked: wrong', hidden: 'Hidden' };
-  var key = store.get('uh-reviewer-key'), reviewer = null, filter = '', oldest = null;
+  // Reviewer keys live for this browser session unless the reviewer asks to be remembered on this device.
+  var keyStore = {
+    get: function () { try { return sessionStorage.getItem('uh-reviewer-key') || localStorage.getItem('uh-reviewer-key'); } catch (e) { return null; } },
+    set: function (v, remember) { try { sessionStorage.removeItem('uh-reviewer-key'); localStorage.removeItem('uh-reviewer-key'); if (v) (remember ? localStorage : sessionStorage).setItem('uh-reviewer-key', v); } catch (e) {} }
+  };
+  var key = keyStore.get(), reviewer = null, filter = '', oldest = null;
   var list = root.querySelector('.s-list'), more = root.querySelector('.s-more'), counts = root.querySelector('.s-counts'), rev = root.querySelector('.s-rev');
 
   function when(iso) { try { return new Date(iso).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return iso; } }
@@ -20,7 +25,8 @@
       + (s.verdict ? '<p class="meta">' + esc(s.verdict) + '</p>' : '')
       + '<h4>What the AI said</h4>' + long(s.answer, 600)
       + (s.note ? '<h4>Added by the sender</h4>' + long(s.note, 400) : '')
-      + (s.reviewer ? '<p class="s-review"><b>' + esc(BADGE[s.status]) + '</b>, by ' + esc(s.reviewer) + (s.review_note ? ': ' + esc(s.review_note) : '.') + '</p>' : '');
+      + (s.reviewer ? '<p class="s-review"><b>' + esc(BADGE[s.status]) + '</b>, by ' + esc(s.reviewer) + (s.review_note ? ': ' + esc(s.review_note) : '.') + '</p>' : '')
+      + (s.reviewed_at ? '<p class="meta"><button type="button" class="linklike s-hist" data-id="' + s.id + '">Review history</button></p><div class="s-histlist" hidden></div>' : '');
     if (reviewer) h += '<div class="s-tools" data-id="' + s.id + '"><input class="s-rnote" placeholder="Note for the record (optional)" value="' + esc(s.review_note || '') + '">'
       + ['right', 'close', 'wrong', 'unverified', 'hidden'].map(function (st) { return '<button type="button" class="btn btn-quiet s-mark" data-status="' + st + '">' + { right: 'Right', close: 'Close', wrong: 'Wrong', unverified: 'Reset', hidden: 'Hide' }[st] + '</button>'; }).join('') + '<span class="meta s-msg"></span></div>';
     return h + '</article>';
@@ -44,13 +50,14 @@
 
   function setRev() {
     rev.innerHTML = reviewer
-      ? '<p>Reviewing as <b>' + esc(reviewer.name) + '</b>. Your marks are public and carry your name. Hidden items are shown to you only. <button type="button" class="btn btn-quiet s-out">Stop reviewing on this device</button></p>'
-      : '<details><summary>I\'m a reader with a reviewer key</summary><form class="s-keyform"><label>Reviewer key <input class="s-key" type="password" autocomplete="off"></label> <button class="btn btn-quiet">Start reviewing</button> <span class="meta s-keymsg"></span></form><p class="meta">Want to review? <a href="/specialists/">Here\'s how to become a reader</a>.</p></details>';
+      ? '<p>Reviewing as <b>' + esc(reviewer.name) + '</b>' + (reviewer.role === 'editor' ? ' (editor)' : reviewer.field ? ' (' + esc(reviewer.field) + ')' : '') + '. Your marks are public, carry your name, and are kept in a permanent history. Hidden items are shown to you only. <button type="button" class="btn btn-quiet s-out">Stop reviewing on this device</button></p>'
+      : '<details><summary>I\'m a reader with a reviewer key</summary><form class="s-keyform"><label>Reviewer key <input class="s-key" type="password" autocomplete="off"></label> <label class="meta"><input type="checkbox" class="s-remember"> Remember on this device</label> <button class="btn btn-quiet">Start reviewing</button> <span class="meta s-keymsg"></span></form><p class="meta">Want to review? <a href="/specialists/">Here\'s how to become a reader</a>.</p></details>';
   }
 
   function checkKey(k, done) {
     fetch('/api/whoami', { headers: { 'x-reviewer-key': k } }).then(function (r) { return r.json(); }).then(function (d) {
-      if (d.ok) { key = k; reviewer = d.reviewer; store.set('uh-reviewer-key', k); } else { reviewer = null; }
+      var rem = root.querySelector('.s-remember');
+      if (d.ok) { key = k; reviewer = d.reviewer; keyStore.set(k, rem ? rem.checked : !!localStorage.getItem('uh-reviewer-key')); } else { reviewer = null; }
       done(d.ok);
     }).catch(function () { done(false); });
   }
@@ -76,7 +83,16 @@
           art.outerHTML = card(s);
         }).catch(function (err) { msg.textContent = err.message || 'Didn\'t save. Try again.'; });
     }
-    if (e.target.closest('.s-out')) { store.set('uh-reviewer-key', ''); key = null; reviewer = null; setRev(); load(false); }
+    if (e.target.closest('.s-out')) { keyStore.set(''); key = null; reviewer = null; setRev(); load(false); }
+    var hb = e.target.closest('.s-hist');
+    if (hb) {
+      var box = hb.closest('.s-card').querySelector('.s-histlist');
+      if (!box.hidden) { box.hidden = true; return; }
+      fetch('/api/submissions/' + hb.dataset.id + '/history').then(function (r) { return r.json(); }).then(function (d) {
+        box.innerHTML = d.events && d.events.length ? '<ol class="s-events">' + d.events.map(function (x) { return '<li>' + esc(when(x.at)) + ': ' + esc(x.reviewer) + ' (' + esc(x.role === 'editor' ? 'editor' : (x.field || 'reviewer')) + ') changed ' + esc(BADGE[x.prev_status] || x.prev_status) + ' to <b>' + esc(BADGE[x.new_status] || x.new_status) + '</b>' + (x.note ? ': ' + esc(x.note) : '') + ' <span class="meta">text ' + esc(x.text_fingerprint) + '</span></li>'; }).join('') + '</ol>' : '<p class="meta">No recorded judgments yet. Marks made before 4 December 2026 were not logged.</p>';
+        box.hidden = false;
+      });
+    }
     if (e.target.closest('.s-more')) load(true);
     var f = e.target.closest('.s-filter');
     if (f) { filter = f.dataset.kind; root.querySelectorAll('.s-filter').forEach(function (x) { x.setAttribute('aria-pressed', x === f ? 'true' : 'false'); }); oldest = null; load(false); }

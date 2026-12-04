@@ -6,6 +6,7 @@
 //   GET  /api/submissions/:id    one submission
 //   POST /api/review             reviewer marks a submission. Needs a reviewer key (header X-Reviewer-Key).
 //   POST /api/scribebench/ladder/grade   grade a Ladder puzzle; GET /api/scribebench/ladder/run/:id
+//   GET  /api/submissions/:id/history   every review judgment of a submission, oldest first
 //   GET  /api/whoami             checks a reviewer key, returns the reviewer's name
 //
 // Emails are stored but never returned by any endpoint. Reviewer keys are stored only as SHA-256 hashes.
@@ -79,8 +80,18 @@ async function sha256(s) {
 async function reviewerFor(request, env) {
   const key = request.headers.get('x-reviewer-key') || '';
   if (key.length < 16) return null;
-  return env.DB.prepare('SELECT name, field FROM reviewers WHERE key_hash = ?').bind(await sha256(key)).first();
+  // Revoked or expired keys stop working at once (audit UH-34).
+  return env.DB.prepare("SELECT name, field, role FROM reviewers WHERE key_hash = ? AND revoked_at IS NULL AND (expires_at IS NULL OR expires_at > strftime('%Y-%m-%dT%H:%M:%SZ','now'))")
+    .bind(await sha256(key)).first();
 }
+// Which field may judge which kind of submission. Editors may judge anything and are the only ones who can hide (UH-22).
+const FIELD_OF_KIND = { tablet: 'sumerian', batch: 'sumerian', egypt: 'egyptian', cape: 'cape', latin: 'latin' };
+const mayReview = (who, kind, status) => {
+  if (who.role === 'editor') return true;
+  if (status === 'hidden') return false;
+  const f = String(who.field || '').toLowerCase().replace(/[^a-z]/g, '');
+  return !!FIELD_OF_KIND[kind] && f === FIELD_OF_KIND[kind];
+};
 
 async function submit(request, env) {
   let b;
@@ -131,11 +142,23 @@ async function review(request, env) {
   const id = parseInt(b.id, 10);
   if (!id) return err('Missing the submission number.');
   if (!STATUSES.has(b.status)) return err('Status must be unverified, right, close, wrong or hidden.');
-  const r = await env.DB.prepare(
+  if (typeof b.note === 'string' && b.note.trim().length > MAX.review_note) return err(`The note is over ${MAX.review_note.toLocaleString('en-US')} characters.`, 413);
+  const cur = await env.DB.prepare('SELECT kind, status, answer FROM submissions WHERE id = ?').bind(id).first();
+  if (!cur) return err('No submission with that number.', 404);
+  if (!mayReview(who, cur.kind, b.status)) return err(b.status === 'hidden' ? 'Only an editor can hide a submission.' : `Your key is for ${who.field || 'no field'}; this is a ${cur.kind} submission.`, 403);
+  const note = clip(b.note, MAX.review_note) || null;
+  // Append the judgment to the permanent history first, tied to a fingerprint of the exact text judged (UH-21).
+  await env.DB.prepare('INSERT INTO review_events (submission_id, reviewer, role, field, prev_status, new_status, note, answer_sha256) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+    .bind(id, who.name, who.role || 'reviewer', who.field || null, cur.status, b.status, note, await sha256(cur.answer || '')).run();
+  await env.DB.prepare(
     "UPDATE submissions SET status = ?, reviewer = ?, review_note = ?, reviewed_at = strftime('%Y-%m-%dT%H:%M:%SZ','now') WHERE id = ?"
-  ).bind(b.status, b.status === 'unverified' ? null : who.name, clip(b.note, MAX.review_note) || null, id).run();
-  if (!r.meta.changes) return err('No submission with that number.', 404);
+  ).bind(b.status, b.status === 'unverified' ? null : who.name, note, id).run();
   return json({ ok: true, id, status: b.status, reviewer: who.name });
+}
+
+async function history(id, env) {
+  const rows = (await env.DB.prepare('SELECT at, reviewer, role, field, prev_status, new_status, note, substr(answer_sha256, 1, 12) AS text_fingerprint FROM review_events WHERE submission_id = ? ORDER BY id').bind(id).all()).results;
+  return json({ ok: true, id, events: rows });
 }
 
 // ---- ScribeBench: POST /api/scribebench/grade, GET /api/scribebench/run/:id ----
@@ -283,6 +306,8 @@ export default {
       const sbr = path.match(/^\/api\/scribebench\/run\/(\d+)$/);
       if (sbr && request.method === 'GET') return await sbRun(sbr[1], env);
       if (path === '/api/review' && request.method === 'POST') return await review(request, env);
+      const hm = path.match(/^\/api\/submissions\/(\d+)\/history$/);
+      if (hm && request.method === 'GET') return await history(parseInt(hm[1], 10), env);
       if (path === '/api/whoami' && request.method === 'GET') {
         const who = await reviewerFor(request, env);
         return who ? json({ ok: true, reviewer: who }) : err('That reviewer key is not recognised.', 403);
