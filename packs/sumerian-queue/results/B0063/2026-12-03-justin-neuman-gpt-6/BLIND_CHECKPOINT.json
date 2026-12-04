@@ -1,0 +1,33 @@
+{
+  "label": "Recorded before the first dictionary score; original files retained without changing their bytes.",
+  "original_checkpoint_sha256": {
+    "tasks.jsonl": "474c22dbdbad5ac1b7aeed60e7d131c460390af3def0fc854ef1935bc5004e44",
+    "blind/answers.jsonl": "7159a235215f28340b41e2f537e90ee3ee3474d941ebe68ef1f66642d5d084f2",
+    "blind/draft-notes.json": "971c57c6d13676139657cec433e9fead76e3edfd10b451acb60171f5081e7ab3",
+    "blind/highlights.json": "4ee65f3aa222c0b754ce77173ecd7c320f424b26084752def732cacd98a680b9",
+    "blind/run.json": "9532bb5a646cfe2183412fc570118fa2fb490bc76d12c7546fa8a42664017ae9"
+  },
+  "observed_python_score": {
+    "drafts": 25,
+    "tablets": 25,
+    "matched": 216,
+    "words": 267,
+    "match_rate": 0.809,
+    "matched_first": 216,
+    "first_rate": 0.809,
+    "number": {
+      "matched": 14,
+      "total": 14
+    },
+    "name": {
+      "matched": 63,
+      "total": 71
+    },
+    "word": {
+      "matched": 139,
+      "total": 182
+    }
+  },
+  "editorial_stage": "Fourteen English translations revised after feedback. Every scored gloss is unchanged.",
+  "provenance_note": "After the local workspace became unavailable, the five original checkpoint files were reconstructed from the in-session records and verified byte-for-byte against the SHA-256 values recorded before scoring. The selected source queue was independently recovered through GitHub, with the same SHA-256 and a verified gzip CRC32. No pre-score lookup is represented as having occurred. The score JSON is reconstructed from the observed first-pass word outcomes and is subject to the repository's unchanged Python check in CI."
+}
