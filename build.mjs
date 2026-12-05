@@ -96,6 +96,9 @@ const fmt = (n) => n.toLocaleString('en-US');
 const NEWS = JSON.parse(readFileSync('data/news.json', 'utf8')).sort((a, b) => b.date.localeCompare(a.date));
 // What we know about earlier English, and what kind of work each item is (data/novelty.json).
 const NOV = JSON.parse(readFileSync('data/novelty.json', 'utf8'));
+const CF_TOKEN = (JSON.parse(readFileSync('data/analytics.json', 'utf8')).cfBeaconToken || '').trim();
+const BEACON = CF_TOKEN ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({ token: CF_TOKEN })}'></script>` : '';
+const NO_AN = CF_TOKEN ? 'No ads, no cookies, no tracking across sites. We count visits with Cloudflare Web Analytics.' : 'No ads, no analytics.';
 const NOV_STATUS = { unknown: 'Earlier English: not yet known', 'not-in-source': 'No English in the source database', 'prior-english': 'Earlier English exists', 'none-found': 'No English found in our search', 'first-known': 'First known English' };
 const NOV_WORK = { 'new-ground': 'Possibly new English', access: 'Reading aid', calibration: 'AI reading test', 'data-repair': 'Data correction' };
 const novSearches = (ids) => (ids || []).map((id) => NOV.searches[id]).filter(Boolean);
@@ -238,8 +241,9 @@ ${body}
 </main>
 <footer class="foot">
   <p><a href="/news/">News</a>. <a href="https://ultra-normal.com">Support this and other Ultra-Normal missions.</a> <a href="https://ko-fi.com/ultranormal">Give on Ko-fi</a></p>
-  <p>Free. No ads, no analytics. <a href="/privacy/">What we store</a>. <a href="/terms/">Terms for what you send</a>. The list lives in a <a href="${REPO}">public repository</a>, and corrections are welcome. Know of an earlier English translation of anything here? Please <a href="mailto:info@ultra-normal.com?subject=${encodeURIComponent('An earlier translation')}">tell us</a>, and we'll correct the page. Questions: <a href="mailto:info@ultra-normal.com">info@ultra-normal.com</a>.</p>
+  <p>Free. ${NO_AN} <a href="/privacy/">What we store</a>. <a href="/terms/">Terms for what you send</a>. The list lives in a <a href="${REPO}">public repository</a>, and corrections are welcome. Know of an earlier English translation of anything here? Please <a href="mailto:info@ultra-normal.com?subject=${encodeURIComponent('An earlier translation')}">tell us</a>, and we'll correct the page. Questions: <a href="mailto:info@ultra-normal.com">info@ultra-normal.com</a>.</p>
 </footer>
+${BEACON}
 </body>
 </html>
 `;
@@ -764,7 +768,7 @@ const about = page({
   <p>AI is changing how people find and trust knowledge. It needs a social license to operate, and it won't earn one through promises. It earns one through public goods that people can see, check and take part in. Opening little-read archives to everyone, carefully and in public, is one of the best uses we know for this technology.</p>
   <p><b>The goal: more of the human record read, by more people, with every claim open to checking.</b></p>
   <h2>Who runs it</h2>
-  <p>Unsolved Humanities is a project of <a href="https://ultra-normal.com">Ultra-Normal LLC</a>, founded by Justin Neuman, who teaches literary studies at Eugene Lang College, The New School. It is free, with no tracking and no ads. Write to us at <a href="mailto:info@ultra-normal.com">info@ultra-normal.com</a>.</p>
+  <p>Unsolved Humanities is a project of <a href="https://ultra-normal.com">Ultra-Normal LLC</a>, founded by Justin Neuman, who teaches literary studies at Eugene Lang College, The New School. It is free, with no ads${CF_TOKEN ? ', no cookies and no tracking across sites' : ' and no tracking'}. Write to us at <a href="mailto:info@ultra-normal.com">info@ultra-normal.com</a>.</p>
   <h2>What is open and what is closed</h2>
   <p>Everything in Unsolved Humanities is public: the list, the queues, the drafts, the runs and the failures. <a href="/checks/">How we check the work</a>.</p>
   <h2>How it is built</h2>
@@ -1628,7 +1632,7 @@ put('/privacy/', page({
   description: 'What Unsolved Humanities keeps when you send something, for how long, and how to have it removed.',
   body: `<section class="band first about">
   <h1>What we store</h1>
-  <p class="lead-small">No ads, no analytics, no tracking cookies. But the site does keep some things when you send something, and your browser keeps a few things on your device. Here's all of it.</p>
+  <p class="lead-small">${CF_TOKEN ? 'No ads, no cookies, no tracking across sites. We do count visits, as described below. And' : 'No ads, no analytics, no tracking cookies. But'} the site does keep some things when you send something, and your browser keeps a few things on your device. Here's all of it.</p>
   <h2>When you send a result</h2>
   <ul>
     <li><b>What you send is public:</b> your AI's answer, the task, the app you name, your note, and your name if you give one. It appears on <a href="/sent-in/">Sent in</a>, labeled unverified.</li>
@@ -1641,7 +1645,9 @@ put('/privacy/', page({
   <p>When a reader marks a result right, close or wrong, their name, the mark and a fingerprint of the exact text they judged go into a permanent history, which anyone can see under "Review history" on Sent in.</p>
   <h2>On your device</h2>
   <p>Your browser remembers a few things locally so you don't have to retype them: the name and email you last used in the send form, your recent ScribeBench and Ladder results, which puzzles you've seen, how many results you've sent, and, for reviewers, a reviewer key (for the session only, unless you tick "Remember on this device"). None of it is sent to us unless you send a form. Clearing your browser's site data removes it.</p>
-  <h2>Other services</h2>
+  ${CF_TOKEN ? `<h2>Counting visits</h2>
+  <p>We use Cloudflare Web Analytics to see how many people read the site and which pages they read. A small script reports the page address, the page that linked you here, your browser and device type, your country and how fast the page loaded. Cloudflare says it sets no cookies, stores nothing on your device and doesn't fingerprint visitors or follow them across sites. We see only totals, not individual visitors. Blocking the script doesn't change anything on the site.</p>
+  ` : ''}<h2>Other services</h2>
   <p>Pages load fonts from Google Fonts, so Google sees a request from your browser. The site runs on Cloudflare, which handles every request. Links to archives and museums take you to their sites and their policies.</p>
   <h2>Removal and corrections</h2>
   <p>Write to <a href="mailto:info@ultra-normal.com?subject=${encodeURIComponent('Remove or correct my data')}">info@ultra-normal.com</a> with the submission or result number. We'll remove your email address, your name, or the whole submission, and tell you when it's done. The review history keeps the record that a judgment was made, but not the text of a removed submission.</p>
