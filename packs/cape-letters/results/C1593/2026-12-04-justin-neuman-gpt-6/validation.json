@@ -1,0 +1,43 @@
+{
+  "batch": "C1593",
+  "run": "2026-12-04-justin-neuman-gpt-6",
+  "status": "PASS for structure and provenance checks only",
+  "page_coverage": 10,
+  "all_status_read": true,
+  "source_copy_exact": true,
+  "correction_source_substrings_and_line_bounds": 27,
+  "entity_source_line_bounds": true,
+  "literal_highlight_quote_matches": 5,
+  "image_link_coverage": 10,
+  "official_files_git_blob_sha1": {
+    "packs/cape-letters/queue/pages.jsonl.gz": "d69b0e10879083a0a66b25cc0c87eac9799cd025",
+    "packs/cape-letters/queue/batches.json": "5adb6a483dd886ca1c6da3944585845221c248c8",
+    "packs/cape-letters/score.py": "8e83bee655da1e6d5d8f83ff61cffba28f69a58c",
+    "packs/cape-letters/tools/capequeue.py": "d6f765be5cb31ebe3bf2ad70538e1f9dd76c830e",
+    "packs/cape-letters/tools/next_batch.py": "e10bcab7762f4db8d997d3fbe4a3b3f6ef4d8894",
+    "packs/cape-letters/tools/second_reader.py": "60d187cc71f6e9be991d8dc92990f6f1fcc2c150",
+    "packs/_shared/runcheck.py": "0fe1925a85fcd07faed29d0d8cda609c4bfc8b1a",
+    "packs/_shared/second.py": "51bc02b98bbe8a0835f9704b06b244de68968309"
+  },
+  "scorer_execution": "Unmodified official scorer in isolated mirror containing only this run, so previous runs were not rewritten. Source queue symlinked; only scorer/helper internals read the compressed queue.",
+  "commands": [
+    {
+      "command": "python3 -I score.py",
+      "exit_code": 0,
+      "stdout": "C1593/2026-12-04-justin-neuman-gpt-6: 10 of 10 pages read into English, 36 people, 19 places, 27 transcription corrections.",
+      "stderr": ""
+    },
+    {
+      "command": "python3 -I score.py --check",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "limitations": [
+    "No independent linguistic or specialist review.",
+    "Automated structural validation is not a measure of translation accuracy.",
+    "Image inspection was performed by the drafting model.",
+    "Closing date inherited from HTR context, not newly image-checked."
+  ]
+}
