@@ -1,0 +1,307 @@
+{
+ "model": "Claude Opus 5.5",
+ "model_id": "claude-opus-5-5",
+ "agent": "Claude Code",
+ "operator": "AJ GHP",
+ "date": "2026-12-07",
+ "batch": "E0001",
+ "review": "2026-12-07-aj-ghp-claude-opus-5-5",
+ "reviews": "2026-12-03-justin-neuman-gpt-6",
+ "reviews_model": "OpenAI GPT-6",
+ "label": "A second AI's check of an AI draft. Not a specialist review.",
+ "items": 25,
+ "agree": 11,
+ "minor": 8,
+ "dispute": 6,
+ "cannot-tell": 0,
+ "disputes": 14,
+ "by_kind": {
+  "name": 0,
+  "number": 0,
+  "date": 0,
+  "negation": 0,
+  "who-did-what": 1,
+  "omission": 2,
+  "addition": 0,
+  "sense": 11,
+  "transcription": 0
+ },
+ "rows": [
+  {
+   "id": "E0001-01",
+   "verdict": "agree",
+   "summary": "Correct; the German has future tense ('will raise').",
+   "disputes": []
+  },
+  {
+   "id": "E0001-02",
+   "verdict": "agree",
+   "summary": "Correct.",
+   "disputes": []
+  },
+  {
+   "id": "E0001-03",
+   "verdict": "agree",
+   "summary": "Correct.",
+   "disputes": []
+  },
+  {
+   "id": "E0001-04",
+   "verdict": "minor",
+   "summary": "'Cover' is a bit strong for ḥtm, 'equip/provide'.",
+   "disputes": [
+    {
+     "kind": "sense",
+     "draft": "Cover your face with it",
+     "proposed": "Equip your face with it",
+     "source": "ḥtm ḥr =k",
+     "why": "ḥtm means to equip or provide, as the German 'versieh' has it.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0001-05",
+   "verdict": "minor",
+   "summary": "Rendered as a full clause; it is an epithet phrase.",
+   "disputes": [
+    {
+     "kind": "sense",
+     "draft": "The places in Rosetau are secret.",
+     "proposed": "(with) secret places in Rosetau",
+     "source": "štꜣ s.t.PL m rʾ-sṯꜣ.PL",
+     "why": "The German reads a descriptive phrase continuing a sentence, not an independent statement.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0001-06",
+   "verdict": "agree",
+   "summary": "Correct: ḫnw as 'utterances', matching the German.",
+   "disputes": []
+  },
+  {
+   "id": "E0001-07",
+   "verdict": "dispute",
+   "summary": "The first word is a cobra, not an outcry.",
+   "disputes": [
+    {
+     "kind": "sense",
+     "draft": "An outcry to the sky",
+     "proposed": "The cobra to the sky",
+     "source": "ḏ(wi̯).t r p.t",
+     "why": "The German reads ḏ(wi̯).t as the cobra, paired with Horus's centipede in this snake spell.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0001-08",
+   "verdict": "agree",
+   "summary": "Correct.",
+   "disputes": []
+  },
+  {
+   "id": "E0001-09",
+   "verdict": "dispute",
+   "summary": "A fowling or fishing command, not an exorcism.",
+   "disputes": [
+    {
+     "kind": "sense",
+     "draft": "Withdraw, pestilence!",
+     "proposed": "Pull the net tight",
+     "source": "gwꜣ ꞽꜣd.t",
+     "why": "ꞽꜣd.t here is a net and gwꜣ means to draw tight; the German has 'Zieh das Netz zu'.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0001-10",
+   "verdict": "dispute",
+   "summary": "The comparison structure is lost: it is a prohibition, not a question.",
+   "disputes": [
+    {
+     "kind": "sense",
+     "draft": "Will you then turn back Nemtyemzaf Merenre when he goes down into this boat of yours?",
+     "proposed": "Just as people may not be kept from eating bread, so you may not keep Nemtyemsaf Merenre from boarding this your barque.",
+     "source": "ḫsf =k ꜣ",
+     "why": "The German reads the two clauses as a parallel 'just as... so' prohibition.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0001-11",
+   "verdict": "minor",
+   "summary": "thm is a perforation or wound, not an obstruction.",
+   "disputes": [
+    {
+     "kind": "sense",
+     "draft": "Removing an obstruction [?] from the eye.",
+     "proposed": "Removing a perforating wound in the eye.",
+     "source": "dr thm m ꞽr.t",
+     "why": "thm comes from 'to pierce'; the German has 'thm-Wunde'.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0001-12",
+   "verdict": "agree",
+   "summary": "Correct.",
+   "disputes": []
+  },
+  {
+   "id": "E0001-13",
+   "verdict": "agree",
+   "summary": "Correct.",
+   "disputes": []
+  },
+  {
+   "id": "E0001-14",
+   "verdict": "minor",
+   "summary": "'As Shu' versus 'through Shu'.",
+   "disputes": [
+    {
+     "kind": "sense",
+     "draft": "will not thirst as Shu",
+     "proposed": "will not thirst, thanks to Shu",
+     "source": "m šw",
+     "why": "The German reads m as instrumental ('durch(?)'): Shu and Tefnut keep him from thirst and hunger.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0001-15",
+   "verdict": "minor",
+   "summary": "The German reads a present 'he does not give it back to me'.",
+   "disputes": [
+    {
+     "kind": "sense",
+     "draft": "He did not give it to me.",
+     "proposed": "He does not give it (back) to me.",
+     "source": "n rḏi̯.n =f n =ꞽ st",
+     "why": "n sḏm.n=f often has a present, inability sense.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0001-16",
+   "verdict": "agree",
+   "summary": "Correct; dmꞽ can be town or landing place.",
+   "disputes": []
+  },
+  {
+   "id": "E0001-17",
+   "verdict": "agree",
+   "summary": "Correct.",
+   "disputes": []
+  },
+  {
+   "id": "E0001-18",
+   "verdict": "dispute",
+   "summary": "The direction is reversed: the overseer presents the document; it is not given to him.",
+   "disputes": [
+    {
+     "kind": "who-did-what",
+     "draft": "Presenting a letter of greeting to the overseer of the ka-priests",
+     "proposed": "The presenting of the offering document by the overseer of ka-priests",
+     "source": "rḏi̯.t zẖꜣ.w nḏ.t-ḥr",
+     "why": "The German makes the overseer the giver; nḏ.t-ḥr is a gift or offering, not a greeting.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0001-19",
+   "verdict": "dispute",
+   "summary": "The result clause is misread.",
+   "disputes": [
+    {
+     "kind": "sense",
+     "draft": "He comes to rest to breathe the air.",
+     "proposed": "As soon as he calms down, one can breathe again.",
+     "source": "ḥtp =f r tpr ṯꜣw",
+     "why": "The German reads 'that he is calm is for (letting others) breathe air', not his own breathing.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0001-20",
+   "verdict": "minor",
+   "summary": "The cloth sheet is dropped.",
+   "disputes": [
+    {
+     "kind": "omission",
+     "draft": "laid him on a brick support",
+     "proposed": "laid him on a sheet on the birth brick",
+     "source": "rḏi̯ ḥr ꞽfdꞽ m ḏb.t",
+     "why": "ꞽfdꞽ is a (four-thread) linen sheet laid on the brick.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0001-21",
+   "verdict": "agree",
+   "summary": "Correct.",
+   "disputes": []
+  },
+  {
+   "id": "E0001-22",
+   "verdict": "minor",
+   "summary": "The German reads purpose: 'so that he may protect you'.",
+   "disputes": [
+    {
+     "kind": "sense",
+     "draft": "This Horus, who is within your arms, protects you.",
+     "proposed": "This is Horus, who is in your arms, so that he may protect you.",
+     "source": "ꞽ:nḏ =f ṯw",
+     "why": "A purpose sense is likely after the nominal clause.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0001-23",
+   "verdict": "dispute",
+   "summary": "The rubble-and-demolition sense is missed.",
+   "disputes": [
+    {
+     "kind": "sense",
+     "draft": "according to the arrangements for what is to be done there",
+     "proposed": "from the demolition of what had been made there",
+     "source": "m sẖn.w n(.ꞽ) ꞽri̯.yt ꞽm",
+     "why": "The German: rooms filled with rubble and mounds of earth from the demolition of earlier work. The draft also left ḫmꜥw and ꞽmntꞽ untranslated.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0001-24",
+   "verdict": "minor",
+   "summary": "The lion figure is dropped.",
+   "disputes": [
+    {
+     "kind": "omission",
+     "draft": "Ivory work by the carver.",
+     "proposed": "Work on the ivory lion figure by the sculptor.",
+     "source": "kꜣ.t m rw-ꜣbw ꞽn qs.tꞽ",
+     "why": "rw is 'lion' and ꜣbw 'ivory'; the German has 'Löwenfigur aus Elfenbein'.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0001-25",
+   "verdict": "agree",
+   "summary": "Correct.",
+   "disputes": []
+  }
+ ]
+}
