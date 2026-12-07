@@ -2,10 +2,10 @@ name: Score pack submissions
 
 on:
   pull_request:
-    paths: ['packs/**', 'tests/**', 'build.mjs', 'worker/**', 'data/**']
+    paths: ['packs/**', 'tests/**', 'tools/**', 'build.mjs', 'worker/**', 'data/**']
   push:
     branches: [main]
-    paths: ['packs/**', 'tests/**', 'build.mjs', 'worker/**', 'data/**']
+    paths: ['packs/**', 'tests/**', 'tools/**', 'build.mjs', 'worker/**', 'data/**']
 
 permissions:
   contents: read
