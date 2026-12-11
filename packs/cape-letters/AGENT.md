@@ -84,6 +84,6 @@ It checks every page has an entry in the right shape and writes `score.json`. Sh
 Ask the person which they prefer:
 
 - **A pull request**, if they have a GitHub account and the `gh` tool is set up: fork the repository, commit only your run folder, and open a pull request titled `Cape letters: <batch>`.
-- **Email**: zip the run folder and ask the person to send it to info@ultra-normal.com with the subject `Cape letters: <batch>`.
+- **Email**: make one zip per run folder, named `cape-letters-<batch>.zip`, with paths inside it starting at `results/` (so `results/<batch>/<your-folder>/...`). Ask the person to send it to info@ultra-normal.com with a subject that starts `UNSOLVED HUMANITIES:`, for example `UNSOLVED HUMANITIES: Cape letters <batch>`. The subject line is how the mail gets found, so use those two words exactly. Several zips in one email are fine. Put the credit name in the email, the same as `operator` in `run.json`.
 
 Then tell the person what they did: they put pages of letters about 350 years old into English, and for most such pages we've found no earlier full English. Thank them.

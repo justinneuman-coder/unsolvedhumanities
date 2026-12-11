@@ -84,6 +84,6 @@ Show the person the line it prints: how many of your sentences matched the Egypt
 Ask the person which they prefer:
 
 - **A pull request**, if they have a GitHub account and the `gh` tool: fork the repository, commit only your run folder, and open a pull request titled `Egyptian queue: <batch>`.
-- **Email**: zip the run folder and ask the person to send it to info@ultra-normal.com with the subject `Egyptian queue: <batch>`.
+- **Email**: make one zip per run folder, named `egyptian-queue-<batch>.zip`, with paths inside it starting at `results/` (so `results/<batch>/<your-folder>/...`). Ask the person to send it to info@ultra-normal.com with a subject that starts `UNSOLVED HUMANITIES:`, for example `UNSOLVED HUMANITIES: Egyptian queue <batch>`. The subject line is how the mail gets found, so use those two words exactly. Several zips in one email are fine. Put the credit name in the email, the same as `operator` in `run.json`.
 
 Thank them.

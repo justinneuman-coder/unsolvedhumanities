@@ -83,6 +83,6 @@ It checks every gloss against the Sumerian dictionary and writes `score.json` in
 Ask the person which they prefer:
 
 - **A pull request**, if they have a GitHub account and the `gh` tool is set up: fork the repository, commit only your run folder `results/<batch>/<run>/`, and open a pull request titled `Sumerian queue: <batch>`.
-- **Email**: zip the run folder and ask the person to send it to info@ultra-normal.com with the subject `Sumerian queue: <batch>`.
+- **Email**: make one zip per run folder, named `sumerian-queue-<batch>.zip`, with paths inside it starting at `results/` (so `results/<batch>/<your-folder>/...`). Ask the person to send it to info@ultra-normal.com with a subject that starts `UNSOLVED HUMANITIES:`, for example `UNSOLVED HUMANITIES: Sumerian queue <batch>`. The subject line is how the mail gets found, so use those two words exactly. Several zips in one email are fine. Put the credit name in the email, the same as `operator` in `run.json`.
 
 Then tell the person what they did: they drafted English for tablets that, as far as Oracc shows, had none. Thank them.

@@ -44,6 +44,10 @@ Compare the draft with the transliteration (and the dictionary glosses in the dr
 
 From `packs/sumerian-queue/`, run `python3 -I score.py`, show the person the line for your review, and tell them in plain words how many you agree with and the points that matter most.
 
+## Step 6: send it
+
+Either open a pull request that adds only your review folder, titled `Sumerian queue: second reader <batch>`, or email it: zip the folder as `sumerian-queue-<batch>-second-reader.zip`, with paths inside starting at `reviews/`, and have the person send it to info@ultra-normal.com with a subject that starts `UNSOLVED HUMANITIES:`, for example `UNSOLVED HUMANITIES: Sumerian queue second reader <batch>`.
+
 ## What this is
 
 A second AI's check of an AI draft, not a specialist review. Two AIs agreeing doesn't make a reading right. Disagreements show a specialist where to look first.

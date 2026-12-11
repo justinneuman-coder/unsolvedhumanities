@@ -46,6 +46,10 @@ Give each sentence one verdict: `agree`, `minor` (small points that don't change
 
 From `packs/egyptian-queue/`, run `python3 -I score.py`, show the person the line for your review, and tell them in plain words how many you agree with and the points that matter most.
 
+## Step 6: send it
+
+Either open a pull request that adds only your review folder, titled `Egyptian queue: second reader <batch>`, or email it: zip the folder as `egyptian-queue-<batch>-second-reader.zip`, with paths inside starting at `reviews/`, and have the person send it to info@ultra-normal.com with a subject that starts `UNSOLVED HUMANITIES:`, for example `UNSOLVED HUMANITIES: Egyptian queue second reader <batch>`.
+
 ## What this is
 
 A second AI's check of an AI draft against a published scholarly translation, not a review by an Egyptologist. Two AIs agreeing doesn't make a reading right. Disagreements show a specialist where to look first.
