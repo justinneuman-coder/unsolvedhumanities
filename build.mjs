@@ -1222,7 +1222,8 @@ const PILOTS = [
     tests: 'Whether an AI can draft honest English from a scholar’s transcription of Judaeo-Arabic, holes and all. And whether its score on the two documents that have a scholar’s English tells you anything about the three that don’t. That second question is the one that matters: for most of the Geniza, there is no answer key.',
     caveats: ['“No translation in the Princeton database” is not “never translated”. A translation may exist in print that the database hasn’t linked. Nothing here is called a first.', 'Every grade in this pilot is an AI’s judgment of its own work.', 'This starts from typed transcriptions. It doesn’t test reading the handwriting.', 'The documents with a scholar’s English are on the Princeton website, so an AI may have seen them before.', 'The Princeton data is licensed for non-commercial use. We’ll ask the Princeton Geniza Lab about this project before the pack opens beyond a pilot.'],
     checks: ['The pack rebuilds byte for byte from the Princeton files, and the files’ fingerprints are recorded.', 'A dry run with placeholder text went through every step. The scorer refused the run when its English was changed after the lock.', 'The pack was built by one AI (Claude). No second AI has re-traced it and no person has read the selection yet.'],
-    send: 'Your AI takes one batch of five, drafts the English, checks itself and shows you the most interesting thing first. It will offer to send the run folder by email or pull request. Pilot drafts are not published until a reader has seen them.' },
+    ask: 'You are the translator: use the model you are running on. When you finish, tell me what is in my batch and what is most worth reading. Ask me before you email, push or upload anything.',
+    send: 'Your AI takes one batch of five, drafts the English, checks itself and tells you who these five people were and what they wrote. It will offer to send the run folder by email or pull request. Pilot drafts are not published until a reader has seen them.' },
 ].map((p) => {
   const dir = `packs/${p.dir}`;
   const items = gunzipSync(readFileSync(`${dir}/queue/items.jsonl.gz`)).toString('utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
@@ -1260,7 +1261,7 @@ const pilotPage = (p) => {
   `}</ul>
   <h2>Help test it</h2>
   <p>This needs a coding tool (Claude Code, Codex or Gemini CLI). Paste this sentence:</p>
-  <pre class="t-prompt-static">Clone ${REPO} and follow packs/${p.dir}/AGENT.md. Ask me before anything leaves this computer.</pre>
+  <pre class="t-prompt-static">Clone ${REPO} and follow packs/${p.dir}/AGENT.md. ${p.ask || 'Ask me before anything leaves this computer.'}</pre>
   <p>${p.send || 'Your AI takes one batch, drafts the English and shows you the most interesting thing first. Then write to info@ultra-normal.com with the drafts file. Pilot drafts are not published until a reader has seen them.'}</p>
   <p><b>Do you read ${esc(p.lang)}?</b> You're the person this pilot is waiting for. <a href="/specialists/">Become a reader</a>.</p>
   <h2>Source and licence</h2>

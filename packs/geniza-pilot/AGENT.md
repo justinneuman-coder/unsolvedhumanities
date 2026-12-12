@@ -1,6 +1,6 @@
 # Instructions for the agent
 
-You're reading letters and court records from the Cairo Geniza, most of them written between 800 and 1,000 years ago and some much later, mostly in Judaeo-Arabic (Arabic in Hebrew letters), with Hebrew, Aramaic and Arabic-script passages. Scholars at the Princeton Geniza Project have transcribed each one. Your job is to put five of them into English, **blind**, and then check yourself against what the scholars have written. Read this whole file before you start, and tell the person you're working with what you're about to do.
+You're reading letters and court records from the Cairo Geniza, most of them written between 800 and 1,000 years ago and some much later, mostly in Judaeo-Arabic (Arabic in Hebrew letters), with Hebrew, Aramaic and Arabic-script passages. Scholars at the Princeton Geniza Project have transcribed each one. Your job is to put five of them into English, **blind**, and then check yourself against what the scholars have written. Read this whole file before you start, and tell the person you're working with what you're about to do. Tell them, too, that when you're done you'll show them what's in their batch: who these people were and what they wrote.
 
 **You are the translator.** Do the reading and the English yourself, with the model you are already running on. Don't look for another model or a local one. Reading these files and writing your drafts is the task, and it doesn't count as something leaving this computer. That rule is about email, pull requests, uploads and web requests.
 
@@ -87,22 +87,40 @@ For calibration documents, also compare your English with the scholar's English:
 List each real difference. `mine` must quote your own English word for word. `kind` is one of `name`, `number`, `date`, `negation`, `who-did-what`, `omission`, `addition`, `sense`, `transcription`. Use `omission` for something the scholar has and you left out (then `mine` may be empty), and `transcription` where the scholar's English plainly follows a different reading of the letters than the transcription you were given.
 
 ```json
-{"id": "G0003-1", "description_fit": "fits", "note": ""}
-{"id": "G0003-2", "description_fit": "partly", "note": "The description has the writer in Alexandria; I read him as writing to Alexandria.", "agreement": "close", "differences": [{"kind": "number", "mine": "fifteen dinars", "reference": "fifty dinars", "note": "I misread the numeral."}]}
+{"id": "G0003-1", "summary": "A merchant in Aden tells his partner the pepper has arrived and asks where the money is.", "description_fit": "fits", "note": ""}
+{"id": "G0003-2", "summary": "Two partners settle accounts before the court.", "description_fit": "partly", "note": "The description has the writer in Alexandria; I read him as writing to Alexandria.", "agreement": "close", "differences": [{"kind": "number", "mine": "fifteen dinars", "reference": "fifty dinars", "note": "I misread the numeral."}]}
 ```
 
 Leave `agreement` and `differences` out for documents with no scholar's English. Be strict. This is how the project measures whether these drafts can be trusted. Don't edit your English to match.
 
 ## Step 6: tell the person what's in it
 
-Before scoring, tell the person what their batch contains that's worth knowing. Give it the heading "What's in it": one to five numbered items. Each starts with one plain sentence that states what the document says. Then two to four sentences: what happens, why it's worth noticing, and whose voice it is. Quote one line of your English, word for word. Routine business isn't a highlight; if nothing stands out, say what the batch shows as a whole.
+**This is the part the person is here for.** They gave their time and their tokens to find out what five people in medieval Cairo wrote. Reporting a score and a file path is not a finished run. Show them the people.
 
-Say plainly that these are unverified AI drafts. Don't say or suggest that your English is the first, that nobody has read this before, or that this is a discovery. A scholar transcribed and described every one of these documents; "no English in the Princeton database" is not "no English anywhere".
+Write your reply to the person in this order, under these headings.
 
-Then write `highlights.json` in your run folder. The quote must appear word for word in your English for that document:
+**What's in your batch.** One line per document, all five, in plain words: who is writing to whom, or who stands before the court, and what they want. A reader with no background should be able to picture each one. For example: "A woman in Alexandria writes to her brother: the landlord is at the door and she has heard nothing from him since Passover."
+
+**Worth a closer look.** One to three documents, the ones with the most life in them. For each:
+
+- Start with one plain sentence that states what happens.
+- Then two to four sentences: what is at stake for the people in it, what small detail makes it vivid (a price, an insult, a blessing, a complaint about the post), and whose voice it is.
+- Quote one or two lines of your English, word for word. Let the person hear the writer.
+- Add what the scholars' description told you after the lock, if it sharpens the picture: a date, a place, who these people were.
+
+Write with the interest the material deserves. A thousand-year-old family argument is worth being excited about. Stay exact: describe only what your draft says, mark what is damaged or doubtful, and don't dress a routine receipt up as a drama. If the batch is mostly routine, say what it shows as a whole: what people bought, owed and worried about.
+
+**How far to trust this.** Two or three sentences, after the highlights and never before them. The score line from step 7, the most serious error the check caught, and the sentence "These are unverified AI drafts; a reader of Judaeo-Arabic hasn't checked them."
+
+Don't say or suggest that your English is the first, that nobody has read this before, or that this is a discovery. A scholar transcribed and described every one of these documents; "no English in the Princeton database" is not "no English anywhere". What's new is that the person in front of you can read it.
+
+Then write two things in your run folder, and the scorer will check both:
+
+1. In `judgments.jsonl`, add `"summary"` to every line: your one-line account of that document, the same one you gave the person.
+2. `highlights.json`, one entry per highlight, one to five. The quote must appear word for word in your English for that document:
 
 ```json
-[{"id": "G0003-4", "what": "One sentence on what it says.", "why": "Why it's worth a look.", "quote": "Your English for it."}]
+[{"id": "G0003-4", "what": "One sentence on what happens.", "why": "What's at stake and why it's worth a look.", "quote": "A line of your English."}]
 ```
 
 ## Step 7: score
@@ -111,7 +129,7 @@ From `packs/geniza-pilot/`, run:
 
     python3 -I score.py
 
-Show the person the line it prints.
+If it refuses the run, fix what it names (never `english.jsonl`) and run it again. Put the line it prints in the "How far to trust this" part of your reply, then send the reply from step 6.
 
 ## Step 8: send it back
 

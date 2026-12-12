@@ -64,6 +64,8 @@ def score_run(d, bid):
         english = str((eng.get(did) or {}).get('english') or '').strip()
         j, arm = jud.get(did, {}), key[did]['arm']
         f, g, diffs = j.get('description_fit'), j.get('agreement'), j.get('differences', [])
+        if j and not str(j.get('summary') or '').strip():
+            raise rc.RunError(f'{d}: {did} needs "summary" in judgments.jsonl: one plain sentence on what the document says')
         if j and f not in FITS:
             raise rc.RunError(f'{d}: {did} description_fit must be one of {FITS}')
         if j and f != 'fits' and not str(j.get('note') or '').strip():
@@ -88,9 +90,11 @@ def score_run(d, bid):
         if g:
             cal[g] += 1
         rows.append({'id': did, 'pgpid': s['pgpid'], 'shelfmark': s['shelfmark'], 'type': s['type'], 'source_url': s['source_url'], 'arm': arm,
-                     'english': english, 'description_fit': f, 'note': str(j.get('note') or ''), 'agreement': g,
+                     'english': english, 'summary': str(j.get('summary') or '').strip(), 'description_fit': f, 'note': str(j.get('note') or ''), 'agreement': g,
                      'differences': [{k: str(x.get(k, '')) for k in ('kind', 'mine', 'reference', 'note')} for x in diffs]})
     hl = rc.highlights(d, 'id', set(docs), lambda k: (eng.get(k) or {}).get('english', ''))
+    if jud and not missing and len(jud) == len(docs) and not hl:
+        raise rc.RunError(f'{d}: highlights.json is missing or empty. A finished run names one to five documents worth a closer look (AGENT.md, step 6).')
     n_cal = sum(k['arm'] == 'calibration' for k in key.values())
     return {**run, 'batch': bid, 'run': os.path.basename(d), 'label': LABEL, 'highlights': hl, 'documents': len(docs), 'missing': len(missing),
             'drafts': sum(1 for r in rows if r['english']), 'judged': len(jud),
