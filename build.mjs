@@ -1215,6 +1215,14 @@ const PILOTS = [
     what: '114 sentences from novels and essays printed between 1900 and 1928, in the last years of the Ottoman Empire. Each comes in two forms: the original Arabic-script spelling and a Latin-letter version. They were prepared by linguists at Boğaziçi University.',
     tests: 'Whether AIs can read late Ottoman Turkish, with its Arabic and Persian vocabulary, well enough to draft English. One sentence, from Atatürk’s Address to the Turkish Youth, has a well-known English version and serves as a comparison.',
     caveats: ['These are printed literary sentences, not documents from the Ottoman state archives. It’s a first test of the language.', 'Some of these works may have English translations. We haven’t confirmed which.'] },
+  { slug: 'geniza', dir: 'geniza-pilot', archive: 'The Cairo Geniza', title: 'Letters from the Cairo Geniza', lang: 'Judaeo-Arabic', unit: 'documents', sample: 'G0016-3', rtl: 'jrb',
+    what: 'For about a thousand years the Jews of Fustat, Old Cairo, put worn-out writing into a storeroom of the Ben Ezra synagogue instead of throwing it away. About a tenth of what survived is everyday paper: letters between merchants and between husbands and wives, petitions from the poor, court records, receipts. Most of it is in Judaeo-Arabic, which is Arabic written in Hebrew letters. The Princeton Geniza Project has catalogued more than 36,000 of these documents, and its scholars have transcribed about 7,700.',
+    mission: ['About 5,700 of the transcribed documents have no translation in the Princeton database. A scholar has read each one letter by letter and written a short description of it. Nobody has put the whole text into English there.', 'These are the voices of people who appear nowhere else: a wife asking when her husband is coming home, a debtor explaining himself to a court, a merchant waiting on a ship. We want a reader with no Arabic and no Hebrew to be able to search them and read them, with every draft marked for how far it can be trusted. We also want scholars to get something back: a list of the places where an AI draft and their catalogue disagree.'],
+    protocol: ['<b>Blind.</b> A volunteer’s AI gets five transcriptions, with no descriptions and no translations, and puts each into English. It may not look anything up.', '<b>Locked.</b> A script fingerprints the English. After that it can’t be changed without the scorer refusing the run.', '<b>Checked against a scholar’s English.</b> Two of the five have a translation by a Princeton scholar, held back. The AI isn’t told which two. It grades itself against them and lists every difference: a name, a number, a date, who did what.', '<b>Checked against the catalogue.</b> All five have a scholar’s description of what the document is. The AI says whether its English fits it, partly fits or conflicts.', '<b>Read by a person.</b> Nothing is published until someone who reads Judaeo-Arabic has seen it.'],
+    tests: 'Whether an AI can draft honest English from a scholar’s transcription of Judaeo-Arabic, holes and all. And whether its score on the two documents that have a scholar’s English tells you anything about the three that don’t. That second question is the one that matters: for most of the Geniza, there is no answer key.',
+    caveats: ['“No translation in the Princeton database” is not “never translated”. A translation may exist in print that the database hasn’t linked. Nothing here is called a first.', 'Every grade in this pilot is an AI’s judgment of its own work.', 'This starts from typed transcriptions. It doesn’t test reading the handwriting.', 'The documents with a scholar’s English are on the Princeton website, so an AI may have seen them before.', 'The Princeton data is licensed for non-commercial use. We’ll ask the Princeton Geniza Lab about this project before the pack opens beyond a pilot.'],
+    checks: ['The pack rebuilds byte for byte from the Princeton files, and the files’ fingerprints are recorded.', 'A dry run with placeholder text went through every step. The scorer refused the run when its English was changed after the lock.', 'The pack was built by one AI (Claude). No second AI has re-traced it and no person has read the selection yet.'],
+    send: 'Your AI takes one batch of five, drafts the English, checks itself and shows you the most interesting thing first. It will offer to send the run folder by email or pull request. Pilot drafts are not published until a reader has seen them.' },
 ].map((p) => {
   const dir = `packs/${p.dir}`;
   const items = gunzipSync(readFileSync(`${dir}/queue/items.jsonl.gz`)).toString('utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
@@ -1224,33 +1232,36 @@ const pilotFor = (archive) => PILOTS.find((p) => p.archive === archive);
 const pilotPage = (p) => {
   const it = p.items.find((i) => i.id === p.sample);
   const cmp = p.items.filter((i) => i.comparison).length;
+  const unit = p.unit || 'passages';
   return page({
     path: `/pilots/${p.slug}/`,
     title: `${p.title} (pilot)`,
-    description: `A small test pack in ${p.lang}: ${p.items.length} passages in ${p.batches.length} batches. Pilot, not open yet.`,
+    description: `A small test pack in ${p.lang}: ${p.items.length} ${unit} in ${p.batches.length} batches. Pilot, not open yet.`,
     body: `${p.script === 'mnc' ? '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Mongolian&display=swap">' : ''}<section class="band first about">
   <p class="crumbs"><a href="/map/">The map</a> / ${esc(p.archive)}</p>
   <h1>${esc(p.title)}</h1>
-  <p><span class="badge">Pilot. Not open yet.</span> ${p.items.length} passages in ${p.batches.length} batches · ${esc(p.lang)}${cmp ? ` · ${cmp} with published English to compare` : ''}</p>
+  <p><span class="badge">Pilot. Not open yet.</span> ${p.items.length} ${unit} in ${p.batches.length} batches · ${esc(p.lang)}${cmp ? ` · ${cmp} with published English to compare` : ''}</p>
   <p class="lead-small">${p.what}</p>
+  ${p.mission ? `<h2>What we're trying to do</h2>${p.mission.map((m) => `<p>${m}</p>`).join('')}` : ''}
   <h2>What this pilot tests</h2>
   <p>${p.tests}</p>
-  <h2>One passage</h2>
-  <blockquote class="pilot-sample${p.script ? ' ' + p.script : ''}"${p.script === 'mnc' ? ' lang="mnc"' : ''}>${esc(it.text)}</blockquote>
+  ${p.protocol ? `<h2>How a run works</h2><ol>${p.protocol.map((m) => `<li>${m}</li>`).join('')}</ol><p class="meta">The full rules are in <a href="${REPO}/blob/main/packs/${p.dir}/METHOD.md">METHOD.md</a>.</p>` : ''}
+  <h2>One ${p.unit ? 'document' : 'passage'}</h2>
+  <blockquote class="pilot-sample${p.script ? ' ' + p.script : ''}"${p.script === 'mnc' ? ' lang="mnc"' : ''}${p.rtl ? ` dir="rtl" lang="${p.rtl}" style="white-space: pre-line"` : ''}>${esc(it.text)}</blockquote>
   ${p.alt && it[p.alt] ? `<blockquote class="pilot-sample" dir="rtl" lang="ota">${esc(it[p.alt])}</blockquote>` : ''}
-  <p class="meta">${esc(it.locator)}. No English is shown here on purpose: drafting it is the test.</p>
+  <p class="meta">${esc(it.locator || `${it.shelfmark}. Transcription: ${it.edition.replace(/\.$/, '')}. Princeton Geniza Project document ${it.pgpid}`)}. No English is shown here on purpose: drafting it is the test.</p>
   <h2>What we don't know yet</h2>
   <ul>${p.caveats.map((c) => `<li>${c}</li>`).join('')}<li>No one who reads ${esc(p.lang)} has checked any draft yet.</li></ul>
   <h2>Checks so far</h2>
-  <ul>
+  <ul>${p.checks ? p.checks.map((c) => `<li>${c}</li>`).join('') : `
     <li>Every one of the ${p.items.length} passages was traced, word for word, to the downloaded source file.</li>
     <li>The source file matches its recorded fingerprint, and the pack's own check passes.</li>
     <li>The pack was built by one AI (ChatGPT), which reports a check by a second model. A different AI (Claude) then re-ran the tracing above. A reader's review is still to come.</li>
-  </ul>
+  `}</ul>
   <h2>Help test it</h2>
   <p>This needs a coding tool (Claude Code, Codex or Gemini CLI). Paste this sentence:</p>
   <pre class="t-prompt-static">Clone ${REPO} and follow packs/${p.dir}/AGENT.md. Ask me before anything leaves this computer.</pre>
-  <p>Your AI takes one batch, drafts the English and shows you the most interesting thing first. Then write to info@ultra-normal.com with the drafts file. Pilot drafts are not published until a reader has seen them.</p>
+  <p>${p.send || 'Your AI takes one batch, drafts the English and shows you the most interesting thing first. Then write to info@ultra-normal.com with the drafts file. Pilot drafts are not published until a reader has seen them.'}</p>
   <p><b>Do you read ${esc(p.lang)}?</b> You're the person this pilot is waiting for. <a href="/specialists/">Become a reader</a>.</p>
   <h2>Source and licence</h2>
   <p>${esc(p.src.attribution)} <a href="${esc(p.src.source_url)}">Source</a>. Licence: <a href="${esc(p.src.license_url)}">${esc(p.src.license)}</a>. English drafts made from this text carry the same licence. Retrieved ${esc(p.src.retrieved_date)}.</p>
@@ -1463,6 +1474,7 @@ const ARCHIVES = [
   { name: 'Ukraine’s KGB archive', place: 'Kyiv', lat: 50.45, lon: 30.52, lang: 'Russian and Ukrainian', note: 'The archive of Ukraine’s security service has opened and digitised a large share of its Soviet-era files. Very little is in English. These files name real people, so nothing opens here without the archive and partner scholars.', dx: 10, dy: -6 },
   { name: 'Qing archives in Manchu', place: 'Beijing', lat: 39.9, lon: 116.4, lang: 'Manchu', note: 'The last Chinese dynasty kept much of its paperwork in Manchu, a language few people can now read. Most of it is not on the open web. We’ll start by testing whether AIs can read printed Manchu at all.', dx: -10, dy: -6, end: true },
   { name: 'Spain’s colonial archives', place: 'Seville', lat: 37.39, lon: -5.99, lang: 'Spanish', note: 'Spain’s archive portal shows millions of scanned pages for free, including the Archive of the Indies: letters and ledgers from Florida to the Philippines. The handwriting is hard and little is in English.', dx: 10, dy: 14 },
+  { name: 'The Cairo Geniza', place: 'Old Cairo', lat: 30.0, lon: 31.23, lang: 'Judaeo-Arabic', note: 'Letters, petitions and court records that the Jews of medieval Cairo stored instead of throwing away. Scholars at Princeton have transcribed thousands that have no English in their database.', dx: -10, dy: -4, end: true },
   { name: 'Ottoman archives', place: 'Istanbul', lat: 41.0, lon: 28.98, lang: 'Ottoman Turkish', note: 'Centuries of imperial records in a script and language that modern Turkish readers have to learn specially. Access and reuse rules are strict, so we’re looking for open collections first.', dx: 10, dy: 14 },
 ];
 const SITES = [['Puzriš-Dagan', 'Drehem', 32.06, 45.29], ['Umma', 'Umma', 31.67, 45.89], ['Girsu', 'Girsu', 31.56, 46.18], ['Ur', 'Ur', 30.96, 46.1], ['Nippur', 'Nippur', 32.13, 45.23], ['Ešnunna', 'Eshnunna', 33.48, 44.73], ['Adab', 'Adab', 31.95, 45.62], ['Susa', 'Susa', 32.19, 48.26]];
@@ -1476,11 +1488,11 @@ const otherSites = Object.entries(bySite).filter(([k]) => !mapped.has(k)).sort((
 const mapPage = page({
   path: '/map/',
   title: 'The map',
-  description: 'Where the documents come from: clay tablets from the cities of the Ur III state, Egyptian sentences, letters from the Cape, and four archives we plan to open next.',
+  description: 'Where the documents come from: clay tablets from the cities of the Ur III state, Egyptian sentences, letters from the Cape, and five archives we plan to open next.',
   body: `<section class="band first about">
   <h1>The map</h1>
   <p class="lead-small">Where the documents come from, and where we plan to go next. Filled dots are open now: you can read from them tonight. Hollow dots are planned and not open yet. Click any dot.</p>
-  <svg class="worldmap" viewBox="0 0 ${LAND.w} ${LAND.h}" role="img" aria-label="Map of Europe, Africa and Asia showing three open archives and four planned ones">
+  <svg class="worldmap" viewBox="0 0 ${LAND.w} ${LAND.h}" role="img" aria-label="Map of Europe, Africa and Asia showing three open archives and five planned ones">
     <path class="land" d="${LAND.d}"/>
     ${ARCHIVES.map((a) => { const [x, y] = xy(a.lat, a.lon); return `<a href="${archLink(a)}" class="${a.open ? 'open' : 'planned'}"><title>${esc(a.name)}: ${a.open ? 'open now, read one' : 'planned, not open yet'}</title><circle class="hit" cx="${x}" cy="${y}" r="22"/><circle cx="${x}" cy="${y}" r="8"/><text x="${+x + a.dx}" y="${+y + a.dy}"${a.end ? ' text-anchor="end"' : ''}>${esc(a.name)}</text></a>`; }).join('\n    ')}
   </svg>
@@ -1504,8 +1516,8 @@ const mapPage = page({
 </section>
 <section class="band about">
   <h2 id="planned">Planned next</h2>
-  <p>Four very large archives in four languages. Each has far more pages than the people who can read it will ever get through, and little of it is in English. <b>None of these is open yet.</b> Three now have a small pilot pack, a first test of whether AIs can handle the language. Before one opens, we confirm what the archive allows, find scholars who know it, and agree how to treat the real people its pages name.</p>
-  <dl class="ladder fields">${ARCHIVES.filter((a) => !a.open).map((a) => `<div><dt><b>${esc(a.name)}</b> <span class="meta">${esc(a.place)} · ${esc(a.lang)} · planned, not open yet</span></dt><dd>${a.note}${pilotFor(a.name) ? ` <b>A first test pack is built:</b> <a href="/pilots/${pilotFor(a.name).slug}/">${esc(pilotFor(a.name).title)}</a>, ${pilotFor(a.name).items.length} passages.` : ''}</dd></div>`).join('')}</dl>
+  <p>Five very large archives in five languages. Each has far more pages than the people who can read it will ever get through, and little of it is in English. <b>None of these is open yet.</b> Four now have a small pilot pack, a first test of whether AIs can handle the language. Before one opens, we confirm what the archive allows, find scholars who know it, and agree how to treat the real people its pages name.</p>
+  <dl class="ladder fields">${ARCHIVES.filter((a) => !a.open).map((a) => `<div><dt><b>${esc(a.name)}</b> <span class="meta">${esc(a.place)} · ${esc(a.lang)} · planned, not open yet</span></dt><dd>${a.note}${pilotFor(a.name) ? ` <b>A first test pack is built:</b> <a href="/pilots/${pilotFor(a.name).slug}/">${esc(pilotFor(a.name).title)}</a>, ${pilotFor(a.name).items.length} ${pilotFor(a.name).unit || 'passages'}.` : ''}</dd></div>`).join('')}</dl>
   <p>Do you read one of these languages, or work with one of these archives? <a href="/specialists/">We'd like to hear from you</a>.</p>
 </section>`,
 });
