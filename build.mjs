@@ -1173,11 +1173,12 @@ const FIELDS = [
   ['Egyptian', 'Check English readings of hieroglyphic sentences against the Egyptologists\' German, and tell us where the AIs go wrong.', '/run/egypt/'],
   ['17th-century Dutch', 'Read the Dutch East India Company\'s letters from the Cape of Good Hope, 1651 to 1680, against the scans.', '/run/cape/'],
   ['Latin epigraphy', 'Judge restorations of damaged Roman inscriptions.', '/packs/latin-inscriptions/'],
+  ['Judaeo-Arabic', 'Check English drafts of letters and court records from the Cairo Geniza against the Princeton Geniza Project\'s transcriptions. This one is a pilot.', '/pilots/geniza/'],
 ];
 const specialistsPage = page({
   path: '/specialists/',
   title: 'Specialists wanted',
-  description: 'Unsolved Humanities is looking for people who read Sumerian, Akkadian, Egyptian, 17th-century Dutch or Latin, including students, to check AI drafts and be credited by name.',
+  description: 'Unsolved Humanities is looking for people who read Sumerian, Akkadian, Egyptian, 17th-century Dutch, Latin or Judaeo-Arabic, including students, to check AI drafts and be credited by name.',
   body: `<section class="band first about">
   <h1>Specialists wanted</h1>
   <p class="lead-small">Volunteers' AIs are drafting English readings of tablets, hieroglyphs and letters faster than anyone can check them. The drafts are only as good as the people who read them. If you can read any of these, we need you, and students are as welcome as professors.</p>
@@ -1223,7 +1224,7 @@ const PILOTS = [
     caveats: ['“No translation in the Princeton database” is not “never translated”. A translation may exist in print that the database hasn’t linked. Nothing here is called a first.', 'Every grade in this pilot is an AI’s judgment of its own work.', 'This starts from typed transcriptions. It doesn’t test reading the handwriting.', 'The documents with a scholar’s English are on the Princeton website, so an AI may have seen them before.', 'The Princeton data is licensed for non-commercial use. We’ll ask the Princeton Geniza Lab about this project before the pack opens beyond a pilot.'],
     checks: ['The pack rebuilds byte for byte from the Princeton files, and the files’ fingerprints are recorded.', 'A dry run with placeholder text went through every step. The scorer refused the run when its English was changed after the lock.', 'The pack was built by one AI (Claude). No second AI has re-traced it and no person has read the selection yet.'],
     ask: 'You are the translator: use the model you are running on. When you finish, tell me what is in my batch and what is most worth reading. Ask me before you email, push or upload anything.',
-    send: 'Your AI takes one batch of five, drafts the English, checks itself and tells you who these five people were and what they wrote. It will offer to send the run folder by email or pull request. Pilot drafts are not published until a reader has seen them.' },
+    send: 'Your AI takes one batch of five, drafts the English, checks itself and tells you who these five people were and what they wrote. It will offer to send the run folder by email or pull request. Pilot drafts are kept in the project’s public repository and are not shown on this site until a reader has seen them.' },
 ].map((p) => {
   const dir = `packs/${p.dir}`;
   const items = gunzipSync(readFileSync(`${dir}/queue/items.jsonl.gz`)).toString('utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
@@ -1678,7 +1679,7 @@ for (const n of NEWS) {
   <h1>${esc(n.title)}</h1>
   <p class="lead-small">${esc(n.lead)}</p>
   ${n.body.map((t) => `<p>${esc(t)}</p>`).join('')}
-  <h2>What's in the letter</h2>
+  <h2>${esc(n.findsTitle || "What's in the letter")}</h2>
   <ol class="news-finds">${n.finds.map(([h, t]) => `<li><b>${esc(h)}</b> ${esc(t)}</li>`).join('')}</ol>
   ${n.after.map((t) => `<p>${t}</p>`).join('')}
   <p class="cta">${n.links.map(([t, u], i) => `<a class="btn${i ? ' btn-quiet' : ''}" href="${u}">${esc(t)}</a>`).join(' ')}</p>

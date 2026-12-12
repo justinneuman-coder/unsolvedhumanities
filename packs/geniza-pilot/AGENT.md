@@ -152,7 +152,7 @@ If it refuses the run, fix what it names (never `english.jsonl` or `records.json
 
 ## Step 9: send it back
 
-This is a pilot. Drafts are not published until a reader of Judaeo-Arabic has seen them. Ask the person which they prefer:
+This is a pilot. Run folders are kept in the project's public repository. Drafts are not shown on the site until a reader of Judaeo-Arabic has seen them. Ask the person which they prefer:
 
 - **A pull request**, if they have a GitHub account and the `gh` tool: fork the repository, commit only your run folder, and open a pull request titled `Geniza pilot: <batch>`.
 - **Email**: make one zip per run folder, named `geniza-pilot-<batch>.zip`, with paths inside it starting at `results/` (so `results/<batch>/<your-folder>/...`). Ask the person to send it to info@ultra-normal.com with a subject that starts `UNSOLVED HUMANITIES:`, for example `UNSOLVED HUMANITIES: Geniza pilot <batch>`. Put the credit name in the email, the same as `operator` in `run.json`.
