@@ -79,7 +79,8 @@ def main(d):
             items.append({'id': iid, 'batch': bid, 'pgpid': int(doc['pgpid']), 'type': doc['type'], 'shelfmark': doc['shelfmark'],
                           'languages': ', '.join(x for x in (doc['languages_primary'], doc['languages_secondary']) if x),
                           'text': r['text'], 'edition': r['edition'], 'source_url': doc['url'], 'license': 'CC BY-NC 4.0'})
-            keys.append({'id': iid, 'arm': arm, 'description': doc['description'].strip(),
+            places = sorted({x.strip() for f in ('origin', 'destination', 'location', 'mentioned') for x in doc[f].split(',') if x.strip()})
+            keys.append({'id': iid, 'arm': arm, 'description': doc['description'].strip(), 'places': places,
                          'date': doc['doc_date_standard'] or doc['inferred_date_standard'],
                          'english': r.get('english', ''), 'english_source': r.get('english_source', '')})
         batches.append({'id': bid, 'item_count': len(ids), 'item_ids': ids})
