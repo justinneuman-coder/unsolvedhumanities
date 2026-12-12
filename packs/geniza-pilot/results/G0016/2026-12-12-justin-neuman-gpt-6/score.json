@@ -1,0 +1,204 @@
+{
+ "model": "GPT-6",
+ "agent": "Codex",
+ "operator": "Justin Neuman",
+ "date": "2026-12-12",
+ "notes": "Blind translation, part of a three-batch follow-up.",
+ "coverage": "complete",
+ "batch": "G0016",
+ "run": "2026-12-12-justin-neuman-gpt-6",
+ "label": "Unverified draft. English compared by an AI with the Princeton Geniza Project's catalogue description and, for calibration documents, with a scholar's English; not yet reviewed by anyone who reads Judaeo-Arabic.",
+ "highlights": [
+  {
+   "id": "G0016-3",
+   "what": "A writer appeals for help after being beaten and asks how a mother could cast off her child.",
+   "why": "The page starts in the middle of the story, and the writer’s identity is uncertain. The scholar’s translation preserves the expression that calls a child his mother’s own liver.",
+   "quote": "Do not ask how they wronged me and beat me and what they did to me."
+  },
+  {
+   "id": "G0016-1",
+   "what": "A pilgrim writes to the people staying with his wife and asks them to look after her.",
+   "why": "He worries about a tax and complains that no letter has reached him. He tells the household that his wife should sell some of what he left if she needs it.",
+   "quote": "If the lady of the house needs anything, let her sell something from what I left with her and not let herself suffer."
+  }
+ ],
+ "documents": 5,
+ "missing": 0,
+ "drafts": 5,
+ "judged": 5,
+ "calibration": {
+  "documents": 2,
+  "same": 0,
+  "close": 2,
+  "different": 0
+ },
+ "description": {
+  "fits": 3,
+  "partly": 2,
+  "conflicts": 0
+ },
+ "difference_kinds": {
+  "negation": 1,
+  "omission": 3,
+  "addition": 1,
+  "sense": 9
+ },
+ "rows": [
+  {
+   "id": "G0016-1",
+   "pgpid": 1030,
+   "shelfmark": "T-S 13J21.36",
+   "type": "Letter",
+   "source_url": "https://geniza.princeton.edu/documents/1030/",
+   "arm": "open",
+   "english": "In your name, Merciful One. My letter to you, Rabbi Shemuel, dearest of people to me, and to his sons, the elder Abu Ali and the elder Sayyid al-Ahl. May God sustain their honor, support and blessings, and never deprive them of success. May God reunite me with them in the happiest circumstances by his grace and generosity. He is able to do so, God willing.\n\nLet me tell you that since I parted from you, life has held no pleasure for me. News of you has been slow in coming, and not a single letter from you has reached me. Please find out what has happened with the poll tax and whether anyone has approached you about it. When I was in Alexandria I met the elder Abu al-Makarim ibn Nafi' and Salih. Abu al-Makarim agreed to do his best to deal with Zafir the tax collector. Whatever happens, do not keep it from me. Elder Sayyid al-Ahl, I hardly need urge you about those in your care. Show them the tenderness, compassion and attention I have known from you. I trust in God and in you to ward off anyone who would harm the lady of the house. God will not let your kindness to her and to others go to waste, in protecting the household and looking after its affairs. May God count you always among those who seek to do good. If the lady of the house needs anything, let her sell something from what I left with her and not let herself suffer. May God reward her for her companionship.\n\nI send you my greetings, and greetings to my lord the Kohen ibn Mardukh, his children and those under his care, to the elder Abu al-Mufaddal ha-Levi, to my lord the Kohen [Avraham] his partner, and to everyone under their care. All I can do is turn to God in prayer that things go well for us all. May God not disappoint us in what we seek. Peace. I am on my way to the pilgrimage.\n\nVerso, address. Deliver this letter to Misr, may God protect it, to the elder Abu al-Mufaddal, Avraham's partner, who is to deliver it to the elder Sayyid al-Ahl son of Rabbi Shemuel. From Abd Allah, grateful for his kindnesses.",
+   "summary": "A pilgrim asks Rabbi Shemuel’s family for news about a tax and urges them to care for his wife while he is away.",
+   "description_fit": "fits",
+   "note": "The request for care and the pilgrimage fit; the catalogue identifies the woman as his wife and supplies Alexandria and an approximate date.",
+   "agreement": null,
+   "differences": []
+  },
+  {
+   "id": "G0016-2",
+   "pgpid": 3092,
+   "shelfmark": "T-S 12.115",
+   "type": "Legal document",
+   "source_url": "https://geniza.princeton.edu/documents/3092/",
+   "arm": "calibration",
+   "english": "[…] day […] quarrels with me and from there […] with me in the matter of my courtyard, which I bought from his father-in-law, and […] the land […]. A deed of acquisition written in Arabic, signed in the gentile courts and authenticated […]. In this passageway he has only the right to tread through it to his little room. Ownership of the land itself […]. […] to this Mevasser, for while Yosef, your father-in-law and the father of this young woman, was alive, right [up to] his death, he never contested this land. Once I told him […] proof, “I ask you to sell me the right of passage you have […].” [I said to him?] “Close up the opening to this little room so you will not suffer damage.” He closed it up, and it is still closed […]. Tsedaqa, for he has no rights in this passageway apart from his right to walk through it. He would not listen. He said, “I will accept nothing except [a division of] the land between my wife and you.” I said to him again, “Let us go and have the matter judged.” […] Instead he says, “Let us go to the gentile courts.” People rebuked him […] for his defiance and brazenness […]. When I saw his conduct, and that the Jewish judges had no power […] and to make him turn back […], I feared that he would go and bribe someone and remove the written board nailed to the opening […]. I went to the rabbi, Rabbi Shemarya, may he rest in Eden, and told him […] this Mevasser […].",
+   "summary": "A man who bought a courtyard asks Rabbi Shemarya for help when a dispute over access to a room turns into a claim on the land.",
+   "description_fit": "fits",
+   "note": "The passage and requested intervention fit. The catalogue describes a bribe as having occurred, while the draft reads the surviving line as a fear.",
+   "agreement": "close",
+   "differences": [
+    {
+     "kind": "sense",
+     "mine": "he has only the right to tread through it to his little room",
+     "reference": "without allowing him access to his chamber only",
+     "note": "The first access clause is read differently, though both later identify a right of way."
+    },
+    {
+     "kind": "omission",
+     "mine": "",
+     "reference": "I [to]ld this Mevasser",
+     "note": "The first verb in the address to Mevasser is missing."
+    },
+    {
+     "kind": "sense",
+     "mine": "[I said to him?] “Close up the opening to this little room so you will not suffer damage.”",
+     "reference": "blocks the entrance to this chamber, so that it will not be damaged",
+     "note": "I supplied a direct instruction and assigned the damage differently."
+    },
+    {
+     "kind": "sense",
+     "mine": "Tsedaqa",
+     "reference": "justice",
+     "note": "I interpreted the word as a name."
+    },
+    {
+     "kind": "addition",
+     "mine": "[a division of]",
+     "reference": "I will accept only the land between my wife and you",
+     "note": "I supplied a division absent from the reference."
+    },
+    {
+     "kind": "omission",
+     "mine": "",
+     "reference": "his head",
+     "note": "I did not preserve the recoverable words in the damaged line."
+    },
+    {
+     "kind": "sense",
+     "mine": "I feared that he would go and bribe someone",
+     "reference": "that he should go and be corrupt",
+     "note": "I supplied both fear and a specific bribe from a less explicit clause."
+    },
+    {
+     "kind": "sense",
+     "mine": "may he rest in Eden",
+     "reference": "may [his Rock] preserve [him, son of ..., may he rest] in Eden",
+     "note": "I may have wrongly attached the memorial formula to Shemarya."
+    }
+   ]
+  },
+  {
+   "id": "G0016-3",
+   "pgpid": 17132,
+   "shelfmark": "T-S 6J6.18",
+   "type": "Letter",
+   "source_url": "https://geniza.princeton.edu/documents/17132/",
+   "arm": "calibration",
+   "english": "Recto. She does not have to go in to her or to him, or look at him or see him, or go into his house [?]. Is this what the law says, that a woman should raise the child of her womb, have no one else in the world but him, and then throw him out and never go back to look at him or see him? Is this what the law says? Do not ask how they wronged me and beat me and what they did to me. May God Almighty repay them for what they did to me. But I adjure you by the sacred law that binds you and by what is in your heart: do for me what will bring you God's favor. Deal with me as before God. May God Almighty accept the prayers I say for you night and day. Peace.",
+   "summary": "A writer who says they were beaten asks a man for help and asks how the law could allow a mother to cast away the child she raised.",
+   "description_fit": "fits",
+   "note": "The abandonment, beating and appeal agree. The opening pronouns and the writer’s identity remain unresolved.",
+   "agreement": "close",
+   "differences": [
+    {
+     "kind": "negation",
+     "mine": "She does not have to go in to her or to him",
+     "reference": "is it not obligatory for her that you (f. sg.) enter to her, and not to him",
+     "note": "I presented a negated obligation, where the reference presents a question and distinguishes whom the addressee should enter to."
+    },
+    {
+     "kind": "sense",
+     "mine": "the child of her womb",
+     "reference": "a son, her own liver",
+     "note": "I missed the liver image and generalized son to child."
+    },
+    {
+     "kind": "omission",
+     "mine": "",
+     "reference": "no more",
+     "note": "I missed the qualification on the wish for recompense."
+    },
+    {
+     "kind": "sense",
+     "mine": "I adjure you by the sacred law that binds you",
+     "reference": "cling fast to the truth of the Law upon you",
+     "note": "The reference treats the first imperative separately."
+    },
+    {
+     "kind": "sense",
+     "mine": "do for me what will bring you God's favor",
+     "reference": "treat (m. sg.) me in the way that God will recompense(?) you",
+     "note": "Different rendering of the divine response."
+    },
+    {
+     "kind": "sense",
+     "mine": "Deal with me as before God.",
+     "reference": "Treat (m. sg.) me (well) with God(?).",
+     "note": "The damaged idiom admits different renderings."
+    }
+   ]
+  },
+  {
+   "id": "G0016-4",
+   "pgpid": 19955,
+   "shelfmark": "T-S 12.381",
+   "type": "Letter",
+   "source_url": "https://geniza.princeton.edu/documents/19955/",
+   "arm": "open",
+   "english": "Recto. With God's help. Friday, the first of Heshvan. To the wise man exalted above all distinction and praise, our honored teacher Rabbi Moshe ha-Levi, may his Rock preserve him.\n\nThese few lines will tell you briefly how, with Aliko, the boy of Haji Amir, the Namragway [?], you will receive a purse of reales: fourteen and a half, plus seventy-six Seville coins [?], making exactly ninety reales [?]. You will receive them. Also, with Avdi the Moti, you will receive another purse of silver, 496 dirhams. You will receive it. I exchanged it all [?], and in two months send me your money.\n\nHere Rabbi Yosef Burgos [?] spoke to me about the thousand mayidis [coins]. If only he would pay here in the city the thirty-six gros[sos?] he owes, besides what he owes in […] for what I paid Yehudaiko Levi. He is asking me for mayidis, if I have any, to eat, and asked me to give him a coat of coarse cloth [?], as they have made him so miserable [?]. I spoke to him in the manner you know. Tell him that if he wants me to go up to Misr, and owes him a thousand mayidis [?], I will put in another two thousand. With God's help I will go to Salonica and give him the three thousand mayidis, with his liability. Peace from the Lord of Peace. The junior Shemuel Sidi.\n\nRecto, right margin. For […] the two mercers [? …]. It seems […] what I will have to take here from […], may his Rock preserve him. I will go to […]. This is the remedy, since there is no other, and by God's help [who] gave it first, he will help me do this […] with God's help. Peace. The bearer of this is Manoli Sakos [?]. Look after him in everything. He carries twenty-eight pounds of silver. Help him with everything. No more. Be well. […]\n\nRecto, upper margin. The purple […] I did not manage to send.",
+   "summary": "Shemuel Sidi tells Moshe ha-Levi that two messengers are bringing money and asks him to help sort out a debt before a trip to Salonica.",
+   "description_fit": "partly",
+   "note": "The remittances and planned repayment agree, but the draft likely reverses part of who owes whom and treats al-Moti as a name instead of identifying the bearer as the writer’s enslaved man.",
+   "agreement": null,
+   "differences": []
+  },
+  {
+   "id": "G0016-5",
+   "pgpid": 2684,
+   "shelfmark": "ENA NS 2.41",
+   "type": "Legal document",
+   "source_url": "https://geniza.princeton.edu/documents/2684/",
+   "arm": "open",
+   "english": "On Monday, thirteen days into the month of [[Tishrei]] [Marheshvan] in the year 1339 of the Era of Documents, in Misr, Khaluf ibn Hayyim of Alexandria appeared in the court in the synagogue of the Jerusalemites. He demanded from Ezra of Alexandria, son of Yosef al-Baghdadi, a dinar and seven qirats [fractions of a dinar], the balance of the price of indigo they had sold him in Alexandria. Ezra son of Yosef al-Baghdadi, mentioned above, said, “I owe this dinar and seven qirats. At present I am destitute and have nothing with me.” The congregation asked Khaluf ibn Hayyim to accept an eighth of a dinar from him immediately and for him to pay the remainder, a dinar and a sixth [?], at an eighth of a dinar every month, beginning halfway through Marheshvan, through Yefet the Haver [a title] son of David, and that he should cause no trouble, put off payment or refuse. A binding purchase act was taken from them all on this. This was on Monday, thirteen days into the month of Marheshvan, in the year 1339 of the Era of Documents. Valid and binding. Yosef son of Bishr, witness. Shabbat son of Mansur. Yefet the cantor son of Rabbi David the cantor, may his Rock preserve him.",
+   "summary": "Ezra admits before a synagogue court that he still owes for indigo, and the court asks Khaluf to accept payment in installments.",
+   "description_fit": "partly",
+   "note": "The debt and parties agree. The catalogue gives half a dinar per month, where I read an eighth.",
+   "agreement": null,
+   "differences": []
+  }
+ ]
+}
