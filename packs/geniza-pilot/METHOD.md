@@ -1,9 +1,10 @@
 # Method: the Geniza pilot
 
-Version 1.1, 12 December 2026. Changes are versioned here.
+Version 1.2, 12 December 2026. Changes are versioned here.
 
 - 1.0, 11 December 2026. Locked before any run.
 - 1.1, 12 December 2026, after the first run (G0011). The first agent reported its score and said nothing about what the documents contain. A finished run must now carry a one-line summary of every document and one to five highlights, and the scorer refuses a judged run without them. Translation, lock and grading rules are unchanged.
+- 1.2, 12 December 2026, after the second run (G0003). The agent's highlight was a document a scholar had already translated, and the person wasn't told. The report now tags every document as already in English or not, and leads with the untranslated ones. Reporting only; nothing else changed.
 
 ## What this is
 

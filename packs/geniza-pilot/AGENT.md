@@ -99,9 +99,9 @@ Leave `agreement` and `differences` out for documents with no scholar's English.
 
 Write your reply to the person in this order, under these headings.
 
-**What's in your batch.** One line per document, all five, in plain words: who is writing to whom, or who stands before the court, and what they want. A reader with no background should be able to picture each one. For example: "A woman in Alexandria writes to her brother: the landlord is at the door and she has heard nothing from him since Passover."
+**What's in your batch.** After the lock you know which two documents a scholar has already translated and which three have no translation in the Princeton database. Say so on every line, with one of two tags: *already in English (this was your test)* or *no English in the Princeton database*. Then one line per document, all five, in plain words: who is writing to whom, or who stands before the court, and what they want. A reader with no background should be able to picture each one. For example: "A woman in Alexandria writes to her brother: the landlord is at the door and she has heard nothing from him since Passover."
 
-**Worth a closer look.** One to three documents, the ones with the most life in them. For each:
+**Worth a closer look.** One to three documents, the ones with the most life in them. Lead with one of the three that have no English in the Princeton database, if any of them has a story: that is the reading the person can't get anywhere else today. A test document may be a highlight too, but say plainly that a scholar's translation exists, name the scholar, and say how your draft compared. Give each document's `source_url` so the person can go and see the page. For each:
 
 - Start with one plain sentence that states what happens.
 - Then two to four sentences: what is at stake for the people in it, what small detail makes it vivid (a price, an insult, a blessing, a complaint about the post), and whose voice it is.
