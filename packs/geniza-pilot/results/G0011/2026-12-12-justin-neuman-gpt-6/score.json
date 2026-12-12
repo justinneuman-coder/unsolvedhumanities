@@ -1,0 +1,392 @@
+{
+ "model": "GPT-6",
+ "agent": "Codex",
+ "operator": "Justin Neuman",
+ "date": "2026-12-12",
+ "notes": "Blind translation of the previously selected batch G0011.",
+ "coverage": "complete",
+ "batch": "G0011",
+ "run": "2026-12-12-justin-neuman-gpt-6",
+ "label": "Unverified draft. English compared by an AI with the Princeton Geniza Project's catalogue description and, for calibration documents, with a scholar's English; not yet reviewed by anyone who reads Judaeo-Arabic.",
+ "highlights": [
+  {
+   "id": "G0011-5",
+   "what": "A letter writer worries that his brother spent the holiday alone.",
+   "why": "The children had come to visit the writer, leaving his brother to pay rent and pass the holiday by himself. The writer says how keenly the family feels his absence and asks him to reply as soon as he reads the letter. A crossed-out opening circles back to the same worry.",
+   "quote": "We spent these blessed holidays missing the sight of you."
+  },
+  {
+   "id": "G0011-1",
+   "what": "Abu Zikri Kohen asks a fellow merchant to recover shares of a cargo split between two Red Sea ports.",
+   "why": "Some of the cargo reached Aydhab and some stayed in Sawakin, so the writer tells his correspondent whose shares to collect. The goods listed in the margin include pepper, lac and brazilwood. The catalogue dates the letter to December 1140 or January 1141 and places the sender in Fustat and the recipient in Aydhab.",
+   "quote": "The agent took delivery and has them with him."
+  },
+  {
+   "id": "G0011-3",
+   "what": "Fustat merchants describe a deal discussed in the street that never became a binding partnership.",
+   "why": "The witnesses distinguish an informal exchange from inspecting goods together and registering the participants. Their example asks whether money can be demanded once someone has paid for the goods alone. The catalogue dates their testimony to April 1141.",
+   "quote": "He is under no obligation."
+  }
+ ],
+ "documents": 5,
+ "missing": 0,
+ "drafts": 5,
+ "judged": 5,
+ "calibration": {
+  "documents": 2,
+  "same": 0,
+  "close": 0,
+  "different": 2
+ },
+ "description": {
+  "fits": 3,
+  "partly": 2,
+  "conflicts": 0
+ },
+ "difference_kinds": {
+  "name": 2,
+  "date": 1,
+  "who-did-what": 16,
+  "addition": 2,
+  "sense": 20,
+  "transcription": 3
+ },
+ "rows": [
+  {
+   "id": "G0011-1",
+   "pgpid": 8909,
+   "shelfmark": "CUL Or.1080 J180",
+   "type": "Letter",
+   "source_url": "https://geniza.princeton.edu/documents/8909/",
+   "arm": "calibration",
+   "english": "Recto. In God's name. My previous letter to my lord, the most honored elder—may God prolong your life in goodness, sustain your support, happiness, health, blessings, high standing, authority and distinction, bring your enviers and enemies low in shame, and never deprive you of success—explained everything that was going on. The only thing that has grown is my longing for you. May God soon bring us together in the best of circumstances and with our hopes fulfilled, by his grace and hidden kindness. He has the power to do so, God willing, in his mercy.\n\nI told you in those letters what all the goods are selling for, and there is no need to repeat it. If you brought frankincense and brazilwood with you, make sure to send them on in time for the trading season. Good brazilwood is going for one hundred and ten dinars a load, and frankincense for twenty dinars per qintar and ten ratls [units of weight]. If you have none with you and can get frankincense, borrow from the government office and buy some.\n\nRecto, right margin. Camphor, too, is scarce and sells for ten dinars a mann [a unit of weight]. Prices are in God's hands, exalted is he. As for other matters, when they salvaged what they could from the ship of al-Dibaji, some of it reached Aydhab and some remained in Sawakin. They ran short of time, so they appointed Abu al-Karam as agent for what remained. Each man's name is listed with his share, and Shemuel's name and share are also on the list.\n\nRecto, top margin. Someone brought word that pepper, lac and brazilwood had reached him at Aydhab. The agent took delivery and has them with him. The Muslims are going up to collect their shares, and Nahray is going up as well. Make sure that—\n\nVerso. —you collect Shemuel's share and do not neglect it, and do the same for Zikhri al-Tarabulsi. If the agent wants to draw up a document making you liable for what you collect from him, go ahead. Have no fear about any of it. All the merchants know that the money Shemuel held belonged to you and that you sent him traveling from Aden with it. I need hardly urge you to assist the elder Mufaddal, the bearer of this letter, and stand by him. Whatever traveling gear he asks for that you have, do right by him in that matter. Also arrange passage for him with someone you know will look after him. If you write to Aden, let them know his standing and his family. I would like a letter from you telling me what kindnesses you have done him. Give all our friends who left in the Karim [merchant convoy] my warmest greetings.\n\nVerso, right margin. I send you my warmest greetings. My sons Sulayman and Ishaq send you their warmest greetings. Abu al-Hasan and his two brothers send their warmest greetings, as does the whole household. Give my warmest greetings to those in your care. Muslim and Shemuel send you their warmest greetings. Much peace. Tevet 1452.\n\nVerso, address. To my lord, the most honored elder Abu Zikri Yahya ibn Sulayman, of blessed memory, Ibn al-Shami. May God grant him safety. Grateful for his kindness, Abu Zikri Kohen. Peace.",
+   "summary": "Abu Zikri Kohen writes from Fustat to a merchant in Aydhab, asking him to buy goods if he can, collect two traders’ shares of a cargo, and help the bearer of the letter.",
+   "description_fit": "fits",
+   "note": "The trade, salvage and request to help Mufaddal agree with the catalogue. The draft leaves the places of sending and receipt implicit.",
+   "agreement": "different",
+   "differences": [
+    {
+     "kind": "sense",
+     "mine": "In God's name.",
+     "reference": "I(n your name)",
+     "note": "The opening abbreviation is expanded differently."
+    },
+    {
+     "kind": "sense",
+     "mine": "My previous letter",
+     "reference": "I previously sent letters",
+     "note": "The reference treats the correspondence as plural."
+    },
+    {
+     "kind": "sense",
+     "mine": "prolong your life in goodness",
+     "reference": "prolong his existence in health",
+     "note": "Different rendering of the opening blessing."
+    },
+    {
+     "kind": "sense",
+     "mine": "The only thing that has grown is my longing for you.",
+     "reference": "I won't expand on it except to say that I long for you",
+     "note": "The reference reads a limit on elaboration instead of an increase in longing."
+    },
+    {
+     "kind": "sense",
+     "mine": "hidden kindness",
+     "reference": "abundance of kindness",
+     "note": "Different readings of the blessing."
+    },
+    {
+     "kind": "sense",
+     "mine": "there is no need to repeat it",
+     "reference": "that I need to send back to you",
+     "note": "The reference attaches the return language to the goods."
+    },
+    {
+     "kind": "sense",
+     "mine": "If you brought frankincense and brazilwood with you, make sure to send them on in time for the trading season.",
+     "reference": "if this is suitable to you, for frankincense and brazilwood to be sent immediately after the holiday",
+     "note": "The condition and timing differ."
+    },
+    {
+     "kind": "transcription",
+     "mine": "one hundred and ten dinars a load",
+     "reference": "120 dinars per bale",
+     "note": "The supplied text says a hundred and ten. The reason for the reference's numeral is unclear."
+    },
+    {
+     "kind": "transcription",
+     "mine": "twenty dinars per qintar and ten ratls",
+     "reference": "20 dinars per qinṭār and 20 raṭls",
+     "note": "The supplied text says ten ratls."
+    },
+    {
+     "kind": "sense",
+     "mine": "Camphor, too, is scarce",
+     "reference": "as well as a bit of camphor",
+     "note": "The reference requests a small quantity rather than reporting scarcity."
+    },
+    {
+     "kind": "transcription",
+     "mine": "ten dinars a mann",
+     "reference": "20 dinars per mann",
+     "note": "The supplied text says ten."
+    },
+    {
+     "kind": "sense",
+     "mine": "when they salvaged what they could from the ship of al-Dibaji",
+     "reference": "whatever there was that was unloaded from the boat of the Dībājī",
+     "note": "Salvage is more specific than unloading."
+    },
+    {
+     "kind": "who-did-what",
+     "mine": "they appointed Abu al-Karam as agent for what remained",
+     "reference": "Abū l-Karam the wakīl took possession of the rest",
+     "note": "The reference has the agent take possession."
+    },
+    {
+     "kind": "sense",
+     "mine": "Shemuel's name and share are also on the list",
+     "reference": "Shemuʾel's name is on all of them, and also on his own qisṭ",
+     "note": "The scope of the labeling differs."
+    },
+    {
+     "kind": "who-did-what",
+     "mine": "has them with him. The Muslims are going up to collect their shares",
+     "reference": "they're with him and with the Muslims who are going up to claim their qisṭ",
+     "note": "The draft locates the goods with the agent alone."
+    },
+    {
+     "kind": "who-did-what",
+     "mine": "If the agent wants to draw up a document making you liable for what you collect from him",
+     "reference": "the wakīl wanted legal documents showing that you entered into an agreement about claiming his (goods)",
+     "note": "The reference treats this as an existing request for evidence of an agreement."
+    },
+    {
+     "kind": "sense",
+     "mine": "All the merchants know",
+     "reference": "if all the merchants know",
+     "note": "The reference makes their knowledge conditional."
+    },
+    {
+     "kind": "who-did-what",
+     "mine": "you sent him traveling from Aden with it",
+     "reference": "you left Aden with it",
+     "note": "The draft has Shemuel travel with the money, while the reference has the recipient travel."
+    },
+    {
+     "kind": "who-did-what",
+     "mine": "assist the elder Mufaddal, the bearer of this letter, and stand by him",
+     "reference": "help the elder Mufaḍḍal in bringing this letter of mine to you and executing (the contents of) it with him",
+     "note": "The reference includes carrying out the letter's contents."
+    },
+    {
+     "kind": "who-did-what",
+     "mine": "Whatever traveling gear he asks for that you have, do right by him in that matter.",
+     "reference": "Whatever accoutrements you request for the journey, you have a right to claim them.",
+     "note": "The reference has the addressee request and claim the gear."
+    },
+    {
+     "kind": "who-did-what",
+     "mine": "arrange passage for him with someone you know will look after him",
+     "reference": "Make the choice as well for anyone you know he's taking care of",
+     "note": "The direction of the care differs."
+    },
+    {
+     "kind": "sense",
+     "mine": "his standing",
+     "reference": "what he's capable of",
+     "note": "Status and capability differ."
+    },
+    {
+     "kind": "who-did-what",
+     "mine": "I would like a letter from you telling me",
+     "reference": "I'd like his letters to reach me letting me know",
+     "note": "The draft asks for a letter from the addressee and the reference from Mufaddal."
+    },
+    {
+     "kind": "who-did-what",
+     "mine": "My sons Sulayman and Ishaq send you their warmest greetings.",
+     "reference": "Sulaymān, Yiṣḥaq and my children — send them best regards.",
+     "note": "The greetings run in opposite directions, and the reference lists children separately."
+    },
+    {
+     "kind": "name",
+     "mine": "Abu al-Hasan",
+     "reference": "Abū l-Ḥusayn",
+     "note": "Different vocalization of the name."
+    },
+    {
+     "kind": "sense",
+     "mine": "his two brothers",
+     "reference": "his two sisters",
+     "note": "Different gender for the siblings."
+    },
+    {
+     "kind": "who-did-what",
+     "mine": "Abu al-Hasan and his two brothers send their warmest greetings, as does the whole household.",
+     "reference": "Send Abū l-Ḥusayn and his two sisters best regards. Send the entire family best regards.",
+     "note": "The greetings run in opposite directions."
+    },
+    {
+     "kind": "name",
+     "mine": "Muslim",
+     "reference": "Musallam",
+     "note": "Different vocalization."
+    },
+    {
+     "kind": "who-did-what",
+     "mine": "Muslim and Shemuel send you their warmest greetings.",
+     "reference": "Send Musallam and Shemuʾel best regards.",
+     "note": "The greetings run in opposite directions."
+    },
+    {
+     "kind": "date",
+     "mine": "Tevet 1452.",
+     "reference": "Ṭevet 1452 (Sel.)",
+     "note": "The draft does not identify the Seleucid era."
+    },
+    {
+     "kind": "sense",
+     "mine": "of blessed memory",
+     "reference": "may his resting place be Eden",
+     "note": "The draft uses a general memorial formula rather than preserving the explicit wish."
+    }
+   ]
+  },
+  {
+   "id": "G0011-2",
+   "pgpid": 3017,
+   "shelfmark": "T-S 10J4.14",
+   "type": "Letter",
+   "source_url": "https://geniza.princeton.edu/documents/3017/",
+   "arm": "open",
+   "english": "Recto. My longing for the most honored presence of our teacher Yosef, the wise and discerning, has grown. May his well-being increase forever. I am deeply grieved to be apart from him and miss him terribly. I let him know that the elder Abu al-Rida al-Wathiq has a power of attorney for Abu al-Baha al-Dimashqi, by which he is to collect cloth from Tuqa al-Dimashqi. Among the goods was a fine new silk wrap. I found that they wanted to pawn it for forty dirhams, and someone came who would advance the forty through our teacher's good offices. I put the matter on hold to consult you. Can you borrow these forty dirhams for them somewhere in your own name, keep the wrap with you, and use it to meet your need? Let us know quickly in your reply, as we are waiting for you about this.\n\nVerso. A copy of Avodah Zarah [the tractate] is with the elder Abu Ali. Take it or its price. Remember what I told you about Abu Zaki and the raisins. Meet Abu al-Mahasin son of Sitt Ghazal and ask him about his mother. I would like to go down and inquire after him, but I do not know where he is staying. Find out where she lives so I can go down and inquire after her. Can I spend the Sabbath at his house with one other person? Peace.",
+   "summary": "A correspondent asks Yosef to raise forty dirhams against a silk shawl, collect a copy of a religious text or its price, and find out where a woman named Sitt Ghazal lives.",
+   "description_fit": "partly",
+   "note": "The loan, pledge, tractate, raisins and visit agree. The draft calls the counterparty Tuqa rather than Thiqa and renders one inquiry as asking after the son, while the catalogue reads the mother. It remembers the raisins rather than relaying the earlier message.",
+   "agreement": null,
+   "differences": []
+  },
+  {
+   "id": "G0011-3",
+   "pgpid": 6858,
+   "shelfmark": "ENA 4020.26",
+   "type": "Legal document",
+   "source_url": "https://geniza.princeton.edu/documents/6858/",
+   "arm": "calibration",
+   "english": "We, the wit[nesses] whose signatures are below, state what we know and give definite testimony about the practice among merchants in Egypt concerning partnerships.\n\nWhen a group of merchants goes into a caravanserai or merchants' warehouse and turns over or examines goods before one of them buys them, they signal to one another that [they are to go into partnership] in the goods. One of them buys [the goods] and takes delivery [?] [and they write] the names of those who signaled to him, together with his own, in the register of the agent or the mer[chants, if] they tell a broker to buy the goods for them.\n\nBut suppose [a merchant comes to] his associate and says to him in the street, outside the caravanserai [and outside the merchants' warehouse], “I saw goods at such-and-such a place,” identifying them with such-and-such a broker. “If you buy them, give me half or some of them.” The other says, “Yes, if I buy them, I will give you some.” He then goes and buys them, with no one accompanying him at the weighing or when the purchase price is handed over. He has bought them alone, with his own money, and for himself. He therefore has the choice. If he wishes, he can give the other man a share. If he does not wish to, he gives him nothing. The custom is that if he gives anything, it is a favor on his part. He is under no obligation. This has been the practice over time.\n\nLikewise, if the goods are bought at a loss, or turn out to be defective, or a claim arises against them that should not have arisen [?], he cannot tell his associate, “Share my loss,” or ask him to share the liability, since each has his own choice. When we were asked about what we knew, we testified to it in the middle ten days of Iyyar 1452 of the Era of Documents in Fustat, Egypt. Valid, clear and binding.\n\nShelomo ha-Kohen son of Yosef, of blessed memory. Shemarya ha-Kohen son of Shelomo, may his soul rest in Eden, grandson of […] [?]. Shina [?] or Shila [?] ha-Kohen son of Moshe, may his soul rest in Eden. Yosef son of Avun, of blessed memory. Yosef ha-Levi son of Efr[ayim].",
+   "summary": "Merchants in Fustat give formal testimony about when buying goods together creates a binding partnership and when a promise made in the street leaves payment voluntary.",
+   "description_fit": "fits",
+   "note": "The subject, location and date agree. The catalogue tentatively identifies a signer differently.",
+   "agreement": "different",
+   "differences": [
+    {
+     "kind": "sense",
+     "mine": "turns over or examines goods",
+     "reference": "examine the merchandise or evaluate it",
+     "note": "The draft emphasizes physical inspection and misses the valuation sense."
+    },
+    {
+     "kind": "sense",
+     "mine": "takes delivery [?]",
+     "reference": "sell [it … while registering]",
+     "note": "The reference reads resale where I tentatively read delivery."
+    },
+    {
+     "kind": "who-did-what",
+     "mine": "they tell a broker to buy the goods for them",
+     "reference": "they say to a broker, “He (A) is buying this for them”",
+     "note": "Different purchaser and different relation to the adjacent clause."
+    },
+    {
+     "kind": "who-did-what",
+     "mine": "identifying them with such-and-such a broker",
+     "reference": "he had evaluated them with such-and-such a broker",
+     "note": "The draft misses the explicit appraisal."
+    },
+    {
+     "kind": "who-did-what",
+     "mine": "If you buy them, give me half or some of them.",
+     "reference": "If I buy them, pay me half or some (of the capital)",
+     "note": "The draft reverses the purchaser and changes a capital contribution into a share of goods."
+    },
+    {
+     "kind": "who-did-what",
+     "mine": "Yes, if I buy them, I will give you some.",
+     "reference": "OK, if you buy them, I will pay you",
+     "note": "The second speaker agrees to pay, rather than buy and give goods."
+    },
+    {
+     "kind": "sense",
+     "mine": "at the weighing or when the purchase price is handed over",
+     "reference": "when he pays or when he concludes the transaction",
+     "note": "The events defining absence are rendered differently."
+    },
+    {
+     "kind": "who-did-what",
+     "mine": "He therefore has the choice. If he wishes, he can give the other man a share.",
+     "reference": "then (B) has the choice. If he wants to pay (A), he can pay him",
+     "note": "The draft assigns the option to the buyer and changes payment to a share."
+    },
+    {
+     "kind": "sense",
+     "mine": "if the goods are bought at a loss",
+     "reference": "when merchandise is broken",
+     "note": "Commercial loss versus physical breakage."
+    },
+    {
+     "kind": "sense",
+     "mine": "a claim arises against them that should not have arisen [?]",
+     "reference": "there is a technical fault in ownership",
+     "note": "The draft misses the more precise ownership issue."
+    },
+    {
+     "kind": "sense",
+     "mine": "or ask him to share the liability",
+     "reference": "the fault in ownership doesn’t lie with me",
+     "note": "The reference gives a different statement regarding ownership liability."
+    },
+    {
+     "kind": "addition",
+     "mine": "may his soul rest in Eden, grandson of […] [?]. Shina [?] or Shila [?]",
+     "reference": "Shemrya ha-Kohen Bar Shelomo. …",
+     "note": "The draft attempts a damaged genealogy, a memorial formula and names the reference leaves undeciphered."
+    },
+    {
+     "kind": "addition",
+     "mine": "son of Moshe, may his soul rest in Eden",
+     "reference": "Bar Moshe",
+     "note": "The reference leaves out the memorial formula."
+    }
+   ]
+  },
+  {
+   "id": "G0011-4",
+   "pgpid": 3612,
+   "shelfmark": "T-S 6J3.10",
+   "type": "Legal document",
+   "source_url": "https://geniza.princeton.edu/documents/3612/",
+   "arm": "open",
+   "english": "Recto. When it was in the las[t ten days …], years of the Era of Documents, in Fustat, E[gypt, situated on the Nile River, under the authority of our lord] our Nagid [communal leader], the gre[at] Avraham the Nagid [… we, the witnesses] whose signatures are at the end of th[is …] the dyer, the honored Rabbi Avraham son of M[…] and take from me a full formal act of acquisition with the words […] in my possession and owed by me, from my own funds, out of the […] dirhams, and ninety-six dirhams, a debt […] in a single payment at the end of Nisan of the year […].\n\nVerso. Let the elder A[bu] al-Izz pay the bearer of this one dirham, as there is a pressing need for it. God knows what circumstances I am in. Do not hold up the messenger, and get the dirham to him quickly. May He open His treasuries to you and make you independent of flesh and blood. May your peace increase by the will of our Rock. Shelomo nimshol [?].",
+   "summary": "A damaged legal record from Fustat mentions a debt of ninety-six dirhams, and a note on the back asks Abu al-Izz to give its bearer one dirham without delay.",
+   "description_fit": "fits",
+   "note": "The draft captures the 96-dirham debt, Fustat and Avraham's title. The catalogue supplies a date range and attributes the writing to Shlomo b. Eliyyahu, details the damaged passage did not establish in the draft.",
+   "agreement": null,
+   "differences": []
+  },
+  {
+   "id": "G0011-5",
+   "pgpid": 26727,
+   "shelfmark": "Moss. II,166",
+   "type": "Letter",
+   "source_url": "https://geniza.princeton.edu/documents/26727/",
+   "arm": "open",
+   "english": "Recto. To my dear brother Abu al-Hasan. May God prolong his life, sustain his honor and blessings, and bring us together with him in a way that pleases Him.\n\nWe spent these blessed holidays missing the sight of you. You have no idea how heavy your absence weighs on our hearts, especially now that the boys have come and you are left alone, paying rent, with your water out in the open [?]. There you are all alone, with no company, as if the whole town had crowded in on you alone. These things are bearable only if there is some gain in it. We know how little can be earned these days […] the people. Your letter came, and I took the bundle from Abu al-Hass [?]. I had [sent] you a letter with Khudayr, telling you that if you have […] let me know before this festival. […] went up […] so that you can get free of your master […] although he is quick to answer anyone who asks him [?]. You are in […] to free yourself […] and you can get free of it […]. I could not send anything of […] here. This […] that Atim [?] and […] try to get […] [two ra]tls of kermes [red dye]. If our teacher […] after the holiday […] we are waiting […] that […] the cloth of the Kohen […] with you before the holiday […] my lord from me. As soon as you see—\n\nVerso. —these lines, do not delay your reply for a single hour. Greet our teacher and tell him […] Ibn al-Dayyan has died, may he live on [?], at the age of […] and may all Israel live […]. Now you will find […] that you should make for […] come, for you […] in your h[o]use much, and the things you owe [?] […] among your family and in your home, with nothing, and you will get your spirit back if […] the installment [?]. If you can take […]. My greetings to you and to everyone.\n\nVerso, crossed-out draft of the opening. To my dear brother Abu al-Hasan. May God prolong his life and sustain his honor and blessings. What you wish to know is that the more we see what has become of you […] the more distressed we are about you, especially […] now that the boys have come and you are left alone paying rent, more than your lodging [?] in Cairo [?].",
+   "summary": "A letter writer asks his brother Abu al-Hasan to reply at once and urges him, in a damaged passage, to come back to his family after spending the holiday alone.",
+   "description_fit": "partly",
+   "note": "The holiday and the brother's isolation agree, but I read the Hebrew abbreviation after the death as a possible blessing and missed that the judge's son was eighteen. The invitation is less clear in my rendering of the damaged verso.",
+   "agreement": null,
+   "differences": []
+  }
+ ]
+}
