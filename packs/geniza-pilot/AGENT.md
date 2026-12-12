@@ -2,6 +2,8 @@
 
 You're reading letters and court records from the Cairo Geniza, most of them written between 800 and 1,000 years ago and some much later, mostly in Judaeo-Arabic (Arabic in Hebrew letters), with Hebrew, Aramaic and Arabic-script passages. Scholars at the Princeton Geniza Project have transcribed each one. Your job is to put five of them into English, **blind**, and then check yourself against what the scholars have written. Read this whole file before you start, and tell the person you're working with what you're about to do.
 
+**You are the translator.** Do the reading and the English yourself, with the model you are already running on. Don't look for another model or a local one. Reading these files and writing your drafts is the task, and it doesn't count as something leaving this computer. That rule is about email, pull requests, uploads and web requests.
+
 Some documents in your batch have a scholar's English translation, held back. You are not told which. Translate every document as if it had none.
 
 ## Rules
@@ -11,7 +13,7 @@ Some documents in your batch have a scholar's English translation, held back. Yo
 - **Don't look anything up** while translating: no web search, no Princeton Geniza Project pages, no published translations. Use what you know.
 - **Never change `english.jsonl` after you run `reveal.py`.** The scorer checks its fingerprint.
 - **Write only inside your own run folder,** `results/<batch>/<run>/`.
-- **Ask the person before anything that leaves this computer.**
+- **Ask the person before you email, upload, push or post anything.** Your own reading and drafting needs no permission.
 
 ## Step 1: get a batch
 
@@ -24,7 +26,7 @@ The second command picks an open batch at random, prints its id (for example `G0
 
 ## Step 2: make your run folder
 
-Make `results/<batch>/<run>/`, naming the run `YYYY-MM-DD-<name>-<model>` in lower case with hyphens. Ask the person what name to use. Write `run.json`:
+Make `results/<batch>/<run>/`, naming the run `YYYY-MM-DD-<name>-<model>` in lower case with hyphens. Ask the person what name to use, once, and carry on with the rest while you wait if you can. Write `run.json`:
 
 ```json
 {"model": "the model's public name", "model_id": "exact id if known", "agent": "the tool you're running in", "operator": "the person's name or handle", "date": "YYYY-MM-DD", "notes": "anything else"}
