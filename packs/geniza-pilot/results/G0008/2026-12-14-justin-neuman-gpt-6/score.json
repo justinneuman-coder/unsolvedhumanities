@@ -1,0 +1,471 @@
+{
+ "model": "GPT-6",
+ "agent": "Codex",
+ "operator": "Justin Neuman",
+ "date": "2026-12-14",
+ "notes": "Blind translation and structured records under method 2.",
+ "coverage": "complete",
+ "batch": "G0008",
+ "run": "2026-12-14-justin-neuman-gpt-6",
+ "label": "Unverified draft. English compared by an AI with the Princeton Geniza Project's catalogue description and, for calibration documents, with a scholar's English; not yet reviewed by anyone who reads Judaeo-Arabic.",
+ "highlights": [
+  {
+   "id": "G0008-4",
+   "what": "Workers ask a community leader for help after they are pressed into government labor.",
+   "why": "The petition says they were beaten and told to work for the Sultan. Their own community has also put a ban on doing the work, leaving them to seek protection from the authorities through an intermediary.",
+   "quote": "“Come and do the Sultan's work.”"
+  },
+  {
+   "id": "G0008-3",
+   "what": "A court holds a wife’s dowry while a dispute is pending.",
+   "why": "The inventory gives the dispute a material shape: copper vessels, cushions, a piece of silk, and a mirror wrapped with a towel.",
+   "quote": "and a towel wrapped around the mirror."
+  }
+ ],
+ "documents": 5,
+ "missing": 0,
+ "drafts": 5,
+ "judged": 5,
+ "calibration": {
+  "documents": 2,
+  "same": 0,
+  "close": 0,
+  "different": 2
+ },
+ "description": {
+  "fits": 3,
+  "partly": 2,
+  "conflicts": 0
+ },
+ "difference_kinds": {
+  "who-did-what": 2,
+  "sense": 17
+ },
+ "records": 5,
+ "places": {
+  "catalogue": 2,
+  "found": 2
+ },
+ "rows": [
+  {
+   "id": "G0008-1",
+   "pgpid": 28595,
+   "shelfmark": "JRL B 3688",
+   "type": "Letter",
+   "source_url": "https://geniza.princeton.edu/documents/28595/",
+   "arm": "open",
+   "english": "Verso. […] my lord the Davidic one […] in these days, so may God Almighty […] his service. This […] came to us from Damascus and I sent it on. […] The maintenance has been […] through Ya'aqov, and […] my lord's kindness […] with our teacher Hananel […]. The affair of the dyer […] his money became tied up [?]. By my lord's kindness, attend to his business. He prays for my lord, so may my lord bring the matter to a conclusion. May G[od] never deprive us […].\n\nRecto. […] his due. He promised him that he would obtain the tax [?] for him. He […] his earnings […] and puts him off from time to time. Perhaps if my lord would take notice of him and speak to him […] he might get this a[m]ount for him. […] someone between him and his son [?] […]. May everyone enjoy my lord's favors and kindness and […] generosity. May his peace increase.",
+   "summary": "A fragment mentions a dispatch from Damascus and asks a dignitary to settle a matter involving a dyer.",
+   "description_fit": "fits",
+   "note": "The routing, dyer and request fit.",
+   "agreement": null,
+   "differences": [],
+   "record": {
+    "people": [
+     {
+      "name": "Ya'aqov",
+      "role": "mentioned"
+     },
+     {
+      "name": "Hananel",
+      "role": "mentioned"
+     }
+    ],
+    "places": [
+     "Damascus"
+    ],
+    "dates": [],
+    "sums": [],
+    "goods": [],
+    "topics": [
+     "debt",
+     "trade",
+     "greetings"
+    ]
+   },
+   "places": {
+    "catalogue": [
+     "Damascus"
+    ],
+    "found": [
+     "Damascus"
+    ],
+    "missed": []
+   }
+  },
+  {
+   "id": "G0008-2",
+   "pgpid": 2558,
+   "shelfmark": "Bodl. MS heb. d 66/97",
+   "type": "Letter",
+   "source_url": "https://geniza.princeton.edu/documents/2558/",
+   "arm": "calibration",
+   "english": "Recto. Your servant Yosef ibn Mahfuz. In your name, Merciful One. I bless God, to whom greatness belongs, and thank Him in praise and song. His goodness is exalted, vast and great, past finding out. He sees all and appears to all living beings [?]. That which preceded every created thing, His majesty and strength in the heavens are great and beyond counting. And our lord, crown of our heads, comfort my heart and light of my eyes, Shemuel the Nagid, leader of a treasured people. May God choose him and shelter him, increase his honor, save him from the violence of the government, bless all the work of his hands and protect, assist and raise up his dear children. Amen.\n\nYour servant, grateful for his favors and some of his qualities, informs his presence of some of what I suffered from Abu Sa'id ibn Pistaqa, about whom your presence asked me. For three months I made use of your standing until I secured him a decree abolishing his poll tax. In doing so I roused the Muslim jurist against us, and also our lord the chief judge and all the Muslims. He paid a man one dinar in my presence, but he could not get the matter settled. Then he brought me to the Islamic court, made a claim against me for the whole sum and cost me two dirhams in a court messenger's fee. He pressed and complained against me so hard that I spent the Sabbath with them […]. They were also the cause of what happened to me regarding the scholar Yeshu'a. He denounced me to the people of the diamond [?] and tried to proceed against me on the claim that I had a mistress [?] and she had converted to Islam. I came to see my child with her on the Sabbath and they intended to burn me. I repaid him with kindness and did what is required of me.\n\nRecto, right margin. After the officials in charge of the poll taxes learned of it they told me, “Do not secure a decree. Do not go to the trouble. That [man acts] badly. If you get him anything, [we will cancel it] by saying he owns property and a house.” I stopped short. Then he wrote a note about him to the jurist that mentioned killing. I had a deposit with them. They claimed against me that it was a pledge and made me swear before the jurist that it was a deposit. They claimed I owed them twenty dirhams. I respected the oath [?], and a court messenger came with me, costing me six dirhams for the jurist's writ against me and the messenger charged to me. Peace to you.",
+   "summary": "Yosef tells the Nagid how a poll-tax exemption he obtained for another man led to disputes and legal fees.",
+   "description_fit": "fits",
+   "note": "The exemption and backlash fit.",
+   "agreement": "different",
+   "differences": [
+    {
+     "kind": "sense",
+     "mine": "appears to all living beings [?]",
+     "reference": "is seen by every living thing",
+     "note": "The opening changes the voice."
+    },
+    {
+     "kind": "sense",
+     "mine": "May God choose him",
+     "reference": "May God be his help",
+     "note": "The blessing differs."
+    },
+    {
+     "kind": "sense",
+     "mine": "his dear children",
+     "reference": "all his dear ones",
+     "note": "I made the blessing specifically about children."
+    },
+    {
+     "kind": "sense",
+     "mine": "I made use of your standing",
+     "reference": "I approached him and drew near to his high status",
+     "note": "I assigned the influence to the recipient differently."
+    },
+    {
+     "kind": "who-did-what",
+     "mine": "I roused the Muslim jurist against us",
+     "reference": "he turned the jurist (faqīh) against us",
+     "note": "I gave the backlash to the wrong agent."
+    },
+    {
+     "kind": "sense",
+     "mine": "I spent the Sabbath with them",
+     "reference": "I had afflicted them (?)",
+     "note": "The line is read in a different sense."
+    },
+    {
+     "kind": "sense",
+     "mine": "the people of the diamond [?]",
+     "reference": "the tax collectors",
+     "note": "I misidentified the officials."
+    },
+    {
+     "kind": "sense",
+     "mine": "a mistress [?]",
+     "reference": "a musallaqa (? or muṭallaqa, divorcée?)",
+     "note": "The uncertain relationship is rendered differently."
+    },
+    {
+     "kind": "sense",
+     "mine": "my child",
+     "reference": "my son",
+     "note": "The reference specifies sex."
+    },
+    {
+     "kind": "sense",
+     "mine": "I stopped short.",
+     "reference": "I was taken aback.",
+     "note": "The draft gives an action in place of a reaction."
+    },
+    {
+     "kind": "who-did-what",
+     "mine": "I had a deposit with them",
+     "reference": "I owed them\na deposit",
+     "note": "The reference reads the direction of the deposit differently."
+    },
+    {
+     "kind": "sense",
+     "mine": "I respected the oath [?]",
+     "reference": "The oath was settled",
+     "note": "The draft makes the writer the actor."
+    }
+   ],
+   "record": {
+    "people": [
+     {
+      "name": "Yosef ibn Mahfuz",
+      "role": "writer"
+     },
+     {
+      "name": "Shemuel the Nagid",
+      "role": "recipient"
+     },
+     {
+      "name": "Abu Sa'id ibn Pistaqa",
+      "role": "mentioned"
+     },
+     {
+      "name": "Yeshu'a",
+      "role": "mentioned"
+     }
+    ],
+    "places": [],
+    "dates": [
+     "Sabbath"
+    ],
+    "sums": [
+     {
+      "amount": "1",
+      "unit": "dinar",
+      "what": "payment to a man"
+     },
+     {
+      "amount": "2",
+      "unit": "dirhams",
+      "what": "messenger fee"
+     },
+     {
+      "amount": "20",
+      "unit": "dirhams",
+      "what": "claim against writer"
+     },
+     {
+      "amount": "6",
+      "unit": "dirhams",
+      "what": "writ and messenger"
+     }
+    ],
+    "goods": [],
+    "topics": [
+     "tax",
+     "court",
+     "conflict",
+     "religion"
+    ]
+   },
+   "places": {
+    "catalogue": [],
+    "found": [],
+    "missed": []
+   }
+  },
+  {
+   "id": "G0008-3",
+   "pgpid": 2100,
+   "shelfmark": "T-S 8J4.15",
+   "type": "Legal document",
+   "source_url": "https://geniza.princeton.edu/documents/2100/",
+   "arm": "open",
+   "english": "On Monday, the eighteenth of Av in the year 1409 by our customary reckoning, in Fustat Misr, which stands on the Nile River, Mar Ya'aqov al-Rumi the silk worker, son of Mar Yosef, and his wife Zayn daughter of Nissim appeared before a court. Disputes had arisen between them. Ya'aqov brought all the dowry his wife Zayn had brought into the marriage, whatever was left [?], and some household items. They deposited them all in our presence with Mar Ma'ali the attendant. They consisted of fifteen copper vessels; a cushion containing a piece of silk in the aforesaid cushion; a mirror in its case in another cushion containing fifteen pieces; and a towel wrapped around the mirror.",
+   "summary": "A husband and wife appear in court after a dispute, and her dowry is placed in the keeping of a court attendant.",
+   "description_fit": "partly",
+   "note": "The parties, dispute and deposit fit, but I read 1409 where the catalogue gives 1490.",
+   "agreement": null,
+   "differences": [],
+   "record": {
+    "people": [
+     {
+      "name": "Ya'aqov al-Rumi",
+      "role": "party"
+     },
+     {
+      "name": "Yosef",
+      "role": "mentioned"
+     },
+     {
+      "name": "Zayn daughter of Nissim",
+      "role": "party"
+     },
+     {
+      "name": "Nissim",
+      "role": "mentioned"
+     },
+     {
+      "name": "Ma'ali",
+      "role": "mentioned"
+     }
+    ],
+    "places": [
+     "Fustat Misr",
+     "Nile River"
+    ],
+    "dates": [
+     "Monday, the eighteenth of Av in the year 1409"
+    ],
+    "sums": [
+     {
+      "amount": "15",
+      "unit": "vessels",
+      "what": "copper dowry goods"
+     },
+     {
+      "amount": "15",
+      "unit": "pieces",
+      "what": "contents of another cushion"
+     }
+    ],
+    "goods": [
+     "copper vessels",
+     "cushion",
+     "silk",
+     "mirror",
+     "towel"
+    ],
+    "topics": [
+     "court",
+     "marriage",
+     "conflict",
+     "property",
+     "textiles"
+    ]
+   },
+   "places": {
+    "catalogue": [
+     "Fustat"
+    ],
+    "found": [
+     "Fustat"
+    ],
+    "missed": []
+   }
+  },
+  {
+   "id": "G0008-4",
+   "pgpid": 2570,
+   "shelfmark": "T-S AS 149.51 + Bodl. MS heb. d 74/47",
+   "type": "Letter",
+   "source_url": "https://geniza.princeton.edu/documents/2570/",
+   "arm": "calibration",
+   "english": "T-S AS 149.51. In your name, Merciful One. Happy is the one who gives thought to the poor […]. The servants of my lord, glory of the congregation, may God prolong his life, sustain his support, rank, authority and brilliance, and put down his enviers and enemies, kiss your generous hand. We inform you of our condition, our poverty and want. We have exposed ourselves to […] and work in it so that we can preserve our dignity and bear some of the burdens of […] ourselves and the family members behind us […]. Idolatry and the […].\n\nBodl. MS heb. d 74/47. […] this statement, and they said […]. A person in a trade in which he is not suspect [?] has no need to depend on others. We […] this statement among them. But it has become hard for the servants to acquire official authorization [?]. We have been dragged to the river barrier [?], beaten with sticks and told, “Come and do the Sultan's work.” We had been bearing distress for the sake of […] Israel [?], saying, “We will bear some of your burdens for you.” Now we cannot stay in this situation. We will scatter and go wherever we can. We appeal to God Almighty and to your exalted presence to speak to the chief of police and the official in charge of these matters about […]. Let him know that the Jews have barred us from this work and placed a ban on any of us who does it. Some among us […] to leave […], and some will work as a dancer [?] rather than go back to this work. Do for your servants what will bring you near God and earn you our reward and prayers. May God answer the good prayers your servants say for you. Do so as a favor of your generosity […]. I have told you th[is …]. May your peace increase forever.",
+   "summary": "Workers who say they were beaten and pressed into government labor ask a communal leader to intervene with the chief of police.",
+   "description_fit": "fits",
+   "note": "The complaint, ban and appeal agree.",
+   "agreement": "different",
+   "differences": [
+    {
+     "kind": "sense",
+     "mine": "in which he is not suspect [?]",
+     "reference": "that does not resemble",
+     "note": "I supplied the idea of suspicion."
+    },
+    {
+     "kind": "sense",
+     "mine": "acquire official authorization [?]",
+     "reference": "to put forward (?)",
+     "note": "I added an administrative context."
+    },
+    {
+     "kind": "sense",
+     "mine": "to the river barrier [?]",
+     "reference": "to the sugarworks",
+     "note": "I failed to identify the likely work site; the reference also offers forced labor as an alternative."
+    },
+    {
+     "kind": "sense",
+     "mine": "some of your burdens for you",
+     "reference": "some of our burdens for you",
+     "note": "Ownership of the burdens differs."
+    },
+    {
+     "kind": "sense",
+     "mine": "We will scatter and go wherever we can",
+     "reference": "our aituation is disordered and we have gone on our faces",
+     "note": "I took the expression as dispersal rather than describing current disorder and an appeal."
+    },
+    {
+     "kind": "sense",
+     "mine": "will work as a dancer [?]",
+     "reference": "works as a runner",
+     "note": "The draft misses the possible official role."
+    },
+    {
+     "kind": "sense",
+     "mine": "Do so as a favor of your generosity",
+     "reference": "If he does this, he will be acting graciously and generously",
+     "note": "I made the closing a direct imperative."
+    }
+   ],
+   "record": {
+    "people": [],
+    "places": [],
+    "dates": [],
+    "sums": [],
+    "goods": [],
+    "topics": [
+     "poverty",
+     "conflict",
+     "government",
+     "religion"
+    ]
+   },
+   "places": {
+    "catalogue": [],
+    "found": [],
+    "missed": []
+   }
+  },
+  {
+   "id": "G0008-5",
+   "pgpid": 41515,
+   "shelfmark": "Yevr.-Arab. I 328",
+   "type": "Legal document",
+   "source_url": "https://geniza.princeton.edu/documents/41515/",
+   "arm": "open",
+   "english": "Folio 23r, first entry. On its date Yitshaq ha-Kohen, son of the late David ha-Kohen, testified that he owes the honorable master Yosef, brother of the late Tsedaqa the painter, one hundred new gold coins. There had been a partnership agreement between them, and they have now annulled it, so the sum has become a loan. Yitshaq ha-Kohen then swore by the blessed Name that by the end of Marheshvan of the current year he would deliver the amount in full, without any trick, and make no defense against it whatsoever. If anything delays payment in cash and he has silver in lumps, he shall pay it to him at the rate prevailing among the people. All was done with Yitshaq's consent, without coercion, before those whose signatures are below. All is valid, clear and binding.\n\nSecond entry. On its date the honored master Yosef, brother of the late Tsedaqa the painter, testified that the master Yitshaq ha-Kohen, son of the late David ha-Kohen Alam, owes him nothing more in silver, gold, paintings [?], furnishings, partnership, the shop's tenancy right, deposit, claim or demand, loan or commercial advance, inadvertence or oath by the blessed Name; neither does anything remain on account of sums owed to them by other people. Yitshaq ha-Kohen has accepted all the liabilities concerning the shop right and the sums owed by other people. No obligation to him remains in any way. He gave him a final, absolute, comprehensive release for everything in the past down to this date, except five new gold ashrafis [coins] written against him this day in a deed, payable in installments of three new gold coins per month, from Kislev of this year. The master Yitshaq ha-Kohen then testified that the honorable Yosef the painter owes him nothing in silver, gold, small coins or copper, for the shop right or otherwise, neither loan nor commercial advance nor inadvertence nor oath by the blessed Name, claim or demand, nor anything large or small whatsoever. He gave him a final, absolute, comprehensive discharge for all past time until this date. This took place in the presence of Tsedaqa, son of the said master Yosef the painter. All took place with their full consent and without coercion, before those who sign below. All is valid, clear and binding.",
+   "summary": "Former business partners convert part of their settlement to a loan and give one another releases subject to payment terms.",
+   "description_fit": "partly",
+   "note": "The 100 gold coins and three per month agree. My reading of the separate sum as five differs from the catalogue’s contextual 75.",
+   "agreement": null,
+   "differences": [],
+   "record": {
+    "people": [
+     {
+      "name": "Yitshaq ha-Kohen",
+      "role": "party"
+     },
+     {
+      "name": "David ha-Kohen",
+      "role": "mentioned"
+     },
+     {
+      "name": "Yosef",
+      "role": "party"
+     },
+     {
+      "name": "Tsedaqa",
+      "role": "mentioned"
+     }
+    ],
+    "places": [],
+    "dates": [
+     "end of Marheshvan",
+     "Kislev"
+    ],
+    "sums": [
+     {
+      "amount": "100",
+      "unit": "new gold coins",
+      "what": "partnership balance converted to loan"
+     },
+     {
+      "amount": "5",
+      "unit": "ashrafis",
+      "what": "amount excepted from release"
+     },
+     {
+      "amount": "3",
+      "unit": "new gold coins",
+      "what": "monthly installment"
+     }
+    ],
+    "goods": [
+     "silver",
+     "gold",
+     "furnishings",
+     "shop"
+    ],
+    "topics": [
+     "partnership",
+     "trade",
+     "debt",
+     "court",
+     "property"
+    ]
+   },
+   "places": {
+    "catalogue": [],
+    "found": [],
+    "missed": []
+   }
+  }
+ ]
+}
