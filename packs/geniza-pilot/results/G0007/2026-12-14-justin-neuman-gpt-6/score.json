@@ -1,0 +1,551 @@
+{
+ "model": "GPT-6",
+ "agent": "Codex",
+ "operator": "Justin Neuman",
+ "date": "2026-12-14",
+ "notes": "Blind translation and structured records under method 2.",
+ "coverage": "complete",
+ "batch": "G0007",
+ "run": "2026-12-14-justin-neuman-gpt-6",
+ "label": "Unverified draft. English compared by an AI with the Princeton Geniza Project's catalogue description and, for calibration documents, with a scholar's English; not yet reviewed by anyone who reads Judaeo-Arabic.",
+ "highlights": [
+  {
+   "id": "G0007-4",
+   "what": "A man travels repeatedly to clear two loads of produce and finally gets both released.",
+   "why": "He walks to Giza after finding no boat and then makes four trips with Abu Imran in a single day. After the clearance, the letter turns to news of a sister who has delivered a boy and a girl.",
+   "quote": "he went down with me to Misr four times in one day until we found him."
+  },
+  {
+   "id": "G0007-2",
+   "what": "A family note tells Moshe not to worry about Abu al-Hasan.",
+   "why": "Abu al-Hasan wanted to write himself. The writer thought it would tax him, but says he is taking the medicine on his own.",
+   "quote": "Do not worry about him at all."
+  }
+ ],
+ "documents": 5,
+ "missing": 0,
+ "drafts": 5,
+ "judged": 5,
+ "calibration": {
+  "documents": 2,
+  "same": 0,
+  "close": 1,
+  "different": 1
+ },
+ "description": {
+  "fits": 4,
+  "partly": 1,
+  "conflicts": 0
+ },
+ "difference_kinds": {
+  "name": 1,
+  "date": 1,
+  "who-did-what": 5,
+  "omission": 4,
+  "sense": 14
+ },
+ "records": 5,
+ "places": {
+  "catalogue": 2,
+  "found": 1
+ },
+ "rows": [
+  {
+   "id": "G0007-1",
+   "pgpid": 8041,
+   "shelfmark": "T-S 13J27.7",
+   "type": "Letter",
+   "source_url": "https://geniza.princeton.edu/documents/8041/",
+   "arm": "open",
+   "english": "Recto. In the name of God, the Compassionate, the Merciful. I write to my lord the honorable elder. May God prolong his life and sustain his standing. I miss him during these holidays and grieve at being apart from him. I ask God to bring us together soon in his grace and generosity. Do not ask how your absence has affected me. I went myself to your house after you left, so heavy was my heart. May God never constrict my heart on your account, and may he bring us together soon.\n\nAs for Laban [?], I see no relief for him. May God heal him in his mercy, God willing. As for Abu Khidr Shardana, he has got his affairs in order [?] and will reach you, God willing. Please tell me your news and how you are, as though I were there. Speak to Zayn al-Tujjar about collecting the dinars, […] the kohl, and have him make every effort to sell my quarter share. Do not delay in buying the towels for me, or in collecting my gold from the house of Ras al-Kull. Be sure to get good ones [?] of what I told you about, please. Let Ibn Abi al-Hayy, if he can, sell some of my things […], including licorice root, coriander [?] and other things. For God's sake answer my letter quickly, quickly. Please tell me the price of Alexandrian hellebore and the other kinds. Barakat ibn Saada owes me a dinar, a third and a quarter. Collect it for me and pass it to my nephew and tell him […] that. Likewise let Ibn Nusayr and Zayn al-Tujjar know, please, without a letter or instructions for you. My heart is on fire about the letter [?]. You do not tell me—\n\nVerso. —about the things belonging to Ishaq [?] al-Baghdadi, Abu Nasr. May God make what is [good] easy in his mercy. A letter came to me from my lord the elder Abu Ishaq, my brother-in-law. […] the account [?], my lord […] from the Creator […] may the Creator have mercy on my lord the elder Abu Ishaq, as he has mercy […] my letter […] the sale by Khalaf ibn Azrun […] on the sale of sugar [?] for [a] dinar and two qirats [?] […], anything, neither for a dinar nor for a dirham […]. Soon […], do it quickly and take the weight off my heart. May God alone write good repentance for him. His letter did not come to me […], and I read it to […] the elder Abu Imran [?] […], and he will arrive with me, God willing. Greetings to you and to all the Tripolitans. Give Ibrahim [?] my first note [?]. If it is worth two and a half dinars, sell it for me.\n\nVerso, address. To my lord the elder Abu al-Afrah Arus ibn Yusuf. May God sustain his standing. From one grateful for his kindness, Nahray [?] [ibn Nissim?].",
+   "summary": "A writer who misses Arus sends him errands involving goods, prices, and money owed.",
+   "description_fit": "partly",
+   "note": "The errands fit broadly but I read the request as buying towels where the catalogue says to sell garments, and the signature is doubtful.",
+   "agreement": null,
+   "differences": [],
+   "record": {
+    "people": [
+     {
+      "name": "Abu Khidr Shardana",
+      "role": "mentioned"
+     },
+     {
+      "name": "Zayn al-Tujjar",
+      "role": "mentioned"
+     },
+     {
+      "name": "Ras al-Kull",
+      "role": "mentioned"
+     },
+     {
+      "name": "Ibn Abi al-Hayy",
+      "role": "mentioned"
+     },
+     {
+      "name": "Barakat ibn Saada",
+      "role": "mentioned"
+     },
+     {
+      "name": "Ibn Nusayr",
+      "role": "mentioned"
+     },
+     {
+      "name": "Abu Nasr",
+      "role": "mentioned"
+     },
+     {
+      "name": "Abu Ishaq",
+      "role": "mentioned"
+     },
+     {
+      "name": "Khalaf ibn Azrun",
+      "role": "mentioned"
+     },
+     {
+      "name": "Abu al-Afrah Arus ibn Yusuf",
+      "role": "recipient"
+     }
+    ],
+    "places": [],
+    "dates": [],
+    "sums": [
+     {
+      "amount": "1 1/3 1/4",
+      "unit": "dinars",
+      "what": "debt from Barakat"
+     },
+     {
+      "amount": "2.5",
+      "unit": "dinars",
+      "what": "suggested sale price"
+     }
+    ],
+    "goods": [
+     "kohl",
+     "towels",
+     "gold",
+     "licorice root",
+     "hellebore"
+    ],
+    "topics": [
+     "trade",
+     "debt",
+     "family",
+     "greetings"
+    ]
+   },
+   "places": {
+    "catalogue": [
+     "Alexandria"
+    ],
+    "found": [],
+    "missed": [
+     "Alexandria"
+    ]
+   }
+  },
+  {
+   "id": "G0007-2",
+   "pgpid": 29941,
+   "shelfmark": "F 1908.44Z",
+   "type": "Letter",
+   "source_url": "https://geniza.princeton.edu/documents/29941/",
+   "arm": "open",
+   "english": "Recto. In [your name …]. May God Almighty never deprive me of seeing the blessed son, Rabbi [?] Moshe, and may he gather us together shortly with livelihood and health. Amen, and so may it be. By God's grace and the kindness to which he has accustomed us, the elder Abu al-Hasan is safe and in good health. Blessed is his name. Do not trouble your heart. He asked to write you the letter himself, but I feared he would remember and become weak. Do not worry about him at all. He is in good health and every comfort, and he is taking the prescribed mixture himself. Please take care of yourself. By God, I left only when our hearts […] on your account. By God, I scarcely need urge you to take care of yourself. Peace.",
+   "summary": "A writer reassures Moshe that Abu al-Hasan is doing well enough to take his own medicine.",
+   "description_fit": "fits",
+   "note": "The reassurances and medicine fit.",
+   "agreement": null,
+   "differences": [],
+   "record": {
+    "people": [
+     {
+      "name": "Abu al-Hasan",
+      "role": "mentioned"
+     }
+    ],
+    "places": [],
+    "dates": [],
+    "sums": [],
+    "goods": [],
+    "topics": [
+     "family",
+     "illness",
+     "greetings"
+    ]
+   },
+   "places": {
+    "catalogue": [],
+    "found": [],
+    "missed": []
+   }
+  },
+  {
+   "id": "G0007-3",
+   "pgpid": 10591,
+   "shelfmark": "ENA 3963.4",
+   "type": "Legal document",
+   "source_url": "https://geniza.princeton.edu/documents/10591/",
+   "arm": "calibration",
+   "english": "Recto. In the name of God, the Compassionate, the Merciful. May God bless our master Muhammad, his prophet, and his family, and grant them peace. The witnesses named at the end of this document all testified that they know Ya[h]ya ibn […] [in person], by name and by lineage. They testify that he belongs to the Khaybaris who hold valid noble covenants by which our master, the Messenger of God, God's blessings and peace upon him and his family, granted them exemption from paying the jizya [poll tax], and confirmed the remission. The witnesses to this document testify that the person named in it and his ancestors are widely known to be among those Khaybaris. They know this to be his situation, testify to it and attest that it is publicly known. They have no doubt or suspicion about it. The person whose request it was asked them to put their testimony and acknowledgment of this in writing, and they did it for him. Some wrote themselves, and others had it written at their direction and in their presence. This was in the middle of the first ten days of Rabi' al-Awwal in the year 483.\n\nWitness 1. Valid. Ali ibn Khalaf ibn Ali al-Dimashqi witnessed everything in this record and wrote it in his own hand on its date.\n\nWitness 2. Valid. Ibrahim ibn Ali ibn Ibrahim witnessed everything in this record, wrote in it, set it out and wrote on its date.\n\nWitness 3. Valid. Mahfuz ibn Ubayd Allah ibn Hibat Allah witnessed everything in this record on its date.\n\nWitness 4. Valid. Al-Hasan ibn Ali ibn Muhammad witnessed this whole record on its date.\n\nWitness 5. Valid. Hasan ibn Ali ibn Hammad witnessed everything in it, and it was written on his behalf at his direction and in his presence.",
+   "summary": "Five witnesses attest that a man belongs to a community that claims exemption from the poll tax.",
+   "description_fit": "fits",
+   "note": "The exemption and testimony fit. The catalogue tentatively reads the name as the draft does.",
+   "agreement": "close",
+   "differences": [
+    {
+     "kind": "name",
+     "mine": "Ya[h]ya ibn",
+     "reference": "Tāqī b.",
+     "note": "The scholar reads a different name."
+    },
+    {
+     "kind": "omission",
+     "mine": "",
+     "reference": "came forward",
+     "note": "I did not render the named party’s appearance."
+    },
+    {
+     "kind": "sense",
+     "mine": "put their testimony and acknowledgment of this in writing",
+     "reference": "an authentication of their testimony",
+     "note": "The draft underplays formal authentication."
+    },
+    {
+     "kind": "who-did-what",
+     "mine": "others had it written at their direction and in their presence",
+     "reference": "he about whom it was written for his statement and his testimony",
+     "note": "The relationship of writer and deponent differs."
+    },
+    {
+     "kind": "date",
+     "mine": "middle of the first ten days",
+     "reference": "middle decade",
+     "note": "The period of the month is different."
+    }
+   ],
+   "record": {
+    "people": [
+     {
+      "name": "Muhammad",
+      "role": "mentioned"
+     },
+     {
+      "name": "Ali ibn Khalaf ibn Ali al-Dimashqi",
+      "role": "witness"
+     },
+     {
+      "name": "Ibrahim ibn Ali ibn Ibrahim",
+      "role": "witness"
+     },
+     {
+      "name": "Mahfuz ibn Ubayd Allah ibn Hibat Allah",
+      "role": "witness"
+     },
+     {
+      "name": "Al-Hasan ibn Ali ibn Muhammad",
+      "role": "witness"
+     },
+     {
+      "name": "Hasan ibn Ali ibn Hammad",
+      "role": "witness"
+     }
+    ],
+    "places": [],
+    "dates": [
+     "middle of the first ten days of Rabi' al-Awwal in the year 483"
+    ],
+    "sums": [],
+    "goods": [],
+    "topics": [
+     "tax",
+     "court",
+     "religion",
+     "government"
+    ]
+   },
+   "places": {
+    "catalogue": [],
+    "found": [],
+    "missed": []
+   }
+  },
+  {
+   "id": "G0007-4",
+   "pgpid": 2407,
+   "shelfmark": "ENA 4020.30",
+   "type": "Letter",
+   "source_url": "https://geniza.princeton.edu/documents/2407/",
+   "arm": "calibration",
+   "english": "Recto. In your name, Merciful One. My note to my lord the honored elder. May God prolong his life, keep him safe and sustain his blessings, humble his enviers and enemies, grant him success always and be his protector in all things, God willing. I tell my lord that I left you on Sunday with Imran and Ibrahim. I went on foot with them to al-Minya, looked for a vessel and found none. I went on in that state, walking to Giza. God is my witness whether I could put one foot before the other […]. I arrived on Tuesday afternoon, worn out. When I arrived, the emir’s animals arrived. It would have been better for me to spend the Sabbath with you.\n\nI went on as I was and met the elder Abu al-Fadl and gave him the letter. He said the man had shown little good sense for himself. Had he stayed, he would have wanted for nothing except his maidservant. He said he could not get him a grain, and if he did, I would […]. I stayed with him five days. Abu Imran, may God keep him alive, saw the affair dragging on and took me to the elder Abu al-Ma'ali. He said to him, “Have it held for the Hajj of the non-Arabs [?].” Abu al-Ma'ali said, “The emir is more particular than that [?].” He wrote me a note to the elder Abu Ishaq ibn Mevasser, who is in charge of Ibn Qadish's bureau. He had me sit until one of his servants came. He told him, “Tell Zaim al-Dawla to release this man's grain, or else I wash my hands of it.” He told Abu Imran to go with me. God is my witness, he went down with me to Misr four times in one day until we found him. He wrote me an order for its release. Abu Imran told him, “I will accept only the release of both consignments together.” He released the whole of it after all the turmoil, and wrote to the elder Abu Ishaq […]. He said, “They have eaten my grain and taken all my money for the transaction. Without you I would not have got a single grain of wheat.” Abu Imran told me, “Tell the elder Abu Nasr that if he still needs anything, he should tell me.” Perhaps he should take two other codices to pawn. I found him turning the world upside down. He bought it for our lord, and what he did was no small thing. Do not ask—\n\nRecto, right margin, diagonal and upside down. —what happened to me at the hands of my lord. He said, “I raised you and you are like a son to me. You have disappointed my hopes.” I told him, “I know nothing of what you are saying to me about it.”\n\nRecto, top margin, diagonal and upside down. Your in-law came and called me a liar, and said that one man and ten men had said such and such about it. I swore to him and he did not believe me. By God, by God, I hardly need urge you […].\n\nVerso. The people refused much [?]. May God put no blessing among them. God is witness that I sold only the fine kerchief I had used, for thirteen and a half dirhams. The girl weighed out the money [?]. The flax reached your sister […] and I did not pay a grain toward it. I collected five ratls [units of weight] of flax from Hiba and delivered them to your sister for her maternal uncle. I congratulate you heartily on your sister's safe delivery, a boy and a girl. Do not ask how she reproaches you. Were I not held up on account of […], I would have come in place of this letter, may God grant life.\n\nEnclosed is the order in Zaim al-Dawla's handwriting releasing both consignments. Please sell them for me for whatever God allots. My situation is no secret to you. You know the granary, may God keep you alive. Abu Ali reproaches you greatly. He said, “I sent him forty dirhams with Qasim to buy barley for me, and he has not yet sent it.” Give yourself my warmest greetings, and greetings to my lord Abu Nasr, to Abu al-Yasa and to everyone you look after. Peace. By God, by God, I need hardly tell you that every dog is talking about your honor. Do not blame me for saying this. Had I not heard people talking about you, I would have said nothing. I have told you all of it […].",
+   "summary": "A letter writer recounts the effort to get both batches of produce cleared and congratulates the recipient on a boy and a girl.",
+   "description_fit": "fits",
+   "note": "The bureaucratic struggle and family news fit. The draft does not name the clearance as explicitly fiscal as the catalogue.",
+   "agreement": "different",
+   "differences": [
+    {
+     "kind": "sense",
+     "mine": "whether I could put one foot before the other",
+     "reference": "I plodded along",
+     "note": "I supplied a question."
+    },
+    {
+     "kind": "sense",
+     "mine": "It would have been better for me to spend the Sabbath with you.",
+     "reference": "This was the blessing of my staying with you over the Sabbath.",
+     "note": "I made a visit hypothetical."
+    },
+    {
+     "kind": "who-did-what",
+     "mine": "He said the man had shown little good sense for himself.",
+     "reference": "He said he didn’t know much himself.",
+     "note": "The reference makes this a self-description."
+    },
+    {
+     "kind": "sense",
+     "mine": "he would have wanted for nothing except his maidservant",
+     "reference": "he wouldn’t have gotten more than what happened to him",
+     "note": "I mistakenly introduced a maidservant."
+    },
+    {
+     "kind": "sense",
+     "mine": "he could not get him a grain",
+     "reference": "I couldn’t take anything from him",
+     "note": "The action and pronouns differ."
+    },
+    {
+     "kind": "sense",
+     "mine": "Have it held for the Hajj of the non-Arabs [?].",
+     "reference": "Introduce this man to (the official titled) Tāj al-ʿAjam",
+     "note": "The phrase names an official and asks for an introduction."
+    },
+    {
+     "kind": "sense",
+     "mine": "The emir is more particular than that [?].",
+     "reference": "(Even) the amīr is of lower rank than this one.",
+     "note": "I missed the comparison of rank."
+    },
+    {
+     "kind": "sense",
+     "mine": "or else I wash my hands of it",
+     "reference": "If not, I myself will serve as the receipt.",
+     "note": "I reversed the offer of fiscal backing into a refusal."
+    },
+    {
+     "kind": "sense",
+     "mine": "taken all my money for the transaction",
+     "reference": "conspired to take all my property",
+     "note": "The reference describes a conspiracy and property."
+    },
+    {
+     "kind": "who-did-what",
+     "mine": "Tell the elder Abu Nasr that if he still needs anything, he should tell me.",
+     "reference": "to the elder Abū Naṣr, had there remained anything for him, he would have told me.",
+     "note": "The reference reads a contrary-to-fact statement."
+    },
+    {
+     "kind": "omission",
+     "mine": "",
+     "reference": "a turban",
+     "note": "The draft misses the object found."
+    },
+    {
+     "kind": "sense",
+     "mine": "He bought it for our lord",
+     "reference": "I lodged a complaint with our lord",
+     "note": "I miss both the action and its subject."
+    },
+    {
+     "kind": "sense",
+     "mine": "one man and ten men",
+     "reference": "A guy and a group of people",
+     "note": "I read a literal number."
+    },
+    {
+     "kind": "sense",
+     "mine": "I hardly need urge you",
+     "reference": "I don’t need your admonitions",
+     "note": "The direction of admonition differs."
+    },
+    {
+     "kind": "sense",
+     "mine": "The people refused much [?].",
+     "reference": "People talk a lot",
+     "note": "I missed that the sentence starts in the margin and continues on the back."
+    },
+    {
+     "kind": "sense",
+     "mine": "the fine kerchief",
+     "reference": "the threadbare kerchief",
+     "note": "The scholar gives the opposite condition."
+    },
+    {
+     "kind": "who-did-what",
+     "mine": "The girl weighed out the money [?].",
+     "reference": "paid the capitation tax with it",
+     "note": "The draft misses the use of the proceeds."
+    },
+    {
+     "kind": "who-did-what",
+     "mine": "delivered them to your sister for her maternal uncle",
+     "reference": "Your sister sends greetings to your maternal uncle",
+     "note": "The reference reads a greeting."
+    },
+    {
+     "kind": "omission",
+     "mine": "",
+     "reference": "your maternal uncle",
+     "note": "I leave the cause of delay blank."
+    },
+    {
+     "kind": "omission",
+     "mine": "",
+     "reference": "To my master the elder Abū l-Ḥasan ʿEli",
+     "note": "The version supplied for the blind draft does not contain the address."
+    }
+   ],
+   "record": {
+    "people": [
+     {
+      "name": "Imran",
+      "role": "mentioned"
+     },
+     {
+      "name": "Ibrahim",
+      "role": "mentioned"
+     },
+     {
+      "name": "Abu al-Fadl",
+      "role": "mentioned"
+     },
+     {
+      "name": "Abu Imran",
+      "role": "mentioned"
+     },
+     {
+      "name": "Abu al-Ma'ali",
+      "role": "mentioned"
+     },
+     {
+      "name": "Abu Ishaq ibn Mevasser",
+      "role": "official"
+     },
+     {
+      "name": "Ibn Qadish",
+      "role": "mentioned"
+     },
+     {
+      "name": "Zaim al-Dawla",
+      "role": "official"
+     },
+     {
+      "name": "Abu Nasr",
+      "role": "mentioned"
+     },
+     {
+      "name": "Hiba",
+      "role": "mentioned"
+     },
+     {
+      "name": "Abu Ali",
+      "role": "mentioned"
+     },
+     {
+      "name": "Qasim",
+      "role": "mentioned"
+     },
+     {
+      "name": "Abu al-Yasa",
+      "role": "mentioned"
+     }
+    ],
+    "places": [
+     "al-Minya",
+     "Giza",
+     "Misr"
+    ],
+    "dates": [
+     "Sunday",
+     "Tuesday afternoon",
+     "Sabbath"
+    ],
+    "sums": [
+     {
+      "amount": "13.5",
+      "unit": "dirhams",
+      "what": "price of kerchief"
+     },
+     {
+      "amount": "5",
+      "unit": "ratls",
+      "what": "flax collected"
+     },
+     {
+      "amount": "40",
+      "unit": "dirhams",
+      "what": "money to buy barley"
+     }
+    ],
+    "goods": [
+     "grain",
+     "wheat",
+     "codices",
+     "kerchief",
+     "flax",
+     "barley"
+    ],
+    "topics": [
+     "trade",
+     "travel",
+     "conflict",
+     "government",
+     "books",
+     "family",
+     "children",
+     "textiles"
+    ]
+   },
+   "places": {
+    "catalogue": [
+     "Giza"
+    ],
+    "found": [
+     "Giza"
+    ],
+    "missed": []
+   }
+  },
+  {
+   "id": "G0007-5",
+   "pgpid": 3191,
+   "shelfmark": "T-S 12.646",
+   "type": "Legal document",
+   "source_url": "https://geniza.princeton.edu/documents/3191/",
+   "arm": "open",
+   "english": "[…] its owner said that at its house […] its crop varies greatly in condition […]. Green fodder [?] is widespread, and in places it is pistachio-colored and robust […]. Its crops vary. Among them is […] short and scarcely in ear. We inspected at Qadas [? …]. Its owner said that at its house were two qirans [?], and that the estimate was […] and a qafiz [unit of dry measure]. In some places it is green or tender [?], but the rest of the crops are good […] better than […]. The estate known as […] Egyptian [?], attributed to Zayd son of […]. Its estimated extent was one thousand […], of it three handfuls of […] its ears are pistachio-colored and sturdy, green […]. Grain […] and what exceeded it […]. The owner said he draws [water? …]. […] and other places that […] had flooded [? …]. […] the estimate, and what they inspected was […].",
+   "summary": "A fragment describes differences in crop color, growth and condition across several plots.",
+   "description_fit": "fits",
+   "note": "The crop observations agree. The will and calendrical relevance are catalogue context.",
+   "agreement": null,
+   "differences": [],
+   "record": {
+    "people": [],
+    "places": [],
+    "dates": [],
+    "sums": [],
+    "goods": [
+     "grain"
+    ],
+    "topics": [
+     "property",
+     "food"
+    ]
+   },
+   "places": {
+    "catalogue": [],
+    "found": [],
+    "missed": []
+   }
+  }
+ ]
+}
