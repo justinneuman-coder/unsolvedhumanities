@@ -1,0 +1,257 @@
+{
+ "model": "GPT-6",
+ "agent": "Codex",
+ "operator": "Justin Neuman",
+ "date": "2026-12-14",
+ "notes": "Blind translation of the randomly selected batch G0013.",
+ "coverage": "complete",
+ "batch": "G0013",
+ "run": "2026-12-14-justin-neuman-gpt-6",
+ "label": "Unverified draft. English compared by an AI with the Princeton Geniza Project's catalogue description and, for calibration documents, with a scholar's English; not yet reviewed by anyone who reads Judaeo-Arabic.",
+ "highlights": [
+  {
+   "id": "G0013-4",
+   "what": "A traveler explains why letters stopped during a rough Nile voyage.",
+   "why": "The writer has a hired donkey, a boat and no one to carry a letter. The same fragment later congratulates a woman on coming through safely and acknowledges the death of a little girl.",
+   "quote": "I found no one to send a letter with. That is why my letters stopped."
+  },
+  {
+   "id": "G0013-2",
+   "what": "An innkeeper promises to turn in goods that have slipped past customs.",
+   "why": "The agreement puts someone who runs a lodging house into the chain of customs enforcement. The reference dates the undertaking to November 1110.",
+   "quote": "he will bring all of them to the protected arsenal."
+  }
+ ],
+ "documents": 5,
+ "missing": 0,
+ "drafts": 5,
+ "judged": 5,
+ "calibration": {
+  "documents": 2,
+  "same": 0,
+  "close": 0,
+  "different": 2
+ },
+ "description": {
+  "fits": 2,
+  "partly": 3,
+  "conflicts": 0
+ },
+ "difference_kinds": {
+  "who-did-what": 7,
+  "addition": 1,
+  "sense": 13
+ },
+ "records": null,
+ "places": null,
+ "rows": [
+  {
+   "id": "G0013-1",
+   "pgpid": 41053,
+   "shelfmark": "Yevr.-Arab. I 328",
+   "type": "Legal document",
+   "source_url": "https://geniza.princeton.edu/documents/41053/",
+   "arm": "open",
+   "english": "Folio 10v. On Thursday, the twenty-sixth of Adar, in the year 5322 of Creation, the congregation, blessed be the Lord, appeared at the house of the most honored master Yehuda the physician. Our lord the great Nagid Shemuel, may his Rock preserve him, was there. Shelomo Shaqir appeared before the honored masters and declared before witnesses that if he bought mutton at sixty per qintar [unit of weight], he would sell it at seventy, and if he bought it at seventy, he would sell it at eighty. If the price went up or down, the same rule would apply. He is to make one half-coin on every ten, whether he buys from gentiles or from Jews. He swore by the blessed Name to sell on those terms. He further declared that if raw mutton for cooking cost him sixty, he would sell it roasted at eight and a half half-coins [?]. If the raw meat cost seventy, he would sell it roasted at nine and a half silver half-coins [?]. If it cost eighty, he would sell it roasted for two half-coins [?]. The same rule applies as the price goes up or down, if he finds it worthwhile [?]. He swore to that by the blessed Name. If he finds it unworkable, he is to go to the judge and explain his difficulty. This attestation lasts one year from its date, witnessed by those who sign here. All is valid, clear and binding.\n\nOn the night preceding Friday, the twelfth of Nisan […], the congregation appeared at the house of the most honored master Shelomo Fayruz. Our lord the great Nagid Shemuel the judge was present […]. Avraham, brother of the honored master Yehuda the physician, appeared and undertook before the congregation and judge to provide beef for a full year […] eighty half-coins, to be paid to the communal endowment. He is to pay ten […] every month, starting in Iyyar of this year. He took the weighing in Kislev [?]. He is to sell […] at half a coin more than the gentiles for every ten ratls [units of weight]. If a ratl […] a dirham more than the gentiles […]. Avraham undertook all this by a binding formal act of acquisition, by the Maker of heaven and earth, witnessed by those who sign here. All is valid, clear and binding.\n\nIn Iyyar of that year the congregation appeared, and the three [judges?] appeared. Abd al-Latif al-Maghribi, brother of Rabbi Moshe al-Maghribi, declared before witnesses that from […] that date he would no longer quarrel with anyone of the Karaite congregation or curse him, for ten months, except by inadvertence. […] If someone reminds him of the oath, he is to stop what he is doing. If […] he curses him and breaches the oath, he shall pay a new gold ashrafi [coin] as a fine to the communal endowment. The judges shall deal with him according to […] the oath […]. If he has nothing with him and cannot pay the fine at that time, he is to be given three months [?]. At the end of those three months […].",
+   "summary": "A Karaite court register records meat prices and weighing arrangements, along with a separate oath about quarrelling.",
+   "description_fit": "partly",
+   "note": "The beef entry concerns weighing services; my draft calls it provision of beef and may misstate its payment terms.",
+   "agreement": null,
+   "differences": [],
+   "record": null,
+   "places": null
+  },
+  {
+   "id": "G0013-2",
+   "pgpid": 8010,
+   "shelfmark": "T-S 13J19.10",
+   "type": "Legal document",
+   "source_url": "https://geniza.princeton.edu/documents/8010/",
+   "arm": "calibration",
+   "english": "Recto. In the name of God, the Compassionate, the Merciful. Mazru' ibn Hammud, the innkeeper, appeared before the administrative session of the commanding emir, the trusted emir, Glory of the Caliphate, Honor of the Faith, Beauty of the Emirs, Pride of the Kingdom, Sword of the State […], protégé of the Commander of the Faithful, who appointed him [?] and put him in charge of warfare at the two arsenals and of the noble service added to his responsibilities […].\n\nHe bound himself that whenever smuggled merchandise or anything else on which customs duty is due reaches his inn, he will bring it to the protected arsenal. Likewise, whenever he discovers smuggled goods that have reached the inns of Misr, he will bring all of them to the protected arsenal. As soon as he learns of them, he will inform the administrative session and seize them [?]. […] the person who gives it […] and whenever no mark [?] of it is found, he shall be liable […]. This was witnessed against him on the twenty-sixth of Rabi' al-Akhir in the year 504.\n\nVerso. A deed binding Mazru' [?] the innkeeper.",
+   "summary": "An innkeeper undertakes to report goods that evade customs and bring them to the river port.",
+   "description_fit": "fits",
+   "note": "The obligation, venue and date fit.",
+   "agreement": "different",
+   "differences": [
+    {
+     "kind": "who-did-what",
+     "mine": "he will inform the administrative session and seize them [?]",
+     "reference": "the majlis al-khidma will be so informed and will confiscate them",
+     "note": "The draft gives confiscation to the innkeeper rather than the officials."
+    },
+    {
+     "kind": "sense",
+     "mine": "As soon as he learns of them",
+     "reference": "whenever he comes there",
+     "note": "I assign a different trigger for notification."
+    },
+    {
+     "kind": "sense",
+     "mine": "the inns of Misr",
+     "reference": "his caravanserai in Fusṭāṭ",
+     "note": "The catalogue supports the broader scope, but the translation reads his establishment."
+    },
+    {
+     "kind": "sense",
+     "mine": "the protected arsenal",
+     "reference": "the customs port, may it be guarded",
+     "note": "I give the literal institutional name without the relevant port function."
+    },
+    {
+     "kind": "addition",
+     "mine": "he shall be liable",
+     "reference": "Whenever ...",
+     "note": "I resolve a damaged clause beyond the reference."
+    },
+    {
+     "kind": "sense",
+     "mine": "A deed binding Mazru'",
+     "reference": "A document of proof for Mazrūʿ",
+     "note": "The endorsement is read as evidence for him rather than a deed binding him."
+    }
+   ],
+   "record": null,
+   "places": null
+  },
+  {
+   "id": "G0013-3",
+   "pgpid": 38061,
+   "shelfmark": "T-S 13J21.10",
+   "type": "Letter",
+   "source_url": "https://geniza.princeton.edu/documents/38061/",
+   "arm": "open",
+   "english": "[…] from the journey, and God Almighty will take care of me […]. […] Sitt Sa'id, and he is to take from him each Friday [or each week]. Take what she owes you and take away the servant [?] whom […] kindly […]. Peace. Kiss the hands of Judge Imad al-Din, Judge Zayn al-Din, Judge Taj al-Din and Hajj Sa'id for me. Tell him I pray for him. Greetings to the honored elder Abu al-[…], to Mansur and to Shams.\n\nMy lord, may God sustain your blessings. Give what we asked you to give. Give forty-five dirhams for the chest [?] and fifteen dirhams for the workmanship [?], all from […] and his losses [?]. Greetings to the excellent lady, my mother, and my father, and the warmest greetings to my siblings.",
+   "summary": "An Arabic family letter sends greetings to several judges and reminds the recipient about two payments or purchases.",
+   "description_fit": "partly",
+   "note": "The greetings and first amount agree. The catalogue reads the second amount as 25 dirhams where I read 15, and describes the items as commodities.",
+   "agreement": null,
+   "differences": [],
+   "record": null,
+   "places": null
+  },
+  {
+   "id": "G0013-4",
+   "pgpid": 6563,
+   "shelfmark": "DK 228.3 (alt: 228/B, XIX)",
+   "type": "Letter",
+   "source_url": "https://geniza.princeton.edu/documents/6563/",
+   "arm": "calibration",
+   "english": "Recto. […] let him send it with whoever was available. I paid him the price of fodder for two nights and said, “You may not find anyone to arrange it today.” The only thing that kept me from taking the saddle and bridle was fear that it might cause you trouble. I hired a donkey from Qalyub to near Shatanuf, to the place of the boats, the Sa'ida [?]. We went downstream and stayed several days. Great terrors befell us on the river. When we reached Manuf the ruler went up, may God perpetuate his reign, and my lord went up with him, as did my lord the elder Abu al-Mufaddal. They went to al-Mahalla, and I stayed on the boat, as did […] Murshid. I found no one to send a letter with. That is why my letters stopped. On the day my lord returned from al-Mahalla, I wrote and sent a letter with Salama the sesame-oil dealer. It was brief, and I did not even have time to tell him [?], because time was short.\n\nAs for what you mentioned about the clothes I was meant to take to al-Mahalla, they did not take them with them, so I put them with my own clothes. I read and understood everything in your letter. We received another letter from you earlier, and I understood […] the cap and the lining with the elder Abu Sulayman Dawud. As for keeping the pas […] safe, it is being kept in the bag. I am very grateful for my lord the elder Abu al-Mufaddal’s kindness. May God reward him well and never deprive me of his kindness. Thabit too has been attentive to me, looking after my things and all my affairs. Greetings to you and to those in your care. Give your daughter [?] my particular greetings and tell her how very much I miss her. Kiss my lord the head’s hand for me […].\n\nRecto, right margin. Peace.\n\nVerso. We entered Alexandria on the day […]. My lord has already written to explain it all. My lord borrowed a mule for the elder Abu al-Mufaddal and gave me his donkey. We heard what happened with the Frankish slave girl or servant, and he has already given you the necessary answer. I know you sent the purple cloth through the elder Abu al-Afra[h], and the trousers too. I will do everything you told me and write to you about […] my affairs. Peace.\n\nI have already told you what happened to the wife of the elder Abu Sa'id, and that she came through safely. Thanks be to God for that. As for the death of the little girl, there is nothing to be done. May God soon compensate them with a son. Congratulate them all on her safe recovery, including on my behalf, and congratulate […] on her recovery. Peace.",
+   "summary": "A traveler explains why letters stopped during a difficult Nile voyage and passes on household news after reaching Alexandria.",
+   "description_fit": "fits",
+   "note": "The itinerary, interruption in correspondence and household news agree.",
+   "agreement": "different",
+   "differences": [
+    {
+     "kind": "sense",
+     "mine": "I paid him the price of fodder for two nights",
+     "reference": "I will give him the price of fodder for two nights",
+     "note": "The draft makes the payment already complete."
+    },
+    {
+     "kind": "who-did-what",
+     "mine": "The only thing that kept me from taking the saddle and bridle",
+     "reference": "what you had refused—to send saddles and reins",
+     "note": "Sending and taking are assigned differently."
+    },
+    {
+     "kind": "sense",
+     "mine": "the place of the boats, the Sa'ida [?]",
+     "reference": "the place of the //auspicious// barges",
+     "note": "I took auspicious as a possible name."
+    },
+    {
+     "kind": "sense",
+     "mine": "Great terrors befell us on the river.",
+     "reference": "on the Nile we endured various hardships",
+     "note": "The reference describes hardship in less specific terms."
+    },
+    {
+     "kind": "sense",
+     "mine": "the ruler went up",
+     "reference": "the ruler (al-Malik al-Afḍal) //may God perpetuate his reign// embarked on the barge",
+     "note": "I did not make embarkation explicit."
+    },
+    {
+     "kind": "who-did-what",
+     "mine": "They went to al-Mahalla",
+     "reference": "we proceeded toward al-Maḥalla",
+     "note": "I distinguish the party from the writer."
+    },
+    {
+     "kind": "sense",
+     "mine": "Murshid",
+     "reference": "the guide",
+     "note": "I read a possible name rather than a role."
+    },
+    {
+     "kind": "who-did-what",
+     "mine": "they did not take them with them",
+     "reference": "I haven’t done so",
+     "note": "The draft changes who failed to take the textiles."
+    },
+    {
+     "kind": "sense",
+     "mine": "in the bag",
+     "reference": "in a trunk",
+     "note": "The form of the container differs."
+    },
+    {
+     "kind": "who-did-what",
+     "mine": "Thabit too has been attentive to me",
+     "reference": "and perpetuate his diligence for my requests",
+     "note": "I introduce a second person in a clause the reference keeps attached to Abu al-Mufaddal."
+    },
+    {
+     "kind": "sense",
+     "mine": "your daughter [?]",
+     "reference": "your wife",
+     "note": "The female relative is identified differently."
+    },
+    {
+     "kind": "who-did-what",
+     "mine": "My lord borrowed a mule for the elder Abu al-Mufaddal",
+     "reference": "my lord loaned Abū l-Mufaḍḍal a mule",
+     "note": "I reverse the direction of lending."
+    },
+    {
+     "kind": "who-did-what",
+     "mine": "he has already given you the necessary answer",
+     "reference": "I have already told you what is required",
+     "note": "The reference attributes the answer to the writer."
+    },
+    {
+     "kind": "sense",
+     "mine": "the trousers too",
+     "reference": "and also garments",
+     "note": "I make the garment more specific."
+    },
+    {
+     "kind": "sense",
+     "mine": "Thanks be to God for that.",
+     "reference": "Praise be to God for what happened regarding the death of the female child.",
+     "note": "The draft associates the thanksgiving with the woman's recovery, in agreement with the catalogue excerpt, whereas the scholar's English connects it to the death."
+    }
+   ],
+   "record": null,
+   "places": null
+  },
+  {
+   "id": "G0013-5",
+   "pgpid": 2933,
+   "shelfmark": "T-S 10J19.14",
+   "type": "Letter",
+   "source_url": "https://geniza.princeton.edu/documents/2933/",
+   "arm": "open",
+   "english": "Recto. […] through Iffa [?]. What remains for you […] is included in the whole […]. Everything on the river got wet [?]. I sent it to you with the bearer of my letter, who is […]. He has a purse and is to weigh out for my own account from it eight dinars. […] Write and tell me how much it comes to. […] from Fuwwa, from Abu al-Faraj the tax farmer […] a total of ten dinars. Tell me what has come of the paper [?] I sent. Tell me what comes of the purse and add the whole amount. […] goes up to the capital [?], send it to my lord and brother [[the in-law]] […]. If the flax has reached you […], to my in-law at Dah rut [?] […]. You did it as is your good custom […]. To collect the dinars owed to me in the countryside […]. I returned from Fuwwa, and not all […]. As to that measure [?], I did not […] tell my lord. That which belongs to you […] I had repaired it. Send it with […].\n\nVerso. […] testimony […] or if he comes […]. […] with him in […]. […] your year [?] […].",
+   "summary": "A merchant sends a purse with eight dinars and asks the recipient to collect money owed in the countryside.",
+   "description_fit": "partly",
+   "note": "The sums and collection match, but the catalogue reads the money as destined for the sender’s family, where the draft gives it as for his own account.",
+   "agreement": null,
+   "differences": [],
+   "record": null,
+   "places": null
+  }
+ ]
+}
