@@ -1,0 +1,519 @@
+{
+ "model": "GPT-6",
+ "agent": "Codex",
+ "operator": "Justin Neuman",
+ "date": "2026-12-14",
+ "notes": "Blind translation and structured records under method 2.",
+ "coverage": "complete",
+ "batch": "G0006",
+ "run": "2026-12-14-justin-neuman-gpt-6",
+ "label": "Unverified draft. English compared by an AI with the Princeton Geniza Project's catalogue description and, for calibration documents, with a scholar's English; not yet reviewed by anyone who reads Judaeo-Arabic.",
+ "highlights": [
+  {
+   "id": "G0006-2",
+   "what": "Two people marrying in Cairo agree to help raise children from earlier marriages.",
+   "why": "The contract goes from an inventory of clothing and furnishings to promises about the children. The woman agrees to raise the groom’s daughter until her wedding.",
+   "quote": "as a mother cares for her daughter and raise her until she brings her to the wedding canopy."
+  },
+  {
+   "id": "G0006-5",
+   "what": "A man writes to a friend while sick after taking medicine.",
+   "why": "He worries about his friend, passes along news that the family is well, and asks the messenger to bring a reply. He also asks his friend to forgive whatever he got wrong in the letter.",
+   "quote": "I wrote this after taking medicine, while ill, and did not know what to write to you."
+  }
+ ],
+ "documents": 5,
+ "missing": 0,
+ "drafts": 5,
+ "judged": 5,
+ "calibration": {
+  "documents": 2,
+  "same": 0,
+  "close": 1,
+  "different": 1
+ },
+ "description": {
+  "fits": 3,
+  "partly": 2,
+  "conflicts": 0
+ },
+ "difference_kinds": {
+  "number": 1,
+  "negation": 1,
+  "who-did-what": 1,
+  "sense": 13
+ },
+ "records": 5,
+ "places": {
+  "catalogue": 4,
+  "found": 3
+ },
+ "rows": [
+  {
+   "id": "G0006-1",
+   "pgpid": 8731,
+   "shelfmark": "T-S NS J131",
+   "type": "Letter",
+   "source_url": "https://geniza.princeton.edu/documents/8731/",
+   "arm": "calibration",
+   "english": "Recto. In your name. My letter went ahead to my lord the elder, delight of the congregation. May God prolong his life.\n\nRecto, right margin. Wheat of the Fayyum.\n\nRecto, top margin. […] for food […]. There is nothing to be found for me now […]. In my previous letter I had mentioned to him the situation of our friends the glassmakers in the Fayyum, and how much their trouble has weighed on my heart from first to last. I asked you then, and now I renew my request that you mediate between him […].\n\nVerso, address, right. To my lord the elder Abu Ishaq Ibrahim son of […] our teacher Natan, of blessed memory. May God prolong his life and sustain his distinction, support and blessings.\n\nVerso, address, left. From his friend Mevorakh son of Saadya, of blessed memory.",
+   "summary": "Mevorakh asks Abu Ishaq Ibrahim to intervene on behalf of glassmakers in the Fayyum.",
+   "description_fit": "fits",
+   "note": "The petition, parties and place fit.",
+   "agreement": "close",
+   "differences": [
+    {
+     "kind": "sense",
+     "mine": "Wheat of the Fayyum.",
+     "reference": "grains of the Fayyūm",
+     "note": "The draft specifies wheat."
+    },
+    {
+     "kind": "sense",
+     "mine": "our friends the glassmakers",
+     "reference": "our coreligionists the glassmakers",
+     "note": "I did not convey the shared religious affiliation."
+    },
+    {
+     "kind": "sense",
+     "mine": "from first to last",
+     "reference": "constantly",
+     "note": "Different reading of the time expression."
+    },
+    {
+     "kind": "sense",
+     "mine": "mediate between him […]",
+     "reference": "mediate among them",
+     "note": "I left the object fragmentary."
+    },
+    {
+     "kind": "sense",
+     "mine": "From his friend",
+     "reference": "The one who loves him",
+     "note": "The reference retains a stronger expression of affection."
+    }
+   ],
+   "record": {
+    "people": [
+     {
+      "name": "Abu Ishaq Ibrahim",
+      "role": "recipient"
+     },
+     {
+      "name": "Natan",
+      "role": "mentioned"
+     },
+     {
+      "name": "Mevorakh son of Saadya",
+      "role": "writer"
+     }
+    ],
+    "places": [
+     "Fayyum"
+    ],
+    "dates": [],
+    "sums": [],
+    "goods": [
+     "wheat"
+    ],
+    "topics": [
+     "trade",
+     "conflict",
+     "food"
+    ]
+   },
+   "places": {
+    "catalogue": [
+     "al-Fayyūm"
+    ],
+    "found": [
+     "al-Fayyūm"
+    ],
+    "missed": []
+   }
+  },
+  {
+   "id": "G0006-2",
+   "pgpid": 31327,
+   "shelfmark": "BL OR 5543.4",
+   "type": "Legal document",
+   "source_url": "https://geniza.princeton.edu/documents/31327/",
+   "arm": "open",
+   "english": "Recto. Under a good sign. Great shall be the glory of this house. On Wednesday, the sixteenth of Sivan in the year 5552 of Creation, here in al-Qahira, next to Fustat Misr on the Nile River, we are witnesses that the esteemed Rabbi Yosef ha-Levi, son of the late Rabbi Ovadya, said to the esteemed Vida, formerly divorced, daughter of the late Qarti Bibas: “Be my wife according to the law of Moses and Israel. With God's help I will work for you, honor you and provide your food, livelihood, support and clothing, as Jewish husbands are bound in truth to do. I will give you your marriage payment of one hundred silver zuzim, which is due to you from me, and provide your food, necessities and clothes, and know you in the way of all the earth.” She agreed and became his wife by the word of Heaven.\n\nHe agreed to add to the principal settlement and what she brought from her father's house as her dowry. Here it is: one velvet robe and embroidered satin bodice; two sets of caftans and bodices of mahratban [?]; one set of a Khatai bodice and wool robe; one set of an Alexandrian caftan and wool robe; one set of a broadcloth robe and European bodice [?]; three caps, three Yemeni headcloths [?], one lot of silk shirts, four pieces of cloth, two sets of inner sleeves [?], four European items [?], one silver belt, one plain gold earring, one gold ring set with a cat's eye [?]. And Friday-night furnishings: one velvet quilt with metallic thread, three Yemeni quilts, one Khatai cushion cover [?], two Khatai covers [?], one set of silk sheets, two lots of cloth, two cotton veils, thirty copper vessels, one white bedding set, three old European mats [?], seven white cushion faces, seven wool-faced cushion covers [?], four large mattresses and two small ones, a full set of household hangings [?]. And the bath bundle: one silk shawl with metallic thread, one embroidered basin cover, one silk cloth [?], one towel, one piece of toweling with metallic thread, one silk wrap, one change of clothes, one walnut chest and one wooden chest. These make up two hundred reales at the specified valuation. The entire settlement, principal, addition and deferred payment, amounts in all to two hundred reales at that valuation. It was made a deferred obligation on him so that if, God forbid, the settlement should come to be collected, this woman may recover that entire amount.\n\nThe man told us, “I accept liability for this document upon myself, my heirs after me and all my assets, to pledge and guarantee collection from the best of the property and possessions I own under heaven, acquired or to be acquired, movable property along with land, even the cloak on my shoulders.” This has the liability of Jewish marriage contracts properly made under the enactment of the sages.\n\nTheir conditions are these: her earnings are his, her clothing is his responsibility, and the dwelling is according to Torah law. She is not to demand the right of isma [a marital right]. He may travel neither by sea nor by land without her permission. He may not take another wife unless she has lived with him for five continuous years without bearing him a child who survives infancy. Inheritance is according to local custom and enactment. Rabbi Yosef undertook that Avraham Meyuhas son of the late Rabbi Yosef, the son Vida has from her first husband, shall be supported at Yosef's table, eat from his household and drink from his cup, as a father does for a son, until he can make his own living. Vida undertook to care for Rabbi Yosef's daughter from another wife as a mother cares for her daughter and raise her until she brings her to the wedding canopy.\n\nWe took a full binding act from them for all the above, according to the sages' enactments, with neither a contingent pledge nor merely formal wording, with cancellation and disqualification […] according to the Rashba. All is valid, clear and binding. The said Rabbi Yosef instructed me to sign for him that he acknowledged all the above.\n\nSignatures. Meir son of Shalom Ben Naim. Meir son of Shalom Ben Naim. The junior [H]ayyim […] [?].",
+   "summary": "A Cairo marriage contract sets out the dowry and how each spouse will care for the other’s child from an earlier marriage.",
+   "description_fit": "partly",
+   "note": "The marriage and obligations fit. I took Avraham Meyuhas to be Vida’s son, but the catalogue identifies him as her former husband and the son as unnamed.",
+   "agreement": null,
+   "differences": [],
+   "record": {
+    "people": [
+     {
+      "name": "Yosef ha-Levi",
+      "role": "party"
+     },
+     {
+      "name": "Ovadya",
+      "role": "mentioned"
+     },
+     {
+      "name": "Vida",
+      "role": "party"
+     },
+     {
+      "name": "Qarti Bibas",
+      "role": "mentioned"
+     },
+     {
+      "name": "Avraham Meyuhas",
+      "role": "mentioned"
+     },
+     {
+      "name": "Rashba",
+      "role": "mentioned"
+     },
+     {
+      "name": "Meir son of Shalom Ben Naim",
+      "role": "witness"
+     },
+     {
+      "name": "Shalom Ben Naim",
+      "role": "mentioned"
+     }
+    ],
+    "places": [
+     "al-Qahira",
+     "Fustat Misr",
+     "Nile River"
+    ],
+    "dates": [
+     "Wednesday, the sixteenth of Sivan in the year 5552 of Creation"
+    ],
+    "sums": [
+     {
+      "amount": "100",
+      "unit": "silver zuzim",
+      "what": "principal marriage payment"
+     },
+     {
+      "amount": "200",
+      "unit": "reales",
+      "what": "entire marriage settlement"
+     },
+     {
+      "amount": "30",
+      "unit": "copper vessels",
+      "what": "dowry inventory"
+     }
+    ],
+    "goods": [
+     "velvet robe",
+     "satin bodice",
+     "caftans",
+     "caps",
+     "silk shirts",
+     "silver belt",
+     "gold earring",
+     "gold ring",
+     "quilts",
+     "sheets",
+     "veils",
+     "copper vessels",
+     "mattresses",
+     "shawl",
+     "towel",
+     "chests"
+    ],
+    "topics": [
+     "marriage",
+     "family",
+     "women",
+     "children",
+     "textiles",
+     "inheritance",
+     "property"
+    ]
+   },
+   "places": {
+    "catalogue": [
+     "Cairo"
+    ],
+    "found": [
+     "Cairo"
+    ],
+    "missed": []
+   }
+  },
+  {
+   "id": "G0006-3",
+   "pgpid": 35289,
+   "shelfmark": "T-S K25.279",
+   "type": "Letter",
+   "source_url": "https://geniza.princeton.edu/documents/35289/",
+   "arm": "calibration",
+   "english": "Recto. […] in the market […] discord broke out, and they set siege engines against the town. On Simhat Torah they took the town, plundered it and took them captive: him, his brothers, his sister and his distressed wife Sitt al-Rusa, sister of the prince al-Fakhr, may his glory rise. He said they had a son two years old […], like the children […]. […] among the Jews of the town, because she served them. He said, “We were with the townspeople, thousands of women, men and children, being driven before them as on the Day of Resurrection. We reached Wadi Umayr, and the women fell behind because they were worn out from carrying their children. The Tatars took the children and threw them down on the road […]. They took the child [in their hands] and threw him from the shoulder of the woman carrying him. The child cried out, calling ‘Papa! Papa!’ His father Shelomo asked to carry him, but they would not let him. The people and beasts trampled them, along with the children they had thrown down and those who had fallen behind.” His poor, distressed mother kept screaming and screaming, and remained […].\n\nVerso. […] may God Almighty be content with this for us and have mercy on us for His sake and for His servant David's sake. We are in a very difficult situation because of this expulsion [?]. We buy a ratl [unit of weight] of bre[ad] for thirteen qirtas and a half [?]. We are in severe distress. Everything the young prince al-Fakhr, may his glory rise, owned in clothing and otherwise, he sold, and every week he […] and spends it on us. God Almighty […] occupied with medicine, and for that reason his income has fallen [?]. Maintenance used to reach us, but it stopped. If anything arrives it is very little, because [the people] are kept away from us [?], though they show us great affection. The physician Barakat al-Tif'eret, may his Rock preserve him, and the excellent physician […] and other leading men approached me. They said, “We will obtain an official appointment for you, and you will be our head, govern us and manage our affairs.” I thanked them for that […]. When they approached me again and started to take it up, I met with the leading men and others and said, “As much as I am able, from several considerations, first […]”.",
+   "summary": "A witness recounts the capture of a town and the forced march of its people, and the reverse records hardship and a proposed appointment.",
+   "description_fit": "fits",
+   "note": "The attack, captives and aftermath fit. The relationship among the people and the situation after the attack remain partly unclear.",
+   "agreement": "different",
+   "differences": [
+    {
+     "kind": "sense",
+     "mine": "in the market",
+     "reference": "in the sukka",
+     "note": "I read the location differently."
+    },
+    {
+     "kind": "sense",
+     "mine": "distressed wife",
+     "reference": "frail(?) wife",
+     "note": "Physical condition rather than emotion in the reference."
+    },
+    {
+     "kind": "number",
+     "mine": "two years old",
+     "reference": "just over two years old",
+     "note": "I omitted the qualification."
+    },
+    {
+     "kind": "who-did-what",
+     "mine": "because she served them",
+     "reference": "because he served them(?)",
+     "note": "Gender differs in the damaged clause."
+    },
+    {
+     "kind": "sense",
+     "mine": "asked to carry him",
+     "reference": "tried to pick him up",
+     "note": "I supplied a verbal request."
+    },
+    {
+     "kind": "sense",
+     "mine": "this expulsion [?]",
+     "reference": "the inflation",
+     "note": "I read the cause of hardship incorrectly."
+    },
+    {
+     "kind": "sense",
+     "mine": "occupied with medicine",
+     "reference": "[He cannot find?] any work in medicine",
+     "note": "The draft gives a different account of his employment."
+    },
+    {
+     "kind": "sense",
+     "mine": "his income has fallen [?]",
+     "reference": "his livelihood has dried up",
+     "note": "The reference indicates a more complete loss."
+    },
+    {
+     "kind": "negation",
+     "mine": "though they show us great affection",
+     "reference": "they do not show us any great love",
+     "note": "The scholar’s English reads a negation. The catalogue, like my draft, reads a profession of affection."
+    },
+    {
+     "kind": "sense",
+     "mine": "an official appointment",
+     "reference": "a rescript",
+     "note": "The draft misses the written instrument."
+    },
+    {
+     "kind": "sense",
+     "mine": "As much as I am able",
+     "reference": "I may be unable to do this",
+     "note": "I reverse the possible refusal."
+    }
+   ],
+   "record": {
+    "people": [
+     {
+      "name": "Sitt al-Rusa",
+      "role": "mentioned"
+     },
+     {
+      "name": "al-Fakhr",
+      "role": "mentioned"
+     },
+     {
+      "name": "Shelomo",
+      "role": "mentioned"
+     },
+     {
+      "name": "David",
+      "role": "mentioned"
+     },
+     {
+      "name": "Barakat al-Tif'eret",
+      "role": "mentioned"
+     }
+    ],
+    "places": [
+     "Wadi Umayr"
+    ],
+    "dates": [
+     "Simhat Torah"
+    ],
+    "sums": [],
+    "goods": [
+     "bread",
+     "clothing"
+    ],
+    "topics": [
+     "captives",
+     "children",
+     "death",
+     "poverty",
+     "conflict",
+     "food"
+    ]
+   },
+   "places": {
+    "catalogue": [],
+    "found": [],
+    "missed": []
+   }
+  },
+  {
+   "id": "G0006-4",
+   "pgpid": 31286,
+   "shelfmark": "CUL Or.1081 2.59",
+   "type": "Letter",
+   "source_url": "https://geniza.princeton.edu/documents/31286/",
+   "arm": "open",
+   "english": "Recto. With God's help. Today is the first of Sivan in the year 5568. To Messrs. Caro and Francis and Company, may God preserve them. After greetings: by this letter we tell you that on the date stated a boat arrived from Rhodes, with a courier carrying a letter for us and a bill from Yosef and Nasrallah Miski for 150,000 silver pieces. In words, one hundred and fifty thousand silver pieces. The courier who brought it did not wish to travel to Misr [?], so we undertook to send you the bill, for we took from Monsieur Qayun 230 French reales on it. After it reaches your hands, within five days pay them to Khwaja Fantusi and obtain […] from him in the name of Monsieur Qayun. Make the payment […] 230 and do not fail at all. If you are able […] pay them [sooner?], it is better, because […].\n\nShelomo Shizana and Company. Some of the amount […] from what they have […] Miski. They have 652 French reales and 40 silver pieces. In words, six hundred and fifty-two and forty silver pieces against the aforesaid one hundred and fifty thousand.",
+   "summary": "A trading firm reports the arrival of a bill from Rhodes and asks its correspondent to make a payment within five days.",
+   "description_fit": "fits",
+   "note": "The bill, amount, sender and route agree. Courier is only a functional rendering of an uncertain title.",
+   "agreement": null,
+   "differences": [],
+   "record": {
+    "people": [
+     {
+      "name": "Caro",
+      "role": "recipient"
+     },
+     {
+      "name": "Francis",
+      "role": "recipient"
+     },
+     {
+      "name": "Yosef",
+      "role": "mentioned"
+     },
+     {
+      "name": "Nasrallah Miski",
+      "role": "mentioned"
+     },
+     {
+      "name": "Monsieur Qayun",
+      "role": "party"
+     },
+     {
+      "name": "Khwaja Fantusi",
+      "role": "party"
+     },
+     {
+      "name": "Shelomo Shizana",
+      "role": "writer"
+     }
+    ],
+    "places": [
+     "Rhodes"
+    ],
+    "dates": [
+     "first of Sivan in the year 5568"
+    ],
+    "sums": [
+     {
+      "amount": "150000",
+      "unit": "silver pieces",
+      "what": "face value of bill"
+     },
+     {
+      "amount": "230",
+      "unit": "French reales",
+      "what": "sum to pay"
+     },
+     {
+      "amount": "652",
+      "unit": "French reales",
+      "what": "amount held"
+     },
+     {
+      "amount": "40",
+      "unit": "silver pieces",
+      "what": "amount held"
+     }
+    ],
+    "goods": [
+     "bill"
+    ],
+    "topics": [
+     "trade",
+     "debt"
+    ]
+   },
+   "places": {
+    "catalogue": [
+     "Cairo",
+     "Rhodes"
+    ],
+    "found": [
+     "Rhodes"
+    ],
+    "missed": [
+     "Cairo"
+    ]
+   }
+  },
+  {
+   "id": "G0006-5",
+   "pgpid": 2428,
+   "shelfmark": "ENA NS 17.19",
+   "type": "Letter",
+   "source_url": "https://geniza.princeton.edu/documents/2428/",
+   "arm": "open",
+   "english": "Happy is the person who has found wisdom […]. Kindness surrounds one who trusts in the Lord […]. Great peace have those who love Your law […]. Peace, peace to the far and near […]. May many blessings and deliverance soon to come, compassion and awe, peace, quiet, security and the fulfillment of every wish, streams of delight and all the blessings uttered by prophet and seer and by those who offer incense and sprinkle, rest upon the head of the honored master Rabbi Elazar the wise and discerning, the veteran scholar, glory of the elders, crown of the students, the swift scribe versed in the Torah of Moses our teacher, who seeks his God's favor every day, […] son of the honored master […] the pious elder, may he rest in Eden. May God […] and deliver him from dangers all around and grant him the wishes of his heart. Amen, forever.\n\nI tell my dear brother, may God prolong his life and sustain his honor and spare me harm concerning him, that I miss him very, very much. I am sad at being separated from his exalted presence. Do not ask how heavy my heart is for you, or how much I miss you. May God not deprive me of your honored presence. Circumstances kept me too busy to write to you, and I remained at a loss until I sent this, because […] in Banha.\n\nRight margin. Do not ask how heavy [my heart has been since] I heard that you were in Misr and asked about you. Do not ask what pains, illnesses and deaths have befallen us [this year]. […] died on the fifth [?]. May the spirit of the Lord give him rest.\n\nLeft margin. The one who preserves your friendship and acknowledges your kindness, Moshe son of Elazar the teacher.\n\nVerso. I tell you that your family are in […] and have moved from that place to another. They are all very well. May God never deprive them of you. The elder Abu al-Ma'ani ha-Kohen kisses your hands and misses you very, very much. Please make allowances for my ignorance. I wrote this after taking medicine, while ill, and did not know what to write to you. I know you will not hold it against me. May God not deprive me of you or of good reports of you, and may He soon reunite us in the best circumstances. Please send me an answer without fail with the messenger. […] your letter, and do not let news of you cease for me […]. Greetings, and all our friends […]. [My father] sends you warmest greetings. Kiss my lord's hands […]. May your peace increase and never diminish. Amen, forever.\n\nBottom margin, address. May it reach in peace and increase joy, to the respected master Rabbi Elazar the veteran scholar, wise and discerning, may his Rock preserve him. From the one who loves him as his own soul and is his brother, Moshe son of Elazar the teacher.",
+   "summary": "Moshe writes while ill, reports that the recipient’s family is well, and asks for a reply with the messenger.",
+   "description_fit": "partly",
+   "note": "The family, medicine and request fit. My draft reads the Fifth as a day, whereas the catalogue gives it as the name of the deceased.",
+   "agreement": null,
+   "differences": [],
+   "record": {
+    "people": [
+     {
+      "name": "Moshe son of Elazar",
+      "role": "writer"
+     },
+     {
+      "name": "Rabbi Elazar",
+      "role": "recipient"
+     },
+     {
+      "name": "Abu al-Ma'ani ha-Kohen",
+      "role": "mentioned"
+     }
+    ],
+    "places": [
+     "Banha",
+     "Misr"
+    ],
+    "dates": [],
+    "sums": [],
+    "goods": [
+     "medicine"
+    ],
+    "topics": [
+     "family",
+     "illness",
+     "death",
+     "greetings"
+    ]
+   },
+   "places": {
+    "catalogue": [],
+    "found": [],
+    "missed": []
+   }
+  }
+ ]
+}
