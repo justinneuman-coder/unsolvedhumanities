@@ -1,0 +1,590 @@
+{
+ "model": "OpenAI GPT-6",
+ "model_id": "",
+ "agent": "OpenAI Codex",
+ "operator": "Taiwan Reader",
+ "date": "2026-12-23",
+ "images": "yes",
+ "notes": "Unverified AI draft. Three Codex readers checked consecutive sections against all ten Nationaal Archief images. A coordinating pass read the batch in sequence and compared selected handwriting across the page breaks. No prior translation or edition was consulted. Line numbers refer to the supplied HTR. Catchwords are translated once. Dates without a stated year use --MM-DD. Foliation runs from 61 recto to 65 verso. Counts of people and places include repeated references across pages.",
+ "coverage": "complete",
+ "batch": "C1601",
+ "run": "2026-12-23-taiwan-reader-codex",
+ "label": "Unverified. Not yet reviewed by a reader of 17th-century Dutch.",
+ "highlights": [
+  {
+   "scan": "NL-HaNA_1.04.02_3999_0141",
+   "what": "Dry weather leaves the grain mill short of water, and the writers want to use the moat to drive a second mill.",
+   "why": "The writers say the existing mill cannot serve all the free settlers. They rule out a horse mill because it needs too many horses and the local animals are small and weak. The proposal is described in detail, but we do not learn here whether the new mill was built.",
+   "quote": "We intend to put this mill just below the fort and drive it by letting water from the moat run onto the wheel, as we explained at length in our last letter."
+  },
+  {
+   "scan": "NL-HaNA_1.04.02_3999_0142",
+   "what": "Six cases sent to Madagascar for trade came back, and some of the cloth went to dressings at the Cape.",
+   "why": "The writers blame the condition of the sheets. The account continues on the next page, where the sheets take the place of Guinea linen as cloth for plasters. We do not hear the traders in Madagascar give their own reasons.",
+   "quote": "The cases contained mostly coarse bedsheets that were also old and darned."
+  },
+  {
+   "scan": "NL-HaNA_1.04.02_3999_0146",
+   "what": "Three men died on the voyage and about sixteen reached the Cape ill with scurvy.",
+   "why": "The writers expect local greens to help the sick men recover soon enough to sail on. The account neither gives a cause of death for the three men nor tells us whether the patients recovered.",
+   "quote": "Three had died on the way, and about 16 were brought here ill with scurvy."
+  },
+  {
+   "scan": "NL-HaNA_1.04.02_3999_0149",
+   "what": "Three men ask for permission for their wives to join them, and the writers ask for space aboard ship for the women and their children.",
+   "why": "The addresses on this page and the preceding one identify Grietje Willeboorts, Petronella Joosten and Grietje Pieters. The request depends on the women applying. We do not hear them speak, learn how many children there were or find out who travelled.",
+   "quote": "If any or all of these women apply to you, we ask that you allow them to come here with their children to join their husbands and give them room aboard your ships."
+  }
+ ],
+ "pages": 10,
+ "read": 10,
+ "blank": 0,
+ "unreadable": 0,
+ "repeat": 0,
+ "missing": 0,
+ "english_words": 1583,
+ "people": 10,
+ "places": 25,
+ "corrections": 22,
+ "rows": [
+  {
+   "scan": "NL-HaNA_1.04.02_3999_0141",
+   "status": "read",
+   "summary": "An inquiry concerning Dirck Adriaensz Breen found that the proceeds of a public auction after his death had been credited to his account. The writers propose using water from the moat to drive a second grain mill below the fort.",
+   "english": "… Dirck Adriaensz Breen. In your separate letter of 29 November from the Amsterdam Chamber, Your Honours instructed us to report on this matter. We have made inquiries and found that all of them were sold at public auction in the presence of the burgher councillors shortly after his death. The proceeds were credited to his account. For confirmation we refer Your Honours to the relevant papers we are sending with this letter to the Chamber at Amsterdam.\n\nWe find it essential to build a second watermill here. With just one mill we cannot grind grain for all the free settlers, especially in the dry season, when very little water comes down from the mountains. We intend to put this mill just below the fort and drive it by letting water from the moat run onto the wheel, as we explained at length in our last letter. We also think it preferable to a horse mill. Such a mill would need too many horses, and those …",
+   "people": [
+    {
+     "name": "Dirck Adriaensz Breen",
+     "role": "deceased man to whose account the auction proceeds were credited",
+     "line": 2
+    }
+   ],
+   "places": [
+    {
+     "name": "Amsterdam",
+     "line": 4
+    }
+   ],
+   "dates": [
+    {
+     "as_written": "29. 9ber",
+     "normalized": "--11-29",
+     "line": 4
+    }
+   ],
+   "ships": [],
+   "corrections": [
+    {
+     "line": 3,
+     "htr": "J=re",
+     "reading": "p=r",
+     "confidence": "high"
+    },
+    {
+     "line": 26,
+     "htr": "men„",
+     "reading": "meu„",
+     "confidence": "medium"
+    }
+   ],
+   "notes": "Folio 61 recto. The opening is a continuation. The antecedent of ‘alle deselve’ (line 7) lies outside this batch, so what was sold is left unspecified. ‘9ber’ means November. No year is supplied. Compare the abbreviation for ‘per’ in lines 3 and 24. ‘ros meu-’ in line 26 continues as ‘len’ in line 28. The last ‘die’ is repeated at the head of scan 0142.",
+   "repeat_of": null
+  },
+  {
+   "scan": "NL-HaNA_1.04.02_3999_0142",
+   "status": "read",
+   "summary": "The writers promise to assist the St Andries, chartered to bring back goods salvaged from the wreck of the Slooterdijcq. Six cases sent to Madagascar for trade came back because there was no market for the old sheets.",
+   "english": "… here are in any case too small and weak.\n\nYour Honours have chartered the little ship St Andries to salvage and unload the goods, provisions and other equipment from the fluyt Slooterdijcq, wrecked at Cabo Verde, and bring them here. When the St Andries arrives, we will give her every assistance, in accordance with your orders. We will duly fulfil our part of the contract so that the other party will have no grounds for any claim or complaint.\n\nOf the sixteen small cases Commander Lairesse sent us aboard the Velthoentje, we recently sent six to Madagascar for trade. They found no market there. The cases contained mostly coarse bedsheets that were also old and darned. So they were brought back and are now being given here, in place of Guinea linen, to the …",
+   "people": [
+    {
+     "name": "Lairesse",
+     "role": "commander who sent sixteen small cases",
+     "line": 15
+    }
+   ],
+   "places": [
+    {
+     "name": "Cabo Verde",
+     "line": 6
+    },
+    {
+     "name": "Madagascar",
+     "line": 17
+    }
+   ],
+   "dates": [],
+   "ships": [
+    {
+     "name": "St Andries",
+     "line": 3
+    },
+    {
+     "name": "Slooterdijcq",
+     "line": 6
+    },
+    {
+     "name": "Velthoentje",
+     "line": 15
+    }
+   ],
+   "corrections": [
+    {
+     "line": 10,
+     "htr": "contrant",
+     "reading": "contract",
+     "confidence": "high"
+    },
+    {
+     "line": 14,
+     "htr": "Aande",
+     "reading": "Vande",
+     "confidence": "high"
+    },
+    {
+     "line": 19,
+     "htr": "prtiert",
+     "reading": "v[er]tiert",
+     "confidence": "medium"
+    }
+   ],
+   "notes": "Folio 61 verso. The unnamed ‘hem’ in line 11 appears to refer to the other party to the charter. Line 19 has a contracted prefix, as in the word for ‘wrecked’ in line 6. ‘They found no market’ renders the difficulty of disposing of the sheets as trade goods. ‘Guinees Linnen’ is a textile designation. The catchword ‘meester’ is translated with the opening of scan 0143. The brackets in line 19 expand the prefix.",
+   "repeat_of": null
+  },
+  {
+   "scan": "NL-HaNA_1.04.02_3999_0143",
+   "status": "read",
+   "summary": "The returned sheets are being used for medical plasters, though the writers plan to try trading another lot on the island. They request eight guns for two new batteries intended to protect the anchorage and shore.",
+   "english": "… surgeon [?], who uses them as cloth for plasters. We also intend to send another lot to the same island to see whether there might still be a demand for them somewhere [?], before we have to send them home at a loss with the return fleet.\n\nWe have had two batteries built in our new outwork, one on each side of the proposed gate, as Your Honours will probably have seen from the drawing we sent last year. Their stone walls already stand about seven or eight feet high. Our chief aim is to protect the anchorage here and the shore on either side of this fortress as far as we can. We lack the heavy equipment needed for this. We must therefore trouble Your Honours with a most respectful request for eight guns, either of gunmetal or of iron, as you see fit. The farther and more forcefully they can send their shot …",
+   "people": [],
+   "places": [],
+   "dates": [],
+   "ships": [],
+   "corrections": [
+    {
+     "line": 5,
+     "htr": "Isvers",
+     "reading": "ijwers",
+     "confidence": "medium"
+    },
+    {
+     "line": 13,
+     "htr": "7a lb",
+     "reading": "7 a 8",
+     "confidence": "high"
+    },
+    {
+     "line": 25,
+     "htr": "tallen",
+     "reading": "Ballen",
+     "confidence": "high"
+    }
+   ],
+   "notes": "Folio 62 recto. ‘Meester’ is interpreted as a surgeon because ‘plaisterdoeck’ was cloth for applying plasters. No personal name is given. ‘The same island’ refers back to Madagascar (scan 0142, line 17). The spelling of the adverb in line 5 is less certain than its sense. The last numeral in line 13 has two loops, as does the 8 in line 22. Lines 11–12 specify two batteries in all. ‘Metael’ is contrasted with iron. The verb for firing the shot is carried over to scan 0144. Feet are the units of the original, with no conversion to a modern measure.",
+   "repeat_of": null
+  },
+  {
+   "scan": "NL-HaNA_1.04.02_3999_0144",
+   "status": "read",
+   "summary": "The writers propose obtaining gun carriages locally to save space on incoming ships. They renew their request for silver communion vessels and a deep baptismal basin to be made at home.",
+   "english": "… the better we can fire out to sea and keep off any fellows who have designs on this place. We have entered the number of guns on our requisition. We can obtain the necessary gun carriages here and arrange for their manufacture ourselves. This will save space aboard the ships Your Honours send out, as these are bulky items.\n\nWe also continue to urge Your Honours most earnestly to have two small silver cups and one silver plate made at home for the Lord’s Supper, together with a deep basin for baptism. Whenever we have to perform these sacred rites, we lack the proper vessels. We could have them made here if we had all the materials to hand, but in our view the work would be of poorer quality and far too expensive.\n\nWhen we had written this far, …",
+   "people": [],
+   "places": [],
+   "dates": [],
+   "ships": [],
+   "corrections": [
+    {
+     "line": 6,
+     "htr": "woesende",
+     "reading": "wesende",
+     "confidence": "high"
+    }
+   ],
+   "notes": "Folio 62 verso. The opening completes the comparison on scan 0143. The ditto mark in line 15 repeats ‘silver’ for the plate. The text does not specify the metal of the baptismal basin. The verb ‘comt’ at the end of line 24 is rendered with its subject on scan 0145. ‘hier op 7=en’ is a catchword, so the date is recorded on the next scan.",
+   "repeat_of": null
+  },
+  {
+   "scan": "NL-HaNA_1.04.02_3999_0145",
+   "status": "read",
+   "summary": "De Beurs and Loosduijnen reached the Cape two days apart after losing touch at sea. The writers report arrivals, deaths and the health of those aboard, then begin an account of the long-awaited Brederode [?].",
+   "english": "… on 7 April the homeward-bound ship de Beurs arrived here safely. It had left the Batavia roadstead on 30 January last with the fluyt Loosduijnen and had become separated from Loosduijnen at about 14 degrees south of the equator. Loosduijnen, however, also arrived here two days later. Each ship had lost just one man and brought all the others here fit and well. Both your homeward fleets, the first and the last to be sent out, are now here in the roadstead. We trust that the two fleets will join up and continue their voyage together.\n\nThe ship de jonge Prins of the Hoorn Chamber and Meijboom of Enchuijsen also arrived here on 9 April. They had sailed together from ’t Vlie on 8 December last in company with wassende maen and the fluyt Nieuwpoort. The first ship carried 287 people, including [number left blank] soldiers, and reported three deaths. The other carried 55 people and had lost no one. All the survivors were still in good health.\n\nOn the 11th of this month the long-awaited yacht Brederode [?] also …",
+   "people": [],
+   "places": [
+    {
+     "name": "Batavia",
+     "line": 4
+    },
+    {
+     "name": "Hoorn",
+     "line": 16
+    },
+    {
+     "name": "Enchuijsen",
+     "line": 17
+    },
+    {
+     "name": "'t Vlie",
+     "line": 21
+    }
+   ],
+   "dates": [
+    {
+     "as_written": "7=en Appril",
+     "normalized": "--04-07",
+     "line": 2
+    },
+    {
+     "as_written": "den 30. Januarij passado",
+     "normalized": "--01-30",
+     "line": 4
+    },
+    {
+     "as_written": "den 9=en aprill",
+     "normalized": "--04-09",
+     "line": 18
+    },
+    {
+     "as_written": "8=en Xber verleden",
+     "normalized": "--12-08",
+     "line": 20
+    },
+    {
+     "as_written": "11=en deser",
+     "normalized": "--04-11",
+     "line": 27
+    }
+   ],
+   "ships": [
+    {
+     "name": "de Beurs",
+     "line": 3
+    },
+    {
+     "name": "Loosduijnen",
+     "line": 3
+    },
+    {
+     "name": "de jonge Prins",
+     "line": 16
+    },
+    {
+     "name": "Meijboom",
+     "line": 17
+    },
+    {
+     "name": "wassende maen",
+     "line": 19
+    },
+    {
+     "name": "Nieuwpoort",
+     "line": 20
+    },
+    {
+     "name": "Brederode [?]",
+     "line": 27
+    }
+   ],
+   "corrections": [
+    {
+     "line": 3,
+     "htr": "Loosduijnd",
+     "reading": "Loosduijnen",
+     "confidence": "medium"
+    },
+    {
+     "line": 6,
+     "htr": "Lime",
+     "reading": "Linie",
+     "confidence": "high"
+    },
+    {
+     "line": 22,
+     "htr": "Jaer onder",
+     "reading": "daer onder",
+     "confidence": "high"
+    },
+    {
+     "line": 27,
+     "htr": "brederede",
+     "reading": "Brederode",
+     "confidence": "medium"
+    }
+   ],
+   "notes": "Folio 63 recto. 'Jacht' on line 26 is a type of sailing vessel, not a modern pleasure yacht. The opening completes the sentence begun on 0144. Loosduijnen is abbreviated at the right edge of line 3 and written out on line 6. The 4 in 14 (line 5) has a short straight downstroke, unlike the 9 in the arrival date on line 18. On line 22 a space between 'daer onder' and 'soldaten' contains no visible figure. The figure 287 is not a count of soldiers. The name on line 27 has an ink blot or alteration. Line 28 anticipates 0146 and the isolated fragments on lines 29–31 do not form part of the body text. No year is supplied. The month of '11en deser' follows from 9 April above. Xber means December.",
+   "repeat_of": null
+  },
+  {
+   "scan": "NL-HaNA_1.04.02_3999_0146",
+   "status": "read",
+   "summary": "Three men died on the voyage and about 16 arrived ill with scurvy. The writers expect their greens to help the sick recover and fear a shortage if they cannot secure more food.",
+   "english": "… arrived here safely. It had sailed with de Paerl [?] and others from ’t Vlie and Zeelant on 30 September and 27 November. It carried 153 men in the Company’s pay, including 32 soldiers. Three had died on the way, and about 16 were brought here ill with scurvy. Our greens are a good remedy for scurvy and should soon get them back on their feet. They should then be able to continue their voyage to Batavia this week or shortly after the homeward fleet leaves.\n\nBy the last two homeward-bound ships from Batavia, the Honourable Governor-General and the Councillors of the Indies were pleased to send us eight lasts of rice. This will barely suffice for the colony, particularly if the ships from home cannot spare any ship’s biscuit for us to unload. We therefore fear that if the trade with Madagascar fails, we may in the end find ourselves in some distress, God forbid, for we have to use this rice not only to feed …",
+   "people": [],
+   "places": [
+    {
+     "name": "'t Vlie",
+     "line": 2
+    },
+    {
+     "name": "Zeelant",
+     "line": 3
+    },
+    {
+     "name": "Batavia",
+     "line": 12
+    },
+    {
+     "name": "Madagascar",
+     "line": 22
+    }
+   ],
+   "dates": [
+    {
+     "as_written": "den 30=en september",
+     "normalized": "--09-30",
+     "line": 1
+    },
+    {
+     "as_written": "27=en November",
+     "normalized": "--11-27",
+     "line": 2
+    }
+   ],
+   "ships": [
+    {
+     "name": "de Paerl [?]",
+     "line": 1
+    }
+   ],
+   "corrections": [
+    {
+     "line": 1,
+     "htr": "paert",
+     "reading": "Paerl",
+     "confidence": "medium"
+    },
+    {
+     "line": 24,
+     "htr": "Godprhoede",
+     "reading": "God v[er]hoede",
+     "confidence": "medium"
+    }
+   ],
+   "notes": "Continues the arrival of the jacht on 0145. The last letter of Paerl on line 1 looks like a looped l, not the crossed t seen in 'met' on the same line. The text groups the two departure dates and places without spelling out who left each place. No year is given. The record does not identify the dead or say what caused their deaths. Recovery is anticipated, not reported. A last is a historical unit of measure, left unconverted here. The catchword 'dese' leads into 0147. Brackets in the corrections expand a contraction. The first date begins on line 1 and continues on line 2.",
+   "repeat_of": null
+  },
+  {
+   "scan": "NL-HaNA_1.04.02_3999_0147",
+   "status": "read",
+   "summary": "The same rice must supply the settlement, Mauritius and ’t Waterhoen. The writers describe ruined cargo and missing supplies, then introduce a council hearing for residents.",
+   "english": "… this settlement but also, by your orders, to supply Mauritius. The little fluyt ’t Waterhoen must be provisioned with it as well. You can well imagine what a position this will leave us in here on this barren headland [?]. It would therefore have been very welcome if Their Honours at Batavia had once again sent us a good quantity of rice by a small ship, since rice was very cheap there and could be had at a reasonable price. Such a vessel could also have brought us all the cloth and other goods we had requested in better condition than they came to us, divided among the ships of the homeward fleet.\n\nMany goods, indeed whole bales, got wet, rotted and were ruined. We also have to do without many necessities, including wax for candles, spices and other supplies. Apparently there was too little space to send them here, and we are now in great difficulty for want of them.\n\nAt the council meeting here that Commissioner Steur had called to hear the residents, …",
+   "people": [
+    {
+     "name": "Steur",
+     "role": "commissioner",
+     "line": 28
+    }
+   ],
+   "places": [
+    {
+     "name": "Mauritius",
+     "line": 3
+    },
+    {
+     "name": "Batavia",
+     "line": 11
+    }
+   ],
+   "dates": [],
+   "ships": [
+    {
+     "name": "'t Waterhoen",
+     "line": 6
+    }
+   ],
+   "corrections": [
+    {
+     "line": 8,
+     "htr": "harrenhoeck",
+     "reading": "barrenhoeck",
+     "confidence": "medium"
+    },
+    {
+     "line": 26,
+     "htr": "prlegen",
+     "reading": "v[er]legen",
+     "confidence": "medium"
+    },
+    {
+     "line": 28,
+     "htr": "steurg",
+     "reading": "steur",
+     "confidence": "high"
+    }
+   ],
+   "notes": "Folio 64. The rice is the eight lasts sent from Batavia on 0146. The isolated 'fl' on HTR line 5 duplicates the start of 'fluijtje' on line 6. 'Barrenhoeck' on line 8 is tentative. 'Cleden' on line 15 is taken to mean cloth. The commissioner's title is on line 27 and his name on line 28, also written 'steur' on 0149, line 26. The last sentence continues on 0148. The prefix in line 26 is contracted. 'This barren headland' may convey the writers’ sense of isolation.",
+   "repeat_of": null
+  },
+  {
+   "scan": "NL-HaNA_1.04.02_3999_0148",
+   "status": "read",
+   "summary": "The council agrees to mention requests for permission for the men's wives to come to the Cape. The first two requests give the names and addresses of Petronella Joosten in Middelburch and Grietje Pieters in Utrecht.",
+   "english": "… the following men appeared. They earnestly asked us for letters of recommendation so that their wives might more readily obtain permission to come here. Since His Honour and we alike considered this a good and useful thing, we agreed to mention their requests in this letter. Their names follow.\n\nGabriel Joosten of Wijnoxbergen, a corporal in the Company's service and also a bookbinder, asks that his wife Petronella Joosten be allowed to come here. She lives in the Lambrechstraet in Middelburch, opposite ’t witte brootskint.\n\nAndries Roeloffsz of Hilversum, a free farmer, likewise asks to have his wife Grietje Pieters here with him. She lives outside the stolsteech poort [?] in Utrecht, next to het rode hart.",
+   "people": [
+    {
+     "name": "Gabriel Joosten",
+     "role": "Company corporal and bookbinder",
+     "line": 13
+    },
+    {
+     "name": "Petronella Joosten",
+     "role": "wife of Gabriel Joosten",
+     "line": 16
+    },
+    {
+     "name": "Andries Roeloffsz",
+     "role": "free farmer",
+     "line": 20
+    },
+    {
+     "name": "Grietje Pieters",
+     "role": "wife of Andries Roeloffsz",
+     "line": 22
+    }
+   ],
+   "places": [
+    {
+     "name": "Wijnoxbergen",
+     "line": 13
+    },
+    {
+     "name": "Lambrechstraet",
+     "line": 17
+    },
+    {
+     "name": "'t witte brootskint",
+     "line": 17
+    },
+    {
+     "name": "Middelburch",
+     "line": 18
+    },
+    {
+     "name": "Hilversum",
+     "line": 21
+    },
+    {
+     "name": "stolsteech poort [?]",
+     "line": 23
+    },
+    {
+     "name": "Utrecht",
+     "line": 24
+    },
+    {
+     "name": "het rode hart",
+     "line": 24
+    }
+   ],
+   "dates": [],
+   "ships": [],
+   "corrections": [],
+   "notes": "Continues the council sentence on scan 0147. The men ask for letters of recommendation. The undertaking recorded here is to mention the matter in this letter. The two landmarks in the addresses are left in Dutch. The second man's name spans lines 20–21. Line 25 is a catchword repeated at the top of 0149. The exact spelling of the gate name on line 23 is difficult to determine. The manuscript may have stoeste(e)ch rather than the HTR form stolsteech.",
+   "repeat_of": null
+  },
+  {
+   "scan": "NL-HaNA_1.04.02_3999_0149",
+   "status": "read",
+   "summary": "A third request names Grietje Willeboorts. The writers ask for passage for the women and their children, report sending the accounts and requisition aboard the Maersseveen and begin an account of Commissioner Steur's departure.",
+   "english": "Leendert [?] Leenderts of Velsen, a free burgher who is also willing to take up land, makes the same request for his wife Grietje Willeboorts, who lives by the church in Velsen.\n\nIf any or all of these women apply to you, we ask that you allow them to come here with their children to join their husbands and give them room aboard your ships.\n\nWe have packed all our papers for the past year, including the trade, pay and expense books, together with various loose papers and documents, in a small chest and sent it to you aboard the Maersseveen. Enclosed with them is our requisition listing the goods we hope you will supply us with for the coming year. The other Chambers will also receive the letters and documents customarily sent to them each year.\n\nCommissioner Steur, having now done everything …",
+   "people": [
+    {
+     "name": "Leendert [?] Leenderts",
+     "role": "free burgher willing to take up land",
+     "line": 2
+    },
+    {
+     "name": "Grietje Willeboorts",
+     "role": "wife of the free burgher from Velsen",
+     "line": 5
+    },
+    {
+     "name": "Steur",
+     "role": "commissioner",
+     "line": 26
+    }
+   ],
+   "places": [
+    {
+     "name": "Velsen",
+     "line": 3
+    },
+    {
+     "name": "Velsen",
+     "line": 6
+    }
+   ],
+   "dates": [],
+   "ships": [
+    {
+     "name": "Maersseveen",
+     "line": 22
+    }
+   ],
+   "corrections": [
+    {
+     "line": 6,
+     "htr": "Vessers",
+     "reading": "Velsen",
+     "confidence": "high"
+    }
+   ],
+   "notes": "Folio 65. The first name in line 2 may also be read Leondert. It is followed by the very similar patronymic Leenderts. In line 6 the looped l, long s and final n agree with Velsen in line 3. The children are neither named nor counted. The request is conditional and the outcome is not recorded here. Line 27 anticipates scan 0150. The isolated marks after it do not form part of the letter.",
+   "repeat_of": null
+  },
+  {
+   "scan": "NL-HaNA_1.04.02_3999_0150",
+   "status": "read",
+   "summary": "After replacing sick men, the commissioner goes aboard and the council plans to sail the next day with eleven ships if conditions permit. Provisioning the fleet has left little livestock for other ships.",
+   "english": "… here at the Cape that his commission required of him, took his leave and went aboard. Before leaving he had removed some sick men who were unfit for service from the ships' muster rolls and ordered healthy men aboard in their place. Some came from the shore establishment here, where they had completed their terms and been relieved of duty, and others from the Waterhoen.\n\nOn board, the full council decided that, wind and weather permitting, they would weigh anchor tomorrow and in God's name set out and continue their voyage to our dear homeland with this valuable fleet of eleven ships.\n\nMeanwhile they are taking fresh provisions aboard for the voyage, including all kinds of garden produce and the remaining livestock. Some of the ships have been here for about a month. During the fleet's stay our livestock has dwindled so much that we hardly know how we can supply the other ships from home as well. Apart from the plough animals, we now have no more than twenty to thirty calves and forty sheep left, not counting what we still have on robben Eijlant. But we will …",
+   "people": [],
+   "places": [
+    {
+     "name": "Caep",
+     "line": 1
+    },
+    {
+     "name": "robben Eijlant",
+     "line": 27
+    }
+   ],
+   "dates": [],
+   "ships": [
+    {
+     "name": "Waterhoen",
+     "line": 7
+    }
+   ],
+   "corrections": [
+    {
+     "line": 4,
+     "htr": "schepensdie",
+     "reading": "schepen (die",
+     "confidence": "high"
+    },
+    {
+     "line": 10,
+     "htr": "weeren wint",
+     "reading": "weer en wint",
+     "confidence": "high"
+    },
+    {
+     "line": 26,
+     "htr": "str",
+     "reading": "stx",
+     "confidence": "medium"
+    }
+   ],
+   "notes": "The subject is Commissioner Steur, named on 0149, line 26. The interlinear words at lines 16 and 23 belong after ververssinge in line 17 and schepens in line 24 respectively. The first digit of 40 in line 26 has a straight descender. Compare 14 on 0145 line 5 and the folio number 64 on 0147 with the long curved tail of 9 on 0145 line 18. No absolute date is given for tomorrow. Line 29 is the catchword Echter. The sentence continues beyond this batch.",
+   "repeat_of": null
+  }
+ ]
+}
