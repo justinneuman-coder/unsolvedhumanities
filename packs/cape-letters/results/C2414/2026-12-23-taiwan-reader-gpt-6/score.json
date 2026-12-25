@@ -1,0 +1,562 @@
+{
+ "model": "OpenAI GPT-6",
+ "model_id": "",
+ "agent": "OpenAI Codex",
+ "operator": "Taiwan Reader",
+ "date": "2026-12-23",
+ "images": "yes",
+ "notes": "Unverified draft. I checked the ten supplied Nationaal Archief record and scan identifiers, inspected all ten photographs and compared the six written pages with the supplied HTR, including enlarged details and the entries carried between pages. The four unwritten sides have no independent text. No repeated scan in this batch. References use the supplied HTR line numbers even when its reading order separates the columns. Where ruled accounts run down the page I have put figures back beside the entries they belong to. Amounts after ƒ are guilders, stuivers and, where present, penningen, in that order, separated by points. Historical weights and measures are retained. No enslaved person is explicitly identified or counted on these pages. No published edition or translation was consulted.",
+ "coverage": "complete",
+ "batch": "C2414",
+ "run": "2026-12-23-taiwan-reader-gpt-6",
+ "label": "Unverified. Not yet reviewed by a reader of 17th-century Dutch.",
+ "highlights": [
+  {
+   "scan": "NL-HaNA_1.04.02_4003_2036",
+   "what": "The Mauritius receipt deducts 72 guilders for sixty pairs of stockings that never arrived in the recipient's hands.",
+   "why": "The preceding page prices the good pairs separately from damaged ones. At one guilder and four stuivers per pair the missing goods account for all 72 guilders. The reason for the short delivery is left open.",
+   "quote": "Deduct ƒ72 for the 60 pairs of good ferose [?] stockings he did not receive, at ƒ1.4 per pair."
+  },
+  {
+   "scan": "NL-HaNA_1.04.02_4003_2039",
+   "what": "The Cape administration sent surplus stores to Ceylon after the garrison was reduced.",
+   "why": "The Company's estimate of how long the stock would last explains why it wanted the goods shipped away. This account gives neither actual future consumption nor the recipients' view of the shipment.",
+   "quote": "The warehouses here were found to have such an abundance of these goods that, with our garrison being reduced, we could not use them up in fifteen or twenty years."
+  },
+  {
+   "scan": "NL-HaNA_1.04.02_4003_2040",
+   "what": "A cask contained twenty-six hats sorted by colour and fashion.",
+   "why": "The clerk separated the new fashion from the old while charging one price for all twenty-six hats. The counts and total value help recover a damaged machine reading, but the styles are not described.",
+   "quote": "Six grey hats and fourteen black ones are in the new fashion, and six more black ones are in the old fashion."
+  }
+ ],
+ "pages": 10,
+ "read": 6,
+ "blank": 4,
+ "unreadable": 0,
+ "repeat": 0,
+ "missing": 0,
+ "english_words": 1394,
+ "people": 13,
+ "places": 17,
+ "corrections": 30,
+ "rows": [
+  {
+   "scan": "NL-HaNA_1.04.02_4003_2031",
+   "status": "blank",
+   "summary": "Blank page.",
+   "english": "",
+   "people": [],
+   "places": [],
+   "dates": [],
+   "ships": [],
+   "corrections": [],
+   "notes": "The small dark mark low on the right is a blot. No writing on the page itself.",
+   "repeat_of": null
+  },
+  {
+   "scan": "NL-HaNA_1.04.02_4003_2032",
+   "status": "blank",
+   "summary": "Blank page.",
+   "english": "",
+   "people": [],
+   "places": [],
+   "dates": [],
+   "ships": [],
+   "corrections": [],
+   "notes": "Faint reversed impressions in two blocks correspond to writing on the facing page. There is no independent entry here.",
+   "repeat_of": null
+  },
+  {
+   "scan": "NL-HaNA_1.04.02_4003_2033",
+   "status": "read",
+   "summary": "Two masters each acknowledge receiving 200 pieces of ebony for the homeward voyage. The first consignment is for Amsterdam and the second for Middelburgh in Zeelant.",
+   "english": "I, the undersigned Cornelis swart, master of the fluyt called den Vergulden Tijger [?] (may God preserve her), am now lying ready to sail from here to continue our voyage home with the first fair wind God grants us. I acknowledge that, by order of the Honourable Cornelis van Quaelbergh, commander at Cabo de Boa Esperance, I have received below the deck of the said ship two hundred pieces of ebony. If we arrive safely, I promise to deliver them to the honourable directors of the General Chartered Dutch East India Company, Amsterdam Chamber, or to their deputies there, where I am due to discharge my cargo. In witness of this, three bills of lading of the same tenor have been drawn up. Once one has been honoured, the others are to be held null and void. At Fort de goede hope, 18 March 1668. Signed, Cornelis Jacobsz swart.\n\nI, the undersigned robbert Carus, master of the ship called twapen van Middelburgh (may God preserve her), am now lying ready to sail from here to continue our voyage home with the first fair wind God grants us. I acknowledge that, by order of the Honourable Cornelis van Quaelbergh, commander at Cabo de Boa Esperance, I have received below the deck of the said ship two hundred pieces of ebony. If we arrive safely, I promise to deliver them to the honourable directors of the Dutch East India Company, Middelburgh Chamber in Zeelant, or to their deputies there, where I am due to discharge my cargo.",
+   "people": [
+    {
+     "name": "Cornelis swart",
+     "role": "master of den Vergulden Tijger [?], named Cornelis Jacobsz swart in the copied signature on lines 21–22",
+     "line": 1
+    },
+    {
+     "name": "Cornelis van Quaelbergh",
+     "role": "commander at Cabo de Boa Esperance who ordered both shipments",
+     "line": 6
+    },
+    {
+     "name": "robbert Carus",
+     "role": "master of twapen van Middelburgh",
+     "line": 23
+    }
+   ],
+   "places": [
+    {
+     "name": "Cabo de Boa Esperance",
+     "line": 7
+    },
+    {
+     "name": "Amsterdam",
+     "line": 15
+    },
+    {
+     "name": "fort de goede hope",
+     "line": 20
+    },
+    {
+     "name": "Middelburgh",
+     "line": 34
+    },
+    {
+     "name": "Zeelant",
+     "line": 34
+    }
+   ],
+   "dates": [
+    {
+     "as_written": "18 maert ao. 1668",
+     "normalized": "1668-03-18",
+     "line": 21
+    }
+   ],
+   "ships": [
+    {
+     "name": "den Vergulden Tijger [?]",
+     "line": 2
+    },
+    {
+     "name": "twapen van Middelburgh",
+     "line": 24
+    }
+   ],
+   "corrections": [
+    {
+     "line": 23,
+     "htr": "scheve",
+     "reading": "schepe",
+     "confidence": "high"
+    },
+    {
+     "line": 28,
+     "htr": "Guaelbergh",
+     "reading": "Quaelbergh",
+     "confidence": "high"
+    }
+   ],
+   "notes": "The folded upper corner hides the end of the first ship's name in line 2. The reading Vergulden is a reconstruction from the visible beginning and the continuation den Tijger on line 3. The first signature gives the patronymic omitted in line 1. Line 10 is a dash at the end of the preceding row. The catchword des in line 37 recurs at the start of scan 2034, where the second bill is completed and dated. The formula was get. introduces copied signatures.",
+   "repeat_of": null
+  },
+  {
+   "scan": "NL-HaNA_1.04.02_4003_2034",
+   "status": "read",
+   "summary": "The page completes robbert Carus's bill. A further bill, for den Hollantse Tuijn, records a cask containing 47 lb net and 317 pieces of ebony for Amsterdam, with a signature in place of the absent master.",
+   "english": "In witness of this, three bills of lading of the same tenor have been drawn up. Once one has been honoured, the others are to be held null and void. At Fort de goede hope, 18 March 1668. Signed, robbert Carus.\n\nI, the undersigned willem van Teijlingen, master of the ship called den Hollantse Tuijn (may God preserve her), am now lying ready to sail from here to undertake the rest of our voyage home with the first fair wind God grants us. I hereby acknowledge that, by order of the Honourable Cornelis van Quaelbergh, commander at Cabo de Boa Esperance, I have received below the deck of the said ship a half-aam cask of Amber de noir (black ambergris [?]), containing 47 lb net, and 317 pieces of ebony. I promise to deliver all of this to the honourable directors of the General Chartered East India Company, Amsterdam Chamber, or to their deputies there, where I am due to discharge my cargo. In witness of this, three bills of lading of the same tenor have been drawn up. Once one has been honoured, the others are to be held null and void. At Fort de goede hope, 18 March 1668.\n\nBelow this was written, “By order of the Honourable Admiral, signed in place of the aforesaid master owing to his absence.” Signed, J. G. [?] Groenevelt.",
+   "people": [
+    {
+     "name": "robbert Carus",
+     "role": "master whose bill began on the preceding page",
+     "line": 6
+    },
+    {
+     "name": "willem van Teijlingen",
+     "role": "master of den Hollantse Tuijn",
+     "line": 7
+    },
+    {
+     "name": "Cornelis van Quaelbergh",
+     "role": "commander at Cabo de Boa Esperance",
+     "line": 13
+    },
+    {
+     "name": "J. G. [?] Groenevelt",
+     "role": "signed by order of the admiral in place of the absent master",
+     "line": 31
+    }
+   ],
+   "places": [
+    {
+     "name": "fort de goede hope",
+     "line": 4
+    },
+    {
+     "name": "Cabo de Boa Esperance",
+     "line": 14
+    },
+    {
+     "name": "Amsterdam",
+     "line": 20
+    }
+   ],
+   "dates": [
+    {
+     "as_written": "den 18 maert 1668",
+     "normalized": "1668-03-18",
+     "line": 5
+    },
+    {
+     "as_written": "18 maert 1668",
+     "normalized": "1668-03-18",
+     "line": 28
+    }
+   ],
+   "ships": [
+    {
+     "name": "den Hollantse Tuijn",
+     "line": 9
+    }
+   ],
+   "corrections": [],
+   "notes": "Lines 1–6 continue the bill begun on scan 2033. In line 16 the commodity is written as Amberde noir. Its identification is tentative. The half-aam is the cask measure and 47 lb the stated net weight. The second initial in the copied signature is less clear than the surname. No reason for the master's absence is given.",
+   "repeat_of": null
+  },
+  {
+   "scan": "NL-HaNA_1.04.02_4003_2035",
+   "status": "read",
+   "summary": "An invoice for goods to be distributed to the Mauritius garrison distinguishes good, partly spoiled and entirely spoiled stockings. It also lists provisions, seed for planting, tobacco and tableware.",
+   "english": "918\n\nInvoice for the following clothing, provisions, materials and other articles shipped by order of Commander Jacob Borghorst aboard the hoeker d' poelsnip, leaving here for the island of Mauritius, under a bill of lading from the officer in charge, Dirck Jansz smient, who is also going there from here. He is to distribute them among the members of the garrison there in accordance with his instructions and orders, at the prices set out below.\n\nAt Fort de goede hope, [day left blank] June 1668.\n\nShipped by the storekeeper\n36 ready-made shirts at ƒ1.10 each, ƒ54\n5 pieces of Guinea cloth at ƒ12, ƒ60\n180 pairs of ferose [?] stockings, as follows\n60 good pairs at ƒ1.4, ƒ72\n120 partly spoiled pairs at 12 stuivers, ƒ72\nTogether, ƒ144\nA lot entirely spoiled, unvalued\n25 pieces of gingham at ƒ6.4, ƒ155\n30 pieces of sailcloth at ƒ2, ƒ60\n10 lb of thread at ƒ3.4, ƒ32\n2 gross of buttons at ƒ2.14, ƒ5.8\nSubtotal, ƒ510.8\n\nBy the steward\n3 lasts of rice at ƒ72, entered as ƒ225\n600 lb of hard biscuit at 1 stuiver, ƒ30\n1 legger of arrack, ƒ90\n2 half-aams of Spanish wine\n1 half-aam of brandy\n1 half-aam of vinegar\n1,760 lb of salt\n1 cask of bacon\n1 half [measure unspecified] of olive oil\n1 half-aam of train oil, ƒ10\n176 lb of black sugar in a canasser basket, ƒ17.12\n190 lb of flour, unvalued\n4 bundles of rattan, ƒ1.4\nFor planting, ½ schepel of Turkish beans, ƒ2.8, ½ schepel of wheat, ƒ1, and ½ schepel of peas, ƒ0.15\n12 lb of Virginia tobacco at ƒ2, ƒ24\n100 lb of Manila tobacco at ƒ2, ƒ200\n12 saucers, 6 dishes and 6 earthenware jugs, unvalued\n1 gross of tobacco pipes, ƒ3\nSubtotal, ƒ604.19\nTotal, ƒ1,115.7",
+   "people": [
+    {
+     "name": "Jacob Borghorst",
+     "role": "commander who ordered the shipment",
+     "line": 4
+    },
+    {
+     "name": "Dirck Jansz smient",
+     "role": "officer in charge travelling to Mauritius to distribute the goods",
+     "line": 7
+    }
+   ],
+   "places": [
+    {
+     "name": "mauritius",
+     "line": 6
+    },
+    {
+     "name": "fort de goede hope",
+     "line": 13
+    }
+   ],
+   "dates": [
+    {
+     "as_written": "Junij ao. 1668",
+     "normalized": "1668-06",
+     "line": 14
+    }
+   ],
+   "ships": [
+    {
+     "name": "d' poelsnip",
+     "line": 5
+    }
+   ],
+   "corrections": [
+    {
+     "line": 1,
+     "htr": "8",
+     "reading": "918",
+     "confidence": "high"
+    },
+    {
+     "line": 16,
+     "htr": "36 8",
+     "reading": "36 ps",
+     "confidence": "high"
+    },
+    {
+     "line": 21,
+     "htr": "180 Sr.",
+     "reading": "180 pr.",
+     "confidence": "high"
+    },
+    {
+     "line": 27,
+     "htr": "25 vs.",
+     "reading": "25 ps.",
+     "confidence": "high"
+    },
+    {
+     "line": 28,
+     "htr": "30 vs.",
+     "reading": "30 ps.",
+     "confidence": "high"
+    },
+    {
+     "line": 44,
+     "htr": "traau",
+     "reading": "traan",
+     "confidence": "high"
+    },
+    {
+     "line": 45,
+     "htr": "6 lb",
+     "reading": "176 lb",
+     "confidence": "high"
+    },
+    {
+     "line": 49,
+     "htr": "d. o tarruw.",
+     "reading": "½ do. tarruw.",
+     "confidence": "high"
+    },
+    {
+     "line": 50,
+     "htr": "2 do. erreten",
+     "reading": "½ do. erreten",
+     "confidence": "high"
+    },
+    {
+     "line": 56,
+     "htr": "vijven",
+     "reading": "pijpen",
+     "confidence": "high"
+    }
+   ],
+   "notes": "The day is left open before Junij on the photograph. The receipt on scan 2036 is dated 28 June. The descriptive term ferose may mean Faroese. The 60 good pairs initially valued at ƒ72 are deducted on the next page. In line 33 the rate reads ƒ72 and the right-hand figure is ƒ225. Three times 72 is 216, but the steward's subtotal uses 225. Both original figures are retained. The HTR has detached several quantities and prices. Lines 48–50 share the brace marked for planting. In line 52 Manila modifies the tobacco named immediately above.",
+   "repeat_of": null
+  },
+  {
+   "scan": "NL-HaNA_1.04.02_4003_2036",
+   "status": "read",
+   "summary": "After listing ship's stores, tools, medicines and other supplies, the invoice deducts ƒ72 for 60 pairs of stockings that were not received. Dirck Jansz Smient acknowledges receipt of the goods for distribution on Mauritius.",
+   "english": "Brought forward, ƒ1,115.7\n\nShip's stores\n½ barrel of pitch, ½ barrel of tar, ½ barrel of rosin and 1 coil of hawser, unvalued\n6 skeins of sail twine, ƒ3\n\nMaterials\n4 sacks of smiths' coal\n1 anvil\n6 cooks' hatchets\n6 notching axes\n100 lb of assorted nails\n1 bench vice\n1 lifting jack\n[Weight left blank] lb of steel in 1 bundle\n4½ lb of the same in 6 small bars\n24 skinning knives at 6 stuivers each, ƒ7.4\n6 bundles of match cord\n100 flints\nA lot of pattentesen [?] and garden seeds, unvalued\n1 small chest of medicines\n1 bundle of pens, 4 quires of paper and some ink, unvalued\n1 small cask of assorted shot\n\nSubtotal added, ƒ10.4\nTotal, ƒ1,125.11\n\nDeduct ƒ72 for the 60 pairs of good ferose [?] stockings he did not receive, at ƒ1.4 per pair.\nBalance, ƒ1,053.11\n\nI, the undersigned, acknowledge having received in good condition all the aforesaid goods, provisions, materials and other articles as set out in this invoice, to distribute them as required on the island of Mauritius in accordance with my instructions.\n\nDone at Fort de goede hope on 28 June 1668.\nSigned, Dirck Jansz Smient.",
+   "people": [
+    {
+     "name": "Dirck Jansz Smient",
+     "role": "signatory acknowledging receipt for distribution on Mauritius",
+     "line": 45
+    }
+   ],
+   "places": [
+    {
+     "name": "Mauritius",
+     "line": 40
+    },
+    {
+     "name": "fort de goede hope",
+     "line": 43
+    }
+   ],
+   "dates": [
+    {
+     "as_written": "28 Junij ao. 1668",
+     "normalized": "1668-06-28",
+     "line": 44
+    }
+   ],
+   "ships": [],
+   "corrections": [
+    {
+     "line": 19,
+     "htr": "24 l",
+     "reading": "24 ps",
+     "confidence": "high"
+    },
+    {
+     "line": 33,
+     "htr": "60 lr.",
+     "reading": "60 pr.",
+     "confidence": "high"
+    },
+    {
+     "line": 35,
+     "htr": "1„4½ pr",
+     "reading": "1„4 't pr",
+     "confidence": "medium"
+    },
+    {
+     "line": 43,
+     "htr": "hove",
+     "reading": "hope",
+     "confidence": "high"
+    }
+   ],
+   "notes": "The line for steel in one bundle has a pound sign but no visible numeral. The next line gives 4½ lb in six small bars. The item beside the garden seeds on line 22 remains unidentified. The two positive charges, ƒ3 and ƒ7.4, account for the whole ƒ10.4 subtotal beside the last row. That subtotal is not a separate price for the shot. Lines 33–35 refer back to the 60 good pairs on scan 2035. The sign after ƒ1.4 introduces the unit per pair. The rate and the deduction agree with the preceding invoice.",
+   "repeat_of": null
+  },
+  {
+   "scan": "NL-HaNA_1.04.02_4003_2037",
+   "status": "blank",
+   "summary": "Blank page.",
+   "english": "",
+   "people": [],
+   "places": [],
+   "dates": [],
+   "ships": [],
+   "corrections": [],
+   "notes": "The figures at the extreme left and the few strokes exposed at the right edge are on other leaves. The faint show-through does not form a separate entry on this page.",
+   "repeat_of": null
+  },
+  {
+   "scan": "NL-HaNA_1.04.02_4003_2038",
+   "status": "blank",
+   "summary": "Blank page.",
+   "english": "",
+   "people": [],
+   "places": [],
+   "dates": [],
+   "ships": [],
+   "corrections": [],
+   "notes": "Faint reversed writing and ruling are visible. The ink at the extreme right belongs to the facing page.",
+   "repeat_of": null
+  },
+  {
+   "scan": "NL-HaNA_1.04.02_4003_2039",
+   "status": "read",
+   "summary": "The Cape is sending surplus stock to Rijckloff van Goens or his deputies because the reduced garrison could not use it before it spoiled. The first two cases contain English broadcloth and black Turkish camlet.",
+   "english": "919\n\nInvoice and bills of lading for the following cash and merchandise loaded by order of the Honourable Jacob Borghorst, commander at Cabo de Boa Esperance, aboard the fluyt de beemster, whose master is Jan barentsz van doelen. The consignment is addressed to the Honourable Rijckloff van Goens, ordinary member of the Council of India and governor of the island of Ceijlon, the coast of mallebaer and the trading posts under their jurisdiction, or to his deputies there.\n\nThe warehouses here were found to have such an abundance of these goods that, with our garrison being reduced, we could not use them up in fifteen or twenty years. In the meantime they would spoil, to the loss of the Honourable Company. They consist of the following.\n\nAt Fort de goede Hoope, 18 September 1668.\n\nNo. B. One case of cloth, with lengths and costs as follows.\n6 pieces of coloured English broadcloth\nNo. 252, 48 ells\nNo. 247, 48½\nNo. 245, 45¼\nNo. 272, 47¼\nNo. 249, 48½\nNo. 246, 51¼\n288¾ ells at ƒ3 per ell, ƒ866.5\nConvoy duty, ƒ17.6\n140 lb of lead in the case, ƒ14\nSubtotal, ƒ897.11\n\nNo. A [?]. Three pieces of coloured English broadcloth and two pieces of black Turkish camlet in one case, with lengths and costs as follows.\nNo. 2727, 39½ ells\nNo. 2739, 37\nNo. 2270, 44¼\n120¾ ells of broadcloth at ƒ6¼, entered as ƒ784.17.8\n37½ and 37 ells of camlet\n74½ ells of camlet at ƒ2.12 per ell, ƒ193.14\nSubtotal, ƒ978.11.8\n\nCarried forward, ƒ1,876.2.8",
+   "people": [
+    {
+     "name": "Jacob Borghorst",
+     "role": "commander at Cabo de Boa Esperance who ordered the shipment",
+     "line": 4
+    },
+    {
+     "name": "Jan barentsz van doelen",
+     "role": "master of de beemster",
+     "line": 7
+    },
+    {
+     "name": "Rijckloff van Goens",
+     "role": "ordinary councillor of India and governor of Ceijlon, the mallebaer coast and dependent trading posts",
+     "line": 8
+    }
+   ],
+   "places": [
+    {
+     "name": "Cabo de Boa Esperance",
+     "line": 5
+    },
+    {
+     "name": "India",
+     "line": 9
+    },
+    {
+     "name": "Ceijlon",
+     "line": 9
+    },
+    {
+     "name": "mallebaer",
+     "line": 10
+    },
+    {
+     "name": "fort de goede Hoope",
+     "line": 17
+    }
+   ],
+   "dates": [
+    {
+     "as_written": "18=e septemb:r a=o 1668",
+     "normalized": "1668-09-18",
+     "line": 17
+    }
+   ],
+   "ships": [
+    {
+     "name": "de beemster",
+     "line": 6
+    }
+   ],
+   "corrections": [
+    {
+     "line": 17,
+     "htr": "Jns tort",
+     "reading": "Jnt fort",
+     "confidence": "medium"
+    },
+    {
+     "line": 18,
+     "htr": "B3 een cas",
+     "reading": "B Een cas",
+     "confidence": "high"
+    },
+    {
+     "line": 30,
+     "htr": "866„",
+     "reading": "866. 5. —",
+     "confidence": "high"
+    },
+    {
+     "line": 31,
+     "htr": "23 p=r",
+     "reading": "3 p=s",
+     "confidence": "high"
+    },
+    {
+     "line": 32,
+     "htr": "2 l",
+     "reading": "2 p=s",
+     "confidence": "high"
+    },
+    {
+     "line": 37,
+     "htr": "laeckeneh",
+     "reading": "laeckenen",
+     "confidence": "high"
+    }
+   ],
+   "notes": "The figure for lead placed in the margin by the HTR (line 2) is actually below the convoy duty for the first case. The looped length sign is read as ells. The second case mark is uncertain, but the three numbered lengths establish that there are three pieces of broadcloth. In line 37 the rate looks like ƒ6¼, which would give ƒ754.13.12. The recorded ƒ784.17.8 implies ƒ6½ and is the figure used in both totals. No cash amount is itemised on this page. The list continues on scan 2040.",
+   "repeat_of": null
+  },
+  {
+   "scan": "NL-HaNA_1.04.02_4003_2040",
+   "status": "read",
+   "summary": "The account continues with serge, hats, shoes and sailors' coats. One cask separates hats by colour and by old and new fashions, while another contains 288 unvalued pairs of shoes.",
+   "english": "Brought forward, ƒ1,876.2.8\n\nNo. AA. 14 pieces of serge (zargie) in one [case], with costs as follows.\n3 fine pieces at ƒ35, ƒ105\n11 ordinary pieces at ƒ28, ƒ308\nConvoy duty, ƒ10.4\n132 lb of lead in the case, ƒ13.04\nSubtotal, ƒ436.8\n\nNo. N [?]. A case containing 50 black and grey hats, with costs as follows.\n33 black hats at 42 stuivers, ƒ69.6\n17 grey hats at 50 stuivers, ƒ42.10\nConvoy duty, ƒ6\nSubtotal, ƒ117.16\n\nNo. H [?]. A cask containing 26 hats, as follows.\nSix grey hats and fourteen black ones are in the new fashion, and six more black ones are in the old fashion.\n26 hats at ƒ4½, ƒ117\n\nNo. L [?]. A case containing 100 pairs of dry-leather shoes at 30 stuivers, ƒ150\nExpenses, ƒ6\nSubtotal, ƒ156\n\nNo. D. A cask containing 288 pairs of shoes, unvalued.\n\nNo. W.W.W. A case containing 50 sailors' coats (bolckvangers) at ƒ4½ each, ƒ225\nExpenses, ƒ5\nSubtotal, ƒ230\n\nCarried forward, ƒ2,933.6.8",
+   "people": [],
+   "places": [],
+   "dates": [],
+   "ships": [],
+   "corrections": [
+    {
+     "line": 6,
+     "htr": "11 x=s",
+     "reading": "11 p=s",
+     "confidence": "high"
+    },
+    {
+     "line": 9,
+     "htr": "19 p=s",
+     "reading": "14 p=s",
+     "confidence": "high"
+    },
+    {
+     "line": 19,
+     "htr": "268 hoeden",
+     "reading": "26 p=s hoeden",
+     "confidence": "high"
+    },
+    {
+     "line": 20,
+     "htr": "6 d=s",
+     "reading": "6 p=s",
+     "confidence": "high"
+    },
+    {
+     "line": 22,
+     "htr": "6 d=s",
+     "reading": "6 p=s",
+     "confidence": "high"
+    },
+    {
+     "line": 22,
+     "htr": "mede",
+     "reading": "mode",
+     "confidence": "high"
+    },
+    {
+     "line": 29,
+     "htr": "No 1",
+     "reading": "No D",
+     "confidence": "high"
+    },
+    {
+     "line": 34,
+     "htr": "vangersa",
+     "reading": "vangers a",
+     "confidence": "high"
+    }
+   ],
+   "notes": "The top line continues scan 2039. The HTR detached several amounts from their rows and read some package marks as numbers. The first mark beside the hats resembles a reversed N. The mark beside the cask of hats and the one beside the first shoes are also uncertain. The three fine and eleven ordinary pieces establish 14 in line 9. The brace beside the hats groups the first two rows as the new fashion, and ditto in the third row repeats black. The corrected count of 26 agrees with the extension at ƒ4½ each. The amounts reconcile to the carry-forward without assigning a value to the 288 pairs of shoes.",
+   "repeat_of": null
+  }
+ ]
+}

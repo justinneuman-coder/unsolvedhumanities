@@ -1,0 +1,330 @@
+{
+ "model": "OpenAI GPT-6",
+ "model_id": "gpt-6",
+ "agent": "OpenAI Codex",
+ "operator": "Taiwan Reader",
+ "date": "2026-12-25",
+ "batch": "E0441",
+ "review": "2026-12-25-taiwan-reader-codex",
+ "reviews": "2026-12-24-aj-ghp-claude-opus-5-5",
+ "reviews_model": "Claude Opus 5.5",
+ "label": "A second AI's check of an AI draft. Not a specialist review.",
+ "items": 25,
+ "agree": 11,
+ "minor": 4,
+ "dispute": 9,
+ "cannot-tell": 1,
+ "disputes": 17,
+ "by_kind": {
+  "name": 0,
+  "number": 1,
+  "date": 0,
+  "negation": 0,
+  "who-did-what": 0,
+  "omission": 2,
+  "addition": 1,
+  "sense": 12,
+  "transcription": 1
+ },
+ "rows": [
+  {
+   "id": "E0441-01",
+   "verdict": "dispute",
+   "summary": "The draft reports a completed action where the specialist takes the passive as the purpose of the request.",
+   "disputes": [
+    {
+     "kind": "sense",
+     "draft": "'Read out to us the names according to the list,' and they were brought.",
+     "proposed": "'Read out to us the names according to the list so that they may be brought.'",
+     "source": "damit sie geholt/gebracht werden!",
+     "why": "My blind reading also kept ꞽni̯.tw ⸗st inside the request, and the passive tag by itself does not establish that anyone was actually brought.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0441-02",
+   "verdict": "agree",
+   "summary": "The narrative sequence, speaker and recipient are preserved, and the German identifies the speaker as the ruler of Byblos in a parenthesis supplied from context.",
+   "disputes": []
+  },
+  {
+   "id": "E0441-03",
+   "verdict": "dispute",
+   "summary": "The draft shifts the demonstrative away from the cry, loses the explanatory connection and makes the mother plural.",
+   "disputes": [
+    {
+     "kind": "sense",
+     "draft": "I have done it for you. Ho, this father of mine!",
+     "proposed": "I make this “Ho!” for you, my father [?],",
+     "source": "yhꞽ pn ꞽt(ꞽ) =ꞽ",
+     "why": "The demonstrative follows the cry, as in the German dieses “Ah”, while the separately tagged father with a first-person suffix can be retained as a possible address.",
+     "checked_image": false
+    },
+    {
+     "kind": "omission",
+     "draft": "You have no fathers among people",
+     "proposed": "because you have no fathers among people",
+     "source": "weil du keine Väter unter den Menschen hast",
+     "why": "The German takes both clauses introduced by n ꞽw.t as reasons for making the cry.",
+     "checked_image": false
+    },
+    {
+     "kind": "number",
+     "draft": "you have no mothers among people",
+     "proposed": "because you have no mother among people",
+     "source": "mʾw.t =k m r(m)ṯ.PL",
+     "why": "The father term has an explicit plural marker, while the mother term lacks it and the German has singular Mutter.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0441-04",
+   "verdict": "agree",
+   "summary": "The draft conveys the presentation of offerings to Teti, with the German specifying a meal where the Egyptian noun for the offering is less specific.",
+   "disputes": []
+  },
+  {
+   "id": "E0441-05",
+   "verdict": "minor",
+   "summary": "The palace titles are recognizable, but the first title has acquired an unsupported qualification.",
+   "disputes": [
+    {
+     "kind": "addition",
+     "draft": "Sole companion",
+     "proposed": "Companion",
+     "source": "smr ḫrp-ꜥḥ",
+     "why": "The next title begins immediately after smr, leaving no written qualifier for “sole”, and the German has simply Höfling.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0441-06",
+   "verdict": "dispute",
+   "summary": "The opening names a snake and the following denial concerns what can be done to the speaker.",
+   "disputes": [
+    {
+     "kind": "sense",
+     "draft": "Abused?",
+     "proposed": "O šnṯ-snake,",
+     "source": "$šnṯ$-Schlange",
+     "why": "The first šnṯ is tagged as a noun and has a snake sign, while the second instance is the passive verb.",
+     "checked_image": false
+    },
+    {
+     "kind": "sense",
+     "draft": "I was never abused.",
+     "proposed": "I cannot be reviled [or attacked].",
+     "source": "ich kann nicht geschmäht/bekämpft werden",
+     "why": "The specialist reads inability here, and the draft introduces a claim about the speaker's entire past that the negative particle alone does not establish.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0441-07",
+   "verdict": "agree",
+   "summary": "The English captures the instruction to take note of this, which my blind purpose clause had left dependent.",
+   "disputes": []
+  },
+  {
+   "id": "E0441-08",
+   "verdict": "dispute",
+   "summary": "The specialist reads the phrase as a series of victories lying before him.",
+   "disputes": [
+    {
+     "kind": "sense",
+     "draft": "The mighty, brave warriors",
+     "proposed": "The many victories",
+     "source": "nꜣ-n nḫt.PL qn.w.PL",
+     "why": "The tags give one plural noun and one adjective, and the German zahlreichen Siege and my blind reading both support taking the noun as victories and the adjective as numerous.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0441-09",
+   "verdict": "dispute",
+   "summary": "The draft loses the second-person connection and turns a noun for possessions into an act of creation.",
+   "disputes": [
+    {
+     "kind": "sense",
+     "draft": "since god has caused another [?] to exist [?]",
+     "proposed": "when your god has given you wealth",
+     "source": "ꞽw ḏi̯ nṯr ⸗kwꞽ wn",
+     "why": "The second-person marker follows nṯr and wn is tagged as a noun, matching the German Vermögen, with no separate word for “another” in the supplied analysis.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0441-10",
+   "verdict": "dispute",
+   "summary": "The title invokes a lord of walls, and the form Dep in the second title follows the written place name.",
+   "disputes": [
+    {
+     "kind": "sense",
+     "draft": "Lord of the daughters [?]",
+     "proposed": "Lord of the walls",
+     "source": "nb sꜣ.t.PL",
+     "why": "The wall and building signs in the noun group support the specialist's Mauern and my blind reading of the title.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0441-11",
+   "verdict": "dispute",
+   "summary": "The comparison turns on the donkey's physical condition during the day.",
+   "disputes": [
+    {
+     "kind": "sense",
+     "draft": "which stays stubborn [?] all day",
+     "proposed": "which is fit again by day",
+     "source": "der tagsüber (wieder) fit ist",
+     "why": "The resultative rdw describes the animal's state, and the German supports recovery while giving no basis for attributing obstinacy to the animal.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0441-12",
+   "verdict": "agree",
+   "summary": "The English preserves the divine addressee, the imperative, the paired arms and the royal recipient Teti.",
+   "disputes": []
+  },
+  {
+   "id": "E0441-13",
+   "verdict": "agree",
+   "summary": "The deed is the topic of his speech, and the relative clause correctly ascribes its earlier preparation to him.",
+   "disputes": []
+  },
+  {
+   "id": "E0441-14",
+   "verdict": "agree",
+   "summary": "The English conveys a thunderous noise, and this fragment leaves its cause open.",
+   "disputes": []
+  },
+  {
+   "id": "E0441-15",
+   "verdict": "agree",
+   "summary": "The protection of the addressee's own children from grief is clear, and the verbal tag alone leaves room for the German future or a more general English present.",
+   "disputes": []
+  },
+  {
+   "id": "E0441-16",
+   "verdict": "agree",
+   "summary": "Both attention calls and both statements of arrival are retained.",
+   "disputes": []
+  },
+  {
+   "id": "E0441-17",
+   "verdict": "agree",
+   "summary": "The speaker denies slackening at work, and the repeated m allows some latitude in the English phrasing of the work on or in the new house.",
+   "disputes": []
+  },
+  {
+   "id": "E0441-18",
+   "verdict": "minor",
+   "summary": "The eating and the mound are recognizable, although the German reads the mound as the setting of a wish.",
+   "disputes": [
+    {
+     "kind": "sense",
+     "draft": "You eat [?] the bread of the earth [?] from the mound of provisions.",
+     "proposed": "May you eat Bread-in-the-Earth at the Mound of Provisions.",
+     "source": "Mögest du Brot-in-der-Erde am Speisenhügel",
+     "why": "The compound tʾ-ꞽm.ꞽt-tꜣ and the specialist's identification of the mound as a place favor keeping the compound and using a locative rendering of m.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0441-19",
+   "verdict": "cannot-tell",
+   "summary": "The opening wish for distance is clear, but the draft makes the words approach the speaker and the German appears to make them the object of approach, a distinction the isolated infinitive tkn with ⸗st does not settle for me.",
+   "disputes": []
+  },
+  {
+   "id": "E0441-20",
+   "verdict": "agree",
+   "summary": "The passive grant of the crown to a male recipient in Herakleopolis is intact, with Great Crown translating the name the German retains as Wereret.",
+   "disputes": []
+  },
+  {
+   "id": "E0441-21",
+   "verdict": "dispute",
+   "summary": "I also read this as moisture drying up in the blind phase, but the specialist identifies a swelling that rises.",
+   "disputes": [
+    {
+     "kind": "sense",
+     "draft": "The moisture that is on it dries up.",
+     "proposed": "The swelling on it rises.",
+     "source": "Die $tḫb$-Schwellung, die auf ihm (d.h. dem Bruch oder eventuell der Wunde) ist, schwillt auf",
+     "why": "The specialist identifies tḫb as a swelling and interprets ꞽ:šww as its rising, while the relative clause leaves the underlying injury uncertain.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0441-22",
+   "verdict": "minor",
+   "summary": "The sixth thousand follows the German expansion of the list, but the last commodity and the supplied part of the recipient's name would benefit from clearer presentation.",
+   "disputes": [
+    {
+     "kind": "sense",
+     "draft": "a thousand of linen",
+     "proposed": "[a thousand] garments",
+     "source": "tausend an Kleidung",
+     "why": "The German treats mnḫ.t as clothing and repeats the count, while the transliteration has only five explicit occurrences of ḫꜣ and none after mnḫ.t.",
+     "checked_image": false
+    },
+    {
+     "kind": "transcription",
+     "draft": "Hetep-wadjet",
+     "proposed": "Hetep(-Wadjet)",
+     "source": "ḥtp(-wꜣḏ.t)",
+     "why": "Both supplied readings put the second element in parentheses, and retaining them shows the status of the expansion without changing the proposed name.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0441-23",
+   "verdict": "agree",
+   "summary": "The English conveys the direction to take note of the matter, with the reference emphasizing remembering it.",
+   "disputes": []
+  },
+  {
+   "id": "E0441-24",
+   "verdict": "minor",
+   "summary": "The depth of the head wound and the split skull are correctly linked, though the concluding instruction can be made more precise.",
+   "disputes": [
+    {
+     "kind": "sense",
+     "draft": "you should probe his wound",
+     "proposed": "you must then examine his wound by touch",
+     "source": "dann mußt du folglich seine Wunde (durch Abtasten) erforschen/absuchen",
+     "why": "The final ḏꜥr.ḫr is tagged as obligatory and the German specifies palpation in parentheses, while English “probe” can suggest an instrument.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0441-25",
+   "verdict": "dispute",
+   "summary": "The draft drops the possessive on the revered one and presents the final name as an alias for Mehi alone.",
+   "disputes": [
+    {
+     "kind": "omission",
+     "draft": "who is called Ptahnebnefret [?], revered one [?]",
+     "proposed": "to whom and to his revered one [?] the name Ptah-neb-nefret is given",
+     "source": "ḏd.t n =f ꞽmꜣḫ.w =f ptḥ-nb-nfr.t",
+     "why": "The second =f is attached to the noun for the revered one and is represented by seinem in the German, though the precise relationship and the suggested ka remain uncertain.",
+     "checked_image": false
+    }
+   ]
+  }
+ ]
+}

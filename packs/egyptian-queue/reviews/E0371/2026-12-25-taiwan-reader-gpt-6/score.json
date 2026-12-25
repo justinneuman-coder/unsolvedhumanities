@@ -1,0 +1,364 @@
+{
+ "model": "OpenAI GPT-6",
+ "model_id": "",
+ "agent": "OpenAI Codex",
+ "operator": "Taiwan Reader",
+ "date": "2026-12-25",
+ "batch": "E0371",
+ "review": "2026-12-25-taiwan-reader-gpt-6",
+ "reviews": "2026-12-07-aj-ghp-claude-opus-5-5",
+ "reviews_model": "Claude Opus 5.5",
+ "label": "A second AI's check of an AI draft. Not a specialist review.",
+ "items": 25,
+ "agree": 10,
+ "minor": 5,
+ "dispute": 9,
+ "cannot-tell": 1,
+ "disputes": 21,
+ "by_kind": {
+  "name": 2,
+  "number": 1,
+  "date": 0,
+  "negation": 0,
+  "who-did-what": 1,
+  "omission": 1,
+  "addition": 2,
+  "sense": 13,
+  "transcription": 1
+ },
+ "rows": [
+  {
+   "id": "E0371-01",
+   "verdict": "agree",
+   "summary": "The giver and recipient are explicit, while the German supplies an object in parentheses that the Egyptian leaves unexpressed.",
+   "disputes": []
+  },
+  {
+   "id": "E0371-02",
+   "verdict": "dispute",
+   "summary": "The draft folds a participle describing the attendant into his personal name.",
+   "disputes": [
+    {
+     "kind": "name",
+     "draft": "the butler Aqiy",
+     "proposed": "the attendant who enters, Iy",
+     "source": "wdp.w ꜥq ꞽy",
+     "why": "The tags mark ꜥq as an active participle and only ꞽy as a personal name, matching the German separation of the epithet from Ii.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0371-03",
+   "verdict": "minor",
+   "summary": "The same spirit is speaking, but the first element of the name is clearer if its written t is retained.",
+   "disputes": [
+    {
+     "kind": "transcription",
+     "draft": "Nebusemekh",
+     "proposed": "Nut-bu-semekh",
+     "source": "nʾ.t-bw-smḫ",
+     "why": "The town sign with its written t precedes bw, so Nut-bu- makes the first two elements easier to recover without claiming a certain pronunciation.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0371-04",
+   "verdict": "dispute",
+   "summary": "The direction concerns the consistency of a preparation, which my blind guess of a pool also missed.",
+   "disputes": [
+    {
+     "kind": "sense",
+     "draft": "Done in accordance with the copy [?] that was found.",
+     "proposed": "Let it be made like soft or runny dough.",
+     "source": "wie ein weicher/flüssiger Teig",
+     "why": "The German identifies the comparison as dough, and the feminine active participle gn.t fits a property of šd.t better than the passive idea of being found.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0371-05",
+   "verdict": "cannot-tell",
+   "summary": "The German connects the god with the burial, but the parallel in E0371-21 leaves the attachment to growing old plausible.",
+   "disputes": [
+    {
+     "kind": "sense",
+     "draft": "May he be buried in the necropolis, in the western desert, having grown old very well before the great god",
+     "proposed": "May the Great God bury him in the necropolis of the western desert after a fine old age [alternative].",
+     "source": "durch den großen Gott begraben werden",
+     "why": "The German makes the god the agent of burial here, yet the same sequence ꞽꜣwi̯(.w) nfr wr.t ḫr nṯr-ꜥꜣ in E0371-21 is read with old age there.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0371-06",
+   "verdict": "dispute",
+   "summary": "The draft leaves a divine designation untranslated and appears to turn the second description into a further possessive.",
+   "disputes": [
+    {
+     "kind": "sense",
+     "draft": "the body of the Nemi [?] of a man [?]",
+     "proposed": "the body of the Dwarf, the man [?]",
+     "source": "den Leib des Zwerges, des Mannes",
+     "why": "The German gives nmꞽ an intelligible sense and takes the two descriptions in apposition, while the divine-name tag leaves open a divine epithet.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0371-07",
+   "verdict": "agree",
+   "summary": "The two offering formulas have distinct givers, the king and Anubis, in the order given.",
+   "disputes": []
+  },
+  {
+   "id": "E0371-08",
+   "verdict": "agree",
+   "summary": "The beneficiary, offerings and divine titles match, and a locative reading of ḥr is defensible even though the German pictures the offerings coming from the altars.",
+   "disputes": []
+  },
+  {
+   "id": "E0371-09",
+   "verdict": "dispute",
+   "summary": "The draft drops the initial element of the place name and makes a wish sound like a prediction.",
+   "disputes": [
+    {
+     "kind": "name",
+     "draft": "Peqer [?]",
+     "proposed": "U-peqer",
+     "source": "w-pꜣqw",
+     "why": "The tag groups the initial w with the rest of the place name, and the German spelling U-peqer retains it.",
+     "checked_image": false
+    },
+    {
+     "kind": "sense",
+     "draft": "You will cross over",
+     "proposed": "May you cross over",
+     "source": "Mögest du nach U-peqer fahren/übersetzen",
+     "why": "The German understands the crossing as a wish, and the verbal tag alone does not require a future assertion.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0371-10",
+   "verdict": "agree",
+   "summary": "Horus causes the addressee to embrace all the gods, and the two arms belong to that addressee.",
+   "disputes": []
+  },
+  {
+   "id": "E0371-11",
+   "verdict": "dispute",
+   "summary": "The final clause describes separation from Seth and echoes that idea in the name of the land.",
+   "disputes": [
+    {
+     "kind": "addition",
+     "draft": "holy one,",
+     "proposed": "[omit the extra address]",
+     "source": "ḏsr.t(ꞽ) ꞽr =f",
+     "why": "The form ḏsr.t(ꞽ) is tagged as a second-person resultative, with no separate noun addressing a holy one.",
+     "checked_image": false
+    },
+    {
+     "kind": "sense",
+     "draft": "you having ascended [?] over him in your name of the Sacred Land",
+     "proposed": "you being set apart from him in your name of the Land Set Apart",
+     "source": "indem du von ihm abgesondert bist in deinem Namen 'Abgesondertes Land'",
+     "why": "The repetition of ḏsr links the state of being set apart to the land’s name, whereas no separate verb of ascent appears.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0371-12",
+   "verdict": "agree",
+   "summary": "The feminine singular command and possessive address Nephthys, and the recipient is masculine singular.",
+   "disputes": []
+  },
+  {
+   "id": "E0371-13",
+   "verdict": "dispute",
+   "summary": "The list includes cranes and only three written thousands, with a final unnumbered category.",
+   "disputes": [
+    {
+     "kind": "omission",
+     "draft": "A thousand [?] of cattle",
+     "proposed": "A thousand cranes and cattle",
+     "source": "Tausend an Kranich und Rind",
+     "why": "The first group includes ḏꜣ(.t) before ꞽḥ, which the German renders as crane alongside cattle.",
+     "checked_image": false
+    },
+    {
+     "kind": "number",
+     "draft": "a thousand of every good and sweet thing",
+     "proposed": "every sweet thing",
+     "source": "ḏꜣ(.t) ꞽḥ ḫꜣ tʾ ḫꜣ ḥnq.t ḫꜣ (ꞽ)ḫ(.t) nb(.t) bnꞽ.t",
+     "why": "Only three occurrences of ḫꜣ are written, and the German assigns them to the animals, bread and beer.",
+     "checked_image": false
+    },
+    {
+     "kind": "addition",
+     "draft": "good and sweet",
+     "proposed": "sweet",
+     "source": "(ꞽ)ḫ(.t) nb(.t) bnꞽ.t",
+     "why": "The two modifiers express every and sweet, leaving no separate adjective for good.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0371-14",
+   "verdict": "minor",
+   "summary": "The epithet and the face motif are present, but the German addresses the figure directly.",
+   "disputes": [
+    {
+     "kind": "sense",
+     "draft": "Oh, this is the Blind-Faced One [?] who is upon his face.",
+     "proposed": "O Blind-Face, you who are upon his face!",
+     "source": "O du Blindgesicht, der auf seinem Gesicht ist!",
+     "why": "The opening interjection ꞽ and the name followed by pw allow a direct address, as in the shorter call in E0371-24.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0371-15",
+   "verdict": "agree",
+   "summary": "The draft retains the negation and the second-person subject of the verb of listening.",
+   "disputes": []
+  },
+  {
+   "id": "E0371-16",
+   "verdict": "dispute",
+   "summary": "The listeners are in a fortress and are asked to speak if they wish to sail north.",
+   "disputes": [
+    {
+     "kind": "sense",
+     "draft": "in this monument",
+     "proposed": "in this fortress",
+     "source": "in dieser Festung",
+     "why": "The German identifies mnn.w as a fortification, which gives the audience a more specific setting.",
+     "checked_image": false
+    },
+    {
+     "kind": "sense",
+     "draft": "as you love, so shall you praise, as you say",
+     "proposed": "if you wish to sail north, then say",
+     "source": "m mri̯ =ṯn ḫdd =ṯn mꞽ ḏd =ṯn",
+     "why": "The boat sign on ḫdd and the German northward voyage support sailing as the object of the wish, leaving ḏd to introduce what the listeners should say.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0371-17",
+   "verdict": "agree",
+   "summary": "Meskhenet is the one who moves toward the male referent, as in the German.",
+   "disputes": []
+  },
+  {
+   "id": "E0371-18",
+   "verdict": "minor",
+   "summary": "The question is intact, though the German gives the final adverb a sense of repetition.",
+   "disputes": [
+    {
+     "kind": "sense",
+     "draft": "You sit here doing what, then?",
+     "proposed": "What are you all sitting around here doing again?",
+     "source": "Mit welcher Beschäftigung sitzt ihr hier wieder rum?",
+     "why": "The German wieder suggests a recurrence where the draft uses a conversational then, and the pronoun addresses a group.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0371-19",
+   "verdict": "minor",
+   "summary": "Both versions give a protective spell title, though repelling specifies a particular way of removing the danger.",
+   "disputes": [
+    {
+     "kind": "sense",
+     "draft": "Spell for repelling snakes.",
+     "proposed": "Spell for rendering a snake harmless.",
+     "source": "eine Schlange unschädlich zu machen",
+     "why": "The German leaves the means open, and its generic singular can also refer to the class of snakes without specifying a count.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0371-20",
+   "verdict": "agree",
+   "summary": "The draft follows the literal wording about a case of failure, and the German marks its restrictive gloss as supplied.",
+   "disputes": []
+  },
+  {
+   "id": "E0371-21",
+   "verdict": "agree",
+   "summary": "The German here places Nefer with the Great God in old age, and the burial setting and stewardship are preserved.",
+   "disputes": []
+  },
+  {
+   "id": "E0371-22",
+   "verdict": "dispute",
+   "summary": "The speaker would rejoice at what others know, whereas the draft describes a past reaction to speech.",
+   "disputes": [
+    {
+     "kind": "sense",
+     "draft": "their talk [?], saying: you know me",
+     "proposed": "their knowing that you know me",
+     "source": "ihrem Wissen, dass du mich kennst",
+     "why": "The German takes ꜥmꜣm as knowing and r-ḏd as introducing its content, so no one needs to be speaking aloud.",
+     "checked_image": false
+    },
+    {
+     "kind": "sense",
+     "draft": "I was glad",
+     "proposed": "I would rejoice",
+     "source": "Ich würde mich",
+     "why": "The German gives the reaction as a possibility, and the first-person verbal tag does not by itself establish the past tense.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0371-23",
+   "verdict": "agree",
+   "summary": "The storm arises while the party is at sea and before landfall, preserving both time relations.",
+   "disputes": []
+  },
+  {
+   "id": "E0371-24",
+   "verdict": "minor",
+   "summary": "The draft recognizes the name, but a direct call better fits the short exclamation.",
+   "disputes": [
+    {
+     "kind": "sense",
+     "draft": "Oh, it is Nit [?]!",
+     "proposed": "O Neith!",
+     "source": "O Neith!",
+     "why": "The name follows hꜣ in a pattern comparable to E0371-14, so pw need not introduce an identification.",
+     "checked_image": false
+    }
+   ]
+  },
+  {
+   "id": "E0371-25",
+   "verdict": "dispute",
+   "summary": "My blind reading also added a second command, but the participle identifies whom one should avoid questioning.",
+   "disputes": [
+    {
+     "kind": "who-did-what",
+     "draft": "do not ask; rather approach him",
+     "proposed": "do not question anyone close to him",
+     "source": "tkn ꞽm =f",
+     "why": "The masculine singular active participle describes the person close to the friend, which supplies the object of the verb of questioning and leaves no imperative to approach.",
+     "checked_image": false
+    }
+   ]
+  }
+ ]
+}
