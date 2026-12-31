@@ -1,0 +1,4582 @@
+{
+ "model": "Gemini",
+ "model_id": "",
+ "agent": "Antigravity",
+ "operator": "rochefall",
+ "date": "2026-12-31",
+ "settings": "extra-high reasoning effort",
+ "notes": "Batch B0442 drafted without external lookup per AGENT.md.",
+ "coverage": "complete",
+ "batch": "B0442",
+ "run": "2026-12-31-rochefall-gemini",
+ "label": "Unverified. Not yet reviewed by an Assyriologist.",
+ "highlights": [
+  {
+   "id": "B0442-04",
+   "what": "This tablet records the disbursement of four measured reed baskets set out for the protective spirit dwelling in the E-kibagara (Replacement House).",
+   "why": "It shows everyday estate administration intersecting with cultic practice, measuring exact basket dimensions and archiving a copy for a shrine's tutelary spirit. The record leaves out what offerings or objects went inside the baskets, what rituals took place there, and who wove the reeds.",
+   "quote": "4 small long reed baskets of saha-type [?], 2 cubits long and 1 cubit wide, were placed for the protective spirit who dwells in the E-kibagara (Replacement House)."
+  },
+  {
+   "id": "B0442-21",
+   "what": "This copy records a disbursement of one and a half minas of ordinary wool as the wool ration for an unnamed enslaved person belonging to Šu-Eštar.",
+   "why": "While many seals in this batch use the same Sumerian term (ARAD₂) as an honorific title of loyalty for scribes, stewards, and cooks, this ration receipt records an unfree person receiving a small wool allowance without even being named. The tablet leaves out the enslaved person's name, age, work, and living conditions.",
+   "quote": "1 1/2 minas of ordinary wool: wool ration of the slave of Šu-Eštar, via Ea-šar, the scribe."
+  },
+  {
+   "id": "B0442-02",
+   "what": "This seal inscription identifies the scribe Iškur-illat, son of Abiya, as the servant of Princess Me-Ištaran, the beloved sister of King Šu-Suen of Ur.",
+   "why": "Together with the batch's many seals naming the physician Šu-Kabta and his household staff—scribes, cooks, a steward, a cupbearer, and a master craftsman—it sketches the hierarchy of a royal-connected estate. The formulaic loyalty titles leave out Me-Ištaran's own voice and how the household's staff navigated daily work beneath these ranks.",
+   "quote": "Me-Ištaran, his beloved sister: Iškur-illat, son of Abiya, scribe, is your servant."
+  },
+  {
+   "id": "B0442-14",
+   "what": "This copy records the disbursement of five ordinary tufted garments weighed at three minas total from Šulgi-waqar via the scribe Riṣ-dingir.",
+   "why": "Alongside the companion garment receipt from the same month (B0442-15), it reflects close weight-and-piece accounting on a textile-producing estate, while the remarkably low weight of three minas for five tufted garments hints at either unusually light cloth or a scribal copying error. The ledger leaves out the weavers whose labor produced the garments.",
+   "quote": "5 ordinary tufted garments, weighing 3 minas: weighed textiles, disbursed from Šulgi-waqar, via Riṣ-dingir, the scribe."
+  }
+ ],
+ "tablets": 25,
+ "missing": 0,
+ "drafts": 25,
+ "words": 267,
+ "matched": 205,
+ "match_rate": 0.768,
+ "matched_first": 205,
+ "first_rate": 0.768,
+ "by_kind": {
+  "number": {
+   "matched": 15,
+   "total": 15,
+   "rate": 1.0
+  },
+  "name": {
+   "matched": 65,
+   "total": 85,
+   "rate": 0.765
+  },
+  "word": {
+   "matched": 125,
+   "total": 167,
+   "rate": 0.749
+  }
+ },
+ "rows": [
+  {
+   "id": "B0442-01",
+   "pid": "P456902",
+   "designation": "CDLI Seals 004192 (composite)",
+   "place": "Garšana",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P456902",
+   "cdli": "https://cdli.earth/P456902",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "šu-kab-ta₂"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "a-zu"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       3,
+       "dumu"
+      ],
+      [
+       4,
+       "na-ra-am-i₃-li₂"
+      ]
+     ]
+    },
+    {
+     "label": "a 4",
+     "words": [
+      [
+       5,
+       "šar-ru-um-ba-ni"
+      ]
+     ]
+    },
+    {
+     "label": "a 5",
+     "words": [
+      [
+       6,
+       "dub-sar"
+      ],
+      [
+       7,
+       "ARAD₂-zu"
+      ]
+     ]
+    }
+   ],
+   "translation": "Seal: Šu-Kabta, physician, son of Naram-ili — Šarrum-bani, scribe, is your servant.",
+   "words": [
+    {
+     "n": 1,
+     "form": "šu-kab-ta₂",
+     "kind": "name",
+     "gloss": "Šu-Kabta",
+     "epsd2": "Šukabta",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "a-zu",
+     "kind": "word",
+     "gloss": "physician",
+     "epsd2": "doctor (doctor)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 3,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "na-ra-am-i₃-li₂",
+     "kind": "name",
+     "gloss": "Naram-ili",
+     "epsd2": "Naramili",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "šar-ru-um-ba-ni",
+     "kind": "name",
+     "gloss": "Šarrum-bani",
+     "epsd2": "Šarrumbani",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "ARAD₂-zu",
+     "kind": "word",
+     "gloss": "servant",
+     "epsd2": "slave (slave, servant)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 6,
+   "total": 7
+  },
+  {
+   "id": "B0442-02",
+   "pid": "P458745",
+   "designation": "CDLI Seals 006035 (composite)",
+   "place": "Garšana",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P458745",
+   "cdli": "https://cdli.earth/P458745",
+   "lines": [
+    {
+     "label": "a i 1",
+     "words": [
+      [
+       1,
+       "{d}šu-{d}suen"
+      ]
+     ]
+    },
+    {
+     "label": "a i 2",
+     "words": [
+      [
+       2,
+       "lugal"
+      ],
+      [
+       3,
+       "kal-ga"
+      ]
+     ]
+    },
+    {
+     "label": "a i 3",
+     "words": [
+      [
+       4,
+       "lugal"
+      ],
+      [
+       5,
+       "uri₅{ki}-ma"
+      ]
+     ]
+    },
+    {
+     "label": "a i 4",
+     "words": [
+      [
+       6,
+       "lugal"
+      ],
+      [
+       7,
+       "an"
+      ],
+      [
+       8,
+       "ub-da"
+      ],
+      [
+       9,
+       "limmu₂-ba"
+      ]
+     ]
+    },
+    {
+     "label": "a ii 1",
+     "words": [
+      [
+       10,
+       "me-{d}ištaran"
+      ]
+     ]
+    },
+    {
+     "label": "a ii 2",
+     "words": [
+      [
+       11,
+       "nin₉"
+      ],
+      [
+       12,
+       "ki-ag₂-ga₂-ni"
+      ]
+     ]
+    },
+    {
+     "label": "a ii 3",
+     "words": [
+      [
+       13,
+       "{d}iškur-illat"
+      ]
+     ]
+    },
+    {
+     "label": "a ii 4",
+     "words": [
+      [
+       14,
+       "dumu"
+      ],
+      [
+       15,
+       "a-bi₂-a"
+      ]
+     ]
+    },
+    {
+     "label": "a ii 5",
+     "words": [
+      [
+       16,
+       "ARAD₂-zu"
+      ]
+     ]
+    },
+    {
+     "label": "a ii 6",
+     "words": [
+      [
+       17,
+       "dub-sar"
+      ]
+     ]
+    }
+   ],
+   "translation": "Seal: Šu-Suen, mighty king, king of Ur, king of the four quarters of the world — Me-Ištaran, his beloved sister: Iškur-illat, son of Abiya, scribe, is your servant.",
+   "words": [
+    {
+     "n": 1,
+     "form": "{d}šu-{d}suen",
+     "kind": "name",
+     "gloss": "Šu-Suen",
+     "epsd2": "Šusuen",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "lugal",
+     "kind": "word",
+     "gloss": "king",
+     "epsd2": "king (king)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "kal-ga",
+     "kind": "word",
+     "gloss": "mighty",
+     "epsd2": "strong ((to be) strong, powerful, mighty)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "lugal",
+     "kind": "word",
+     "gloss": "king",
+     "epsd2": "king (king)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "uri₅{ki}-ma",
+     "kind": "name",
+     "gloss": "Ur",
+     "epsd2": "Urim",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 6,
+     "form": "lugal",
+     "kind": "word",
+     "gloss": "king",
+     "epsd2": "king (king)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "an",
+     "kind": "word",
+     "gloss": "heaven",
+     "epsd2": "sky (sky, heaven)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "ub-da",
+     "kind": "word",
+     "gloss": "corner",
+     "epsd2": "quarter (a cosmographic or geographic term, quarter (of the universe))",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 9,
+     "form": "limmu₂-ba",
+     "kind": "word",
+     "gloss": "four",
+     "epsd2": "four (four)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "me-{d}ištaran",
+     "kind": "name",
+     "gloss": "Me-Ištaran",
+     "epsd2": "Simatištaran",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 11,
+     "form": "nin₉",
+     "kind": "word",
+     "gloss": "sister",
+     "epsd2": "sister (sister)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 12,
+     "form": "ki-ag₂-ga₂-ni",
+     "kind": "word",
+     "gloss": "beloved",
+     "epsd2": "beloved (beloved)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 13,
+     "form": "{d}iškur-illat",
+     "kind": "name",
+     "gloss": "Iškur-illat",
+     "epsd2": "Adadillat",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 14,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 15,
+     "form": "a-bi₂-a",
+     "kind": "name",
+     "gloss": "Abiya",
+     "epsd2": "Abiya",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 16,
+     "form": "ARAD₂-zu",
+     "kind": "word",
+     "gloss": "servant",
+     "epsd2": "slave (slave, servant)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 17,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 13,
+   "total": 17
+  },
+  {
+   "id": "B0442-03",
+   "pid": "P469710",
+   "designation": "CDLI Seals 006516 (composite)",
+   "place": "Garšana",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P469710",
+   "cdli": "https://cdli.earth/P469710",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "šu-{d}kab₂-ta"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "a-zu"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       3,
+       "dumu"
+      ],
+      [
+       4,
+       "na-ra-am-i₃-li₂"
+      ]
+     ]
+    },
+    {
+     "label": "a 4",
+     "words": [
+      [
+       5,
+       "dub-sar"
+      ],
+      [
+       6,
+       "ARAD₂-zu"
+      ]
+     ]
+    }
+   ],
+   "translation": "Seal: Šu-Kabta, physician, son of Naram-ili — [name not preserved], scribe, is your servant.",
+   "words": [
+    {
+     "n": 1,
+     "form": "šu-{d}kab₂-ta",
+     "kind": "name",
+     "gloss": "Šu-Kabta",
+     "epsd2": "Šu.kab₂",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "a-zu",
+     "kind": "word",
+     "gloss": "physician",
+     "epsd2": "doctor (doctor)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 3,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "na-ra-am-i₃-li₂",
+     "kind": "name",
+     "gloss": "Naram-ili",
+     "epsd2": "Naramili",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "ARAD₂-zu",
+     "kind": "word",
+     "gloss": "servant",
+     "epsd2": "slave (slave, servant)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 5,
+   "total": 6
+  },
+  {
+   "id": "B0442-04",
+   "pid": "P324516",
+   "designation": "CUSAS 3 1006 = IM --- = CUNES 49-15-510",
+   "place": "Garšana",
+   "genre": "Administrative",
+   "date": "SS07 - 06 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P324516",
+   "cdli": "https://cdli.earth/P324516",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "4(diš)"
+      ],
+      [
+       2,
+       "{gi}pisan"
+      ],
+      [
+       3,
+       "gid₂-da"
+      ],
+      [
+       4,
+       "tur"
+      ],
+      [
+       5,
+       "sa-ha"
+      ],
+      [
+       6,
+       "gid₂"
+      ],
+      [
+       7,
+       "2(diš)"
+      ],
+      [
+       8,
+       "kuš₃"
+      ],
+      [
+       9,
+       "dagal"
+      ],
+      [
+       10,
+       "1(diš)"
+      ],
+      [
+       11,
+       "kuš₃"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       12,
+       "udug"
+      ],
+      [
+       13,
+       "e₂-ki-ba-gar-ra-a"
+      ],
+      [
+       14,
+       "al-tuš-a-še₃"
+      ],
+      [
+       15,
+       "ba-a-gar"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       16,
+       "ki"
+      ],
+      [
+       17,
+       "{d}iškur-illat-ta"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       18,
+       "ba-zi"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       19,
+       "giri₃"
+      ],
+      [
+       20,
+       "puzur₄-{d}nin-kar-ke₃"
+      ],
+      [
+       21,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "r 3",
+     "words": [
+      [
+       22,
+       "iti"
+      ],
+      [
+       23,
+       "ezem-{d}nin-a-zu"
+      ]
+     ]
+    },
+    {
+     "label": "r 4",
+     "words": [
+      [
+       24,
+       "mu"
+      ],
+      [
+       25,
+       "ma-da"
+      ],
+      [
+       26,
+       "za-ab-ša-li{ki}"
+      ],
+      [
+       27,
+       "mu-hul"
+      ]
+     ]
+    },
+    {
+     "label": "l.e. 1",
+     "words": [
+      [
+       28,
+       "gaba-ri"
+      ]
+     ]
+    }
+   ],
+   "translation": "4 small long reed baskets of saha-type [?], 2 cubits long and 1 cubit wide, were placed for the protective spirit who dwells in the E-kibagara (Replacement House). Disbursed from Iškur-illat, via Puzur-Ninkarak, the scribe. Month of Ezem-Ninazu, year the land of Zabšali was destroyed. Copy.",
+   "words": [
+    {
+     "n": 1,
+     "form": "4(diš)",
+     "kind": "number",
+     "gloss": "4",
+     "epsd2": "4",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "{gi}pisan",
+     "kind": "word",
+     "gloss": "reed basket",
+     "epsd2": "basket (basket)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "gid₂-da",
+     "kind": "word",
+     "gloss": "long",
+     "epsd2": "long ((to be) long)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "tur",
+     "kind": "word",
+     "gloss": "small",
+     "epsd2": "small ((to be) small)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "sa-ha",
+     "kind": "word",
+     "gloss": "saha-type [?]",
+     "epsd2": "unmng (describing a reed object)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 6,
+     "form": "gid₂",
+     "kind": "word",
+     "gloss": "length",
+     "epsd2": "drag (to drag, tow (a boat upstream))",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 7,
+     "form": "2(diš)",
+     "kind": "number",
+     "gloss": "2",
+     "epsd2": "2",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "kuš₃",
+     "kind": "word",
+     "gloss": "cubit",
+     "epsd2": "unit (a unit of length)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 9,
+     "form": "dagal",
+     "kind": "word",
+     "gloss": "width",
+     "epsd2": "wide ((to be) wide, broad)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 10,
+     "form": "1(diš)",
+     "kind": "number",
+     "gloss": "1",
+     "epsd2": "1",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "kuš₃",
+     "kind": "word",
+     "gloss": "cubit",
+     "epsd2": "unit (a unit of length)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 12,
+     "form": "udug",
+     "kind": "word",
+     "gloss": "protective spirit",
+     "epsd2": "demon (a caretaker)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 13,
+     "form": "e₂-ki-ba-gar-ra-a",
+     "kind": "name",
+     "gloss": "E-kibagara",
+     "epsd2": "E₂.ki.ba.gar.ra.a",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 14,
+     "form": "al-tuš-a-še₃",
+     "kind": "word",
+     "gloss": "to dwell",
+     "epsd2": "sit (to sit (down))",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 15,
+     "form": "ba-a-gar",
+     "kind": "word",
+     "gloss": "to place",
+     "epsd2": "place (to put, place, lay down)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 16,
+     "form": "ki",
+     "kind": "word",
+     "gloss": "place",
+     "epsd2": "place (place)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 17,
+     "form": "{d}iškur-illat-ta",
+     "kind": "name",
+     "gloss": "Iškur-illat",
+     "epsd2": "Adadillat",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 18,
+     "form": "ba-zi",
+     "kind": "word",
+     "gloss": "to disburse",
+     "epsd2": "rise (to rise)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 19,
+     "form": "giri₃",
+     "kind": "word",
+     "gloss": "via",
+     "epsd2": "foot (via, by means of, under the authority of someone)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 20,
+     "form": "puzur₄-{d}nin-kar-ke₃",
+     "kind": "name",
+     "gloss": "Puzur-Ninkarak",
+     "epsd2": "Puzur₄.nin.kar.ke₃",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 21,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 22,
+     "form": "iti",
+     "kind": "word",
+     "gloss": "month",
+     "epsd2": "moon (month)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 23,
+     "form": "ezem-{d}nin-a-zu",
+     "kind": "name",
+     "gloss": "Ezem-Ninazu",
+     "epsd2": "Ezemninazuk",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 24,
+     "form": "mu",
+     "kind": "word",
+     "gloss": "year",
+     "epsd2": "year (year)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 25,
+     "form": "ma-da",
+     "kind": "word",
+     "gloss": "land",
+     "epsd2": "land (land, country)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 26,
+     "form": "za-ab-ša-li{ki}",
+     "kind": "name",
+     "gloss": "Zabšali",
+     "epsd2": "Zabšali",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 27,
+     "form": "mu-hul",
+     "kind": "word",
+     "gloss": "to destroy",
+     "epsd2": "bad ((to be) bad, evil)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 28,
+     "form": "gaba-ri",
+     "kind": "word",
+     "gloss": "copy",
+     "epsd2": "copy (copy)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 18,
+   "total": 28
+  },
+  {
+   "id": "B0442-05",
+   "pid": "P458540",
+   "designation": "CDLI Seals 005830 (composite)",
+   "place": "Garšana",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P458540",
+   "cdli": "https://cdli.earth/P458540",
+   "lines": [
+    {
+     "label": "a i 1",
+     "words": [
+      [
+       1,
+       "šu-kab-ta₂"
+      ]
+     ]
+    },
+    {
+     "label": "a i 2",
+     "words": [
+      [
+       2,
+       "a-zu"
+      ]
+     ]
+    },
+    {
+     "label": "a i 3",
+     "words": [
+      [
+       3,
+       "dumu"
+      ],
+      [
+       4,
+       "na-ra-am-i₃-li₂"
+      ]
+     ]
+    },
+    {
+     "label": "a ii 1",
+     "words": [
+      [
+       5,
+       "ur-{d}su₄-an-na"
+      ]
+     ]
+    },
+    {
+     "label": "a ii 2",
+     "words": [
+      [
+       6,
+       "sagi"
+      ]
+     ]
+    },
+    {
+     "label": "a ii 3",
+     "words": [
+      [
+       7,
+       "ARAD₂-zu"
+      ]
+     ]
+    }
+   ],
+   "translation": "Seal: Šu-Kabta, physician, son of Naram-ili — Ur-Su'ana, cupbearer, is your servant.",
+   "words": [
+    {
+     "n": 1,
+     "form": "šu-kab-ta₂",
+     "kind": "name",
+     "gloss": "Šu-Kabta",
+     "epsd2": "Šukabta",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "a-zu",
+     "kind": "word",
+     "gloss": "physician",
+     "epsd2": "doctor (doctor)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 3,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "na-ra-am-i₃-li₂",
+     "kind": "name",
+     "gloss": "Naram-ili",
+     "epsd2": "Naramili",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "ur-{d}su₄-an-na",
+     "kind": "name",
+     "gloss": "Ur-Su'ana",
+     "epsd2": "Uransiʾanak",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 6,
+     "form": "sagi",
+     "kind": "word",
+     "gloss": "cupbearer",
+     "epsd2": "cup-bearer (cup-bearer)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 7,
+     "form": "ARAD₂-zu",
+     "kind": "word",
+     "gloss": "servant",
+     "epsd2": "slave (slave, servant)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 4,
+   "total": 7
+  },
+  {
+   "id": "B0442-06",
+   "pid": "P456952",
+   "designation": "CDLI Seals 004242 (composite)",
+   "place": "Garšana",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P456952",
+   "cdli": "https://cdli.earth/P456952",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "šu-{d}kab₂-ta"
+      ],
+      [
+       2,
+       "a-zu"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       3,
+       "dumu"
+      ],
+      [
+       4,
+       "na-ra-am-i₃-li₂"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       5,
+       "an-ta-lu₂"
+      ]
+     ]
+    },
+    {
+     "label": "a 4",
+     "words": [
+      [
+       6,
+       "agrig"
+      ],
+      [
+       7,
+       "ARAD₂-zu"
+      ]
+     ]
+    }
+   ],
+   "translation": "Seal: Šu-Kabta, physician, son of Naram-ili — Antalu, steward, is your servant.",
+   "words": [
+    {
+     "n": 1,
+     "form": "šu-{d}kab₂-ta",
+     "kind": "name",
+     "gloss": "Šu-Kabta",
+     "epsd2": "Šu.kab₂",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "a-zu",
+     "kind": "word",
+     "gloss": "physician",
+     "epsd2": "doctor (doctor)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 3,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "na-ra-am-i₃-li₂",
+     "kind": "name",
+     "gloss": "Naram-ili",
+     "epsd2": "Naramili",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "an-ta-lu₂",
+     "kind": "name",
+     "gloss": "Antalu",
+     "epsd2": "Antalu",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "agrig",
+     "kind": "word",
+     "gloss": "steward",
+     "epsd2": "steward (steward, housekeeper)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "ARAD₂-zu",
+     "kind": "word",
+     "gloss": "servant",
+     "epsd2": "slave (slave, servant)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 6,
+   "total": 7
+  },
+  {
+   "id": "B0442-07",
+   "pid": "P324556",
+   "designation": "CUSAS 3 0665 = IM --- = CUNES 49-15-550",
+   "place": "Garšana",
+   "genre": "Administrative",
+   "date": "SS08 - 02 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P324556",
+   "cdli": "https://cdli.earth/P324556",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "2(u)"
+      ],
+      [
+       2,
+       "ma-na"
+      ],
+      [
+       3,
+       "siki"
+      ],
+      [
+       4,
+       "tug₂-guz-za"
+      ],
+      [
+       5,
+       "du"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       6,
+       "mu"
+      ],
+      [
+       7,
+       "zi₃-gu"
+      ],
+      [
+       8,
+       "keš₂-še₃"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       9,
+       "1(diš)"
+      ],
+      [
+       10,
+       "{gi}gurdub₂"
+      ],
+      [
+       11,
+       "ka-tab"
+      ],
+      [
+       12,
+       "se₃-ga"
+      ]
+     ]
+    },
+    {
+     "label": "o 4",
+     "words": [
+      [
+       13,
+       "ki"
+      ],
+      [
+       14,
+       "{d}iškur-illat-ta"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       15,
+       "puzur₄-a-ku-um"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       16,
+       "šu"
+      ],
+      [
+       17,
+       "ba-an-ti"
+      ]
+     ]
+    },
+    {
+     "label": "r 3",
+     "words": [
+      [
+       18,
+       "iti"
+      ],
+      [
+       19,
+       "maš-da₃-gu₇"
+      ]
+     ]
+    },
+    {
+     "label": "r 4",
+     "words": [
+      [
+       20,
+       "mu"
+      ],
+      [
+       21,
+       "ma₂-gur₈-mah"
+      ],
+      [
+       22,
+       "mu-ne-dim₂"
+      ]
+     ]
+    }
+   ],
+   "translation": "20 minas of wool for ordinary tufted garments, for binding fine flour [?], and 1 reed basket fitted with a lid: Puzur-akum received them from Iškur-illat. Month of Mašdagu, year he fashioned the great barge for them.",
+   "words": [
+    {
+     "n": 1,
+     "form": "2(u)",
+     "kind": "number",
+     "gloss": "20",
+     "epsd2": "20",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "ma-na",
+     "kind": "word",
+     "gloss": "mina",
+     "epsd2": "unit (a unit of weight, mina)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "siki",
+     "kind": "word",
+     "gloss": "wool",
+     "epsd2": "hair (wool, fleece)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "tug₂-guz-za",
+     "kind": "word",
+     "gloss": "tufted garment",
+     "epsd2": "textile (a textile)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 5,
+     "form": "du",
+     "kind": "word",
+     "gloss": "ordinary",
+     "epsd2": "go (to go, imperfect singular stem of ŋen⟦to go⟧)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 6,
+     "form": "mu",
+     "kind": "word",
+     "gloss": "for",
+     "epsd2": "name (name)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 7,
+     "form": "zi₃-gu",
+     "kind": "word",
+     "gloss": "fine flour",
+     "epsd2": "flour (a type of flour)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "keš₂-še₃",
+     "kind": "word",
+     "gloss": "to bind",
+     "epsd2": "bind (to bind)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 9,
+     "form": "1(diš)",
+     "kind": "number",
+     "gloss": "1",
+     "epsd2": "1",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "{gi}gurdub₂",
+     "kind": "word",
+     "gloss": "reed basket",
+     "epsd2": "basket (a basket)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "ka-tab",
+     "kind": "word",
+     "gloss": "lid",
+     "epsd2": "lid (a lid, cover, covering)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 12,
+     "form": "se₃-ga",
+     "kind": "word",
+     "gloss": "fitted",
+     "epsd2": "impose (to impose)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 13,
+     "form": "ki",
+     "kind": "word",
+     "gloss": "place",
+     "epsd2": "place (place)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 14,
+     "form": "{d}iškur-illat-ta",
+     "kind": "name",
+     "gloss": "Iškur-illat",
+     "epsd2": "Adadillat",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 15,
+     "form": "puzur₄-a-ku-um",
+     "kind": "name",
+     "gloss": "Puzur-akum",
+     "epsd2": "Puzur₄.a.ku.um",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 16,
+     "form": "šu",
+     "kind": "word",
+     "gloss": "hand",
+     "epsd2": "hand (hand)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 17,
+     "form": "ba-an-ti",
+     "kind": "word",
+     "gloss": "to receive",
+     "epsd2": "near ((to be) near to)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 18,
+     "form": "iti",
+     "kind": "word",
+     "gloss": "month",
+     "epsd2": "moon (month)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 19,
+     "form": "maš-da₃-gu₇",
+     "kind": "name",
+     "gloss": "Mašdagu",
+     "epsd2": "Ezemmaškugguk",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 20,
+     "form": "mu",
+     "kind": "word",
+     "gloss": "year",
+     "epsd2": "year (year)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 21,
+     "form": "ma₂-gur₈-mah",
+     "kind": "name",
+     "gloss": "great barge",
+     "epsd2": "Magurmah",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 22,
+     "form": "mu-ne-dim₂",
+     "kind": "word",
+     "gloss": "to fashion",
+     "epsd2": "create (to create, fashion, make, manufacture)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 14,
+   "total": 22
+  },
+  {
+   "id": "B0442-08",
+   "pid": "P411984",
+   "designation": "CUSAS 6 1557 = IM --- = CUNES 56-01-011",
+   "place": "Garšana",
+   "genre": "Administrative",
+   "date": "SS07 - 03 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P411984",
+   "cdli": "https://cdli.earth/P411984",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "pisan"
+      ],
+      [
+       2,
+       "dub-ba"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       3,
+       "gu₂"
+      ],
+      [
+       4,
+       "gar-ra"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       5,
+       "lu₂-šuku-ra-ke₄-ne"
+      ]
+     ]
+    },
+    {
+     "label": "o 4",
+     "words": [
+      [
+       6,
+       "giri₃"
+      ],
+      [
+       7,
+       "šu-kab-ta₂"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       8,
+       "iti"
+      ],
+      [
+       9,
+       "ses-da-gu₇"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       10,
+       "mu"
+      ],
+      [
+       11,
+       "{d}šu-{d}suen"
+      ],
+      [
+       12,
+       "lugal"
+      ],
+      [
+       13,
+       "uri₅{ki}-ma-ke₄"
+      ],
+      [
+       14,
+       "ma-da"
+      ],
+      [
+       15,
+       "za-ab-ša-li{ki}"
+      ],
+      [
+       16,
+       "mu-hul"
+      ]
+     ]
+    }
+   ],
+   "translation": "Tablet basket: assessed obligations [?] of the subsistence-land holders, via Šu-Kabta. Month of Sesdagu, year Šu-Suen, king of Ur, destroyed the land of Zabšali.",
+   "words": [
+    {
+     "n": 1,
+     "form": "pisan",
+     "kind": "word",
+     "gloss": "basket",
+     "epsd2": "basket (basket)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "dub-ba",
+     "kind": "word",
+     "gloss": "tablet",
+     "epsd2": "tablet (tablet)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "gu₂",
+     "kind": "word",
+     "gloss": "obligation",
+     "epsd2": "neck (neck)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 4,
+     "form": "gar-ra",
+     "kind": "word",
+     "gloss": "placed",
+     "epsd2": "place (to put, place, lay down)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "lu₂-šuku-ra-ke₄-ne",
+     "kind": "name",
+     "gloss": "subsistence-land holder",
+     "epsd2": "Lu₂.šuku.ra",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 6,
+     "form": "giri₃",
+     "kind": "word",
+     "gloss": "via",
+     "epsd2": "foot (via, by means of, under the authority of someone)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "šu-kab-ta₂",
+     "kind": "name",
+     "gloss": "Šu-Kabta",
+     "epsd2": "Šukabta",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "iti",
+     "kind": "word",
+     "gloss": "month",
+     "epsd2": "moon (month)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 9,
+     "form": "ses-da-gu₇",
+     "kind": "name",
+     "gloss": "Sesdagu",
+     "epsd2": "Ses.da.gu₇",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "mu",
+     "kind": "word",
+     "gloss": "year",
+     "epsd2": "year (year)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "{d}šu-{d}suen",
+     "kind": "name",
+     "gloss": "Šu-Suen",
+     "epsd2": "Šusuen",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 12,
+     "form": "lugal",
+     "kind": "word",
+     "gloss": "king",
+     "epsd2": "king (king)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 13,
+     "form": "uri₅{ki}-ma-ke₄",
+     "kind": "name",
+     "gloss": "Ur",
+     "epsd2": "Urim",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 14,
+     "form": "ma-da",
+     "kind": "word",
+     "gloss": "land",
+     "epsd2": "land (land, country)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 15,
+     "form": "za-ab-ša-li{ki}",
+     "kind": "name",
+     "gloss": "Zabšali",
+     "epsd2": "Zabšali",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 16,
+     "form": "mu-hul",
+     "kind": "word",
+     "gloss": "to destroy",
+     "epsd2": "bad ((to be) bad, evil)",
+     "ok": false,
+     "ok_first": false
+    }
+   ],
+   "matched": 12,
+   "total": 16
+  },
+  {
+   "id": "B0442-09",
+   "pid": "P454424",
+   "designation": "CDLI Seals 001714 (composite)",
+   "place": "Garšana",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P454424",
+   "cdli": "https://cdli.earth/P454424",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "a-da-lal₃"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "muhaldim"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       3,
+       "ARAD₂"
+      ],
+      [
+       4,
+       "na-ra-am-i₃-li₂"
+      ]
+     ]
+    }
+   ],
+   "translation": "Seal: Adalal, cook, servant of Naram-ili.",
+   "words": [
+    {
+     "n": 1,
+     "form": "a-da-lal₃",
+     "kind": "name",
+     "gloss": "Adalal",
+     "epsd2": "Adalal",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "muhaldim",
+     "kind": "word",
+     "gloss": "cook",
+     "epsd2": "cook (cook)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "ARAD₂",
+     "kind": "word",
+     "gloss": "servant",
+     "epsd2": "slave (slave, servant)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "na-ra-am-i₃-li₂",
+     "kind": "name",
+     "gloss": "Naram-ili",
+     "epsd2": "Naramili",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 4,
+   "total": 4
+  },
+  {
+   "id": "B0442-10",
+   "pid": "P456637",
+   "designation": "CDLI Seals 003927 (composite)",
+   "place": "Garšana",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P456637",
+   "cdli": "https://cdli.earth/P456637",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "nig₂-ša₃-ta₂"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "dumu"
+      ],
+      [
+       3,
+       "{d}ba-ba₆-da"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       4,
+       "ARAD₂"
+      ],
+      [
+       5,
+       "šu-kab-ta"
+      ]
+     ]
+    }
+   ],
+   "translation": "Seal: Nig-šata, son of Baba-da, servant of Šu-Kabta.",
+   "words": [
+    {
+     "n": 1,
+     "form": "nig₂-ša₃-ta₂",
+     "kind": "name",
+     "gloss": "Nig-šata",
+     "epsd2": "Nig₂.ša₃.ta₂",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "{d}ba-ba₆-da",
+     "kind": "name",
+     "gloss": "Baba-da",
+     "epsd2": "Baʾuda",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 4,
+     "form": "ARAD₂",
+     "kind": "word",
+     "gloss": "servant",
+     "epsd2": "slave (slave, servant)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "šu-kab-ta",
+     "kind": "name",
+     "gloss": "Šu-Kabta",
+     "epsd2": "Šu.kab",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 4,
+   "total": 5
+  },
+  {
+   "id": "B0442-11",
+   "pid": "P455249",
+   "designation": "CDLI Seals 002539 (composite)",
+   "place": "Garšana",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P455249",
+   "cdli": "https://cdli.earth/P455249",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "ib-ni-{d}iškur"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       3,
+       "dumu"
+      ],
+      [
+       4,
+       "li-bur-ni-mid"
+      ]
+     ]
+    }
+   ],
+   "translation": "Seal: Ibni-Iškur, scribe, son of Libur-nimid.",
+   "words": [
+    {
+     "n": 1,
+     "form": "ib-ni-{d}iškur",
+     "kind": "name",
+     "gloss": "Ibni-Iškur",
+     "epsd2": "IbniʾAdad",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 2,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "li-bur-ni-mid",
+     "kind": "name",
+     "gloss": "Libur-nimid",
+     "epsd2": "Li.bur.ni.mid",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 3,
+   "total": 4
+  },
+  {
+   "id": "B0442-12",
+   "pid": "P474790",
+   "designation": "CDLI Seals 008013 (composite)",
+   "place": "Garšana",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P474790",
+   "cdli": "https://cdli.earth/P474790",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "šu-kab-ta"
+      ],
+      [
+       2,
+       "a-zu"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       3,
+       "da-a-a"
+      ],
+      [
+       4,
+       "muhaldim"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       5,
+       "dumu"
+      ],
+      [
+       6,
+       "šu-ma-ma"
+      ]
+     ]
+    },
+    {
+     "label": "a 4",
+     "words": [
+      [
+       7,
+       "ARAD₂-zu"
+      ]
+     ]
+    }
+   ],
+   "translation": "Seal: Šu-Kabta, physician — Daya, cook, son of Šu-Mama, is your servant.",
+   "words": [
+    {
+     "n": 1,
+     "form": "šu-kab-ta",
+     "kind": "name",
+     "gloss": "Šu-Kabta",
+     "epsd2": "Šu.kab",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "a-zu",
+     "kind": "word",
+     "gloss": "physician",
+     "epsd2": "doctor (doctor)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 3,
+     "form": "da-a-a",
+     "kind": "name",
+     "gloss": "Daya",
+     "epsd2": "Dayya",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "muhaldim",
+     "kind": "word",
+     "gloss": "cook",
+     "epsd2": "cook (cook)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "šu-ma-ma",
+     "kind": "name",
+     "gloss": "Šu-Mama",
+     "epsd2": "ŠuMama",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "ARAD₂-zu",
+     "kind": "word",
+     "gloss": "servant",
+     "epsd2": "slave (slave, servant)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 6,
+   "total": 7
+  },
+  {
+   "id": "B0442-13",
+   "pid": "P458419",
+   "designation": "CDLI Seals 005709 (composite)",
+   "place": "Garšana",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P458419",
+   "cdli": "https://cdli.earth/P458419",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "{d}šu-{d}suen-ha-ma-ti"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "ARAD₂"
+      ],
+      [
+       3,
+       "šu-kab-ta₂"
+      ],
+      [
+       4,
+       "a-zu"
+      ]
+     ]
+    }
+   ],
+   "translation": "Seal: Šu-Suen-hamati, servant of Šu-Kabta, the physician.",
+   "words": [
+    {
+     "n": 1,
+     "form": "{d}šu-{d}suen-ha-ma-ti",
+     "kind": "name",
+     "gloss": "Šu-Suen-hamati",
+     "epsd2": "ŠuSuʾenhamatil",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "ARAD₂",
+     "kind": "word",
+     "gloss": "servant",
+     "epsd2": "slave (slave, servant)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "šu-kab-ta₂",
+     "kind": "name",
+     "gloss": "Šu-Kabta",
+     "epsd2": "Šukabta",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "a-zu",
+     "kind": "word",
+     "gloss": "physician",
+     "epsd2": "doctor (doctor)",
+     "ok": false,
+     "ok_first": false
+    }
+   ],
+   "matched": 3,
+   "total": 4
+  },
+  {
+   "id": "B0442-14",
+   "pid": "P512818",
+   "designation": "JBCH 2, p. 222 no. 1 = IM 226673*",
+   "place": "Garšana",
+   "genre": "Administrative",
+   "date": "SS09 - 09 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P512818",
+   "cdli": "https://cdli.earth/P512818",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "5(diš)"
+      ],
+      [
+       2,
+       "tug₂-guz-za"
+      ],
+      [
+       3,
+       "du"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       4,
+       "ki-la₂-bi"
+      ],
+      [
+       5,
+       "3(diš)"
+      ],
+      [
+       6,
+       "ma-na"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       7,
+       "tug₂"
+      ],
+      [
+       8,
+       "ki-la₂"
+      ],
+      [
+       9,
+       "tag-ga"
+      ]
+     ]
+    },
+    {
+     "label": "o 4",
+     "words": [
+      [
+       10,
+       "ki"
+      ],
+      [
+       11,
+       "{d}šul-gi-wa-qar-ta"
+      ]
+     ]
+    },
+    {
+     "label": "o 5",
+     "words": [
+      [
+       12,
+       "ba-zi"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       13,
+       "giri₃"
+      ],
+      [
+       14,
+       "ri-iṣ-dingir"
+      ],
+      [
+       15,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       16,
+       "iti"
+      ],
+      [
+       17,
+       "ezem-{d}šu-{d}suen"
+      ]
+     ]
+    },
+    {
+     "label": "r 3",
+     "words": [
+      [
+       18,
+       "mu"
+      ],
+      [
+       19,
+       "{d}šu-{d}suen"
+      ],
+      [
+       20,
+       "lugal"
+      ],
+      [
+       21,
+       "uri₅{ki}-ma-ke₄"
+      ],
+      [
+       22,
+       "e₂"
+      ],
+      [
+       23,
+       "{d}šara₂"
+      ],
+      [
+       24,
+       "umma{ki}-ka"
+      ],
+      [
+       25,
+       "mu-du₃"
+      ]
+     ]
+    },
+    {
+     "label": "l.e. 1",
+     "words": [
+      [
+       26,
+       "gaba-ri"
+      ]
+     ]
+    }
+   ],
+   "translation": "5 ordinary tufted garments, weighing 3 minas: weighed textiles, disbursed from Šulgi-waqar, via Riṣ-dingir, the scribe. Month of Ezem-Šu-Suen, year Šu-Suen, king of Ur, built the temple of Šara of Umma. Copy.",
+   "words": [
+    {
+     "n": 1,
+     "form": "5(diš)",
+     "kind": "number",
+     "gloss": "5",
+     "epsd2": "5",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "tug₂-guz-za",
+     "kind": "word",
+     "gloss": "tufted garment",
+     "epsd2": "textile (a textile)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 3,
+     "form": "du",
+     "kind": "word",
+     "gloss": "ordinary",
+     "epsd2": "go (to go, imperfect singular stem of ŋen⟦to go⟧)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 4,
+     "form": "ki-la₂-bi",
+     "kind": "word",
+     "gloss": "weight",
+     "epsd2": "weight (weight)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "3(diš)",
+     "kind": "number",
+     "gloss": "3",
+     "epsd2": "3",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "ma-na",
+     "kind": "word",
+     "gloss": "mina",
+     "epsd2": "unit (a unit of weight, mina)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "tug₂",
+     "kind": "word",
+     "gloss": "garment",
+     "epsd2": "textile (textile, garment)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "ki-la₂",
+     "kind": "word",
+     "gloss": "weight",
+     "epsd2": "weight (weight)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 9,
+     "form": "tag-ga",
+     "kind": "word",
+     "gloss": "weighed",
+     "epsd2": "touch (to touch, take hold of)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 10,
+     "form": "ki",
+     "kind": "word",
+     "gloss": "place",
+     "epsd2": "place (place)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "{d}šul-gi-wa-qar-ta",
+     "kind": "name",
+     "gloss": "Šulgi-waqar",
+     "epsd2": "Šul.gi.wa.qar",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 12,
+     "form": "ba-zi",
+     "kind": "word",
+     "gloss": "to disburse",
+     "epsd2": "rise (to rise)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 13,
+     "form": "giri₃",
+     "kind": "word",
+     "gloss": "via",
+     "epsd2": "foot (via, by means of, under the authority of someone)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 14,
+     "form": "ri-iṣ-dingir",
+     "kind": "name",
+     "gloss": "Riṣ-dingir",
+     "epsd2": "Riṣili",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 15,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 16,
+     "form": "iti",
+     "kind": "word",
+     "gloss": "month",
+     "epsd2": "moon (month)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 17,
+     "form": "ezem-{d}šu-{d}suen",
+     "kind": "name",
+     "gloss": "Ezem-Šu-Suen",
+     "epsd2": "Ezemšusuen",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 18,
+     "form": "mu",
+     "kind": "word",
+     "gloss": "year",
+     "epsd2": "year (year)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 19,
+     "form": "{d}šu-{d}suen",
+     "kind": "name",
+     "gloss": "Šu-Suen",
+     "epsd2": "Šusuen",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 20,
+     "form": "lugal",
+     "kind": "word",
+     "gloss": "king",
+     "epsd2": "king (king)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 21,
+     "form": "uri₅{ki}-ma-ke₄",
+     "kind": "name",
+     "gloss": "Ur",
+     "epsd2": "Urim",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 22,
+     "form": "e₂",
+     "kind": "word",
+     "gloss": "temple",
+     "epsd2": "house (house)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 23,
+     "form": "{d}šara₂",
+     "kind": "name",
+     "gloss": "Šara",
+     "epsd2": "Šara",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 24,
+     "form": "umma{ki}-ka",
+     "kind": "name",
+     "gloss": "Umma",
+     "epsd2": "Umma",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 25,
+     "form": "mu-du₃",
+     "kind": "word",
+     "gloss": "to build",
+     "epsd2": "build (to build, make)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 26,
+     "form": "gaba-ri",
+     "kind": "word",
+     "gloss": "copy",
+     "epsd2": "copy (copy)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 19,
+   "total": 26
+  },
+  {
+   "id": "B0442-15",
+   "pid": "P324582",
+   "designation": "CUSAS 3 0732 = IM --- = CUNES 49-15-576",
+   "place": "Garšana",
+   "genre": "Administrative",
+   "date": "SS09 - 09 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P324582",
+   "cdli": "https://cdli.earth/P324582",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "3(diš)"
+      ],
+      [
+       2,
+       "tug₂-guz-za"
+      ],
+      [
+       3,
+       "du"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       4,
+       "2(diš)"
+      ],
+      [
+       5,
+       "{tug₂}sag-uš-bar"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       6,
+       "2(diš)"
+      ],
+      [
+       7,
+       "{tug₂}uš-bar"
+      ]
+     ]
+    },
+    {
+     "label": "o 4",
+     "words": [
+      [
+       8,
+       "2(diš)"
+      ],
+      [
+       9,
+       "{tug₂}uš-bar"
+      ],
+      [
+       10,
+       "tur"
+      ]
+     ]
+    },
+    {
+     "label": "o 5",
+     "words": [
+      [
+       11,
+       "ki"
+      ],
+      [
+       12,
+       "aš-ta₂-qar-ta"
+      ]
+     ]
+    },
+    {
+     "label": "o 6",
+     "words": [
+      [
+       13,
+       "puzur₄-a-ku-um"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       14,
+       "šu"
+      ],
+      [
+       15,
+       "ba-ti"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       16,
+       "iti"
+      ],
+      [
+       17,
+       "ezem-{d}šu-{d}suen"
+      ]
+     ]
+    },
+    {
+     "label": "r 3",
+     "words": [
+      [
+       18,
+       "mu"
+      ],
+      [
+       19,
+       "e₂"
+      ],
+      [
+       20,
+       "{d}šara₂"
+      ],
+      [
+       21,
+       "umma{ki}-ka"
+      ],
+      [
+       22,
+       "mu-du₃"
+      ]
+     ]
+    }
+   ],
+   "translation": "3 ordinary tufted garments, 2 sag-ušbar garments, 2 ušbar garments, and 2 small ušbar garments: Puzur-akum received them from Aštaqar. Month of Ezem-Šu-Suen, year the temple of Šara of Umma was built.",
+   "words": [
+    {
+     "n": 1,
+     "form": "3(diš)",
+     "kind": "number",
+     "gloss": "3",
+     "epsd2": "3",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "tug₂-guz-za",
+     "kind": "word",
+     "gloss": "tufted garment",
+     "epsd2": "textile (a textile)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 3,
+     "form": "du",
+     "kind": "word",
+     "gloss": "ordinary",
+     "epsd2": "go (to go, imperfect singular stem of ŋen⟦to go⟧)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 4,
+     "form": "2(diš)",
+     "kind": "number",
+     "gloss": "2",
+     "epsd2": "2",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "{tug₂}sag-uš-bar",
+     "kind": "word",
+     "gloss": "sag-ušbar garment",
+     "epsd2": "cloth (a type of cloth)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 6,
+     "form": "2(diš)",
+     "kind": "number",
+     "gloss": "2",
+     "epsd2": "2",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "{tug₂}uš-bar",
+     "kind": "word",
+     "gloss": "ušbar garment",
+     "epsd2": "garment (a garment)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "2(diš)",
+     "kind": "number",
+     "gloss": "2",
+     "epsd2": "2",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 9,
+     "form": "{tug₂}uš-bar",
+     "kind": "word",
+     "gloss": "ušbar garment",
+     "epsd2": "garment (a garment)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "tur",
+     "kind": "word",
+     "gloss": "small",
+     "epsd2": "small ((to be) small)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "ki",
+     "kind": "word",
+     "gloss": "place",
+     "epsd2": "place (place)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 12,
+     "form": "aš-ta₂-qar-ta",
+     "kind": "name",
+     "gloss": "Aštaqar",
+     "epsd2": "Aš.ta₂.qar",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 13,
+     "form": "puzur₄-a-ku-um",
+     "kind": "name",
+     "gloss": "Puzur-akum",
+     "epsd2": "Puzur₄.a.ku.um",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 14,
+     "form": "šu",
+     "kind": "word",
+     "gloss": "hand",
+     "epsd2": "hand (hand)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 15,
+     "form": "ba-ti",
+     "kind": "word",
+     "gloss": "to receive",
+     "epsd2": "near ((to be) near to)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 16,
+     "form": "iti",
+     "kind": "word",
+     "gloss": "month",
+     "epsd2": "moon (month)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 17,
+     "form": "ezem-{d}šu-{d}suen",
+     "kind": "name",
+     "gloss": "Ezem-Šu-Suen",
+     "epsd2": "Ezemšusuen",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 18,
+     "form": "mu",
+     "kind": "word",
+     "gloss": "year",
+     "epsd2": "year (year)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 19,
+     "form": "e₂",
+     "kind": "word",
+     "gloss": "temple",
+     "epsd2": "house (house)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 20,
+     "form": "{d}šara₂",
+     "kind": "name",
+     "gloss": "Šara",
+     "epsd2": "Šara",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 21,
+     "form": "umma{ki}-ka",
+     "kind": "name",
+     "gloss": "Umma",
+     "epsd2": "Umma",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 22,
+     "form": "mu-du₃",
+     "kind": "word",
+     "gloss": "to build",
+     "epsd2": "build (to build, make)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 17,
+   "total": 22
+  },
+  {
+   "id": "B0442-16",
+   "pid": "P456908",
+   "designation": "CDLI Seals 004198 (composite)",
+   "place": "Garšana",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P456908",
+   "cdli": "https://cdli.earth/P456908",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "šu-kab-ta₂"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "a-zu"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       3,
+       "šu-er₃-ra"
+      ]
+     ]
+    },
+    {
+     "label": "a 4",
+     "words": [
+      [
+       4,
+       "dub-sar"
+      ],
+      [
+       5,
+       "ARAD₂-zu"
+      ]
+     ]
+    }
+   ],
+   "translation": "Seal: Šu-Kabta, physician — Šu-Erra, scribe, is your servant.",
+   "words": [
+    {
+     "n": 1,
+     "form": "šu-kab-ta₂",
+     "kind": "name",
+     "gloss": "Šu-Kabta",
+     "epsd2": "Šukabta",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "a-zu",
+     "kind": "word",
+     "gloss": "physician",
+     "epsd2": "doctor (doctor)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 3,
+     "form": "šu-er₃-ra",
+     "kind": "name",
+     "gloss": "Šu-Erra",
+     "epsd2": "ŠuErra",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "ARAD₂-zu",
+     "kind": "word",
+     "gloss": "servant",
+     "epsd2": "slave (slave, servant)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 4,
+   "total": 5
+  },
+  {
+   "id": "B0442-17",
+   "pid": "P455219",
+   "designation": "CDLI Seals 002509 (composite)",
+   "place": "Garšana",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P455219",
+   "cdli": "https://cdli.earth/P455219",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "i₃-li₂-an-dul₃"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       3,
+       "ARAD₂"
+      ],
+      [
+       4,
+       "šu-kab-ta₂"
+      ]
+     ]
+    }
+   ],
+   "translation": "Seal: Ili-andul, scribe, servant of Šu-Kabta.",
+   "words": [
+    {
+     "n": 1,
+     "form": "i₃-li₂-an-dul₃",
+     "kind": "name",
+     "gloss": "Ili-andul",
+     "epsd2": "Iliṣilli",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 2,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "ARAD₂",
+     "kind": "word",
+     "gloss": "servant",
+     "epsd2": "slave (slave, servant)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "šu-kab-ta₂",
+     "kind": "name",
+     "gloss": "Šu-Kabta",
+     "epsd2": "Šukabta",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 3,
+   "total": 4
+  },
+  {
+   "id": "B0442-18",
+   "pid": "P455949",
+   "designation": "CDLI Seals 003239 (composite)",
+   "place": "Garšana",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P455949",
+   "cdli": "https://cdli.earth/P455949",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "dingir-ba-ni"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       3,
+       "dumu"
+      ],
+      [
+       4,
+       "puzur₄-i₃-li₂"
+      ]
+     ]
+    }
+   ],
+   "translation": "Seal: Dingir-bani, scribe, son of Puzur-ili.",
+   "words": [
+    {
+     "n": 1,
+     "form": "dingir-ba-ni",
+     "kind": "name",
+     "gloss": "Dingir-bani",
+     "epsd2": "Ilumbani",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 2,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "puzur₄-i₃-li₂",
+     "kind": "name",
+     "gloss": "Puzur-ili",
+     "epsd2": "Puzurili",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 3,
+   "total": 4
+  },
+  {
+   "id": "B0442-19",
+   "pid": "P455520",
+   "designation": "CDLI Seals 002810 (composite)",
+   "place": "Garšana",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P455520",
+   "cdli": "https://cdli.earth/P455520",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "lu₂-du₁₀-ga"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       3,
+       "dumu"
+      ],
+      [
+       4,
+       "a-ab-ba"
+      ]
+     ]
+    }
+   ],
+   "translation": "Seal: Lu-duga, scribe, son of A'abba.",
+   "words": [
+    {
+     "n": 1,
+     "form": "lu₂-du₁₀-ga",
+     "kind": "name",
+     "gloss": "Lu-duga",
+     "epsd2": "Luduga",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "a-ab-ba",
+     "kind": "name",
+     "gloss": "A'abba",
+     "epsd2": "Abba",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 4,
+   "total": 4
+  },
+  {
+   "id": "B0442-20",
+   "pid": "P456911",
+   "designation": "CDLI Seals 004201 (composite)",
+   "place": "Garšana",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P456911",
+   "cdli": "https://cdli.earth/P456911",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "šu-{d}kab₂-ta₂"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "a-zu"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       3,
+       "dumu"
+      ],
+      [
+       4,
+       "na-ra-am-i₃-li₂"
+      ]
+     ]
+    },
+    {
+     "label": "a 4",
+     "words": [
+      [
+       5,
+       "tu-ra-am-i₃-li₂"
+      ]
+     ]
+    },
+    {
+     "label": "a 5",
+     "words": [
+      [
+       6,
+       "dub-sar"
+      ],
+      [
+       7,
+       "ARAD₂-zu"
+      ]
+     ]
+    }
+   ],
+   "translation": "Seal: Šu-Kabta, physician, son of Naram-ili — Turam-ili, scribe, is your servant.",
+   "words": [
+    {
+     "n": 1,
+     "form": "šu-{d}kab₂-ta₂",
+     "kind": "name",
+     "gloss": "Šu-Kabta",
+     "epsd2": "Šu.kab₂.ta₂",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "a-zu",
+     "kind": "word",
+     "gloss": "physician",
+     "epsd2": "doctor (doctor)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 3,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "na-ra-am-i₃-li₂",
+     "kind": "name",
+     "gloss": "Naram-ili",
+     "epsd2": "Naramili",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "tu-ra-am-i₃-li₂",
+     "kind": "name",
+     "gloss": "Turam-ili",
+     "epsd2": "Turamili",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "ARAD₂-zu",
+     "kind": "word",
+     "gloss": "servant",
+     "epsd2": "slave (slave, servant)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 6,
+   "total": 7
+  },
+  {
+   "id": "B0442-21",
+   "pid": "P323805",
+   "designation": "CUSAS 3 0627 = IM --- = CUNES 49-12-050",
+   "place": "Garšana",
+   "genre": "Administrative",
+   "date": "SS07 - 05 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P323805",
+   "cdli": "https://cdli.earth/P323805",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "1(diš)"
+      ],
+      [
+       2,
+       "1/2(diš)"
+      ],
+      [
+       3,
+       "ma-na"
+      ],
+      [
+       4,
+       "siki"
+      ],
+      [
+       5,
+       "du"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       6,
+       "siki-ba"
+      ],
+      [
+       7,
+       "ARAD₂"
+      ],
+      [
+       8,
+       "šu-eš₁₈-dar"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       9,
+       "giri₃"
+      ],
+      [
+       10,
+       "e₂-a-šar"
+      ],
+      [
+       11,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       12,
+       "ki"
+      ],
+      [
+       13,
+       "{d}iškur-illat-ta"
+      ],
+      [
+       14,
+       "ba-zi"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       15,
+       "iti"
+      ],
+      [
+       16,
+       "ki-siki-{d}nin-a-zu"
+      ]
+     ]
+    },
+    {
+     "label": "r 3",
+     "words": [
+      [
+       17,
+       "mu"
+      ],
+      [
+       18,
+       "{d}šu-{d}suen"
+      ],
+      [
+       19,
+       "lugal"
+      ],
+      [
+       20,
+       "uri₅{ki}-ma-ke₄"
+      ],
+      [
+       21,
+       "ma-da"
+      ],
+      [
+       22,
+       "za-ab-ša-li{ki}"
+      ],
+      [
+       23,
+       "mu-hul"
+      ]
+     ]
+    },
+    {
+     "label": "l.e. 1",
+     "words": [
+      [
+       24,
+       "gaba-ri"
+      ]
+     ]
+    }
+   ],
+   "translation": "1 1/2 minas of ordinary wool: wool ration of the slave of Šu-Eštar, via Ea-šar, the scribe. Disbursed from Iškur-illat. Month of Kisiki-Ninazu, year Šu-Suen, king of Ur, destroyed the land of Zabšali. Copy.",
+   "words": [
+    {
+     "n": 1,
+     "form": "1(diš)",
+     "kind": "number",
+     "gloss": "1",
+     "epsd2": "1",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "1/2(diš)",
+     "kind": "number",
+     "gloss": "1/2",
+     "epsd2": "0.5",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "ma-na",
+     "kind": "word",
+     "gloss": "mina",
+     "epsd2": "unit (a unit of weight, mina)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "siki",
+     "kind": "word",
+     "gloss": "wool",
+     "epsd2": "hair (wool, fleece)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "du",
+     "kind": "word",
+     "gloss": "ordinary",
+     "epsd2": "go (to go, imperfect singular stem of ŋen⟦to go⟧)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 6,
+     "form": "siki-ba",
+     "kind": "word",
+     "gloss": "wool ration",
+     "epsd2": "ration (wool ration)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "ARAD₂",
+     "kind": "word",
+     "gloss": "slave",
+     "epsd2": "slave (slave, servant)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "šu-eš₁₈-dar",
+     "kind": "name",
+     "gloss": "Šu-Eštar",
+     "epsd2": "ŠuʾEštar",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 9,
+     "form": "giri₃",
+     "kind": "word",
+     "gloss": "via",
+     "epsd2": "foot (via, by means of, under the authority of someone)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "e₂-a-šar",
+     "kind": "name",
+     "gloss": "Ea-šar",
+     "epsd2": "Eašar",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 12,
+     "form": "ki",
+     "kind": "word",
+     "gloss": "place",
+     "epsd2": "place (place)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 13,
+     "form": "{d}iškur-illat-ta",
+     "kind": "name",
+     "gloss": "Iškur-illat",
+     "epsd2": "Adadillat",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 14,
+     "form": "ba-zi",
+     "kind": "word",
+     "gloss": "to disburse",
+     "epsd2": "rise (to rise)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 15,
+     "form": "iti",
+     "kind": "word",
+     "gloss": "month",
+     "epsd2": "moon (month)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 16,
+     "form": "ki-siki-{d}nin-a-zu",
+     "kind": "name",
+     "gloss": "Kisiki-Ninazu",
+     "epsd2": "Kisikininazuk",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 17,
+     "form": "mu",
+     "kind": "word",
+     "gloss": "year",
+     "epsd2": "year (year)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 18,
+     "form": "{d}šu-{d}suen",
+     "kind": "name",
+     "gloss": "Šu-Suen",
+     "epsd2": "Šusuen",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 19,
+     "form": "lugal",
+     "kind": "word",
+     "gloss": "king",
+     "epsd2": "king (king)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 20,
+     "form": "uri₅{ki}-ma-ke₄",
+     "kind": "name",
+     "gloss": "Ur",
+     "epsd2": "Urim",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 21,
+     "form": "ma-da",
+     "kind": "word",
+     "gloss": "land",
+     "epsd2": "land (land, country)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 22,
+     "form": "za-ab-ša-li{ki}",
+     "kind": "name",
+     "gloss": "Zabšali",
+     "epsd2": "Zabšali",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 23,
+     "form": "mu-hul",
+     "kind": "word",
+     "gloss": "to destroy",
+     "epsd2": "bad ((to be) bad, evil)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 24,
+     "form": "gaba-ri",
+     "kind": "word",
+     "gloss": "copy",
+     "epsd2": "copy (copy)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 19,
+   "total": 24
+  },
+  {
+   "id": "B0442-22",
+   "pid": "P454429",
+   "designation": "CDLI Seals 001719 (composite)",
+   "place": "Garšana",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P454429",
+   "cdli": "https://cdli.earth/P454429",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "a-da-lal₃"
+      ],
+      [
+       2,
+       "muhaldim"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       3,
+       "ARAD₂"
+      ],
+      [
+       4,
+       "šu-kab-ta₂"
+      ]
+     ]
+    }
+   ],
+   "translation": "Seal: Adalal, cook, servant of Šu-Kabta.",
+   "words": [
+    {
+     "n": 1,
+     "form": "a-da-lal₃",
+     "kind": "name",
+     "gloss": "Adalal",
+     "epsd2": "Adalal",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "muhaldim",
+     "kind": "word",
+     "gloss": "cook",
+     "epsd2": "cook (cook)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "ARAD₂",
+     "kind": "word",
+     "gloss": "servant",
+     "epsd2": "slave (slave, servant)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "šu-kab-ta₂",
+     "kind": "name",
+     "gloss": "Šu-Kabta",
+     "epsd2": "Šukabta",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 4,
+   "total": 4
+  },
+  {
+   "id": "B0442-23",
+   "pid": "P454430",
+   "designation": "CDLI Seals 001720 (composite)",
+   "place": "Garšana",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P454430",
+   "cdli": "https://cdli.earth/P454430",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "a-da-lal₃"
+      ],
+      [
+       2,
+       "um-mi-a"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       3,
+       "dumu"
+      ],
+      [
+       4,
+       "šu-ma-ma"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       5,
+       "ARAD₂"
+      ],
+      [
+       6,
+       "šu-kab-ta₂"
+      ]
+     ]
+    }
+   ],
+   "translation": "Seal: Adalal, master craftsman, son of Šu-Mama, servant of Šu-Kabta.",
+   "words": [
+    {
+     "n": 1,
+     "form": "a-da-lal₃",
+     "kind": "name",
+     "gloss": "Adalal",
+     "epsd2": "Adalal",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "um-mi-a",
+     "kind": "word",
+     "gloss": "master craftsman",
+     "epsd2": "expert (expert)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 3,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "šu-ma-ma",
+     "kind": "name",
+     "gloss": "Šu-Mama",
+     "epsd2": "ŠuMama",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "ARAD₂",
+     "kind": "word",
+     "gloss": "servant",
+     "epsd2": "slave (slave, servant)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "šu-kab-ta₂",
+     "kind": "name",
+     "gloss": "Šu-Kabta",
+     "epsd2": "Šukabta",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 5,
+   "total": 6
+  },
+  {
+   "id": "B0442-24",
+   "pid": "P517014",
+   "designation": "CDLI Seals 013966 (composite)",
+   "place": "Garšana",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P517014",
+   "cdli": "https://cdli.earth/P517014",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "im-ti-dam"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "dumu"
+      ],
+      [
+       3,
+       "šu-{d}nin-šubur"
+      ],
+      [
+       4,
+       "muhaldim"
+      ]
+     ]
+    }
+   ],
+   "translation": "Seal: Imtidam, child of Šu-Ninšubur, the cook.",
+   "words": [
+    {
+     "n": 1,
+     "form": "im-ti-dam",
+     "kind": "name",
+     "gloss": "Imtidam",
+     "epsd2": "Imtidam",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "šu-{d}nin-šubur",
+     "kind": "name",
+     "gloss": "Šu-Ninšubur",
+     "epsd2": "Šuninšubur",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "muhaldim",
+     "kind": "word",
+     "gloss": "cook",
+     "epsd2": "cook (cook)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 4,
+   "total": 4
+  },
+  {
+   "id": "B0442-25",
+   "pid": "P324536",
+   "designation": "CUSAS 3 0869 = IM --- = CUNES 49-15-530",
+   "place": "Garšana",
+   "genre": "Administrative",
+   "date": "SS07 - 05 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P324536",
+   "cdli": "https://cdli.earth/P324536",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "2(diš)"
+      ],
+      [
+       2,
+       "kuš"
+      ],
+      [
+       3,
+       "udu"
+      ],
+      [
+       4,
+       "niga"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       5,
+       "2(diš)"
+      ],
+      [
+       6,
+       "kuš"
+      ],
+      [
+       7,
+       "udu"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       8,
+       "kuš"
+      ],
+      [
+       9,
+       "udu"
+      ],
+      [
+       10,
+       "sa₂-du₁₁"
+      ]
+     ]
+    },
+    {
+     "label": "o 4",
+     "words": [
+      [
+       11,
+       "{d}iškur-illat"
+      ]
+     ]
+    },
+    {
+     "label": "o 5",
+     "words": [
+      [
+       12,
+       "šu"
+      ],
+      [
+       13,
+       "ba-an-ti"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       14,
+       "iti"
+      ],
+      [
+       15,
+       "ki-siki-{d}nin-a-zu"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       16,
+       "mu"
+      ],
+      [
+       17,
+       "{d}šu-{d}suen"
+      ],
+      [
+       18,
+       "lugal"
+      ],
+      [
+       19,
+       "uri₅{ki}-ma-ke₄"
+      ],
+      [
+       20,
+       "ma-da"
+      ],
+      [
+       21,
+       "za-ab-ša-li{ki}"
+      ],
+      [
+       22,
+       "mu-hul"
+      ]
+     ]
+    },
+    {
+     "label": "l.e. 1",
+     "words": [
+      [
+       23,
+       "gaba-ri"
+      ]
+     ]
+    }
+   ],
+   "translation": "2 hides of fattened sheep and 2 hides of sheep — hides of regular-offering sheep: Iškur-illat received them. Month of Kisiki-Ninazu, year Šu-Suen, king of Ur, destroyed the land of Zabšali. Copy.",
+   "words": [
+    {
+     "n": 1,
+     "form": "2(diš)",
+     "kind": "number",
+     "gloss": "2",
+     "epsd2": "2",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "kuš",
+     "kind": "word",
+     "gloss": "hide",
+     "epsd2": "skin (skin, hide)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "udu",
+     "kind": "word",
+     "gloss": "sheep",
+     "epsd2": "sheep (sheep)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "niga",
+     "kind": "word",
+     "gloss": "fattened",
+     "epsd2": "fattened ((to be) fattened)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "2(diš)",
+     "kind": "number",
+     "gloss": "2",
+     "epsd2": "2",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "kuš",
+     "kind": "word",
+     "gloss": "hide",
+     "epsd2": "skin (skin, hide)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "udu",
+     "kind": "word",
+     "gloss": "sheep",
+     "epsd2": "sheep (sheep)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "kuš",
+     "kind": "word",
+     "gloss": "hide",
+     "epsd2": "skin (skin, hide)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 9,
+     "form": "udu",
+     "kind": "word",
+     "gloss": "sheep",
+     "epsd2": "sheep (sheep)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "sa₂-du₁₁",
+     "kind": "word",
+     "gloss": "regular offering",
+     "epsd2": "offerings (regular temple offerings)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "{d}iškur-illat",
+     "kind": "name",
+     "gloss": "Iškur-illat",
+     "epsd2": "Adadillat",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 12,
+     "form": "šu",
+     "kind": "word",
+     "gloss": "hand",
+     "epsd2": "hand (hand)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 13,
+     "form": "ba-an-ti",
+     "kind": "word",
+     "gloss": "to receive",
+     "epsd2": "near ((to be) near to)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 14,
+     "form": "iti",
+     "kind": "word",
+     "gloss": "month",
+     "epsd2": "moon (month)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 15,
+     "form": "ki-siki-{d}nin-a-zu",
+     "kind": "name",
+     "gloss": "Kisiki-Ninazu",
+     "epsd2": "Kisikininazuk",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 16,
+     "form": "mu",
+     "kind": "word",
+     "gloss": "year",
+     "epsd2": "year (year)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 17,
+     "form": "{d}šu-{d}suen",
+     "kind": "name",
+     "gloss": "Šu-Suen",
+     "epsd2": "Šusuen",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 18,
+     "form": "lugal",
+     "kind": "word",
+     "gloss": "king",
+     "epsd2": "king (king)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 19,
+     "form": "uri₅{ki}-ma-ke₄",
+     "kind": "name",
+     "gloss": "Ur",
+     "epsd2": "Urim",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 20,
+     "form": "ma-da",
+     "kind": "word",
+     "gloss": "land",
+     "epsd2": "land (land, country)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 21,
+     "form": "za-ab-ša-li{ki}",
+     "kind": "name",
+     "gloss": "Zabšali",
+     "epsd2": "Zabšali",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 22,
+     "form": "mu-hul",
+     "kind": "word",
+     "gloss": "to destroy",
+     "epsd2": "bad ((to be) bad, evil)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 23,
+     "form": "gaba-ri",
+     "kind": "word",
+     "gloss": "copy",
+     "epsd2": "copy (copy)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 19,
+   "total": 23
+  }
+ ]
+}
