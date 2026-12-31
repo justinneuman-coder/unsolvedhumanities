@@ -1,0 +1,5437 @@
+{
+ "model": "Gemini",
+ "model_id": "",
+ "agent": "Antigravity",
+ "operator": "rochefall",
+ "date": "2026-12-31",
+ "settings": "extra-high reasoning effort",
+ "notes": "Batch B0139 drafted without external lookup per AGENT.md.",
+ "coverage": "complete",
+ "batch": "B0139",
+ "run": "2026-12-31-rochefall-gemini",
+ "label": "Unverified. Not yet reviewed by an Assyriologist.",
+ "highlights": [
+  {
+   "id": "B0139-22",
+   "what": "Lists four named people to be released from the millhouse, including Utu-zaname, who had been dedicated to the temple as a human votive offering by a boatman named Bakini.",
+   "why": "In Ur III Girsu, temple millhouses were grueling workplaces staffed heavily by unfree dependents, captives, and people donated as votive offerings (a-ru-a) to grind grain for institutional estates. This brief note records only their release through an official named Abbamu, leaving out how Utu-zaname came to be handed over by Bakini, why the four were confined to the millhouse, and whether release meant full freedom or simply discharge to another task.",
+   "quote": "1: Utu-zaname, votive offering (dedicated person) of Bakini, the boatman; 1: Lu-dingira — to be released from the millhouse."
+  },
+  {
+   "id": "B0139-05",
+   "what": "Records daily travel rations of beer, bread, and sesame oil issued to seven state envoys, runners, and an armed escort arriving from Anšan and Nippur.",
+   "why": "Official rank is immediately visible in the portions—envoys and the senior gendarme receive five sila each of beer and bread, while runners get three of beer and two of bread—and the routes connect Girsu to both the religious center of Nippur and distant Anšan in the Iranian highlands. The ledger counts every ladle of oil while omitting the dispatches these travelers carried and the hardships of the road.",
+   "quote": "5 sila of beer, 5 sila of bread: Lugal-ušime — coming from Anšan."
+  },
+  {
+   "id": "B0139-18",
+   "what": "Records the weighing and handover of 33 copper hoes totaling 21 5/6 minas and 4 shekels (about 11 kilograms), overseen by two intermediaries.",
+   "why": "Copper was valuable enough that administrators weighed finished agricultural tools down to the single shekel—averaging just shy of the standard two-thirds of a mina per hoe—to guard against metal loss or skimming. While the receipt carefully names the supervisors and dates the transfer to the year Enki's ceremonial boat was caulked, it says nothing about the smiths who forged the blades or the laborers who worked with them.",
+   "quote": "33 copper hoes, their weight 21 5/6 minas and 4 shekels, were weighed."
+  },
+  {
+   "id": "B0139-11",
+   "what": "A cylinder seal inscription of a judge named Ur-Lamma declaring himself the servant of the deified king Šulgi.",
+   "why": "The legend shows Ur III royal ideology at full strength—marking Šulgi as divine and claiming rule over the four quarters of the world—while highlighting a judge who grounded his authority in personal loyalty to the king. Like the many other seal legends in this batch, it preserves office and allegiance while leaving out the disputes and people Ur-Lamma actually judged.",
+   "quote": "Šulgi, mighty man, king of Ur, king of the four quarters of the world: Ur-Lamma, judge, is your servant."
+  },
+  {
+   "id": "B0139-04",
+   "what": "Records 30 gur of barley disbursed from the granary of Apisal as wages for molding mudbricks for the palace, via the city elder Gudea in Ibbi-Suen's accession year.",
+   "why": "Issued at the very start of the dynasty's final reign, this substantial grain payment shows the state still funding large-scale brickmaking for palace construction. The receipt carefully tracks the granary, intermediaries, and city elder, but never names the brickmakers themselves or records how many workers shared those 30 gur of barley.",
+   "quote": "30 gur of barley, wages for molding bricks for the palace, from the granary of Apisal"
+  }
+ ],
+ "tablets": 25,
+ "missing": 0,
+ "drafts": 25,
+ "words": 325,
+ "matched": 282,
+ "match_rate": 0.868,
+ "matched_first": 282,
+ "first_rate": 0.868,
+ "by_kind": {
+  "number": {
+   "matched": 35,
+   "total": 35,
+   "rate": 1.0
+  },
+  "name": {
+   "matched": 83,
+   "total": 95,
+   "rate": 0.874
+  },
+  "word": {
+   "matched": 164,
+   "total": 195,
+   "rate": 0.841
+  }
+ },
+ "rows": [
+  {
+   "id": "B0139-01",
+   "pid": "P274434",
+   "designation": "L. 10085",
+   "place": "Girsu",
+   "genre": "Administrative",
+   "date": "SS09 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P274434",
+   "cdli": "https://cdli.earth/P274434",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "mu"
+      ],
+      [
+       2,
+       "e₂"
+      ],
+      [
+       3,
+       "{d}šara₂"
+      ],
+      [
+       4,
+       "ba-du₃"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 1",
+     "words": [
+      [
+       5,
+       "lu₂-uš-gi-na"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 2",
+     "words": [
+      [
+       6,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 3",
+     "words": [
+      [
+       7,
+       "dumu"
+      ],
+      [
+       8,
+       "ur-{d}ba-ba₆"
+      ]
+     ]
+    }
+   ],
+   "translation": "Year: the temple of Šara was built. Seal: Lu-ušgina, scribe, son of Ur-Baba.",
+   "words": [
+    {
+     "n": 1,
+     "form": "mu",
+     "kind": "word",
+     "gloss": "year",
+     "epsd2": "year (year)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "e₂",
+     "kind": "word",
+     "gloss": "temple",
+     "epsd2": "house (house)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 3,
+     "form": "{d}šara₂",
+     "kind": "name",
+     "gloss": "Šara",
+     "epsd2": "Šara",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "ba-du₃",
+     "kind": "word",
+     "gloss": "to build",
+     "epsd2": "build (to build, make)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "lu₂-uš-gi-na",
+     "kind": "name",
+     "gloss": "Lu-ušgina",
+     "epsd2": "Luʾušginak",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "ur-{d}ba-ba₆",
+     "kind": "name",
+     "gloss": "Ur-Baba",
+     "epsd2": "UrBaba",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 7,
+   "total": 8
+  },
+  {
+   "id": "B0139-02",
+   "pid": "P457593",
+   "designation": "CDLI Seals 004883 (composite)",
+   "place": "Girsu",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P457593",
+   "cdli": "https://cdli.earth/P457593",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "ur-{d}en-lil₂-la₂"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       3,
+       "dumu"
+      ],
+      [
+       4,
+       "ka-sa₆"
+      ],
+      [
+       5,
+       "kurušda"
+      ]
+     ]
+    }
+   ],
+   "translation": "Ur-Enlila, scribe, son of Kasa, the animal fattener.",
+   "words": [
+    {
+     "n": 1,
+     "form": "ur-{d}en-lil₂-la₂",
+     "kind": "name",
+     "gloss": "Ur-Enlila",
+     "epsd2": "Urenlila",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "ka-sa₆",
+     "kind": "name",
+     "gloss": "Kasa",
+     "epsd2": "Inimsag",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 5,
+     "form": "kurušda",
+     "kind": "word",
+     "gloss": "animal fattener",
+     "epsd2": "fattener (animal fattener)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 4,
+   "total": 5
+  },
+  {
+   "id": "B0139-03",
+   "pid": "P464086",
+   "designation": "CDLI Seals 006456 (composite)",
+   "place": "Girsu",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P464086",
+   "cdli": "https://cdli.earth/P464086",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "šu-{d}nin-šubur"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "ra₂-gaba"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       3,
+       "ARAD₂"
+      ],
+      [
+       4,
+       "lugal"
+      ]
+     ]
+    }
+   ],
+   "translation": "Šu-Ninšubur, rider, servant of the king.",
+   "words": [
+    {
+     "n": 1,
+     "form": "šu-{d}nin-šubur",
+     "kind": "name",
+     "gloss": "Šu-Ninšubur",
+     "epsd2": "Šuninšubur",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "ra₂-gaba",
+     "kind": "word",
+     "gloss": "rider",
+     "epsd2": "rider (rider, messenger)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "ARAD₂",
+     "kind": "word",
+     "gloss": "servant",
+     "epsd2": "slave (slave, servant)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "lugal",
+     "kind": "word",
+     "gloss": "king",
+     "epsd2": "king (king)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 4,
+   "total": 4
+  },
+  {
+   "id": "B0139-04",
+   "pid": "P133697",
+   "designation": "TÉL 185 = L ---",
+   "place": "Girsu",
+   "genre": "Administrative",
+   "date": "IS01 - 04 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P133697",
+   "cdli": "https://cdli.earth/P133697",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "3(u)"
+      ],
+      [
+       2,
+       "še"
+      ],
+      [
+       3,
+       "gur"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       4,
+       "a₂"
+      ],
+      [
+       5,
+       "sig₄"
+      ],
+      [
+       6,
+       "du₈-a"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       7,
+       "e₂-gal-še₃"
+      ]
+     ]
+    },
+    {
+     "label": "o 4",
+     "words": [
+      [
+       8,
+       "i₃-dub"
+      ],
+      [
+       9,
+       "a-pi₄-sal₄"
+      ]
+     ]
+    },
+    {
+     "label": "o 5",
+     "words": [
+      [
+       10,
+       "ki"
+      ],
+      [
+       11,
+       "lu₂-dingir-ra-ta"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       12,
+       "lu₂-bala-sa₆-ga"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       13,
+       "šu"
+      ],
+      [
+       14,
+       "ba-ti"
+      ]
+     ]
+    },
+    {
+     "label": "r 3",
+     "words": [
+      [
+       15,
+       "giri₃"
+      ],
+      [
+       16,
+       "gu₃-de₂-a"
+      ]
+     ]
+    },
+    {
+     "label": "r 4",
+     "words": [
+      [
+       17,
+       "ab-ba"
+      ],
+      [
+       18,
+       "iri"
+      ]
+     ]
+    },
+    {
+     "label": "r 5",
+     "words": [
+      [
+       19,
+       "iti"
+      ],
+      [
+       20,
+       "šu-numun"
+      ]
+     ]
+    },
+    {
+     "label": "r 6",
+     "words": [
+      [
+       21,
+       "mu"
+      ],
+      [
+       22,
+       "{d}i-bi₂-{d}suen"
+      ],
+      [
+       23,
+       "lugal"
+      ]
+     ]
+    }
+   ],
+   "translation": "30 gur of barley, wages for molding bricks for the palace, from the granary of Apisal, from Lu-dingira, Lu-balasaga received. Via Gudea, the city elder. Month: Šunumun. Year: Ibbi-Suen became king.",
+   "words": [
+    {
+     "n": 1,
+     "form": "3(u)",
+     "kind": "number",
+     "gloss": "30",
+     "epsd2": "30",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "še",
+     "kind": "word",
+     "gloss": "barley",
+     "epsd2": "barley (barley)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "gur",
+     "kind": "word",
+     "gloss": "gur (unit)",
+     "epsd2": "unit (unit of capacity)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "a₂",
+     "kind": "word",
+     "gloss": "wage",
+     "epsd2": "arm (arm)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 5,
+     "form": "sig₄",
+     "kind": "word",
+     "gloss": "brick",
+     "epsd2": "brick (brick, mudbrick)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "du₈-a",
+     "kind": "word",
+     "gloss": "to mold",
+     "epsd2": "spread (to spread)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 7,
+     "form": "e₂-gal-še₃",
+     "kind": "word",
+     "gloss": "palace",
+     "epsd2": "palace (palace)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "i₃-dub",
+     "kind": "word",
+     "gloss": "granary",
+     "epsd2": "granary (granary)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 9,
+     "form": "a-pi₄-sal₄",
+     "kind": "name",
+     "gloss": "Apisal",
+     "epsd2": "Apisal",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "ki",
+     "kind": "word",
+     "gloss": "place",
+     "epsd2": "place (place)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "lu₂-dingir-ra-ta",
+     "kind": "name",
+     "gloss": "Lu-dingira",
+     "epsd2": "Ludiŋirak",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 12,
+     "form": "lu₂-bala-sa₆-ga",
+     "kind": "name",
+     "gloss": "Lu-balasaga",
+     "epsd2": "Lubalasagak",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 13,
+     "form": "šu",
+     "kind": "word",
+     "gloss": "hand",
+     "epsd2": "hand (hand)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 14,
+     "form": "ba-ti",
+     "kind": "word",
+     "gloss": "to receive",
+     "epsd2": "near ((to be) near to)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 15,
+     "form": "giri₃",
+     "kind": "word",
+     "gloss": "via",
+     "epsd2": "foot (via, by means of, under the authority of someone)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 16,
+     "form": "gu₃-de₂-a",
+     "kind": "name",
+     "gloss": "Gudea",
+     "epsd2": "Gudea",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 17,
+     "form": "ab-ba",
+     "kind": "word",
+     "gloss": "elder",
+     "epsd2": "father (father)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 18,
+     "form": "iri",
+     "kind": "word",
+     "gloss": "city",
+     "epsd2": "city (city)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 19,
+     "form": "iti",
+     "kind": "word",
+     "gloss": "month",
+     "epsd2": "moon (month)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 20,
+     "form": "šu-numun",
+     "kind": "word",
+     "gloss": "Šunumun",
+     "epsd2": "seed (seed)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 21,
+     "form": "mu",
+     "kind": "word",
+     "gloss": "year",
+     "epsd2": "year (year)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 22,
+     "form": "{d}i-bi₂-{d}suen",
+     "kind": "name",
+     "gloss": "Ibbi-Suen",
+     "epsd2": "Ibbisuen",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 23,
+     "form": "lugal",
+     "kind": "word",
+     "gloss": "king",
+     "epsd2": "king (king)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 18,
+   "total": 23
+  },
+  {
+   "id": "B0139-05",
+   "pid": "P110173",
+   "designation": "HLC 3 302 (pl. 129) = OIM A 31961",
+   "place": "Girsu",
+   "genre": "Administrative",
+   "date": "0000 - 12 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P110173",
+   "cdli": "https://cdli.earth/P110173",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "5(diš)"
+      ],
+      [
+       2,
+       "sila₃"
+      ],
+      [
+       3,
+       "kaš"
+      ],
+      [
+       4,
+       "5(diš)"
+      ],
+      [
+       5,
+       "sila₃"
+      ],
+      [
+       6,
+       "ninda"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       7,
+       "1(diš)"
+      ],
+      [
+       8,
+       "i₃-geš"
+      ],
+      [
+       9,
+       "id-gur₂"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       10,
+       "a₂-bi₂-la-num₂"
+      ],
+      [
+       11,
+       "sukkal"
+      ]
+     ]
+    },
+    {
+     "label": "o 4",
+     "words": [
+      [
+       12,
+       "5(diš)"
+      ],
+      [
+       13,
+       "sila₃"
+      ],
+      [
+       14,
+       "kaš"
+      ],
+      [
+       15,
+       "5(diš)"
+      ],
+      [
+       16,
+       "sila₃"
+      ],
+      [
+       17,
+       "ninda"
+      ]
+     ]
+    },
+    {
+     "label": "o 5",
+     "words": [
+      [
+       18,
+       "e₂-an-ne₂"
+      ],
+      [
+       19,
+       "lu₂-{geš}tukul-gu-la"
+      ]
+     ]
+    },
+    {
+     "label": "o 6",
+     "words": [
+      [
+       20,
+       "3(diš)"
+      ],
+      [
+       21,
+       "sila₃"
+      ],
+      [
+       22,
+       "kaš"
+      ],
+      [
+       23,
+       "2(diš)"
+      ],
+      [
+       24,
+       "sila₃"
+      ],
+      [
+       25,
+       "ninda"
+      ]
+     ]
+    },
+    {
+     "label": "o 7",
+     "words": [
+      [
+       26,
+       "ur-ku₃-nun"
+      ],
+      [
+       27,
+       "lu₂"
+      ],
+      [
+       28,
+       "kas₄"
+      ]
+     ]
+    },
+    {
+     "label": "o 8",
+     "words": [
+      [
+       29,
+       "5(diš)"
+      ],
+      [
+       30,
+       "sila₃"
+      ],
+      [
+       31,
+       "kaš"
+      ],
+      [
+       32,
+       "5(diš)"
+      ],
+      [
+       33,
+       "sila₃"
+      ],
+      [
+       34,
+       "ninda"
+      ]
+     ]
+    },
+    {
+     "label": "o 9",
+     "words": [
+      [
+       35,
+       "lugal-u₂-šim-e"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       36,
+       "an-ša-an{ki}-ta"
+      ],
+      [
+       37,
+       "gen-na"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       38,
+       "3(diš)"
+      ],
+      [
+       39,
+       "sila₃"
+      ],
+      [
+       40,
+       "kaš"
+      ],
+      [
+       41,
+       "2(diš)"
+      ],
+      [
+       42,
+       "sila₃"
+      ],
+      [
+       43,
+       "ninda"
+      ]
+     ]
+    },
+    {
+     "label": "r 3",
+     "words": [
+      [
+       44,
+       "1(diš)"
+      ],
+      [
+       45,
+       "i₃-geš"
+      ],
+      [
+       46,
+       "id-gur₂"
+      ]
+     ]
+    },
+    {
+     "label": "r 4",
+     "words": [
+      [
+       47,
+       "i-di₃-a"
+      ],
+      [
+       48,
+       "lu₂"
+      ],
+      [
+       49,
+       "kas₄"
+      ]
+     ]
+    },
+    {
+     "label": "r 5",
+     "words": [
+      [
+       50,
+       "5(diš)"
+      ],
+      [
+       51,
+       "sila₃"
+      ],
+      [
+       52,
+       "kaš"
+      ],
+      [
+       53,
+       "5(diš)"
+      ],
+      [
+       54,
+       "sila₃"
+      ],
+      [
+       55,
+       "ninda"
+      ]
+     ]
+    },
+    {
+     "label": "r 6",
+     "words": [
+      [
+       56,
+       "ur-{d}šul-gi"
+      ],
+      [
+       57,
+       "sukkal"
+      ]
+     ]
+    },
+    {
+     "label": "r 7",
+     "words": [
+      [
+       58,
+       "3(diš)"
+      ],
+      [
+       59,
+       "sila₃"
+      ],
+      [
+       60,
+       "kaš"
+      ],
+      [
+       61,
+       "2(diš)"
+      ],
+      [
+       62,
+       "sila₃"
+      ],
+      [
+       63,
+       "ninda"
+      ]
+     ]
+    },
+    {
+     "label": "r 8",
+     "words": [
+      [
+       64,
+       "nu-ri₂-li₂"
+      ],
+      [
+       65,
+       "lu₂"
+      ],
+      [
+       66,
+       "kas₄"
+      ]
+     ]
+    },
+    {
+     "label": "r 9",
+     "words": [
+      [
+       67,
+       "nibru{ki}-ta"
+      ],
+      [
+       68,
+       "gen-na"
+      ]
+     ]
+    },
+    {
+     "label": "r 10",
+     "words": [
+      [
+       69,
+       "iti"
+      ],
+      [
+       70,
+       "še-il₂-la"
+      ]
+     ]
+    }
+   ],
+   "translation": "5 sila of beer, 5 sila of bread, 1 ladle of sesame oil: Abilanum, envoy. 5 sila of beer, 5 sila of bread: E-ane, senior gendarme. 3 sila of beer, 2 sila of bread: Ur-kunun, runner. 5 sila of beer, 5 sila of bread: Lugal-ušime — coming from Anšan. 3 sila of beer, 2 sila of bread, 1 ladle of sesame oil: Idia, runner. 5 sila of beer, 5 sila of bread: Ur-Šulgi, envoy. 3 sila of beer, 2 sila of bread: Nur-ili, runner — coming from Nippur. Month: Še-ila.",
+   "words": [
+    {
+     "n": 1,
+     "form": "5(diš)",
+     "kind": "number",
+     "gloss": "5",
+     "epsd2": "5",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "sila₃",
+     "kind": "word",
+     "gloss": "sila (unit)",
+     "epsd2": "unit (a unit of capacity)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "kaš",
+     "kind": "word",
+     "gloss": "beer",
+     "epsd2": "beer (beer)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "5(diš)",
+     "kind": "number",
+     "gloss": "5",
+     "epsd2": "5",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "sila₃",
+     "kind": "word",
+     "gloss": "sila (unit)",
+     "epsd2": "unit (a unit of capacity)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "ninda",
+     "kind": "word",
+     "gloss": "bread",
+     "epsd2": "bread (bread)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "1(diš)",
+     "kind": "number",
+     "gloss": "1",
+     "epsd2": "1",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "i₃-geš",
+     "kind": "word",
+     "gloss": "sesame oil",
+     "epsd2": "oil (sesame oil)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 9,
+     "form": "id-gur₂",
+     "kind": "word",
+     "gloss": "ladle",
+     "epsd2": "ladle (ladle)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "a₂-bi₂-la-num₂",
+     "kind": "name",
+     "gloss": "Abilanum",
+     "epsd2": "Apilanum",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "sukkal",
+     "kind": "word",
+     "gloss": "envoy",
+     "epsd2": "secretary (secretary, civil servant)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 12,
+     "form": "5(diš)",
+     "kind": "number",
+     "gloss": "5",
+     "epsd2": "5",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 13,
+     "form": "sila₃",
+     "kind": "word",
+     "gloss": "sila (unit)",
+     "epsd2": "unit (a unit of capacity)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 14,
+     "form": "kaš",
+     "kind": "word",
+     "gloss": "beer",
+     "epsd2": "beer (beer)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 15,
+     "form": "5(diš)",
+     "kind": "number",
+     "gloss": "5",
+     "epsd2": "5",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 16,
+     "form": "sila₃",
+     "kind": "word",
+     "gloss": "sila (unit)",
+     "epsd2": "unit (a unit of capacity)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 17,
+     "form": "ninda",
+     "kind": "word",
+     "gloss": "bread",
+     "epsd2": "bread (bread)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 18,
+     "form": "e₂-an-ne₂",
+     "kind": "name",
+     "gloss": "E-ane",
+     "epsd2": "Eanak",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 19,
+     "form": "lu₂-{geš}tukul-gu-la",
+     "kind": "word",
+     "gloss": "senior gendarme",
+     "epsd2": "officer (an officer)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 20,
+     "form": "3(diš)",
+     "kind": "number",
+     "gloss": "3",
+     "epsd2": "3",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 21,
+     "form": "sila₃",
+     "kind": "word",
+     "gloss": "sila (unit)",
+     "epsd2": "unit (a unit of capacity)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 22,
+     "form": "kaš",
+     "kind": "word",
+     "gloss": "beer",
+     "epsd2": "beer (beer)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 23,
+     "form": "2(diš)",
+     "kind": "number",
+     "gloss": "2",
+     "epsd2": "2",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 24,
+     "form": "sila₃",
+     "kind": "word",
+     "gloss": "sila (unit)",
+     "epsd2": "unit (a unit of capacity)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 25,
+     "form": "ninda",
+     "kind": "word",
+     "gloss": "bread",
+     "epsd2": "bread (bread)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 26,
+     "form": "ur-ku₃-nun",
+     "kind": "name",
+     "gloss": "Ur-kunun",
+     "epsd2": "UrKugnunak",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 27,
+     "form": "lu₂",
+     "kind": "word",
+     "gloss": "person",
+     "epsd2": "person (person)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 28,
+     "form": "kas₄",
+     "kind": "word",
+     "gloss": "runner",
+     "epsd2": "runner (runner, courier)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 29,
+     "form": "5(diš)",
+     "kind": "number",
+     "gloss": "5",
+     "epsd2": "5",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 30,
+     "form": "sila₃",
+     "kind": "word",
+     "gloss": "sila (unit)",
+     "epsd2": "unit (a unit of capacity)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 31,
+     "form": "kaš",
+     "kind": "word",
+     "gloss": "beer",
+     "epsd2": "beer (beer)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 32,
+     "form": "5(diš)",
+     "kind": "number",
+     "gloss": "5",
+     "epsd2": "5",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 33,
+     "form": "sila₃",
+     "kind": "word",
+     "gloss": "sila (unit)",
+     "epsd2": "unit (a unit of capacity)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 34,
+     "form": "ninda",
+     "kind": "word",
+     "gloss": "bread",
+     "epsd2": "bread (bread)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 35,
+     "form": "lugal-u₂-šim-e",
+     "kind": "name",
+     "gloss": "Lugal-ušime",
+     "epsd2": "Lugal.u₂.šim",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 36,
+     "form": "an-ša-an{ki}-ta",
+     "kind": "name",
+     "gloss": "Anšan",
+     "epsd2": "Anšan",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 37,
+     "form": "gen-na",
+     "kind": "word",
+     "gloss": "to go",
+     "epsd2": "go (to go)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 38,
+     "form": "3(diš)",
+     "kind": "number",
+     "gloss": "3",
+     "epsd2": "3",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 39,
+     "form": "sila₃",
+     "kind": "word",
+     "gloss": "sila (unit)",
+     "epsd2": "unit (a unit of capacity)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 40,
+     "form": "kaš",
+     "kind": "word",
+     "gloss": "beer",
+     "epsd2": "beer (beer)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 41,
+     "form": "2(diš)",
+     "kind": "number",
+     "gloss": "2",
+     "epsd2": "2",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 42,
+     "form": "sila₃",
+     "kind": "word",
+     "gloss": "sila (unit)",
+     "epsd2": "unit (a unit of capacity)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 43,
+     "form": "ninda",
+     "kind": "word",
+     "gloss": "bread",
+     "epsd2": "bread (bread)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 44,
+     "form": "1(diš)",
+     "kind": "number",
+     "gloss": "1",
+     "epsd2": "1",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 45,
+     "form": "i₃-geš",
+     "kind": "word",
+     "gloss": "sesame oil",
+     "epsd2": "oil (sesame oil)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 46,
+     "form": "id-gur₂",
+     "kind": "word",
+     "gloss": "ladle",
+     "epsd2": "ladle (ladle)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 47,
+     "form": "i-di₃-a",
+     "kind": "name",
+     "gloss": "Idia",
+     "epsd2": "Itiʾa",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 48,
+     "form": "lu₂",
+     "kind": "word",
+     "gloss": "person",
+     "epsd2": "person (person)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 49,
+     "form": "kas₄",
+     "kind": "word",
+     "gloss": "runner",
+     "epsd2": "runner (runner, courier)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 50,
+     "form": "5(diš)",
+     "kind": "number",
+     "gloss": "5",
+     "epsd2": "5",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 51,
+     "form": "sila₃",
+     "kind": "word",
+     "gloss": "sila (unit)",
+     "epsd2": "unit (a unit of capacity)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 52,
+     "form": "kaš",
+     "kind": "word",
+     "gloss": "beer",
+     "epsd2": "beer (beer)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 53,
+     "form": "5(diš)",
+     "kind": "number",
+     "gloss": "5",
+     "epsd2": "5",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 54,
+     "form": "sila₃",
+     "kind": "word",
+     "gloss": "sila (unit)",
+     "epsd2": "unit (a unit of capacity)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 55,
+     "form": "ninda",
+     "kind": "word",
+     "gloss": "bread",
+     "epsd2": "bread (bread)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 56,
+     "form": "ur-{d}šul-gi",
+     "kind": "name",
+     "gloss": "Ur-Šulgi",
+     "epsd2": "UrŠulgirak",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 57,
+     "form": "sukkal",
+     "kind": "word",
+     "gloss": "envoy",
+     "epsd2": "secretary (secretary, civil servant)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 58,
+     "form": "3(diš)",
+     "kind": "number",
+     "gloss": "3",
+     "epsd2": "3",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 59,
+     "form": "sila₃",
+     "kind": "word",
+     "gloss": "sila (unit)",
+     "epsd2": "unit (a unit of capacity)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 60,
+     "form": "kaš",
+     "kind": "word",
+     "gloss": "beer",
+     "epsd2": "beer (beer)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 61,
+     "form": "2(diš)",
+     "kind": "number",
+     "gloss": "2",
+     "epsd2": "2",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 62,
+     "form": "sila₃",
+     "kind": "word",
+     "gloss": "sila (unit)",
+     "epsd2": "unit (a unit of capacity)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 63,
+     "form": "ninda",
+     "kind": "word",
+     "gloss": "bread",
+     "epsd2": "bread (bread)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 64,
+     "form": "nu-ri₂-li₂",
+     "kind": "name",
+     "gloss": "Nur-ili",
+     "epsd2": "Nu.ri₂.li₂",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 65,
+     "form": "lu₂",
+     "kind": "word",
+     "gloss": "person",
+     "epsd2": "person (person)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 66,
+     "form": "kas₄",
+     "kind": "word",
+     "gloss": "runner",
+     "epsd2": "runner (runner, courier)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 67,
+     "form": "nibru{ki}-ta",
+     "kind": "name",
+     "gloss": "Nippur",
+     "epsd2": "Nibru",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 68,
+     "form": "gen-na",
+     "kind": "word",
+     "gloss": "to go",
+     "epsd2": "go (to go)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 69,
+     "form": "iti",
+     "kind": "word",
+     "gloss": "month",
+     "epsd2": "moon (month)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 70,
+     "form": "še-il₂-la",
+     "kind": "name",
+     "gloss": "Še-ila",
+     "epsd2": "Ezemšeʾilak",
+     "ok": false,
+     "ok_first": false
+    }
+   ],
+   "matched": 63,
+   "total": 70
+  },
+  {
+   "id": "B0139-06",
+   "pid": "P457164",
+   "designation": "CDLI Seals 004454 (composite)",
+   "place": "Girsu",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P457164",
+   "cdli": "https://cdli.earth/P457164",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "ur-e₂-ninnu"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       3,
+       "dumu"
+      ],
+      [
+       4,
+       "du-du"
+      ]
+     ]
+    }
+   ],
+   "translation": "Ur-Eninnu, scribe, son of Dudu.",
+   "words": [
+    {
+     "n": 1,
+     "form": "ur-e₂-ninnu",
+     "kind": "name",
+     "gloss": "Ur-Eninnu",
+     "epsd2": "Ureninnuk",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "du-du",
+     "kind": "name",
+     "gloss": "Dudu",
+     "epsd2": "Dudu",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 4,
+   "total": 4
+  },
+  {
+   "id": "B0139-07",
+   "pid": "P519571",
+   "designation": "CDLI Seals 014201 (composite)",
+   "place": "Girsu",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P519571",
+   "cdli": "https://cdli.earth/P519571",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "lu₂-eb"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       3,
+       "dumu"
+      ],
+      [
+       4,
+       "ni-ba"
+      ]
+     ]
+    }
+   ],
+   "translation": "Lu-eb, scribe, son of Niba.",
+   "words": [
+    {
+     "n": 1,
+     "form": "lu₂-eb",
+     "kind": "name",
+     "gloss": "Lu-eb",
+     "epsd2": "Lu₂.eb",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "ni-ba",
+     "kind": "name",
+     "gloss": "Niba",
+     "epsd2": "Ni.ba",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 4,
+   "total": 4
+  },
+  {
+   "id": "B0139-08",
+   "pid": "P206624",
+   "designation": "BPOA 1 0288 = BM 102120",
+   "place": "Girsu",
+   "genre": "Administrative",
+   "date": "AS06+ - 02 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P206624",
+   "cdli": "https://cdli.earth/P206624",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "4(u)"
+      ],
+      [
+       2,
+       "udu"
+      ],
+      [
+       3,
+       "hi-a"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       4,
+       "ki"
+      ],
+      [
+       5,
+       "dingir-ma-ta"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       6,
+       "mu"
+      ],
+      [
+       7,
+       "ur-{d}lamma"
+      ],
+      [
+       8,
+       "dumu"
+      ],
+      [
+       9,
+       "ARAD₂-mu-še₃"
+      ]
+     ]
+    },
+    {
+     "label": "o 4",
+     "words": [
+      [
+       10,
+       "kišib₃"
+      ],
+      [
+       11,
+       "a-gu-a"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       12,
+       "iti"
+      ],
+      [
+       13,
+       "gu₄-ra₂-bi₂-mu₂-mu₂"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       14,
+       "mu"
+      ],
+      [
+       15,
+       "ša-aš-ru-um{ki}"
+      ],
+      [
+       16,
+       "ba-hul"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 1",
+     "words": [
+      [
+       17,
+       "lu₂-{d}ba-ba₆"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 2",
+     "words": [
+      [
+       18,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 3",
+     "words": [
+      [
+       19,
+       "dumu"
+      ],
+      [
+       20,
+       "ur-{d}nanše"
+      ]
+     ]
+    }
+   ],
+   "translation": "40 assorted sheep from Dingirma; on behalf of Ur-Lamma, son of Aradmu, under the seal of Agua. Month: Gurabimumu. Year: Šašrum was destroyed. Seal: Lu-Baba, scribe, son of Ur-Nanše.",
+   "words": [
+    {
+     "n": 1,
+     "form": "4(u)",
+     "kind": "number",
+     "gloss": "40",
+     "epsd2": "40",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "udu",
+     "kind": "word",
+     "gloss": "sheep",
+     "epsd2": "sheep (sheep)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "hi-a",
+     "kind": "word",
+     "gloss": "assorted",
+     "epsd2": "mix (to mix (up))",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 4,
+     "form": "ki",
+     "kind": "word",
+     "gloss": "place",
+     "epsd2": "place (place)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "dingir-ma-ta",
+     "kind": "name",
+     "gloss": "Dingirma",
+     "epsd2": "Amma",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 6,
+     "form": "mu",
+     "kind": "word",
+     "gloss": "name",
+     "epsd2": "name (name)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "ur-{d}lamma",
+     "kind": "name",
+     "gloss": "Ur-Lamma",
+     "epsd2": "Urlammar",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 9,
+     "form": "ARAD₂-mu-še₃",
+     "kind": "name",
+     "gloss": "Aradmu",
+     "epsd2": "Aradŋu",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "kišib₃",
+     "kind": "word",
+     "gloss": "seal",
+     "epsd2": "seal (cylinder seal)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "a-gu-a",
+     "kind": "name",
+     "gloss": "Agua",
+     "epsd2": "Agu",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 12,
+     "form": "iti",
+     "kind": "word",
+     "gloss": "month",
+     "epsd2": "moon (month)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 13,
+     "form": "gu₄-ra₂-bi₂-mu₂-mu₂",
+     "kind": "name",
+     "gloss": "Gurabimumu",
+     "epsd2": "Gudrabimumu",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 14,
+     "form": "mu",
+     "kind": "word",
+     "gloss": "year",
+     "epsd2": "year (year)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 15,
+     "form": "ša-aš-ru-um{ki}",
+     "kind": "name",
+     "gloss": "Šašrum",
+     "epsd2": "Šašrum",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 16,
+     "form": "ba-hul",
+     "kind": "word",
+     "gloss": "to destroy",
+     "epsd2": "bad ((to be) bad, evil)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 17,
+     "form": "lu₂-{d}ba-ba₆",
+     "kind": "name",
+     "gloss": "Lu-Baba",
+     "epsd2": "LuBaba",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 18,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 19,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 20,
+     "form": "ur-{d}nanše",
+     "kind": "name",
+     "gloss": "Ur-Nanše",
+     "epsd2": "Urnanše",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 17,
+   "total": 20
+  },
+  {
+   "id": "B0139-09",
+   "pid": "P464103",
+   "designation": "CDLI Seals 006472 (composite)",
+   "place": "Girsu",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P464103",
+   "cdli": "https://cdli.earth/P464103",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "lugal-nam₂-mah"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "dumu"
+      ],
+      [
+       3,
+       "ur-{geš}gigir"
+      ],
+      [
+       4,
+       "šitim"
+      ]
+     ]
+    }
+   ],
+   "translation": "Lugal-nammah, son of Ur-gigir, the builder.",
+   "words": [
+    {
+     "n": 1,
+     "form": "lugal-nam₂-mah",
+     "kind": "name",
+     "gloss": "Lugal-nammah",
+     "epsd2": "Lugalšutur",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 2,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "ur-{geš}gigir",
+     "kind": "name",
+     "gloss": "Ur-gigir",
+     "epsd2": "Urgigirak",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "šitim",
+     "kind": "word",
+     "gloss": "builder",
+     "epsd2": "builder (builder, architect)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 3,
+   "total": 4
+  },
+  {
+   "id": "B0139-10",
+   "pid": "P511864",
+   "designation": "IM — = Parrot, Glyptique 127; Parrot, Vingt Campagnes p. 272, pl. 29",
+   "place": "Girsu",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P511864",
+   "cdli": "https://cdli.earth/P511864",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "lu₂-u₂-šim-e"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "dumu"
+      ],
+      [
+       3,
+       "ur-{d}nin-gir₂-su"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       4,
+       "lu₂"
+      ],
+      [
+       5,
+       "gada"
+      ]
+     ]
+    }
+   ],
+   "translation": "Lu-ušime, son of Ur-Ningirsu, linen worker [?].",
+   "words": [
+    {
+     "n": 1,
+     "form": "lu₂-u₂-šim-e",
+     "kind": "name",
+     "gloss": "Lu-ušime",
+     "epsd2": "Lu₂.u₂.šim",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "ur-{d}nin-gir₂-su",
+     "kind": "name",
+     "gloss": "Ur-Ningirsu",
+     "epsd2": "UrNinŋirsuk",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "lu₂",
+     "kind": "word",
+     "gloss": "person",
+     "epsd2": "person (person)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "gada",
+     "kind": "word",
+     "gloss": "linen",
+     "epsd2": "flax (flax)",
+     "ok": false,
+     "ok_first": false
+    }
+   ],
+   "matched": 4,
+   "total": 5
+  },
+  {
+   "id": "B0139-11",
+   "pid": "P202346",
+   "designation": "BM 022875",
+   "place": "Girsu",
+   "genre": "Administrative",
+   "date": "AS01 - 05 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P202346",
+   "cdli": "https://cdli.earth/P202346",
+   "lines": [
+    {
+     "label": "1",
+     "words": [
+      [
+       1,
+       "{d}šul-gi"
+      ]
+     ]
+    },
+    {
+     "label": "2",
+     "words": [
+      [
+       2,
+       "nita"
+      ],
+      [
+       3,
+       "kala-ga"
+      ]
+     ]
+    },
+    {
+     "label": "3",
+     "words": [
+      [
+       4,
+       "lugal"
+      ],
+      [
+       5,
+       "uri₅{ki}-ma"
+      ]
+     ]
+    },
+    {
+     "label": "4",
+     "words": [
+      [
+       6,
+       "lugal"
+      ],
+      [
+       7,
+       "an-ub-da"
+      ],
+      [
+       8,
+       "limmu₂-ba"
+      ]
+     ]
+    },
+    {
+     "label": "5",
+     "words": [
+      [
+       9,
+       "ur-{d}lamma"
+      ]
+     ]
+    },
+    {
+     "label": "6",
+     "words": [
+      [
+       10,
+       "di-ku₅"
+      ]
+     ]
+    },
+    {
+     "label": "7",
+     "words": [
+      [
+       11,
+       "arad₂-zu"
+      ]
+     ]
+    }
+   ],
+   "translation": "Šulgi, mighty man, king of Ur, king of the four quarters of the world: Ur-Lamma, judge, is your servant.",
+   "words": [
+    {
+     "n": 1,
+     "form": "{d}šul-gi",
+     "kind": "name",
+     "gloss": "Šulgi",
+     "epsd2": "Šulgir",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "nita",
+     "kind": "word",
+     "gloss": "male",
+     "epsd2": "male (male)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "kala-ga",
+     "kind": "word",
+     "gloss": "strong",
+     "epsd2": "strong ((to be) strong, powerful, mighty)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "lugal",
+     "kind": "word",
+     "gloss": "king",
+     "epsd2": "king (king)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "uri₅{ki}-ma",
+     "kind": "name",
+     "gloss": "Ur",
+     "epsd2": "Urim",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 6,
+     "form": "lugal",
+     "kind": "word",
+     "gloss": "king",
+     "epsd2": "king (king)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "an-ub-da",
+     "kind": "word",
+     "gloss": "quarter",
+     "epsd2": "quarter (a cosmographic or geographic term, quarter (of the universe))",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "limmu₂-ba",
+     "kind": "word",
+     "gloss": "4",
+     "epsd2": "four (four)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 9,
+     "form": "ur-{d}lamma",
+     "kind": "name",
+     "gloss": "Ur-Lamma",
+     "epsd2": "Urlammar",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "di-ku₅",
+     "kind": "word",
+     "gloss": "judge",
+     "epsd2": "judge (judge)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "arad₂-zu",
+     "kind": "word",
+     "gloss": "servant",
+     "epsd2": "slave (slave, servant)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 9,
+   "total": 11
+  },
+  {
+   "id": "B0139-12",
+   "pid": "P202691",
+   "designation": "BM 027145",
+   "place": "Girsu",
+   "genre": "Administrative",
+   "date": "SH35 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P202691",
+   "cdli": "https://cdli.earth/P202691",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "pisan"
+      ],
+      [
+       2,
+       "dub-ba"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       3,
+       "udu"
+      ],
+      [
+       4,
+       "gukkal"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       5,
+       "kilib₃-ba"
+      ],
+      [
+       6,
+       "gir₂-su{ki}-ta"
+      ]
+     ]
+    },
+    {
+     "label": "o 4",
+     "words": [
+      [
+       7,
+       "gu₂-ab-ba{ki}-še₃"
+      ]
+     ]
+    },
+    {
+     "label": "o 5",
+     "words": [
+      [
+       8,
+       "i₃-gal₂"
+      ]
+     ]
+    },
+    {
+     "label": "o 6",
+     "words": [
+      [
+       9,
+       "mu"
+      ],
+      [
+       10,
+       "us₂-sa"
+      ],
+      [
+       11,
+       "an-ša-an{ki}"
+      ],
+      [
+       12,
+       "ba-hul"
+      ]
+     ]
+    }
+   ],
+   "translation": "Tablet basket: records of all the fat-tailed sheep, from Girsu to Gu'abba, are inside. Year after Anšan was destroyed.",
+   "words": [
+    {
+     "n": 1,
+     "form": "pisan",
+     "kind": "word",
+     "gloss": "basket",
+     "epsd2": "basket (basket)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "dub-ba",
+     "kind": "word",
+     "gloss": "tablet",
+     "epsd2": "tablet (tablet)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "udu",
+     "kind": "word",
+     "gloss": "sheep",
+     "epsd2": "sheep (sheep)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "gukkal",
+     "kind": "word",
+     "gloss": "fat-tailed sheep",
+     "epsd2": "sheep (fat-tailed sheep)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "kilib₃-ba",
+     "kind": "word",
+     "gloss": "total",
+     "epsd2": "total (total, sum)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "gir₂-su{ki}-ta",
+     "kind": "name",
+     "gloss": "Girsu",
+     "epsd2": "Ŋirsu",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "gu₂-ab-ba{ki}-še₃",
+     "kind": "name",
+     "gloss": "Gu'abba",
+     "epsd2": "Guʾabak",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "i₃-gal₂",
+     "kind": "word",
+     "gloss": "to be",
+     "epsd2": "be (⟦be⟧ to be (there, at hand, available))",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 9,
+     "form": "mu",
+     "kind": "word",
+     "gloss": "year",
+     "epsd2": "year (year)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "us₂-sa",
+     "kind": "word",
+     "gloss": "to follow",
+     "epsd2": "follow (to accompany, follow)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "an-ša-an{ki}",
+     "kind": "name",
+     "gloss": "Anšan",
+     "epsd2": "Anšan",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 12,
+     "form": "ba-hul",
+     "kind": "word",
+     "gloss": "to destroy",
+     "epsd2": "bad ((to be) bad, evil)",
+     "ok": false,
+     "ok_first": false
+    }
+   ],
+   "matched": 10,
+   "total": 12
+  },
+  {
+   "id": "B0139-13",
+   "pid": "P457727",
+   "designation": "CDLI Seals 005017 (composite)",
+   "place": "Girsu",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P457727",
+   "cdli": "https://cdli.earth/P457727",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "ur-{d}lamma"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "dumu"
+      ],
+      [
+       3,
+       "ab-ba-a"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       4,
+       "šabra"
+      ],
+      [
+       5,
+       "{d}nin-gir₂-su"
+      ]
+     ]
+    }
+   ],
+   "translation": "Ur-Lamma, son of Abba'a, chief administrator of Ningirsu.",
+   "words": [
+    {
+     "n": 1,
+     "form": "ur-{d}lamma",
+     "kind": "name",
+     "gloss": "Ur-Lamma",
+     "epsd2": "Urlammar",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "ab-ba-a",
+     "kind": "name",
+     "gloss": "Abba'a",
+     "epsd2": "Abba",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "šabra",
+     "kind": "word",
+     "gloss": "chief administrator",
+     "epsd2": "administrator (chief administrator of a temple or other household)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "{d}nin-gir₂-su",
+     "kind": "name",
+     "gloss": "Ningirsu",
+     "epsd2": "Ninŋirsuk",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 5,
+   "total": 5
+  },
+  {
+   "id": "B0139-14",
+   "pid": "P379327",
+   "designation": "PPAC 5 1242 = BM 088229",
+   "place": "Girsu",
+   "genre": "Administrative",
+   "date": "SH43 - 12 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P379327",
+   "cdli": "https://cdli.earth/P379327",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "4(geš₂)"
+      ],
+      [
+       2,
+       "1(u)"
+      ],
+      [
+       3,
+       "udu-gal"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       4,
+       "ki"
+      ],
+      [
+       5,
+       "ur-{d}nanše"
+      ],
+      [
+       6,
+       "dumu"
+      ],
+      [
+       7,
+       "al-la-ta"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       8,
+       "ka-tar-{d}ba-ba₆"
+      ]
+     ]
+    },
+    {
+     "label": "o 4",
+     "words": [
+      [
+       9,
+       "i₃-dab₅"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       10,
+       "e₂-udu"
+      ],
+      [
+       11,
+       "gibil-a"
+      ],
+      [
+       12,
+       "ba-an-ku₄"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       13,
+       "giri₃"
+      ],
+      [
+       14,
+       "ki-sur-ra{ki}"
+      ]
+     ]
+    },
+    {
+     "label": "r 3",
+     "words": [
+      [
+       15,
+       "iti"
+      ],
+      [
+       16,
+       "še-il₂-la"
+      ]
+     ]
+    },
+    {
+     "label": "r 4",
+     "words": [
+      [
+       17,
+       "mu"
+      ],
+      [
+       18,
+       "en"
+      ],
+      [
+       19,
+       "{d}nanna"
+      ],
+      [
+       20,
+       "maš-e"
+      ],
+      [
+       21,
+       "i₃-pa₃"
+      ]
+     ]
+    }
+   ],
+   "translation": "250 full-grown sheep from Ur-Nanše, son of Alla: Katar-Baba took charge of them, and they were brought into the new sheepfold. Via Kisura [?]. Month: Še-ila. Year: the high priest of Nanna was chosen by omen.",
+   "words": [
+    {
+     "n": 1,
+     "form": "4(geš₂)",
+     "kind": "number",
+     "gloss": "240",
+     "epsd2": "240",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "1(u)",
+     "kind": "number",
+     "gloss": "10",
+     "epsd2": "10",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "udu-gal",
+     "kind": "word",
+     "gloss": "full-grown sheep",
+     "epsd2": "sheep (adult male sheep capable of reproduction)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "ki",
+     "kind": "word",
+     "gloss": "place",
+     "epsd2": "place (place)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "ur-{d}nanše",
+     "kind": "name",
+     "gloss": "Ur-Nanše",
+     "epsd2": "Urnanše",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "al-la-ta",
+     "kind": "name",
+     "gloss": "Alla",
+     "epsd2": "Alla",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "ka-tar-{d}ba-ba₆",
+     "kind": "name",
+     "gloss": "Katar-Baba",
+     "epsd2": "Ka.tar.ba.ba₆",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 9,
+     "form": "i₃-dab₅",
+     "kind": "word",
+     "gloss": "to take charge of",
+     "epsd2": "seize (to seize, take, hold)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "e₂-udu",
+     "kind": "word",
+     "gloss": "sheepfold",
+     "epsd2": "sheephouse (sheephouse)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 11,
+     "form": "gibil-a",
+     "kind": "word",
+     "gloss": "new",
+     "epsd2": "new ((to be) new)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 12,
+     "form": "ba-an-ku₄",
+     "kind": "word",
+     "gloss": "to enter",
+     "epsd2": "enter (to enter, to be brought in)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 13,
+     "form": "giri₃",
+     "kind": "word",
+     "gloss": "via",
+     "epsd2": "foot (via, by means of, under the authority of someone)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 14,
+     "form": "ki-sur-ra{ki}",
+     "kind": "name",
+     "gloss": "Kisura",
+     "epsd2": "Kisura",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 15,
+     "form": "iti",
+     "kind": "word",
+     "gloss": "month",
+     "epsd2": "moon (month)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 16,
+     "form": "še-il₂-la",
+     "kind": "name",
+     "gloss": "Še-ila",
+     "epsd2": "Ezemšeʾilak",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 17,
+     "form": "mu",
+     "kind": "word",
+     "gloss": "year",
+     "epsd2": "year (year)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 18,
+     "form": "en",
+     "kind": "word",
+     "gloss": "high priest",
+     "epsd2": "priest (a priest, priestess)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 19,
+     "form": "{d}nanna",
+     "kind": "name",
+     "gloss": "Nanna",
+     "epsd2": "Nanna",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 20,
+     "form": "maš-e",
+     "kind": "word",
+     "gloss": "omen",
+     "epsd2": "goat (goat)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 21,
+     "form": "i₃-pa₃",
+     "kind": "word",
+     "gloss": "to find",
+     "epsd2": "find (to choose)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 18,
+   "total": 21
+  },
+  {
+   "id": "B0139-15",
+   "pid": "P108810",
+   "designation": "DAS 013 = AO 00447/ 00448",
+   "place": "Girsu",
+   "genre": "Administrative",
+   "date": "0000 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P108810",
+   "cdli": "https://cdli.earth/P108810",
+   "lines": [
+    {
+     "label": "seal 1 1",
+     "words": [
+      [
+       1,
+       "ur-dun"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 2",
+     "words": [
+      [
+       2,
+       "išib"
+      ],
+      [
+       3,
+       "{d}nin-gir₂-su"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 3",
+     "words": [
+      [
+       4,
+       "dumu"
+      ],
+      [
+       5,
+       "na-silim"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 4",
+     "words": [
+      [
+       6,
+       "išib"
+      ],
+      [
+       7,
+       "{d}nin-gir₂-su-ka"
+      ]
+     ]
+    }
+   ],
+   "translation": "Seal: Ur-dun, purification priest of Ningirsu, son of Nasilim, purification priest of Ningirsu.",
+   "words": [
+    {
+     "n": 1,
+     "form": "ur-dun",
+     "kind": "name",
+     "gloss": "Ur-dun",
+     "epsd2": "Ur.DUN",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "išib",
+     "kind": "word",
+     "gloss": "purification priest",
+     "epsd2": "priest (purification priest, exorcist)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "{d}nin-gir₂-su",
+     "kind": "name",
+     "gloss": "Ningirsu",
+     "epsd2": "Ninŋirsuk",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "na-silim",
+     "kind": "name",
+     "gloss": "Nasilim",
+     "epsd2": "Nasilim",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "išib",
+     "kind": "word",
+     "gloss": "purification priest",
+     "epsd2": "priest (purification priest, exorcist)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "{d}nin-gir₂-su-ka",
+     "kind": "name",
+     "gloss": "Ningirsu",
+     "epsd2": "Ninŋirsuk",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 7,
+   "total": 7
+  },
+  {
+   "id": "B0139-16",
+   "pid": "P203460",
+   "designation": "BM 024941a",
+   "place": "Girsu",
+   "genre": "Administrative",
+   "date": "SH46 - 11 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P203460",
+   "cdli": "https://cdli.earth/P203460",
+   "lines": [
+    {
+     "label": "env o 1",
+     "words": [
+      [
+       1,
+       "5(geš₂)"
+      ],
+      [
+       2,
+       "2(u)"
+      ],
+      [
+       3,
+       "4(aš)"
+      ],
+      [
+       4,
+       "še"
+      ],
+      [
+       5,
+       "gur"
+      ],
+      [
+       6,
+       "lugal"
+      ]
+     ]
+    },
+    {
+     "label": "env o 2",
+     "words": [
+      [
+       7,
+       "ma₂-a"
+      ],
+      [
+       8,
+       "si-ga"
+      ]
+     ]
+    },
+    {
+     "label": "env o 3",
+     "words": [
+      [
+       9,
+       "i₃-dub"
+      ],
+      [
+       10,
+       "e₂-duru₅"
+      ],
+      [
+       11,
+       "ka₅-a-ta"
+      ]
+     ]
+    },
+    {
+     "label": "env o 4",
+     "words": [
+      [
+       12,
+       "ki"
+      ],
+      [
+       13,
+       "ba-zi-ta"
+      ]
+     ]
+    },
+    {
+     "label": "env o 5",
+     "words": [
+      [
+       14,
+       "kišib₃"
+      ],
+      [
+       15,
+       "ur-{d}hendur-sag"
+      ]
+     ]
+    },
+    {
+     "label": "env r 1",
+     "words": [
+      [
+       16,
+       "iti"
+      ],
+      [
+       17,
+       "še-sag₁₁-ku₅"
+      ]
+     ]
+    },
+    {
+     "label": "env r 2",
+     "words": [
+      [
+       18,
+       "mu"
+      ],
+      [
+       19,
+       "ki-maš{ki}"
+      ],
+      [
+       20,
+       "ba-hul"
+      ]
+     ]
+    },
+    {
+     "label": "env seal 1 1",
+     "words": [
+      [
+       21,
+       "lu₂-gi-na"
+      ]
+     ]
+    },
+    {
+     "label": "env seal 1 2",
+     "words": [
+      [
+       22,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "env seal 1 3",
+     "words": [
+      [
+       23,
+       "dumu"
+      ],
+      [
+       24,
+       "ur-ba-gara₂"
+      ]
+     ]
+    }
+   ],
+   "translation": "Envelope: 324 royal gur of barley, loaded onto boats, from the granary of the village of Ka'a, from Bazi, under the seal of Ur-Hendursag. Month: Šesagku. Year: Kimaš was destroyed. Seal: Lu-gina, scribe, son of Ur-Bagara.",
+   "words": [
+    {
+     "n": 1,
+     "form": "5(geš₂)",
+     "kind": "number",
+     "gloss": "300",
+     "epsd2": "300",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "2(u)",
+     "kind": "number",
+     "gloss": "20",
+     "epsd2": "20",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "4(aš)",
+     "kind": "number",
+     "gloss": "4",
+     "epsd2": "4",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "še",
+     "kind": "word",
+     "gloss": "barley",
+     "epsd2": "barley (barley)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "gur",
+     "kind": "word",
+     "gloss": "gur (unit)",
+     "epsd2": "unit (unit of capacity)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "lugal",
+     "kind": "word",
+     "gloss": "king",
+     "epsd2": "king (king)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "ma₂-a",
+     "kind": "word",
+     "gloss": "boat",
+     "epsd2": "ship (ship, boat)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "si-ga",
+     "kind": "word",
+     "gloss": "to load",
+     "epsd2": "put (to put into, onto)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 9,
+     "form": "i₃-dub",
+     "kind": "word",
+     "gloss": "granary",
+     "epsd2": "granary (granary)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "e₂-duru₅",
+     "kind": "word",
+     "gloss": "village",
+     "epsd2": "village (village)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "ka₅-a-ta",
+     "kind": "name",
+     "gloss": "Ka'a",
+     "epsd2": "Kaʾa",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 12,
+     "form": "ki",
+     "kind": "word",
+     "gloss": "place",
+     "epsd2": "place (place)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 13,
+     "form": "ba-zi-ta",
+     "kind": "name",
+     "gloss": "Bazi",
+     "epsd2": "Bazi",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 14,
+     "form": "kišib₃",
+     "kind": "word",
+     "gloss": "seal",
+     "epsd2": "seal (cylinder seal)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 15,
+     "form": "ur-{d}hendur-sag",
+     "kind": "name",
+     "gloss": "Ur-Hendursag",
+     "epsd2": "UrHendursaŋak",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 16,
+     "form": "iti",
+     "kind": "word",
+     "gloss": "month",
+     "epsd2": "moon (month)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 17,
+     "form": "še-sag₁₁-ku₅",
+     "kind": "name",
+     "gloss": "Šesagku",
+     "epsd2": "Šegurkud",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 18,
+     "form": "mu",
+     "kind": "word",
+     "gloss": "year",
+     "epsd2": "year (year)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 19,
+     "form": "ki-maš{ki}",
+     "kind": "name",
+     "gloss": "Kimaš",
+     "epsd2": "Kimaš",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 20,
+     "form": "ba-hul",
+     "kind": "word",
+     "gloss": "to destroy",
+     "epsd2": "bad ((to be) bad, evil)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 21,
+     "form": "lu₂-gi-na",
+     "kind": "name",
+     "gloss": "Lu-gina",
+     "epsd2": "Lugina",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 22,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 23,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 24,
+     "form": "ur-ba-gara₂",
+     "kind": "name",
+     "gloss": "Ur-Bagara",
+     "epsd2": "Urbagarak",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 21,
+   "total": 24
+  },
+  {
+   "id": "B0139-17",
+   "pid": "P457627",
+   "designation": "CDLI Seals 004917 (composite)",
+   "place": "Girsu",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P457627",
+   "cdli": "https://cdli.earth/P457627",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "ur-{d}ig-alim"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       3,
+       "dumu"
+      ],
+      [
+       4,
+       "a-tu"
+      ]
+     ]
+    }
+   ],
+   "translation": "Ur-Igalim, scribe, son of Atu.",
+   "words": [
+    {
+     "n": 1,
+     "form": "ur-{d}ig-alim",
+     "kind": "name",
+     "gloss": "Ur-Igalim",
+     "epsd2": "Urigalim",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "a-tu",
+     "kind": "word",
+     "gloss": "Atu",
+     "epsd2": "doorkeeper? (doorkeeper?)",
+     "ok": false,
+     "ok_first": false
+    }
+   ],
+   "matched": 3,
+   "total": 4
+  },
+  {
+   "id": "B0139-18",
+   "pid": "P131465",
+   "designation": "SAT 1 361 = BM 021064",
+   "place": "Girsu",
+   "genre": "Administrative",
+   "date": "SS02 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P131465",
+   "cdli": "https://cdli.earth/P131465",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "3(u)"
+      ],
+      [
+       2,
+       "3(diš)"
+      ],
+      [
+       3,
+       "{uruda}ha-bu₃-da"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       4,
+       "ki-la₂-bi"
+      ],
+      [
+       5,
+       "2(u)"
+      ],
+      [
+       6,
+       "1(diš)"
+      ],
+      [
+       7,
+       "5/6(diš)"
+      ],
+      [
+       8,
+       "ma-na"
+      ],
+      [
+       9,
+       "4(diš)"
+      ],
+      [
+       10,
+       "gin₂"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       11,
+       "ba-la₂"
+      ]
+     ]
+    },
+    {
+     "label": "o 4",
+     "words": [
+      [
+       12,
+       "ki"
+      ],
+      [
+       13,
+       "lugal-im-ru-a-ta"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       14,
+       "ur-{d}nin-geš-zi-da"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       15,
+       "šu"
+      ],
+      [
+       16,
+       "ba-ti"
+      ]
+     ]
+    },
+    {
+     "label": "r 3",
+     "words": [
+      [
+       17,
+       "giri₃"
+      ],
+      [
+       18,
+       "na-ni"
+      ]
+     ]
+    },
+    {
+     "label": "r 4",
+     "words": [
+      [
+       19,
+       "giri₃"
+      ],
+      [
+       20,
+       "ur-{d}ba-ba₆"
+      ],
+      [
+       21,
+       "dumu"
+      ],
+      [
+       22,
+       "ur-nig₂"
+      ]
+     ]
+    },
+    {
+     "label": "r 5",
+     "words": [
+      [
+       23,
+       "mu"
+      ],
+      [
+       24,
+       "ma₂-dara₄-ab-zu"
+      ],
+      [
+       25,
+       "ba-ab-du₈"
+      ]
+     ]
+    }
+   ],
+   "translation": "33 copper hoes, their weight 21 5/6 minas and 4 shekels, were weighed. From Lugal-imrua, Ur-Ningešzida received them. Via Nani, and via Ur-Baba, son of Ur-nig. Year: the boat Madara-abzu was caulked.",
+   "words": [
+    {
+     "n": 1,
+     "form": "3(u)",
+     "kind": "number",
+     "gloss": "30",
+     "epsd2": "30",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "3(diš)",
+     "kind": "number",
+     "gloss": "3",
+     "epsd2": "3",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "{uruda}ha-bu₃-da",
+     "kind": "word",
+     "gloss": "copper hoe",
+     "epsd2": "hoe (hoe, ax)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "ki-la₂-bi",
+     "kind": "word",
+     "gloss": "weight",
+     "epsd2": "weight (weight)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "2(u)",
+     "kind": "number",
+     "gloss": "20",
+     "epsd2": "20",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "1(diš)",
+     "kind": "number",
+     "gloss": "1",
+     "epsd2": "1",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "5/6(diš)",
+     "kind": "number",
+     "gloss": "5/6",
+     "epsd2": "0.8333",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "ma-na",
+     "kind": "word",
+     "gloss": "mina (unit)",
+     "epsd2": "unit (a unit of weight, mina)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 9,
+     "form": "4(diš)",
+     "kind": "number",
+     "gloss": "4",
+     "epsd2": "4",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "gin₂",
+     "kind": "word",
+     "gloss": "shekel (unit)",
+     "epsd2": "unit (a unit of weight, shekel)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "ba-la₂",
+     "kind": "word",
+     "gloss": "to weigh",
+     "epsd2": "hang (to hang, balance, suspend)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 12,
+     "form": "ki",
+     "kind": "word",
+     "gloss": "place",
+     "epsd2": "place (place)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 13,
+     "form": "lugal-im-ru-a-ta",
+     "kind": "name",
+     "gloss": "Lugal-imrua",
+     "epsd2": "Lugalimrua",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 14,
+     "form": "ur-{d}nin-geš-zi-da",
+     "kind": "name",
+     "gloss": "Ur-Ningešzida",
+     "epsd2": "UrNinŋešzidakak",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 15,
+     "form": "šu",
+     "kind": "word",
+     "gloss": "hand",
+     "epsd2": "hand (hand)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 16,
+     "form": "ba-ti",
+     "kind": "word",
+     "gloss": "to receive",
+     "epsd2": "near ((to be) near to)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 17,
+     "form": "giri₃",
+     "kind": "word",
+     "gloss": "via",
+     "epsd2": "foot (via, by means of, under the authority of someone)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 18,
+     "form": "na-ni",
+     "kind": "name",
+     "gloss": "Nani",
+     "epsd2": "Nani",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 19,
+     "form": "giri₃",
+     "kind": "word",
+     "gloss": "via",
+     "epsd2": "foot (via, by means of, under the authority of someone)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 20,
+     "form": "ur-{d}ba-ba₆",
+     "kind": "name",
+     "gloss": "Ur-Baba",
+     "epsd2": "UrBaba",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 21,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 22,
+     "form": "ur-nig₂",
+     "kind": "name",
+     "gloss": "Ur-nig",
+     "epsd2": "Urniŋ",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 23,
+     "form": "mu",
+     "kind": "word",
+     "gloss": "year",
+     "epsd2": "year (year)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 24,
+     "form": "ma₂-dara₄-ab-zu",
+     "kind": "name",
+     "gloss": "Madara-abzu",
+     "epsd2": "Madurahabzu",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 25,
+     "form": "ba-ab-du₈",
+     "kind": "word",
+     "gloss": "to caulk",
+     "epsd2": "spread (to caulk)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 23,
+   "total": 25
+  },
+  {
+   "id": "B0139-19",
+   "pid": "P111212",
+   "designation": "ITT 3 05573 = L. 05573",
+   "place": "Girsu",
+   "genre": "Administrative",
+   "date": "AS09 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P111212",
+   "cdli": "https://cdli.earth/P111212",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "pisan"
+      ],
+      [
+       2,
+       "dub-ba"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       3,
+       "dub"
+      ],
+      [
+       4,
+       "gid₂-da"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       5,
+       "še-numun"
+      ]
+     ]
+    },
+    {
+     "label": "o 4",
+     "words": [
+      [
+       6,
+       "šabra-ne"
+      ]
+     ]
+    },
+    {
+     "label": "o 5",
+     "words": [
+      [
+       7,
+       "i₃-gal₂"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       8,
+       "mu"
+      ],
+      [
+       9,
+       "en"
+      ],
+      [
+       10,
+       "{d}nanna"
+      ],
+      [
+       11,
+       "kar-zi-da"
+      ],
+      [
+       12,
+       "ba-hun"
+      ]
+     ]
+    }
+   ],
+   "translation": "Tablet basket: long tablets of seed barley of the chief administrators are inside. Year: the high priest of Nanna of Karzida was installed.",
+   "words": [
+    {
+     "n": 1,
+     "form": "pisan",
+     "kind": "word",
+     "gloss": "basket",
+     "epsd2": "basket (basket)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "dub-ba",
+     "kind": "word",
+     "gloss": "tablet",
+     "epsd2": "tablet (tablet)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "dub",
+     "kind": "word",
+     "gloss": "tablet",
+     "epsd2": "tablet (tablet)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "gid₂-da",
+     "kind": "word",
+     "gloss": "long",
+     "epsd2": "drag (to draw up a document)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 5,
+     "form": "še-numun",
+     "kind": "word",
+     "gloss": "seed barley",
+     "epsd2": "seed (seed barley)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "šabra-ne",
+     "kind": "word",
+     "gloss": "chief administrator",
+     "epsd2": "administrator (chief administrator of a temple or other household)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "i₃-gal₂",
+     "kind": "word",
+     "gloss": "to be",
+     "epsd2": "be (⟦be⟧ to be (there, at hand, available))",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 8,
+     "form": "mu",
+     "kind": "word",
+     "gloss": "year",
+     "epsd2": "year (year)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 9,
+     "form": "en",
+     "kind": "word",
+     "gloss": "high priest",
+     "epsd2": "priest (a priest, priestess)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "{d}nanna",
+     "kind": "name",
+     "gloss": "Nanna",
+     "epsd2": "Nanna",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "kar-zi-da",
+     "kind": "name",
+     "gloss": "Karzida",
+     "epsd2": "Karzida",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 12,
+     "form": "ba-hun",
+     "kind": "word",
+     "gloss": "to install",
+     "epsd2": "hire (to hire, rent)",
+     "ok": false,
+     "ok_first": false
+    }
+   ],
+   "matched": 9,
+   "total": 12
+  },
+  {
+   "id": "B0139-20",
+   "pid": "P203728",
+   "designation": "BM 024732",
+   "place": "Girsu",
+   "genre": "Administrative",
+   "date": "SH47 - 10 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P203728",
+   "cdli": "https://cdli.earth/P203728",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "7(diš)"
+      ],
+      [
+       2,
+       "maš₂"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       3,
+       "ki"
+      ],
+      [
+       4,
+       "ur-{d}nun-gal-ta"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       5,
+       "lu₂-lagaš{ki}"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       6,
+       "giri₃"
+      ],
+      [
+       7,
+       "ur-{d}ig-alim"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       8,
+       "iti"
+      ],
+      [
+       9,
+       "amar-a-a-si"
+      ]
+     ]
+    },
+    {
+     "label": "r 3",
+     "words": [
+      [
+       10,
+       "mu"
+      ],
+      [
+       11,
+       "us₂-sa"
+      ],
+      [
+       12,
+       "ki-maš{ki}"
+      ],
+      [
+       13,
+       "ba-hul"
+      ]
+     ]
+    }
+   ],
+   "translation": "7 goats from Ur-Nungal, for Lu-Lagaš. Via Ur-Igalim. Month: Amar-a'asi. Year after Kimaš was destroyed.",
+   "words": [
+    {
+     "n": 1,
+     "form": "7(diš)",
+     "kind": "number",
+     "gloss": "7",
+     "epsd2": "7",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "maš₂",
+     "kind": "word",
+     "gloss": "goat",
+     "epsd2": "goat (goat)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "ki",
+     "kind": "word",
+     "gloss": "place",
+     "epsd2": "place (place)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "ur-{d}nun-gal-ta",
+     "kind": "name",
+     "gloss": "Ur-Nungal",
+     "epsd2": "Urnungal",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "lu₂-lagaš{ki}",
+     "kind": "name",
+     "gloss": "Lu-Lagaš",
+     "epsd2": "Lu₂.lagaš",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "giri₃",
+     "kind": "word",
+     "gloss": "via",
+     "epsd2": "foot (via, by means of, under the authority of someone)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "ur-{d}ig-alim",
+     "kind": "name",
+     "gloss": "Ur-Igalim",
+     "epsd2": "Urigalim",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "iti",
+     "kind": "word",
+     "gloss": "month",
+     "epsd2": "moon (month)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 9,
+     "form": "amar-a-a-si",
+     "kind": "name",
+     "gloss": "Amar-a'asi",
+     "epsd2": "Amaraʾasig",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "mu",
+     "kind": "word",
+     "gloss": "year",
+     "epsd2": "year (year)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "us₂-sa",
+     "kind": "word",
+     "gloss": "to follow",
+     "epsd2": "follow (to accompany, follow)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 12,
+     "form": "ki-maš{ki}",
+     "kind": "name",
+     "gloss": "Kimaš",
+     "epsd2": "Kimaš",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 13,
+     "form": "ba-hul",
+     "kind": "word",
+     "gloss": "to destroy",
+     "epsd2": "bad ((to be) bad, evil)",
+     "ok": false,
+     "ok_first": false
+    }
+   ],
+   "matched": 12,
+   "total": 13
+  },
+  {
+   "id": "B0139-21",
+   "pid": "P457922",
+   "designation": "CDLI Seals 005212 (composite)",
+   "place": "Girsu",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P457922",
+   "cdli": "https://cdli.earth/P457922",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "ur-{d}nin-gir₂-su"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       3,
+       "dumu"
+      ],
+      [
+       4,
+       "lu₂-{d}ba-ba₆"
+      ]
+     ]
+    }
+   ],
+   "translation": "Ur-Ningirsu, scribe, son of Lu-Baba.",
+   "words": [
+    {
+     "n": 1,
+     "form": "ur-{d}nin-gir₂-su",
+     "kind": "name",
+     "gloss": "Ur-Ningirsu",
+     "epsd2": "UrNinŋirsuk",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "lu₂-{d}ba-ba₆",
+     "kind": "name",
+     "gloss": "Lu-Baba",
+     "epsd2": "LuBaba",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 4,
+   "total": 4
+  },
+  {
+   "id": "B0139-22",
+   "pid": "P206459",
+   "designation": "BM 024671",
+   "place": "Girsu",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P206459",
+   "cdli": "https://cdli.earth/P206459",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "1(diš)"
+      ],
+      [
+       2,
+       "ur-{d}nanše"
+      ],
+      [
+       3,
+       "dumu"
+      ],
+      [
+       4,
+       "he₂-na-ti"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       5,
+       "1(diš)"
+      ],
+      [
+       6,
+       "ur-{d}nanše"
+      ],
+      [
+       7,
+       "dumu"
+      ],
+      [
+       8,
+       "a-tu"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       9,
+       "1(diš)"
+      ],
+      [
+       10,
+       "{d}utu-za-na-me"
+      ],
+      [
+       11,
+       "a-ru-a"
+      ],
+      [
+       12,
+       "ba-ki-ni"
+      ],
+      [
+       13,
+       "ma₂-lah₄"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       14,
+       "1(diš)"
+      ],
+      [
+       15,
+       "lu₂-dingir-ra"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       16,
+       "šu"
+      ],
+      [
+       17,
+       "bar-re"
+      ],
+      [
+       18,
+       "e₂-kikken₂-ta"
+      ]
+     ]
+    },
+    {
+     "label": "r 3",
+     "words": [
+      [
+       19,
+       "giri₃"
+      ],
+      [
+       20,
+       "ab-ba-mu"
+      ]
+     ]
+    }
+   ],
+   "translation": "1: Ur-Nanše, son of Henati; 1: Ur-Nanše, son of Atu; 1: Utu-zaname, votive offering (dedicated person) of Bakini, the boatman; 1: Lu-dingira — to be released from the millhouse. Via Abbamu.",
+   "words": [
+    {
+     "n": 1,
+     "form": "1(diš)",
+     "kind": "number",
+     "gloss": "1",
+     "epsd2": "1",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "ur-{d}nanše",
+     "kind": "name",
+     "gloss": "Ur-Nanše",
+     "epsd2": "Urnanše",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "he₂-na-ti",
+     "kind": "name",
+     "gloss": "Henati",
+     "epsd2": "He₂.na.ti",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "1(diš)",
+     "kind": "number",
+     "gloss": "1",
+     "epsd2": "1",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "ur-{d}nanše",
+     "kind": "name",
+     "gloss": "Ur-Nanše",
+     "epsd2": "Urnanše",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "a-tu",
+     "kind": "word",
+     "gloss": "Atu",
+     "epsd2": "doorkeeper? (doorkeeper?)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 9,
+     "form": "1(diš)",
+     "kind": "number",
+     "gloss": "1",
+     "epsd2": "1",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "{d}utu-za-na-me",
+     "kind": "name",
+     "gloss": "Utu-zaname",
+     "epsd2": "Utu.za.na.me",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "a-ru-a",
+     "kind": "word",
+     "gloss": "votive offering",
+     "epsd2": "offering (votive offering)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 12,
+     "form": "ba-ki-ni",
+     "kind": "name",
+     "gloss": "Bakini",
+     "epsd2": "Ba.ki.ni",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 13,
+     "form": "ma₂-lah₄",
+     "kind": "word",
+     "gloss": "boatman",
+     "epsd2": "sailor (sailor)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 14,
+     "form": "1(diš)",
+     "kind": "number",
+     "gloss": "1",
+     "epsd2": "1",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 15,
+     "form": "lu₂-dingir-ra",
+     "kind": "name",
+     "gloss": "Lu-dingira",
+     "epsd2": "Ludiŋirak",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 16,
+     "form": "šu",
+     "kind": "word",
+     "gloss": "hand",
+     "epsd2": "hand (hand)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 17,
+     "form": "bar-re",
+     "kind": "word",
+     "gloss": "to release",
+     "epsd2": "cvve ((compound verb verbal element))",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 18,
+     "form": "e₂-kikken₂-ta",
+     "kind": "word",
+     "gloss": "millhouse",
+     "epsd2": "mill (mill)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 19,
+     "form": "giri₃",
+     "kind": "word",
+     "gloss": "via",
+     "epsd2": "foot (via, by means of, under the authority of someone)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 20,
+     "form": "ab-ba-mu",
+     "kind": "name",
+     "gloss": "Abbamu",
+     "epsd2": "Abbaŋu",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 16,
+   "total": 20
+  },
+  {
+   "id": "B0139-23",
+   "pid": "P430270",
+   "designation": "CDLI Seals 000171 (composite)",
+   "place": "Girsu",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P430270",
+   "cdli": "https://cdli.earth/P430270",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "id-ni-li₂"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "dumu"
+      ],
+      [
+       3,
+       "dingir-u₂-pi₂"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       4,
+       "dam-gar₃"
+      ]
+     ]
+    }
+   ],
+   "translation": "Idnili, son of Dingir-upi, the merchant.",
+   "words": [
+    {
+     "n": 1,
+     "form": "id-ni-li₂",
+     "kind": "name",
+     "gloss": "Idnili",
+     "epsd2": "A₂.i₃.li₂",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 2,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "dingir-u₂-pi₂",
+     "kind": "name",
+     "gloss": "Dingir-upi",
+     "epsd2": "Dingir.u₂.pi₂",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "dam-gar₃",
+     "kind": "word",
+     "gloss": "merchant",
+     "epsd2": "merchant (merchant, trader)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 3,
+   "total": 4
+  },
+  {
+   "id": "B0139-24",
+   "pid": "P204023",
+   "designation": "PPAC 5 0426 = BM 026144",
+   "place": "Girsu",
+   "genre": "Administrative",
+   "date": "SH27//SH48+ - 10 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P204023",
+   "cdli": "https://cdli.earth/P204023",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "1(diš)"
+      ],
+      [
+       2,
+       "sila₄"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       3,
+       "{d}lugal-u₄-da"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       4,
+       "giri₃"
+      ],
+      [
+       5,
+       "lu₂-me-lam₂"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       6,
+       "zi-ga"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       7,
+       "iti"
+      ],
+      [
+       8,
+       "amar-a-a-si"
+      ]
+     ]
+    },
+    {
+     "label": "r 3",
+     "words": [
+      [
+       9,
+       "mu"
+      ],
+      [
+       10,
+       "ha-ar-ši{ki}"
+      ],
+      [
+       11,
+       "ba-hul"
+      ]
+     ]
+    }
+   ],
+   "translation": "1 lamb for Lugal-uda, via Lu-melam: expended. Month: Amar-a'asi. Year: Harši was destroyed.",
+   "words": [
+    {
+     "n": 1,
+     "form": "1(diš)",
+     "kind": "number",
+     "gloss": "1",
+     "epsd2": "1",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "sila₄",
+     "kind": "word",
+     "gloss": "lamb",
+     "epsd2": "lamb (lamb)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "{d}lugal-u₄-da",
+     "kind": "name",
+     "gloss": "Lugal-uda",
+     "epsd2": "Lugaludak",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "giri₃",
+     "kind": "word",
+     "gloss": "via",
+     "epsd2": "foot (via, by means of, under the authority of someone)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "lu₂-me-lam₂",
+     "kind": "name",
+     "gloss": "Lu-melam",
+     "epsd2": "Lumelim",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "zi-ga",
+     "kind": "word",
+     "gloss": "expenditure",
+     "epsd2": "expenditure (expenditure)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "iti",
+     "kind": "word",
+     "gloss": "month",
+     "epsd2": "moon (month)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "amar-a-a-si",
+     "kind": "name",
+     "gloss": "Amar-a'asi",
+     "epsd2": "Amaraʾasig",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 9,
+     "form": "mu",
+     "kind": "word",
+     "gloss": "year",
+     "epsd2": "year (year)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "ha-ar-ši{ki}",
+     "kind": "name",
+     "gloss": "Harši",
+     "epsd2": "Harši",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "ba-hul",
+     "kind": "word",
+     "gloss": "to destroy",
+     "epsd2": "bad ((to be) bad, evil)",
+     "ok": false,
+     "ok_first": false
+    }
+   ],
+   "matched": 10,
+   "total": 11
+  },
+  {
+   "id": "B0139-25",
+   "pid": "P455338",
+   "designation": "CDLI Seals 002628 (composite)",
+   "place": "Girsu",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P455338",
+   "cdli": "https://cdli.earth/P455338",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "ka₅-a-mu"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "dumu"
+      ],
+      [
+       3,
+       "uz-tur"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       4,
+       "ARAD₂"
+      ],
+      [
+       5,
+       "{d}nin-mar{ki}"
+      ]
+     ]
+    }
+   ],
+   "translation": "Ka'amu, son of Uztur, servant of Ninmarki.",
+   "words": [
+    {
+     "n": 1,
+     "form": "ka₅-a-mu",
+     "kind": "name",
+     "gloss": "Ka'amu",
+     "epsd2": "Kaŋu",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 2,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "uz-tur",
+     "kind": "name",
+     "gloss": "Uztur",
+     "epsd2": "Uz.tur",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "ARAD₂",
+     "kind": "word",
+     "gloss": "servant",
+     "epsd2": "slave (slave, servant)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "{d}nin-mar{ki}",
+     "kind": "name",
+     "gloss": "Ninmarki",
+     "epsd2": "Ninmarkik",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 4,
+   "total": 5
+  }
+ ]
+}
