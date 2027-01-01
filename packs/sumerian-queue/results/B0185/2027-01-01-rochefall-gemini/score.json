@@ -1,0 +1,2977 @@
+{
+ "model": "Gemini",
+ "model_id": "",
+ "agent": "Antigravity",
+ "operator": "rochefall",
+ "date": "2027-01-01",
+ "settings": "extra-high reasoning effort",
+ "notes": "Batch B0185 drafted without external lookup per AGENT.md.",
+ "coverage": "complete",
+ "batch": "B0185",
+ "run": "2027-01-01-rochefall-gemini",
+ "label": "Unverified. Not yet reviewed by an Assyriologist.",
+ "highlights": [
+  {
+   "id": "B0185-17",
+   "what": "A cylinder seal inscription identifying Puzur-Enlil, son of Dingir-bani, as a royal keeper of dogs under King Šu-Suen of Ur.",
+   "why": "The Ur III crown maintained dedicated handlers for royal hunting and guard dogs, and a kennel master held enough official standing to use a personal seal naming the king. Like the other seal legends in this batch, it records only institutional rank and paternity—leaving out the animals themselves, the daily work of caring for them, and the transactions the seal originally authorized.",
+   "quote": "Šu-Suen, mighty king, king of Ur: Puzur-Enlil, son of Dingir-bani, keeper of dogs."
+  },
+  {
+   "id": "B0185-02",
+   "what": "A seal inscription of the scribe Ur-pamura dedicating his service to Habaluge, governor of Adab.",
+   "why": "Across this batch of twenty-five seal legends, the same scribe Ur-pamura appears four times dedicated to Governor Habaluge and nine times dedicated to another governor of Adab, Ur-Ašgi, showing how local officials replaced their cylinder seals as governorship changed hands. The dedication uses the Sumerian word for an enslaved person (arad₂) as a formal mark of bureaucratic subordination, while omitting the actual goods, accounts, and laborers whose transactions these seals authenticated.",
+   "quote": "Habaluge, governor of Adab: Ur-pamura, scribe, is your servant."
+  },
+  {
+   "id": "B0185-07",
+   "what": "A seal inscription of the scribe Ur-Šulgira, identifying himself as the son of Habaluge, governor of Adab.",
+   "why": "Alongside two other seals in this batch belonging to scribes who were sons of Governor Ur-Ašgi, this legend illustrates how provincial governors' sons served as scribes inside the city administration, while Ur-Šulgira's own name honors the deified King Šulgi. As is typical in Ur III seals, kinship is traced strictly through fathers and sons, leaving mothers, wives, and daughters absent from the record.",
+   "quote": "Ur-Šulgira, scribe, son of Habaluge, governor of Adab."
+  },
+  {
+   "id": "B0185-23",
+   "what": "A seal inscription belonging to Erra-malik, son of Zugali, who held the title cook of the king.",
+   "why": "Royal cooks in the Ur III state were administrative officials who oversaw palace food supplies rather than solely kitchen laborers, and together with a merchant's seal in this batch (also naming a father Zugali), this shows non-scribal specialists using personal seals. The brief legend preserves Erra-malik's title and paternity while leaving out the palace kitchens, provisions, and subordinate workers he managed.",
+   "quote": "Erra-malik, son of Zugali, cook of the king."
+  }
+ ],
+ "tablets": 25,
+ "missing": 0,
+ "drafts": 25,
+ "words": 147,
+ "matched": 145,
+ "match_rate": 0.986,
+ "matched_first": 145,
+ "first_rate": 0.986,
+ "by_kind": {
+  "number": {
+   "matched": 0,
+   "total": 0,
+   "rate": null
+  },
+  "name": {
+   "matched": 70,
+   "total": 72,
+   "rate": 0.972
+  },
+  "word": {
+   "matched": 75,
+   "total": 75,
+   "rate": 1.0
+  }
+ },
+ "rows": [
+  {
+   "id": "B0185-01",
+   "pid": "P458157",
+   "designation": "CDLI Seals 005447 (composite)",
+   "place": "Adab",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P458157",
+   "cdli": "https://cdli.earth/P458157",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "ur-{d}{aš}ašgi{gi₄}"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "ensi₂"
+      ],
+      [
+       3,
+       "adab{ki}"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       4,
+       "bi₂-du₁₁-i₃-sa₆"
+      ]
+     ]
+    },
+    {
+     "label": "a 4",
+     "words": [
+      [
+       5,
+       "dub-sar"
+      ],
+      [
+       6,
+       "dumu-ni"
+      ]
+     ]
+    }
+   ],
+   "translation": "Ur-Ašgi, governor of Adab: Bidu-isa, scribe, his son.",
+   "words": [
+    {
+     "n": 1,
+     "form": "ur-{d}{aš}ašgi{gi₄}",
+     "kind": "name",
+     "gloss": "Ur-Ašgi",
+     "epsd2": "Ur.ašgi",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "ensi₂",
+     "kind": "word",
+     "gloss": "governor",
+     "epsd2": "ruler (governor)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "adab{ki}",
+     "kind": "name",
+     "gloss": "Adab",
+     "epsd2": "Adab",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "bi₂-du₁₁-i₃-sa₆",
+     "kind": "name",
+     "gloss": "Bidu-isa",
+     "epsd2": "Bidugisag",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "dumu-ni",
+     "kind": "word",
+     "gloss": "his child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 6,
+   "total": 6
+  },
+  {
+   "id": "B0185-02",
+   "pid": "P298489",
+   "designation": "NBC 06632 = BC 009616",
+   "place": "Adab",
+   "genre": "Administrative",
+   "date": "0000 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P298489",
+   "cdli": "https://cdli.earth/P298489",
+   "lines": [
+    {
+     "label": "1",
+     "words": [
+      [
+       1,
+       "ha-ba-lu₅-ge₂"
+      ]
+     ]
+    },
+    {
+     "label": "2",
+     "words": [
+      [
+       2,
+       "ensi₂"
+      ],
+      [
+       3,
+       "adab{ki}"
+      ]
+     ]
+    },
+    {
+     "label": "3",
+     "words": [
+      [
+       4,
+       "ur-pa₄-mu-ra"
+      ]
+     ]
+    },
+    {
+     "label": "4",
+     "words": [
+      [
+       5,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "5",
+     "words": [
+      [
+       6,
+       "arad₂-zu"
+      ]
+     ]
+    }
+   ],
+   "translation": "Habaluge, governor of Adab: Ur-pamura, scribe, is your servant.",
+   "words": [
+    {
+     "n": 1,
+     "form": "ha-ba-lu₅-ge₂",
+     "kind": "name",
+     "gloss": "Habaluge",
+     "epsd2": "Habaluge",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "ensi₂",
+     "kind": "word",
+     "gloss": "governor",
+     "epsd2": "ruler (governor)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "adab{ki}",
+     "kind": "name",
+     "gloss": "Adab",
+     "epsd2": "Adab",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "ur-pa₄-mu-ra",
+     "kind": "name",
+     "gloss": "Ur-pamura",
+     "epsd2": "Ur.pa₄.mu",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "arad₂-zu",
+     "kind": "word",
+     "gloss": "your servant",
+     "epsd2": "slave (slave, servant)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 6,
+   "total": 6
+  },
+  {
+   "id": "B0185-03",
+   "pid": "P299615",
+   "designation": "NBC 08192 = BC 011188",
+   "place": "Adab",
+   "genre": "Administrative",
+   "date": "0000 - 00 - 22",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P299615",
+   "cdli": "https://cdli.earth/P299615",
+   "lines": [
+    {
+     "label": "1",
+     "words": [
+      [
+       1,
+       "ur-{d}{aš}aš₇-gi₄"
+      ]
+     ]
+    },
+    {
+     "label": "2",
+     "words": [
+      [
+       2,
+       "ensi₂"
+      ],
+      [
+       3,
+       "adab{ki}"
+      ]
+     ]
+    },
+    {
+     "label": "3",
+     "words": [
+      [
+       4,
+       "ur-pa₄-mu-ra"
+      ]
+     ]
+    },
+    {
+     "label": "4",
+     "words": [
+      [
+       5,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "5",
+     "words": [
+      [
+       6,
+       "arad₂-zu"
+      ]
+     ]
+    }
+   ],
+   "translation": "Ur-Ašgi, governor of Adab: Ur-pamura, scribe, is your servant.",
+   "words": [
+    {
+     "n": 1,
+     "form": "ur-{d}{aš}aš₇-gi₄",
+     "kind": "name",
+     "gloss": "Ur-Ašgi",
+     "epsd2": "Urašgi",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "ensi₂",
+     "kind": "word",
+     "gloss": "governor",
+     "epsd2": "ruler (governor)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "adab{ki}",
+     "kind": "name",
+     "gloss": "Adab",
+     "epsd2": "Adab",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "ur-pa₄-mu-ra",
+     "kind": "name",
+     "gloss": "Ur-pamura",
+     "epsd2": "Ur.pa₄.mu",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "arad₂-zu",
+     "kind": "word",
+     "gloss": "your servant",
+     "epsd2": "slave (slave, servant)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 6,
+   "total": 6
+  },
+  {
+   "id": "B0185-04",
+   "pid": "P298511",
+   "designation": "NBC 06673 = BC 009657",
+   "place": "Adab",
+   "genre": "Administrative",
+   "date": "0000 - 00 - 27",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P298511",
+   "cdli": "https://cdli.earth/P298511",
+   "lines": [
+    {
+     "label": "1",
+     "words": [
+      [
+       1,
+       "ur-{d}{aš}aš₇-gi₄"
+      ]
+     ]
+    },
+    {
+     "label": "2",
+     "words": [
+      [
+       2,
+       "ensi₂"
+      ],
+      [
+       3,
+       "adab{ki}"
+      ]
+     ]
+    },
+    {
+     "label": "3",
+     "words": [
+      [
+       4,
+       "ur-pa₄-mu-ra"
+      ]
+     ]
+    },
+    {
+     "label": "4",
+     "words": [
+      [
+       5,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "5",
+     "words": [
+      [
+       6,
+       "arad₂-zu"
+      ]
+     ]
+    }
+   ],
+   "translation": "Ur-Ašgi, governor of Adab: Ur-pamura, scribe, is your servant.",
+   "words": [
+    {
+     "n": 1,
+     "form": "ur-{d}{aš}aš₇-gi₄",
+     "kind": "name",
+     "gloss": "Ur-Ašgi",
+     "epsd2": "Urašgi",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "ensi₂",
+     "kind": "word",
+     "gloss": "governor",
+     "epsd2": "ruler (governor)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "adab{ki}",
+     "kind": "name",
+     "gloss": "Adab",
+     "epsd2": "Adab",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "ur-pa₄-mu-ra",
+     "kind": "name",
+     "gloss": "Ur-pamura",
+     "epsd2": "Ur.pa₄.mu",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "arad₂-zu",
+     "kind": "word",
+     "gloss": "your servant",
+     "epsd2": "slave (slave, servant)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 6,
+   "total": 6
+  },
+  {
+   "id": "B0185-05",
+   "pid": "P519674",
+   "designation": "CDLI Seals 014293 (composite)",
+   "place": "Adab",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P519674",
+   "cdli": "https://cdli.earth/P519674",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "ur-e₂-mah"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       3,
+       "dumu"
+      ],
+      [
+       4,
+       "mu-ni-mah"
+      ]
+     ]
+    }
+   ],
+   "translation": "Ur-Emah, scribe, son of Muni-mah.",
+   "words": [
+    {
+     "n": 1,
+     "form": "ur-e₂-mah",
+     "kind": "name",
+     "gloss": "Ur-Emah",
+     "epsd2": "Ur.e₂.mah",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "mu-ni-mah",
+     "kind": "name",
+     "gloss": "Muni-mah",
+     "epsd2": "Munimah",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 4,
+   "total": 4
+  },
+  {
+   "id": "B0185-06",
+   "pid": "P299641",
+   "designation": "NBC 08219 = BC 011215",
+   "place": "Adab",
+   "genre": "Administrative",
+   "date": "SH41 - 07 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P299641",
+   "cdli": "https://cdli.earth/P299641",
+   "lines": [
+    {
+     "label": "1",
+     "words": [
+      [
+       1,
+       "ha-ba-lu₅-ge₂"
+      ]
+     ]
+    },
+    {
+     "label": "2",
+     "words": [
+      [
+       2,
+       "ensi₂"
+      ],
+      [
+       3,
+       "adab{ki}"
+      ]
+     ]
+    },
+    {
+     "label": "3",
+     "words": [
+      [
+       4,
+       "ur-pa₄-mu-ra"
+      ]
+     ]
+    },
+    {
+     "label": "4",
+     "words": [
+      [
+       5,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "5",
+     "words": [
+      [
+       6,
+       "arad₂-zu"
+      ]
+     ]
+    }
+   ],
+   "translation": "Habaluge, governor of Adab: Ur-pamura, scribe, is your servant.",
+   "words": [
+    {
+     "n": 1,
+     "form": "ha-ba-lu₅-ge₂",
+     "kind": "name",
+     "gloss": "Habaluge",
+     "epsd2": "Habaluge",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "ensi₂",
+     "kind": "word",
+     "gloss": "governor",
+     "epsd2": "ruler (governor)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "adab{ki}",
+     "kind": "name",
+     "gloss": "Adab",
+     "epsd2": "Adab",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "ur-pa₄-mu-ra",
+     "kind": "name",
+     "gloss": "Ur-pamura",
+     "epsd2": "Ur.pa₄.mu",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "arad₂-zu",
+     "kind": "word",
+     "gloss": "your servant",
+     "epsd2": "slave (slave, servant)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 6,
+   "total": 6
+  },
+  {
+   "id": "B0185-07",
+   "pid": "P519687",
+   "designation": "CDLI Seals 014306 (composite)",
+   "place": "Adab",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P519687",
+   "cdli": "https://cdli.earth/P519687",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "ur-{d}šul-gi-ra"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       3,
+       "dumu"
+      ],
+      [
+       4,
+       "ha-ba-lu₅-ge₂"
+      ]
+     ]
+    },
+    {
+     "label": "a 4",
+     "words": [
+      [
+       5,
+       "ensi₂"
+      ],
+      [
+       6,
+       "adab{ki}"
+      ]
+     ]
+    }
+   ],
+   "translation": "Ur-Šulgira, scribe, son of Habaluge, governor of Adab.",
+   "words": [
+    {
+     "n": 1,
+     "form": "ur-{d}šul-gi-ra",
+     "kind": "name",
+     "gloss": "Ur-Šulgira",
+     "epsd2": "UrŠulgirak",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "ha-ba-lu₅-ge₂",
+     "kind": "name",
+     "gloss": "Habaluge",
+     "epsd2": "Habaluge",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "ensi₂",
+     "kind": "word",
+     "gloss": "governor",
+     "epsd2": "ruler (governor)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "adab{ki}",
+     "kind": "name",
+     "gloss": "Adab",
+     "epsd2": "Adab",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 6,
+   "total": 6
+  },
+  {
+   "id": "B0185-08",
+   "pid": "P458585",
+   "designation": "CDLI Seals 005875 (composite)",
+   "place": "Adab",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P458585",
+   "cdli": "https://cdli.earth/P458585",
+   "lines": [
+    {
+     "label": "a i 1",
+     "words": [
+      [
+       1,
+       "ur-{d}{aš}ašgi{gi₄}"
+      ]
+     ]
+    },
+    {
+     "label": "a i 2",
+     "words": [
+      [
+       2,
+       "ensi₂"
+      ]
+     ]
+    },
+    {
+     "label": "a i 3",
+     "words": [
+      [
+       3,
+       "adab{ki}"
+      ]
+     ]
+    },
+    {
+     "label": "a ii 1",
+     "words": [
+      [
+       4,
+       "ur-pa₄-mu-ra"
+      ]
+     ]
+    },
+    {
+     "label": "a ii 2",
+     "words": [
+      [
+       5,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "a ii 3",
+     "words": [
+      [
+       6,
+       "ARAD₂-zu"
+      ]
+     ]
+    }
+   ],
+   "translation": "Ur-Ašgi, governor of Adab: Ur-pamura, scribe, is your servant.",
+   "words": [
+    {
+     "n": 1,
+     "form": "ur-{d}{aš}ašgi{gi₄}",
+     "kind": "name",
+     "gloss": "Ur-Ašgi",
+     "epsd2": "Ur.ašgi",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "ensi₂",
+     "kind": "word",
+     "gloss": "governor",
+     "epsd2": "ruler (governor)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "adab{ki}",
+     "kind": "name",
+     "gloss": "Adab",
+     "epsd2": "Adab",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "ur-pa₄-mu-ra",
+     "kind": "name",
+     "gloss": "Ur-pamura",
+     "epsd2": "Ur.pa₄.mu",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "ARAD₂-zu",
+     "kind": "word",
+     "gloss": "your servant",
+     "epsd2": "slave (slave, servant)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 6,
+   "total": 6
+  },
+  {
+   "id": "B0185-09",
+   "pid": "P298551",
+   "designation": "NBC 06744 = BC 009728",
+   "place": "Adab",
+   "genre": "Administrative",
+   "date": "SH39 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P298551",
+   "cdli": "https://cdli.earth/P298551",
+   "lines": [
+    {
+     "label": "1",
+     "words": [
+      [
+       1,
+       "ur-{d}{aš}aš₇-gi₄"
+      ]
+     ]
+    },
+    {
+     "label": "2",
+     "words": [
+      [
+       2,
+       "ensi₂"
+      ],
+      [
+       3,
+       "adab{ki}"
+      ]
+     ]
+    },
+    {
+     "label": "3",
+     "words": [
+      [
+       4,
+       "ur-pa₄-mu-ra"
+      ]
+     ]
+    },
+    {
+     "label": "4",
+     "words": [
+      [
+       5,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "5",
+     "words": [
+      [
+       6,
+       "arad₂-zu"
+      ]
+     ]
+    }
+   ],
+   "translation": "Ur-Ašgi, governor of Adab: Ur-pamura, scribe, is your servant.",
+   "words": [
+    {
+     "n": 1,
+     "form": "ur-{d}{aš}aš₇-gi₄",
+     "kind": "name",
+     "gloss": "Ur-Ašgi",
+     "epsd2": "Urašgi",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "ensi₂",
+     "kind": "word",
+     "gloss": "governor",
+     "epsd2": "ruler (governor)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "adab{ki}",
+     "kind": "name",
+     "gloss": "Adab",
+     "epsd2": "Adab",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "ur-pa₄-mu-ra",
+     "kind": "name",
+     "gloss": "Ur-pamura",
+     "epsd2": "Ur.pa₄.mu",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "arad₂-zu",
+     "kind": "word",
+     "gloss": "your servant",
+     "epsd2": "slave (slave, servant)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 6,
+   "total": 6
+  },
+  {
+   "id": "B0185-10",
+   "pid": "P286338",
+   "designation": "NBC 10161 = BC 013128",
+   "place": "Adab",
+   "genre": "Administrative",
+   "date": "SH40 - XX - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P286338",
+   "cdli": "https://cdli.earth/P286338",
+   "lines": [
+    {
+     "label": "1",
+     "words": [
+      [
+       1,
+       "ur-{d}{aš}aš₇-gi₄"
+      ]
+     ]
+    },
+    {
+     "label": "2",
+     "words": [
+      [
+       2,
+       "ensi₂"
+      ],
+      [
+       3,
+       "adab{ki}"
+      ]
+     ]
+    },
+    {
+     "label": "3",
+     "words": [
+      [
+       4,
+       "ur-pa₄-mu-ra"
+      ]
+     ]
+    },
+    {
+     "label": "4",
+     "words": [
+      [
+       5,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "5",
+     "words": [
+      [
+       6,
+       "arad₂-zu"
+      ]
+     ]
+    }
+   ],
+   "translation": "Ur-Ašgi, governor of Adab: Ur-pamura, scribe, is your servant.",
+   "words": [
+    {
+     "n": 1,
+     "form": "ur-{d}{aš}aš₇-gi₄",
+     "kind": "name",
+     "gloss": "Ur-Ašgi",
+     "epsd2": "Urašgi",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "ensi₂",
+     "kind": "word",
+     "gloss": "governor",
+     "epsd2": "ruler (governor)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "adab{ki}",
+     "kind": "name",
+     "gloss": "Adab",
+     "epsd2": "Adab",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "ur-pa₄-mu-ra",
+     "kind": "name",
+     "gloss": "Ur-pamura",
+     "epsd2": "Ur.pa₄.mu",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "arad₂-zu",
+     "kind": "word",
+     "gloss": "your servant",
+     "epsd2": "slave (slave, servant)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 6,
+   "total": 6
+  },
+  {
+   "id": "B0185-11",
+   "pid": "P286332",
+   "designation": "NBC 10111 = BC 013078",
+   "place": "Adab",
+   "genre": "Administrative",
+   "date": "SH44 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P286332",
+   "cdli": "https://cdli.earth/P286332",
+   "lines": [
+    {
+     "label": "1",
+     "words": [
+      [
+       1,
+       "ha-ba-lu₅-ge₂"
+      ]
+     ]
+    },
+    {
+     "label": "2",
+     "words": [
+      [
+       2,
+       "ensi₂"
+      ],
+      [
+       3,
+       "adab{ki}"
+      ]
+     ]
+    },
+    {
+     "label": "3",
+     "words": [
+      [
+       4,
+       "e₂-a-šar"
+      ],
+      [
+       5,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "4",
+     "words": [
+      [
+       6,
+       "dumu"
+      ],
+      [
+       7,
+       "da-a"
+      ],
+      [
+       8,
+       "arad₂-zu"
+      ]
+     ]
+    }
+   ],
+   "translation": "Habaluge, governor of Adab: Ea-šar, scribe, son of Da'a, is your servant.",
+   "words": [
+    {
+     "n": 1,
+     "form": "ha-ba-lu₅-ge₂",
+     "kind": "name",
+     "gloss": "Habaluge",
+     "epsd2": "Habaluge",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "ensi₂",
+     "kind": "word",
+     "gloss": "governor",
+     "epsd2": "ruler (governor)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "adab{ki}",
+     "kind": "name",
+     "gloss": "Adab",
+     "epsd2": "Adab",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "e₂-a-šar",
+     "kind": "name",
+     "gloss": "Ea-šar",
+     "epsd2": "Eašar",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "da-a",
+     "kind": "name",
+     "gloss": "Da'a",
+     "epsd2": "Da.a",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "arad₂-zu",
+     "kind": "word",
+     "gloss": "your servant",
+     "epsd2": "slave (slave, servant)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 8,
+   "total": 8
+  },
+  {
+   "id": "B0185-12",
+   "pid": "P455964",
+   "designation": "CDLI Seals 003254 (composite)",
+   "place": "Adab",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P455964",
+   "cdli": "https://cdli.earth/P455964",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "lu₂-{d}suen"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "dumu"
+      ],
+      [
+       3,
+       "zu-ga-li₂"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       4,
+       "dam-gar₃"
+      ]
+     ]
+    }
+   ],
+   "translation": "Lu-Suen, son of Zugali, merchant.",
+   "words": [
+    {
+     "n": 1,
+     "form": "lu₂-{d}suen",
+     "kind": "name",
+     "gloss": "Lu-Suen",
+     "epsd2": "Lusuen",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "zu-ga-li₂",
+     "kind": "name",
+     "gloss": "Zugali",
+     "epsd2": "Zu.ga.li₂",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "dam-gar₃",
+     "kind": "word",
+     "gloss": "merchant",
+     "epsd2": "merchant (merchant, trader)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 4,
+   "total": 4
+  },
+  {
+   "id": "B0185-13",
+   "pid": "P298490",
+   "designation": "NBC 06634 = BC 009618",
+   "place": "Adab",
+   "genre": "Administrative",
+   "date": "SS09 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P298490",
+   "cdli": "https://cdli.earth/P298490",
+   "lines": [
+    {
+     "label": "1",
+     "words": [
+      [
+       1,
+       "ur-du₆-ku₃-ga"
+      ]
+     ]
+    },
+    {
+     "label": "2",
+     "words": [
+      [
+       2,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "3",
+     "words": [
+      [
+       3,
+       "dumu"
+      ],
+      [
+       4,
+       "an-ne₂-zu"
+      ]
+     ]
+    }
+   ],
+   "translation": "Ur-dukuga, scribe, son of Annezu.",
+   "words": [
+    {
+     "n": 1,
+     "form": "ur-du₆-ku₃-ga",
+     "kind": "name",
+     "gloss": "Ur-dukuga",
+     "epsd2": "Urdudkugak",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "an-ne₂-zu",
+     "kind": "name",
+     "gloss": "Annezu",
+     "epsd2": "Anezu",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 4,
+   "total": 4
+  },
+  {
+   "id": "B0185-14",
+   "pid": "P301054",
+   "designation": "NBC 09950 = BC 012918",
+   "place": "Adab",
+   "genre": "Administrative",
+   "date": "0000 - 00 - 30",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P301054",
+   "cdli": "https://cdli.earth/P301054",
+   "lines": [
+    {
+     "label": "1",
+     "words": [
+      [
+       1,
+       "ur-{d}{aš}aš₇-gi₄"
+      ]
+     ]
+    },
+    {
+     "label": "2",
+     "words": [
+      [
+       2,
+       "ensi₂"
+      ],
+      [
+       3,
+       "adab{ki}"
+      ]
+     ]
+    },
+    {
+     "label": "3",
+     "words": [
+      [
+       4,
+       "ur-pa₄-mu-ra"
+      ]
+     ]
+    },
+    {
+     "label": "4",
+     "words": [
+      [
+       5,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "5",
+     "words": [
+      [
+       6,
+       "arad₂-zu"
+      ]
+     ]
+    }
+   ],
+   "translation": "Ur-Ašgi, governor of Adab: Ur-pamura, scribe, is your servant.",
+   "words": [
+    {
+     "n": 1,
+     "form": "ur-{d}{aš}aš₇-gi₄",
+     "kind": "name",
+     "gloss": "Ur-Ašgi",
+     "epsd2": "Urašgi",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "ensi₂",
+     "kind": "word",
+     "gloss": "governor",
+     "epsd2": "ruler (governor)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "adab{ki}",
+     "kind": "name",
+     "gloss": "Adab",
+     "epsd2": "Adab",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "ur-pa₄-mu-ra",
+     "kind": "name",
+     "gloss": "Ur-pamura",
+     "epsd2": "Ur.pa₄.mu",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "arad₂-zu",
+     "kind": "word",
+     "gloss": "your servant",
+     "epsd2": "slave (slave, servant)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 6,
+   "total": 6
+  },
+  {
+   "id": "B0185-15",
+   "pid": "P458586",
+   "designation": "CDLI Seals 005876 (composite)",
+   "place": "Adab",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P458586",
+   "cdli": "https://cdli.earth/P458586",
+   "lines": [
+    {
+     "label": "a i 1",
+     "words": [
+      [
+       1,
+       "ur-{d}{aš}ašgi{gi₄}"
+      ]
+     ]
+    },
+    {
+     "label": "a i 2",
+     "words": [
+      [
+       2,
+       "ensi₂"
+      ]
+     ]
+    },
+    {
+     "label": "a i 3",
+     "words": [
+      [
+       3,
+       "adab{ki}"
+      ]
+     ]
+    },
+    {
+     "label": "a ii 1",
+     "words": [
+      [
+       4,
+       "uš-sa₆-ga"
+      ]
+     ]
+    },
+    {
+     "label": "a ii 2",
+     "words": [
+      [
+       5,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "a ii 3",
+     "words": [
+      [
+       6,
+       "dumu-ni"
+      ]
+     ]
+    }
+   ],
+   "translation": "Ur-Ašgi, governor of Adab: Uš-saga, scribe, his son.",
+   "words": [
+    {
+     "n": 1,
+     "form": "ur-{d}{aš}ašgi{gi₄}",
+     "kind": "name",
+     "gloss": "Ur-Ašgi",
+     "epsd2": "Ur.ašgi",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "ensi₂",
+     "kind": "word",
+     "gloss": "governor",
+     "epsd2": "ruler (governor)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "adab{ki}",
+     "kind": "name",
+     "gloss": "Adab",
+     "epsd2": "Adab",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "uš-sa₆-ga",
+     "kind": "name",
+     "gloss": "Uš-saga",
+     "epsd2": "Uš.sa₆.ga",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "dumu-ni",
+     "kind": "word",
+     "gloss": "his child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 6,
+   "total": 6
+  },
+  {
+   "id": "B0185-16",
+   "pid": "P299639",
+   "designation": "NBC 08217 = BC 011213",
+   "place": "Adab",
+   "genre": "Administrative",
+   "date": "0000 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P299639",
+   "cdli": "https://cdli.earth/P299639",
+   "lines": [
+    {
+     "label": "1",
+     "words": [
+      [
+       1,
+       "ur-{d}{aš}aš₇-gi₄"
+      ]
+     ]
+    },
+    {
+     "label": "2",
+     "words": [
+      [
+       2,
+       "ensi₂"
+      ],
+      [
+       3,
+       "adab{ki}"
+      ]
+     ]
+    },
+    {
+     "label": "3",
+     "words": [
+      [
+       4,
+       "ur-pa₄-mu-ra"
+      ]
+     ]
+    },
+    {
+     "label": "4",
+     "words": [
+      [
+       5,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "5",
+     "words": [
+      [
+       6,
+       "arad₂-zu"
+      ]
+     ]
+    }
+   ],
+   "translation": "Ur-Ašgi, governor of Adab: Ur-pamura, scribe, is your servant.",
+   "words": [
+    {
+     "n": 1,
+     "form": "ur-{d}{aš}aš₇-gi₄",
+     "kind": "name",
+     "gloss": "Ur-Ašgi",
+     "epsd2": "Urašgi",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "ensi₂",
+     "kind": "word",
+     "gloss": "governor",
+     "epsd2": "ruler (governor)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "adab{ki}",
+     "kind": "name",
+     "gloss": "Adab",
+     "epsd2": "Adab",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "ur-pa₄-mu-ra",
+     "kind": "name",
+     "gloss": "Ur-pamura",
+     "epsd2": "Ur.pa₄.mu",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "arad₂-zu",
+     "kind": "word",
+     "gloss": "your servant",
+     "epsd2": "slave (slave, servant)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 6,
+   "total": 6
+  },
+  {
+   "id": "B0185-17",
+   "pid": "P458414",
+   "designation": "CDLI Seals 005704 (composite)",
+   "place": "Adab",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P458414",
+   "cdli": "https://cdli.earth/P458414",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "{d}šu-{d}suen"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "lugal"
+      ],
+      [
+       3,
+       "kal-ga"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       4,
+       "lugal"
+      ],
+      [
+       5,
+       "uri₅{ki}-ma"
+      ]
+     ]
+    },
+    {
+     "label": "a 4",
+     "words": [
+      [
+       6,
+       "puzur₄-{d}en-lil₂"
+      ]
+     ]
+    },
+    {
+     "label": "a 5",
+     "words": [
+      [
+       7,
+       "dumu"
+      ],
+      [
+       8,
+       "dingir-ba-ni"
+      ]
+     ]
+    },
+    {
+     "label": "a 6",
+     "words": [
+      [
+       9,
+       "sipa"
+      ],
+      [
+       10,
+       "ur-gi₇-ra"
+      ]
+     ]
+    }
+   ],
+   "translation": "Šu-Suen, mighty king, king of Ur: Puzur-Enlil, son of Dingir-bani, keeper of dogs.",
+   "words": [
+    {
+     "n": 1,
+     "form": "{d}šu-{d}suen",
+     "kind": "name",
+     "gloss": "Šu-Suen",
+     "epsd2": "Šusuen",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "lugal",
+     "kind": "word",
+     "gloss": "king",
+     "epsd2": "king (king)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "kal-ga",
+     "kind": "word",
+     "gloss": "strong",
+     "epsd2": "strong ((to be) strong, powerful, mighty)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "lugal",
+     "kind": "word",
+     "gloss": "king",
+     "epsd2": "king (king)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "uri₅{ki}-ma",
+     "kind": "name",
+     "gloss": "Ur",
+     "epsd2": "Urim",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 6,
+     "form": "puzur₄-{d}en-lil₂",
+     "kind": "name",
+     "gloss": "Puzur-Enlil",
+     "epsd2": "Puzurenlil",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "dingir-ba-ni",
+     "kind": "name",
+     "gloss": "Dingir-bani",
+     "epsd2": "Ilumbani",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 9,
+     "form": "sipa",
+     "kind": "word",
+     "gloss": "shepherd",
+     "epsd2": "shepherd (shepherd)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "ur-gi₇-ra",
+     "kind": "word",
+     "gloss": "dog",
+     "epsd2": "dog ((domestic) dog)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 8,
+   "total": 10
+  },
+  {
+   "id": "B0185-18",
+   "pid": "P458158",
+   "designation": "CDLI Seals 005448 (composite)",
+   "place": "Adab",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P458158",
+   "cdli": "https://cdli.earth/P458158",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "ur-{d}{aš}ašgi{gi₄}"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "ensi₂"
+      ],
+      [
+       3,
+       "adab{ki}"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       4,
+       "ur-pa₄-mu-ra"
+      ]
+     ]
+    },
+    {
+     "label": "a 4",
+     "words": [
+      [
+       5,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "a 5",
+     "words": [
+      [
+       6,
+       "ARAD₂-zu"
+      ]
+     ]
+    }
+   ],
+   "translation": "Ur-Ašgi, governor of Adab: Ur-pamura, scribe, is your servant.",
+   "words": [
+    {
+     "n": 1,
+     "form": "ur-{d}{aš}ašgi{gi₄}",
+     "kind": "name",
+     "gloss": "Ur-Ašgi",
+     "epsd2": "Ur.ašgi",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "ensi₂",
+     "kind": "word",
+     "gloss": "governor",
+     "epsd2": "ruler (governor)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "adab{ki}",
+     "kind": "name",
+     "gloss": "Adab",
+     "epsd2": "Adab",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "ur-pa₄-mu-ra",
+     "kind": "name",
+     "gloss": "Ur-pamura",
+     "epsd2": "Ur.pa₄.mu",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "ARAD₂-zu",
+     "kind": "word",
+     "gloss": "your servant",
+     "epsd2": "slave (slave, servant)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 6,
+   "total": 6
+  },
+  {
+   "id": "B0185-19",
+   "pid": "P455120",
+   "designation": "CDLI Seals 002410 (composite)",
+   "place": "Adab",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P455120",
+   "cdli": "https://cdli.earth/P455120",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "ha-ba-lu₅-ge₂"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "ensi₂"
+      ],
+      [
+       3,
+       "adab{ki}"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       4,
+       "amar-šuba₃"
+      ]
+     ]
+    },
+    {
+     "label": "a 4",
+     "words": [
+      [
+       5,
+       "dub-sar"
+      ],
+      [
+       6,
+       "ARAD₂-zu"
+      ]
+     ]
+    }
+   ],
+   "translation": "Habaluge, governor of Adab: Amar-šuba, scribe, is your servant.",
+   "words": [
+    {
+     "n": 1,
+     "form": "ha-ba-lu₅-ge₂",
+     "kind": "name",
+     "gloss": "Habaluge",
+     "epsd2": "Habaluge",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "ensi₂",
+     "kind": "word",
+     "gloss": "governor",
+     "epsd2": "ruler (governor)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "adab{ki}",
+     "kind": "name",
+     "gloss": "Adab",
+     "epsd2": "Adab",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "amar-šuba₃",
+     "kind": "name",
+     "gloss": "Amar-šuba",
+     "epsd2": "Amaršuba",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "ARAD₂-zu",
+     "kind": "word",
+     "gloss": "your servant",
+     "epsd2": "slave (slave, servant)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 6,
+   "total": 6
+  },
+  {
+   "id": "B0185-20",
+   "pid": "P301057",
+   "designation": "NBC 09953 = BC 012921",
+   "place": "Adab",
+   "genre": "Administrative",
+   "date": "SH37 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P301057",
+   "cdli": "https://cdli.earth/P301057",
+   "lines": [
+    {
+     "label": "1",
+     "words": [
+      [
+       1,
+       "ur-{d}{aš}aš₇-gi₄"
+      ]
+     ]
+    },
+    {
+     "label": "2",
+     "words": [
+      [
+       2,
+       "ensi₂"
+      ],
+      [
+       3,
+       "adab{ki}"
+      ]
+     ]
+    },
+    {
+     "label": "3",
+     "words": [
+      [
+       4,
+       "ur-pa₄-mu-ra"
+      ]
+     ]
+    },
+    {
+     "label": "4",
+     "words": [
+      [
+       5,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "5",
+     "words": [
+      [
+       6,
+       "arad₂-zu"
+      ]
+     ]
+    }
+   ],
+   "translation": "Ur-Ašgi, governor of Adab: Ur-pamura, scribe, is your servant.",
+   "words": [
+    {
+     "n": 1,
+     "form": "ur-{d}{aš}aš₇-gi₄",
+     "kind": "name",
+     "gloss": "Ur-Ašgi",
+     "epsd2": "Urašgi",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "ensi₂",
+     "kind": "word",
+     "gloss": "governor",
+     "epsd2": "ruler (governor)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "adab{ki}",
+     "kind": "name",
+     "gloss": "Adab",
+     "epsd2": "Adab",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "ur-pa₄-mu-ra",
+     "kind": "name",
+     "gloss": "Ur-pamura",
+     "epsd2": "Ur.pa₄.mu",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "arad₂-zu",
+     "kind": "word",
+     "gloss": "your servant",
+     "epsd2": "slave (slave, servant)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 6,
+   "total": 6
+  },
+  {
+   "id": "B0185-21",
+   "pid": "P298536",
+   "designation": "NBC 06726 = BC 009710",
+   "place": "Adab",
+   "genre": "Administrative",
+   "date": "SH40 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P298536",
+   "cdli": "https://cdli.earth/P298536",
+   "lines": [
+    {
+     "label": "1",
+     "words": [
+      [
+       1,
+       "ha-ba-lu₅-ge₂"
+      ]
+     ]
+    },
+    {
+     "label": "2",
+     "words": [
+      [
+       2,
+       "ensi₂"
+      ],
+      [
+       3,
+       "adab{ki}"
+      ]
+     ]
+    },
+    {
+     "label": "3",
+     "words": [
+      [
+       4,
+       "ur-pa₄-mu-ra"
+      ]
+     ]
+    },
+    {
+     "label": "4",
+     "words": [
+      [
+       5,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "5",
+     "words": [
+      [
+       6,
+       "arad₂-zu"
+      ]
+     ]
+    }
+   ],
+   "translation": "Habaluge, governor of Adab: Ur-pamura, scribe, is your servant.",
+   "words": [
+    {
+     "n": 1,
+     "form": "ha-ba-lu₅-ge₂",
+     "kind": "name",
+     "gloss": "Habaluge",
+     "epsd2": "Habaluge",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "ensi₂",
+     "kind": "word",
+     "gloss": "governor",
+     "epsd2": "ruler (governor)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "adab{ki}",
+     "kind": "name",
+     "gloss": "Adab",
+     "epsd2": "Adab",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "ur-pa₄-mu-ra",
+     "kind": "name",
+     "gloss": "Ur-pamura",
+     "epsd2": "Ur.pa₄.mu",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "arad₂-zu",
+     "kind": "word",
+     "gloss": "your servant",
+     "epsd2": "slave (slave, servant)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 6,
+   "total": 6
+  },
+  {
+   "id": "B0185-22",
+   "pid": "P517019",
+   "designation": "CDLI Seals 013971 (composite)",
+   "place": "Adab",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P517019",
+   "cdli": "https://cdli.earth/P517019",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "ha-ba-lu₅-ge₂"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "ensi₂"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       3,
+       "adab{ki}"
+      ]
+     ]
+    },
+    {
+     "label": "a 4",
+     "words": [
+      [
+       4,
+       "lu₂-{d}ma-ma"
+      ]
+     ]
+    },
+    {
+     "label": "a 5",
+     "words": [
+      [
+       5,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "a 6",
+     "words": [
+      [
+       6,
+       "ARAD₂-zu"
+      ]
+     ]
+    }
+   ],
+   "translation": "Habaluge, governor of Adab: Lu-Mama, scribe, is your servant.",
+   "words": [
+    {
+     "n": 1,
+     "form": "ha-ba-lu₅-ge₂",
+     "kind": "name",
+     "gloss": "Habaluge",
+     "epsd2": "Habaluge",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "ensi₂",
+     "kind": "word",
+     "gloss": "governor",
+     "epsd2": "ruler (governor)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "adab{ki}",
+     "kind": "name",
+     "gloss": "Adab",
+     "epsd2": "Adab",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "lu₂-{d}ma-ma",
+     "kind": "name",
+     "gloss": "Lu-Mama",
+     "epsd2": "Lumamak",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "ARAD₂-zu",
+     "kind": "word",
+     "gloss": "your servant",
+     "epsd2": "slave (slave, servant)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 6,
+   "total": 6
+  },
+  {
+   "id": "B0185-23",
+   "pid": "P455019",
+   "designation": "CDLI Seals 002309 (composite)",
+   "place": "Adab",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P455019",
+   "cdli": "https://cdli.earth/P455019",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "er₃-ra-ma-lik"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "dumu"
+      ],
+      [
+       3,
+       "zu-ga-li₂"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       4,
+       "muhaldim"
+      ],
+      [
+       5,
+       "lugal"
+      ]
+     ]
+    }
+   ],
+   "translation": "Erra-malik, son of Zugali, cook of the king.",
+   "words": [
+    {
+     "n": 1,
+     "form": "er₃-ra-ma-lik",
+     "kind": "name",
+     "gloss": "Erra-malik",
+     "epsd2": "Erramalik",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "zu-ga-li₂",
+     "kind": "name",
+     "gloss": "Zugali",
+     "epsd2": "Zu.ga.li₂",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "muhaldim",
+     "kind": "word",
+     "gloss": "cook",
+     "epsd2": "cook (cook)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "lugal",
+     "kind": "word",
+     "gloss": "king",
+     "epsd2": "king (king)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 5,
+   "total": 5
+  },
+  {
+   "id": "B0185-24",
+   "pid": "P299607",
+   "designation": "NBC 08184 = BC 011180",
+   "place": "Adab",
+   "genre": "Administrative",
+   "date": "0000 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P299607",
+   "cdli": "https://cdli.earth/P299607",
+   "lines": [
+    {
+     "label": "1",
+     "words": [
+      [
+       1,
+       "ha-ba-lu₅-ge₂"
+      ]
+     ]
+    },
+    {
+     "label": "2",
+     "words": [
+      [
+       2,
+       "ensi₂"
+      ],
+      [
+       3,
+       "adab{ki}"
+      ]
+     ]
+    },
+    {
+     "label": "3",
+     "words": [
+      [
+       4,
+       "ur-pa₄-mu-ra"
+      ]
+     ]
+    },
+    {
+     "label": "4",
+     "words": [
+      [
+       5,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "5",
+     "words": [
+      [
+       6,
+       "arad₂-zu"
+      ]
+     ]
+    }
+   ],
+   "translation": "Habaluge, governor of Adab: Ur-pamura, scribe, is your servant.",
+   "words": [
+    {
+     "n": 1,
+     "form": "ha-ba-lu₅-ge₂",
+     "kind": "name",
+     "gloss": "Habaluge",
+     "epsd2": "Habaluge",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "ensi₂",
+     "kind": "word",
+     "gloss": "governor",
+     "epsd2": "ruler (governor)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "adab{ki}",
+     "kind": "name",
+     "gloss": "Adab",
+     "epsd2": "Adab",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "ur-pa₄-mu-ra",
+     "kind": "name",
+     "gloss": "Ur-pamura",
+     "epsd2": "Ur.pa₄.mu",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "arad₂-zu",
+     "kind": "word",
+     "gloss": "your servant",
+     "epsd2": "slave (slave, servant)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 6,
+   "total": 6
+  },
+  {
+   "id": "B0185-25",
+   "pid": "P457685",
+   "designation": "CDLI Seals 004975 (composite)",
+   "place": "Adab",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P457685",
+   "cdli": "https://cdli.earth/P457685",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "lu₂-{d}suen"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       3,
+       "dumu"
+      ],
+      [
+       4,
+       "amar-šuba₂"
+      ]
+     ]
+    }
+   ],
+   "translation": "Lu-Suen, scribe, son of Amar-šuba.",
+   "words": [
+    {
+     "n": 1,
+     "form": "lu₂-{d}suen",
+     "kind": "name",
+     "gloss": "Lu-Suen",
+     "epsd2": "Lusuen",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "amar-šuba₂",
+     "kind": "name",
+     "gloss": "Amar-šuba",
+     "epsd2": "Amar.šuba₂",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 4,
+   "total": 4
+  }
+ ]
+}
