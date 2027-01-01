@@ -1,0 +1,4931 @@
+{
+ "model": "Gemini",
+ "model_id": "",
+ "agent": "Antigravity",
+ "operator": "rochefall",
+ "date": "2027-01-01",
+ "settings": "extra-high reasoning effort",
+ "notes": "Batch B0317 drafted without external lookup per AGENT.md.",
+ "coverage": "complete",
+ "batch": "B0317",
+ "run": "2027-01-01-rochefall-gemini",
+ "label": "Unverified. Not yet reviewed by an Assyriologist.",
+ "highlights": [
+  {
+   "id": "B0317-22",
+   "what": "A peremptory letter ordering Balulu to release the wife of Guzani.",
+   "why": "Unlike the routine commodity letters in this batch, this order concerns the release of a person—a woman held in detention, debt distraint, or forced labor obligation. The record never gives her own name, omits why Balulu was holding her, and leaves out both her voice and whether she was actually freed.",
+   "quote": "let him release the wife of Guzani. He must not refuse."
+  },
+  {
+   "id": "B0317-16",
+   "what": "A letter instructing Ur-Lisi, governor of Umma, to release Ku-Šara's household because the king has already ordered its release.",
+   "why": "It shows the crown directly overriding a provincial governor's hold over a private household or estate. The terse administrative phrasing leaves out why Ku-Šara's household had been seized or disputed in the first place, and we hear nothing from Ku-Šara or the people living in that household.",
+   "quote": "regarding the household of Ku-Šara, the king has released it to him; let him release it."
+  },
+  {
+   "id": "B0317-11",
+   "what": "A letter to Governor Ur-Lisi asking him to irrigate the field of Aradmu the Amorite and closing with a warm rhetorical appeal.",
+   "why": "It captures both the integration of an Amorite with a Sumerian name into Umma's irrigated agriculture and the personal, persuasive rhetoric (\"Who is like my brother?\") used between high-ranking peers when requesting favors. Aradmu himself has no direct voice in the letter, showing how access to irrigation water could depend on elite patronage.",
+   "quote": "let him irrigate the field of Aradmu the Amorite for me. Who is like my brother?"
+  },
+  {
+   "id": "B0317-24",
+   "what": "A six-word letter ordering Lugal-azida to release the child of Ur-Šulpa'e.",
+   "why": "Alongside B0317-22, this stark directive shows how family members—including children—could be held under someone's custody, debt claim, or labor conscription and released by a brief administrative memo. The tablet omits the child's name, age, gender, and reason for being held, as well as the sender's identity.",
+   "quote": "Speak to Lugal-azida: let him release the child of Ur-Šulpa'e."
+  },
+  {
+   "id": "B0317-09",
+   "what": "A short letter asking Ur-Šara to advance half a shekel of silver to Ezimu, with a personal promise to repay it upon arrival.",
+   "why": "Most tablets in this batch are impersonal administrative letter-orders for reeds, sheep, and grain, so this direct first-person IOU gives an unusually candid glimpse of informal credit and personal trust. Even here, the sender's name and the reason Ezimu needed the silver go unrecorded, since the messenger would have supplied that context aloud.",
+   "quote": "let him give 1/2 shekel of silver to Ezimu. When I come, I will give it back to him."
+  }
+ ],
+ "tablets": 25,
+ "missing": 0,
+ "drafts": 25,
+ "words": 278,
+ "matched": 209,
+ "match_rate": 0.752,
+ "matched_first": 209,
+ "first_rate": 0.752,
+ "by_kind": {
+  "number": {
+   "matched": 20,
+   "total": 20,
+   "rate": 1.0
+  },
+  "name": {
+   "matched": 59,
+   "total": 66,
+   "rate": 0.894
+  },
+  "word": {
+   "matched": 130,
+   "total": 192,
+   "rate": 0.677
+  }
+ },
+ "rows": [
+  {
+   "id": "B0317-01",
+   "pid": "P126636",
+   "designation": "Trouvaille 66 = TCS 1 345",
+   "place": "Puzriš-Dagan",
+   "genre": "Letter",
+   "date": "0000 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P126636",
+   "cdli": "https://cdli.earth/P126636",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "1(diš)"
+      ],
+      [
+       2,
+       "maš₂-gal"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       3,
+       "ur-{d}nin-a-zu"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       4,
+       "he₂-na-ab-šum₂-mu"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       5,
+       "na-mi-gur-re"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       6,
+       "dub-ba-ni"
+      ],
+      [
+       7,
+       "šu"
+      ],
+      [
+       8,
+       "ti-ba-ab"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 1",
+     "words": [
+      [
+       9,
+       "ur-tur"
+      ],
+      [
+       10,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 2",
+     "words": [
+      [
+       11,
+       "dumu"
+      ],
+      [
+       12,
+       "na-sa₆"
+      ],
+      [
+       13,
+       "kurušda"
+      ]
+     ]
+    }
+   ],
+   "translation": "Let him give 1 billy goat to Ur-Ninazu. He must not refuse; take his tablet. Seal: Ur-tur, scribe, son of Nasa, animal fattener.",
+   "words": [
+    {
+     "n": 1,
+     "form": "1(diš)",
+     "kind": "number",
+     "gloss": "1",
+     "epsd2": "1",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "maš₂-gal",
+     "kind": "word",
+     "gloss": "billy goat",
+     "epsd2": "goat (billy goat)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "ur-{d}nin-a-zu",
+     "kind": "name",
+     "gloss": "Ur-Ninazu",
+     "epsd2": "Urninazu",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "he₂-na-ab-šum₂-mu",
+     "kind": "word",
+     "gloss": "to give",
+     "epsd2": "give (to give)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "na-mi-gur-re",
+     "kind": "word",
+     "gloss": "to refuse",
+     "epsd2": "turn (to turn, return, come back)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 6,
+     "form": "dub-ba-ni",
+     "kind": "word",
+     "gloss": "tablet",
+     "epsd2": "tablet (tablet)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "šu",
+     "kind": "word",
+     "gloss": "hand",
+     "epsd2": "hand (hand)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "ti-ba-ab",
+     "kind": "word",
+     "gloss": "to receive",
+     "epsd2": "near ((to be) near to)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 9,
+     "form": "ur-tur",
+     "kind": "name",
+     "gloss": "Ur-tur",
+     "epsd2": "Urtur",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 12,
+     "form": "na-sa₆",
+     "kind": "name",
+     "gloss": "Nasa",
+     "epsd2": "Nasag",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 13,
+     "form": "kurušda",
+     "kind": "word",
+     "gloss": "animal fattener",
+     "epsd2": "fattener (animal fattener)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 11,
+   "total": 13
+  },
+  {
+   "id": "B0317-02",
+   "pid": "P122678",
+   "designation": "TCS 1 294 = NYPL 142 = NYPLC 227",
+   "place": "Umma",
+   "genre": "Letter",
+   "date": "SH48+ - 04 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P122678",
+   "cdli": "https://cdli.earth/P122678",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "šeš-kal-la-ra"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       2,
+       "u₃-na-a-du₁₁"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       3,
+       "4(geš₂)"
+      ],
+      [
+       4,
+       "sa"
+      ],
+      [
+       5,
+       "gi"
+      ]
+     ]
+    },
+    {
+     "label": "o 4",
+     "words": [
+      [
+       6,
+       "{d}šara₂-ba-zi-ge-ra"
+      ]
+     ]
+    },
+    {
+     "label": "o 5",
+     "words": [
+      [
+       7,
+       "he₂-na-ab-šum₂-mu"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       8,
+       "iti"
+      ],
+      [
+       9,
+       "nesag"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       10,
+       "mu"
+      ],
+      [
+       11,
+       "ha-ar-ši{ki}"
+      ],
+      [
+       12,
+       "ba-hul"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 1",
+     "words": [
+      [
+       13,
+       "ARAD₂-mu"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 2",
+     "words": [
+      [
+       14,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 3",
+     "words": [
+      [
+       15,
+       "dumu"
+      ],
+      [
+       16,
+       "ur-nigar{gar}"
+      ],
+      [
+       17,
+       "šuš₃"
+      ]
+     ]
+    }
+   ],
+   "translation": "Speak to Šeškala: let him give 240 bundles of reeds to Šara-bazige. Month of Nesag, year Harši was destroyed. Seal: Aradmu, scribe, son of Ur-nigar, cattle manager.",
+   "words": [
+    {
+     "n": 1,
+     "form": "šeš-kal-la-ra",
+     "kind": "name",
+     "gloss": "Šeškala",
+     "epsd2": "Šeškala",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "u₃-na-a-du₁₁",
+     "kind": "word",
+     "gloss": "to speak",
+     "epsd2": "speak (to speak, talk, say)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "4(geš₂)",
+     "kind": "number",
+     "gloss": "240",
+     "epsd2": "240",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "sa",
+     "kind": "word",
+     "gloss": "bundle",
+     "epsd2": "bundle (reed-bundle)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "gi",
+     "kind": "word",
+     "gloss": "reed",
+     "epsd2": "reed (reed, cane)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "{d}šara₂-ba-zi-ge-ra",
+     "kind": "name",
+     "gloss": "Šara-bazige",
+     "epsd2": "Šarabazige",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "he₂-na-ab-šum₂-mu",
+     "kind": "word",
+     "gloss": "to give",
+     "epsd2": "give (to give)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "iti",
+     "kind": "word",
+     "gloss": "month",
+     "epsd2": "moon (month)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 9,
+     "form": "nesag",
+     "kind": "name",
+     "gloss": "Nesag",
+     "epsd2": "Ezemnesaŋ",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 10,
+     "form": "mu",
+     "kind": "word",
+     "gloss": "year",
+     "epsd2": "year (year)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "ha-ar-ši{ki}",
+     "kind": "name",
+     "gloss": "Harši",
+     "epsd2": "Harši",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 12,
+     "form": "ba-hul",
+     "kind": "word",
+     "gloss": "to destroy",
+     "epsd2": "bad ((to be) bad, evil)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 13,
+     "form": "ARAD₂-mu",
+     "kind": "name",
+     "gloss": "Aradmu",
+     "epsd2": "Aradŋu",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 14,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 15,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 16,
+     "form": "ur-nigar{gar}",
+     "kind": "name",
+     "gloss": "Ur-nigar",
+     "epsd2": "Urniŋarak",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 17,
+     "form": "šuš₃",
+     "kind": "word",
+     "gloss": "cattle manager",
+     "epsd2": "official (a high official)",
+     "ok": false,
+     "ok_first": false
+    }
+   ],
+   "matched": 14,
+   "total": 17
+  },
+  {
+   "id": "B0317-03",
+   "pid": "P145783",
+   "designation": "TCS 1 355 = NBC 01535 = BC 004507",
+   "place": "Umma",
+   "genre": "Letter",
+   "date": "0000 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P145783",
+   "cdli": "https://cdli.earth/P145783",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "3(u)"
+      ],
+      [
+       2,
+       "gun₂"
+      ],
+      [
+       3,
+       "esir₂"
+      ],
+      [
+       4,
+       "had₂"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       5,
+       "esir₂"
+      ],
+      [
+       6,
+       "had₂"
+      ],
+      [
+       7,
+       "dar-gu-la-ke₄"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       8,
+       "ha-ba-ab-dah-e"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       9,
+       "ge₂₆-e"
+      ],
+      [
+       10,
+       "ga-na-ab-su"
+      ]
+     ]
+    }
+   ],
+   "translation": "Let him add 30 talents of dry bitumen to the dry bitumen of Dargula; I myself will repay it to him.",
+   "words": [
+    {
+     "n": 1,
+     "form": "3(u)",
+     "kind": "number",
+     "gloss": "30",
+     "epsd2": "30",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "gun₂",
+     "kind": "word",
+     "gloss": "talent",
+     "epsd2": "load (load)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 3,
+     "form": "esir₂",
+     "kind": "word",
+     "gloss": "bitumen",
+     "epsd2": "bitumen (bitumen, pitch)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "had₂",
+     "kind": "word",
+     "gloss": "dry",
+     "epsd2": "dry ((to be) dried (out), dry)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "esir₂",
+     "kind": "word",
+     "gloss": "bitumen",
+     "epsd2": "bitumen (bitumen, pitch)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "had₂",
+     "kind": "word",
+     "gloss": "dry",
+     "epsd2": "dry ((to be) dried (out), dry)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "dar-gu-la-ke₄",
+     "kind": "word",
+     "gloss": "Dargula",
+     "epsd2": "pole (mooring pole)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 8,
+     "form": "ha-ba-ab-dah-e",
+     "kind": "word",
+     "gloss": "to add",
+     "epsd2": "add (to add, increase)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 9,
+     "form": "ge₂₆-e",
+     "kind": "word",
+     "gloss": "I",
+     "epsd2": "I (I)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 10,
+     "form": "ga-na-ab-su",
+     "kind": "name",
+     "gloss": "to repay",
+     "epsd2": "Ga.na.ab.su",
+     "ok": false,
+     "ok_first": false
+    }
+   ],
+   "matched": 6,
+   "total": 10
+  },
+  {
+   "id": "B0317-04",
+   "pid": "P142204",
+   "designation": "YOS 04 140 = TCS 1 033 = YBC 00098 = BC 014839",
+   "place": "Umma",
+   "genre": "Letter",
+   "date": "0000 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P142204",
+   "cdli": "https://cdli.earth/P142204",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "a-tu-ra"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       2,
+       "u₃-na-a-dug₄"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       3,
+       "a-ša₃"
+      ],
+      [
+       4,
+       "a-na"
+      ],
+      [
+       5,
+       "an-uru₄-a"
+      ]
+     ]
+    },
+    {
+     "label": "o 4",
+     "words": [
+      [
+       6,
+       "maš"
+      ],
+      [
+       7,
+       "1(diš)"
+      ],
+      [
+       8,
+       "1/2(diš)"
+      ],
+      [
+       9,
+       "gin₂-ta"
+      ]
+     ]
+    },
+    {
+     "label": "o 5",
+     "words": [
+      [
+       10,
+       "he₂-en₈-la₂-e"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       11,
+       "lu₂-{d}šara₂-ke₄"
+      ]
+     ]
+    }
+   ],
+   "translation": "Speak to Atu: for whatever field he has cultivated, let Lu-Šara weigh out a rent of 1 1/2 shekels each.",
+   "words": [
+    {
+     "n": 1,
+     "form": "a-tu-ra",
+     "kind": "name",
+     "gloss": "Atu",
+     "epsd2": "Atu",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "u₃-na-a-dug₄",
+     "kind": "word",
+     "gloss": "to speak",
+     "epsd2": "speak (to speak, talk, say)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "a-ša₃",
+     "kind": "word",
+     "gloss": "field",
+     "epsd2": "field (field)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "a-na",
+     "kind": "word",
+     "gloss": "whatever",
+     "epsd2": "what? (what?)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 5,
+     "form": "an-uru₄-a",
+     "kind": "word",
+     "gloss": "to cultivate",
+     "epsd2": "sow (to sow)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 6,
+     "form": "maš",
+     "kind": "word",
+     "gloss": "rent",
+     "epsd2": "interest (interest (on a loan))",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 7,
+     "form": "1(diš)",
+     "kind": "number",
+     "gloss": "1",
+     "epsd2": "1",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "1/2(diš)",
+     "kind": "number",
+     "gloss": "1/2",
+     "epsd2": "0.5",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 9,
+     "form": "gin₂-ta",
+     "kind": "word",
+     "gloss": "shekel",
+     "epsd2": "unit (a unit of weight, shekel)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "he₂-en₈-la₂-e",
+     "kind": "word",
+     "gloss": "to weigh",
+     "epsd2": "hang (to hang, balance, suspend)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 11,
+     "form": "lu₂-{d}šara₂-ke₄",
+     "kind": "name",
+     "gloss": "Lu-Šara",
+     "epsd2": "Lušara",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 7,
+   "total": 11
+  },
+  {
+   "id": "B0317-05",
+   "pid": "P100379",
+   "designation": "Aleppo 047 = ANM 3692",
+   "place": "Umma",
+   "genre": "Letter",
+   "date": "0000 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P100379",
+   "cdli": "https://cdli.earth/P100379",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "3(aš)"
+      ],
+      [
+       2,
+       "gu₂"
+      ],
+      [
+       3,
+       "gi"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       4,
+       "lu₂"
+      ],
+      [
+       5,
+       "ki-tuš-lu₂-ra"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       6,
+       "he₂-na-ab-šum₂-mu"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 1",
+     "words": [
+      [
+       7,
+       "ARAD₂-mu"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 2",
+     "words": [
+      [
+       8,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 3",
+     "words": [
+      [
+       9,
+       "dumu"
+      ],
+      [
+       10,
+       "ur-nigar{gar}"
+      ]
+     ]
+    }
+   ],
+   "translation": "Let him give 3 talents of reeds to the agent of Kitušlu. Seal: Aradmu, scribe, son of Ur-nigar.",
+   "words": [
+    {
+     "n": 1,
+     "form": "3(aš)",
+     "kind": "number",
+     "gloss": "3",
+     "epsd2": "3",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "gu₂",
+     "kind": "word",
+     "gloss": "talent",
+     "epsd2": "neck (neck)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 3,
+     "form": "gi",
+     "kind": "word",
+     "gloss": "reed",
+     "epsd2": "reed (reed, cane)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "lu₂",
+     "kind": "word",
+     "gloss": "man",
+     "epsd2": "person (person)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 5,
+     "form": "ki-tuš-lu₂-ra",
+     "kind": "name",
+     "gloss": "Kitušlu",
+     "epsd2": "Kitušlu",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "he₂-na-ab-šum₂-mu",
+     "kind": "word",
+     "gloss": "to give",
+     "epsd2": "give (to give)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "ARAD₂-mu",
+     "kind": "name",
+     "gloss": "Aradmu",
+     "epsd2": "Aradŋu",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 9,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "ur-nigar{gar}",
+     "kind": "name",
+     "gloss": "Ur-nigar",
+     "epsd2": "Urniŋarak",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 8,
+   "total": 10
+  },
+  {
+   "id": "B0317-06",
+   "pid": "P291934",
+   "designation": "NBC 01251 = BC 004223",
+   "place": "Umma",
+   "genre": "Letter",
+   "date": "SH48 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P291934",
+   "cdli": "https://cdli.earth/P291934",
+   "lines": [
+    {
+     "label": "1",
+     "words": [
+      [
+       1,
+       "da-a-ga"
+      ]
+     ]
+    },
+    {
+     "label": "2",
+     "words": [
+      [
+       2,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "3",
+     "words": [
+      [
+       3,
+       "dumu"
+      ],
+      [
+       4,
+       "ur-geš-ša₃-ga"
+      ]
+     ]
+    }
+   ],
+   "translation": "Da'aga, scribe, son of Ur-geššaga.",
+   "words": [
+    {
+     "n": 1,
+     "form": "da-a-ga",
+     "kind": "name",
+     "gloss": "Da'aga",
+     "epsd2": "Daga",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "ur-geš-ša₃-ga",
+     "kind": "name",
+     "gloss": "Ur-geššaga",
+     "epsd2": "Ur.geš.ša₃.ga",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 4,
+   "total": 4
+  },
+  {
+   "id": "B0317-07",
+   "pid": "P142202",
+   "designation": "YOS 04 138 = TCS 1 035 = YBC 00057 = BC 014798",
+   "place": "Umma",
+   "genre": "Letter",
+   "date": "0000 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P142202",
+   "cdli": "https://cdli.earth/P142202",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "a-tu-ra"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       2,
+       "u₃-na-a-du₁₁"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       3,
+       "še"
+      ],
+      [
+       4,
+       "za-an-za-ni"
+      ]
+     ]
+    },
+    {
+     "label": "o 4",
+     "words": [
+      [
+       5,
+       "a-da-lal₃"
+      ]
+     ]
+    },
+    {
+     "label": "o 5",
+     "words": [
+      [
+       6,
+       "a-na"
+      ],
+      [
+       7,
+       "na-be₂-a"
+      ],
+      [
+       8,
+       "he₂-na-šum₂-mu"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       9,
+       "na-mi-gur-e"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       10,
+       "dab₅-ba"
+      ],
+      [
+       11,
+       "dub-a-ni"
+      ]
+     ]
+    },
+    {
+     "label": "r 3",
+     "words": [
+      [
+       12,
+       "he₂-ma-ga₂-ga₂"
+      ]
+     ]
+    }
+   ],
+   "translation": "Speak to Atu: from the barley of Zanzani [?], let him give to Adallal whatever he asks for. He must not refuse; let him take [?] and deposit his tablet for me.",
+   "words": [
+    {
+     "n": 1,
+     "form": "a-tu-ra",
+     "kind": "name",
+     "gloss": "Atu",
+     "epsd2": "Atu",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "u₃-na-a-du₁₁",
+     "kind": "word",
+     "gloss": "to speak",
+     "epsd2": "speak (to speak, talk, say)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "še",
+     "kind": "word",
+     "gloss": "barley",
+     "epsd2": "barley (barley)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "za-an-za-ni",
+     "kind": "name",
+     "gloss": "Zanzani",
+     "epsd2": "Za.an.za.ni",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "a-da-lal₃",
+     "kind": "name",
+     "gloss": "Adallal",
+     "epsd2": "Adalal",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "a-na",
+     "kind": "word",
+     "gloss": "whatever",
+     "epsd2": "what? (what?)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 7,
+     "form": "na-be₂-a",
+     "kind": "word",
+     "gloss": "to say",
+     "epsd2": "speak (to speak, perfect plural and imperfect stem of dug⟦to speak⟧)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 8,
+     "form": "he₂-na-šum₂-mu",
+     "kind": "word",
+     "gloss": "to give",
+     "epsd2": "give (to give)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 9,
+     "form": "na-mi-gur-e",
+     "kind": "word",
+     "gloss": "to refuse",
+     "epsd2": "turn (to turn, return, come back)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 10,
+     "form": "dab₅-ba",
+     "kind": "word",
+     "gloss": "to take",
+     "epsd2": "seize (to seize, take, hold)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "dub-a-ni",
+     "kind": "word",
+     "gloss": "tablet",
+     "epsd2": "tablet (tablet)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 12,
+     "form": "he₂-ma-ga₂-ga₂",
+     "kind": "word",
+     "gloss": "to place",
+     "epsd2": "place (to put, place, lay down)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 9,
+   "total": 12
+  },
+  {
+   "id": "B0317-08",
+   "pid": "P131033",
+   "designation": "Syracuse 482 = MVN 15 218 = SUL 007",
+   "place": "Umma",
+   "genre": "Letter",
+   "date": "0000 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P131033",
+   "cdli": "https://cdli.earth/P131033",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "lu₂-{d}šul-gi-ra"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       2,
+       "u₃-na-a-dug₄"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       3,
+       "1(diš)"
+      ],
+      [
+       4,
+       "udu"
+      ],
+      [
+       5,
+       "ur-{d}iškur"
+      ],
+      [
+       6,
+       "i₃-dab₅"
+      ]
+     ]
+    },
+    {
+     "label": "o 4",
+     "words": [
+      [
+       7,
+       "ur-{d}hendur-sag-ga"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       8,
+       "še-na"
+      ],
+      [
+       9,
+       "šu"
+      ],
+      [
+       10,
+       "ha-mu-na-a-ba-re"
+      ]
+     ]
+    }
+   ],
+   "translation": "Speak to Lu-Šulgira: Ur-Iškur has received 1 sheep; let him release Ur-Hendursaga's barley to him.",
+   "words": [
+    {
+     "n": 1,
+     "form": "lu₂-{d}šul-gi-ra",
+     "kind": "name",
+     "gloss": "Lu-Šulgira",
+     "epsd2": "LuŠulgirak",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "u₃-na-a-dug₄",
+     "kind": "word",
+     "gloss": "to speak",
+     "epsd2": "speak (to speak, talk, say)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "1(diš)",
+     "kind": "number",
+     "gloss": "1",
+     "epsd2": "1",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "udu",
+     "kind": "word",
+     "gloss": "sheep",
+     "epsd2": "sheep (sheep)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "ur-{d}iškur",
+     "kind": "name",
+     "gloss": "Ur-Iškur",
+     "epsd2": "Uriškur",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "i₃-dab₅",
+     "kind": "word",
+     "gloss": "to receive",
+     "epsd2": "seize (to accept)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 7,
+     "form": "ur-{d}hendur-sag-ga",
+     "kind": "name",
+     "gloss": "Ur-Hendursaga",
+     "epsd2": "Ur.hendur.sag.ga",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "še-na",
+     "kind": "word",
+     "gloss": "barley",
+     "epsd2": "barley (grain)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 9,
+     "form": "šu",
+     "kind": "word",
+     "gloss": "hand",
+     "epsd2": "hand (hand)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "ha-mu-na-a-ba-re",
+     "kind": "word",
+     "gloss": "to release",
+     "epsd2": "cvve ((compound verb verbal element))",
+     "ok": false,
+     "ok_first": false
+    }
+   ],
+   "matched": 8,
+   "total": 10
+  },
+  {
+   "id": "B0317-09",
+   "pid": "P145756",
+   "designation": "TCS 1 269 = HTS 114",
+   "place": "Umma",
+   "genre": "Letter",
+   "date": "0000 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P145756",
+   "cdli": "https://cdli.earth/P145756",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "ur-{d}šara₂"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       2,
+       "u₃-na-a-du₁₁"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       3,
+       "1/2(diš)"
+      ],
+      [
+       4,
+       "gin₂"
+      ],
+      [
+       5,
+       "ku₃-babbar"
+      ]
+     ]
+    },
+    {
+     "label": "o 4",
+     "words": [
+      [
+       6,
+       "e₂-zi-mu"
+      ]
+     ]
+    },
+    {
+     "label": "o 5",
+     "words": [
+      [
+       7,
+       "ha-na-ab-šum₂-mu"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       8,
+       "ge₂₆-e"
+      ],
+      [
+       9,
+       "u₃-gen"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       10,
+       "ga-na-ab-šum₂"
+      ]
+     ]
+    }
+   ],
+   "translation": "Speak to Ur-Šara: let him give 1/2 shekel of silver to Ezimu. When I come, I will give it back to him.",
+   "words": [
+    {
+     "n": 1,
+     "form": "ur-{d}šara₂",
+     "kind": "name",
+     "gloss": "Ur-Šara",
+     "epsd2": "Uršara",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "u₃-na-a-du₁₁",
+     "kind": "word",
+     "gloss": "to speak",
+     "epsd2": "speak (to speak, talk, say)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "1/2(diš)",
+     "kind": "number",
+     "gloss": "1/2",
+     "epsd2": "0.5",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "gin₂",
+     "kind": "word",
+     "gloss": "shekel",
+     "epsd2": "unit (a unit of weight, shekel)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "ku₃-babbar",
+     "kind": "word",
+     "gloss": "silver",
+     "epsd2": "silver (silver)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "e₂-zi-mu",
+     "kind": "name",
+     "gloss": "Ezimu",
+     "epsd2": "Ezidŋu",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 7,
+     "form": "ha-na-ab-šum₂-mu",
+     "kind": "word",
+     "gloss": "to give",
+     "epsd2": "give (to give)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "ge₂₆-e",
+     "kind": "word",
+     "gloss": "I",
+     "epsd2": "I (I)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 9,
+     "form": "u₃-gen",
+     "kind": "word",
+     "gloss": "to come",
+     "epsd2": "go (to go)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 10,
+     "form": "ga-na-ab-šum₂",
+     "kind": "word",
+     "gloss": "to give",
+     "epsd2": "give (to give)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 7,
+   "total": 10
+  },
+  {
+   "id": "B0317-10",
+   "pid": "P145759",
+   "designation": "TCS 1 277 = YBC 09808 = BC 023807",
+   "place": "Umma",
+   "genre": "Letter",
+   "date": "0000 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P145759",
+   "cdli": "https://cdli.earth/P145759",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "ur-sila-luh-ra"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       2,
+       "u₃-na-a-du₁₁"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       3,
+       "{u₂}bur₂"
+      ],
+      [
+       4,
+       "sag₁₀"
+      ],
+      [
+       5,
+       "2(diš)"
+      ],
+      [
+       6,
+       "ma-na-am₃"
+      ]
+     ]
+    },
+    {
+     "label": "o 4",
+     "words": [
+      [
+       7,
+       "{d}šara₂-za-me-ra"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       8,
+       "he₂-na-ab-šum₂-mu"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 1",
+     "words": [
+      [
+       9,
+       "lu₂-kal-la"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 2",
+     "words": [
+      [
+       10,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 3",
+     "words": [
+      [
+       11,
+       "dumu"
+      ],
+      [
+       12,
+       "ur-e₁₁-e"
+      ],
+      [
+       13,
+       "šuš₃"
+      ]
+     ]
+    }
+   ],
+   "translation": "Speak to Ur-silaluh: let him give 2 minas of fine bur-plant [?] to Šara-zame. Seal: Lukala, scribe, son of Ur-e'e, cattle manager.",
+   "words": [
+    {
+     "n": 1,
+     "form": "ur-sila-luh-ra",
+     "kind": "name",
+     "gloss": "Ur-silaluh",
+     "epsd2": "Ur.sila.luh",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "u₃-na-a-du₁₁",
+     "kind": "word",
+     "gloss": "to speak",
+     "epsd2": "speak (to speak, talk, say)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "{u₂}bur₂",
+     "kind": "word",
+     "gloss": "plant",
+     "epsd2": "grass (a wild grass)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 4,
+     "form": "sag₁₀",
+     "kind": "word",
+     "gloss": "good",
+     "epsd2": "rare ((to be) rare, precious)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 5,
+     "form": "2(diš)",
+     "kind": "number",
+     "gloss": "2",
+     "epsd2": "2",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "ma-na-am₃",
+     "kind": "word",
+     "gloss": "mina",
+     "epsd2": "unit (a unit of weight, mina)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "{d}šara₂-za-me-ra",
+     "kind": "name",
+     "gloss": "Šara-zame",
+     "epsd2": "Šara₂.za.me",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "he₂-na-ab-šum₂-mu",
+     "kind": "word",
+     "gloss": "to give",
+     "epsd2": "give (to give)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 9,
+     "form": "lu₂-kal-la",
+     "kind": "name",
+     "gloss": "Lukala",
+     "epsd2": "Lukala",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 12,
+     "form": "ur-e₁₁-e",
+     "kind": "name",
+     "gloss": "Ur-e'e",
+     "epsd2": "Ureʾe",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 13,
+     "form": "šuš₃",
+     "kind": "word",
+     "gloss": "cattle manager",
+     "epsd2": "official (a high official)",
+     "ok": false,
+     "ok_first": false
+    }
+   ],
+   "matched": 10,
+   "total": 13
+  },
+  {
+   "id": "B0317-11",
+   "pid": "P142178",
+   "designation": "YOS 04 114 = TCS 1 235 = YBC 00117 = BC 014858",
+   "place": "Umma",
+   "genre": "Letter",
+   "date": "0000 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P142178",
+   "cdli": "https://cdli.earth/P142178",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "ur-{d}li₉-si₄-na-ra"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       2,
+       "u₃-na-a-du₁₁"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       3,
+       "a-ša₃"
+      ],
+      [
+       4,
+       "ARAD₂-mu"
+      ],
+      [
+       5,
+       "mar-tu-ka"
+      ]
+     ]
+    },
+    {
+     "label": "o 4",
+     "words": [
+      [
+       6,
+       "a"
+      ],
+      [
+       7,
+       "he₂-ma-de₂-e"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       8,
+       "a-ba"
+      ],
+      [
+       9,
+       "šeš-mu-gin₇"
+      ]
+     ]
+    }
+   ],
+   "translation": "Speak to Ur-Lisi: let him irrigate the field of Aradmu the Amorite for me. Who is like my brother?",
+   "words": [
+    {
+     "n": 1,
+     "form": "ur-{d}li₉-si₄-na-ra",
+     "kind": "name",
+     "gloss": "Ur-Lisi",
+     "epsd2": "Urlisinak",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "u₃-na-a-du₁₁",
+     "kind": "word",
+     "gloss": "to speak",
+     "epsd2": "speak (to speak, talk, say)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "a-ša₃",
+     "kind": "word",
+     "gloss": "field",
+     "epsd2": "field (field)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "ARAD₂-mu",
+     "kind": "name",
+     "gloss": "Aradmu",
+     "epsd2": "Aradŋu",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "mar-tu-ka",
+     "kind": "word",
+     "gloss": "Amorite",
+     "epsd2": "westerner (westerner)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 6,
+     "form": "a",
+     "kind": "word",
+     "gloss": "water",
+     "epsd2": "water (water)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "he₂-ma-de₂-e",
+     "kind": "name",
+     "gloss": "to pour",
+     "epsd2": "He₂.ma.de₂",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 8,
+     "form": "a-ba",
+     "kind": "word",
+     "gloss": "who",
+     "epsd2": "who? (who?, which?)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 9,
+     "form": "šeš-mu-gin₇",
+     "kind": "word",
+     "gloss": "brother",
+     "epsd2": "brother (brother)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 7,
+   "total": 9
+  },
+  {
+   "id": "B0317-12",
+   "pid": "P145649",
+   "designation": "TCS 1 060 = BM 107086",
+   "place": "Umma",
+   "genre": "Letter",
+   "date": "0000 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P145649",
+   "cdli": "https://cdli.earth/P145649",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "du₁₁-ga-zi-da"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       2,
+       "u₃-na-a-du₁₁"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       3,
+       "še"
+      ],
+      [
+       4,
+       "dub-mu"
+      ],
+      [
+       5,
+       "ur-{d}šul-pa-e₃-da"
+      ],
+      [
+       6,
+       "in-da-gal₂"
+      ]
+     ]
+    },
+    {
+     "label": "o 4",
+     "words": [
+      [
+       7,
+       "gu₂"
+      ],
+      [
+       8,
+       "i₇-da-ka"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       9,
+       "he₂-na-ab-šum₂-mu"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       10,
+       "he₂-na-ab-tag-tag-e"
+      ]
+     ]
+    },
+    {
+     "label": "r 3",
+     "words": [
+      [
+       11,
+       "na-mi-gur-re"
+      ]
+     ]
+    }
+   ],
+   "translation": "Speak to Dugazida: regarding the barley, my tablet is with Ur-Šulpa'e. At the riverbank, let him give it to him and lay it down [?] for him. He must not refuse.",
+   "words": [
+    {
+     "n": 1,
+     "form": "du₁₁-ga-zi-da",
+     "kind": "name",
+     "gloss": "Dugazida",
+     "epsd2": "Dugazida",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "u₃-na-a-du₁₁",
+     "kind": "word",
+     "gloss": "to speak",
+     "epsd2": "speak (to speak, talk, say)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "še",
+     "kind": "word",
+     "gloss": "barley",
+     "epsd2": "barley (barley)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "dub-mu",
+     "kind": "word",
+     "gloss": "tablet",
+     "epsd2": "tablet (tablet)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "ur-{d}šul-pa-e₃-da",
+     "kind": "name",
+     "gloss": "Ur-Šulpa'e",
+     "epsd2": "Ur.šul.pa.e₃.da",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "in-da-gal₂",
+     "kind": "word",
+     "gloss": "to be",
+     "epsd2": "be (⟦be⟧ to be (there, at hand, available))",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 7,
+     "form": "gu₂",
+     "kind": "word",
+     "gloss": "bank",
+     "epsd2": "neck (bank, side)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "i₇-da-ka",
+     "kind": "word",
+     "gloss": "river",
+     "epsd2": "river (river, watercourse, canal)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 9,
+     "form": "he₂-na-ab-šum₂-mu",
+     "kind": "word",
+     "gloss": "to give",
+     "epsd2": "give (to give)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "he₂-na-ab-tag-tag-e",
+     "kind": "word",
+     "gloss": "to lay down",
+     "epsd2": "touch (to touch, take hold of)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 11,
+     "form": "na-mi-gur-re",
+     "kind": "word",
+     "gloss": "to refuse",
+     "epsd2": "turn (to turn, return, come back)",
+     "ok": false,
+     "ok_first": false
+    }
+   ],
+   "matched": 8,
+   "total": 11
+  },
+  {
+   "id": "B0317-13",
+   "pid": "P209576",
+   "designation": "Ontario 2 493 = ROM 925.62.234",
+   "place": "Umma",
+   "genre": "Letter",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P209576",
+   "cdli": "https://cdli.earth/P209576",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "ur-mes"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       2,
+       "u₃-na-a-du₁₁"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       3,
+       "2(diš)"
+      ],
+      [
+       4,
+       "udu"
+      ],
+      [
+       5,
+       "u₂"
+      ],
+      [
+       6,
+       "sag₁₀"
+      ]
+     ]
+    },
+    {
+     "label": "o 4",
+     "words": [
+      [
+       7,
+       "ki"
+      ],
+      [
+       8,
+       "ensi₂"
+      ],
+      [
+       9,
+       "bala-a-ta"
+      ]
+     ]
+    },
+    {
+     "label": "o 5",
+     "words": [
+      [
+       10,
+       "gir₂"
+      ],
+      [
+       11,
+       "la-bi"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       12,
+       "lu₂"
+      ],
+      [
+       13,
+       "du₁₁-ga"
+      ],
+      [
+       14,
+       "muhaldim-ra"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       15,
+       "he₂-na-ab-šum₂-mu"
+      ]
+     ]
+    },
+    {
+     "label": "r 3",
+     "words": [
+      [
+       16,
+       "a-ma-ru-kam"
+      ]
+     ]
+    },
+    {
+     "label": "r 4",
+     "words": [
+      [
+       17,
+       "na-mi-gur-re"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 1",
+     "words": [
+      [
+       18,
+       "du₁₁-ga"
+      ],
+      [
+       19,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 2",
+     "words": [
+      [
+       20,
+       "dumu"
+      ],
+      [
+       21,
+       "lu₂-{d}nin-gir₂-su"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 3",
+     "words": [
+      [
+       22,
+       "sipa"
+      ],
+      [
+       23,
+       "na-gab₂-tum"
+      ]
+     ]
+    }
+   ],
+   "translation": "Speak to Ur-mes: let him give 2 fine grass-fed sheep from the governor on bala-duty to their butcher [?], the agent of Duga the cook. It is urgent! He must not refuse. Seal: Duga, scribe, son of Lu-Ningirsu, shepherd of the stockyard.",
+   "words": [
+    {
+     "n": 1,
+     "form": "ur-mes",
+     "kind": "name",
+     "gloss": "Ur-mes",
+     "epsd2": "Urmes",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "u₃-na-a-du₁₁",
+     "kind": "word",
+     "gloss": "to speak",
+     "epsd2": "speak (to speak, talk, say)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "2(diš)",
+     "kind": "number",
+     "gloss": "2",
+     "epsd2": "2",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "udu",
+     "kind": "word",
+     "gloss": "sheep",
+     "epsd2": "sheep (sheep)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "u₂",
+     "kind": "word",
+     "gloss": "grass",
+     "epsd2": "grass (grass, herb)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "sag₁₀",
+     "kind": "word",
+     "gloss": "good",
+     "epsd2": "rare ((to be) rare, precious)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 7,
+     "form": "ki",
+     "kind": "word",
+     "gloss": "place",
+     "epsd2": "place (place)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "ensi₂",
+     "kind": "word",
+     "gloss": "governor",
+     "epsd2": "ruler (governor)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 9,
+     "form": "bala-a-ta",
+     "kind": "word",
+     "gloss": "rotation",
+     "epsd2": "turn (to turn, rotate, turn over)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 10,
+     "form": "gir₂",
+     "kind": "word",
+     "gloss": "knife",
+     "epsd2": "dagger (dagger)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 11,
+     "form": "la-bi",
+     "kind": "name",
+     "gloss": "to carry",
+     "epsd2": "La.bi",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 12,
+     "form": "lu₂",
+     "kind": "word",
+     "gloss": "man",
+     "epsd2": "person (person)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 13,
+     "form": "du₁₁-ga",
+     "kind": "word",
+     "gloss": "Duga",
+     "epsd2": "speak (to speak, talk, say)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 14,
+     "form": "muhaldim-ra",
+     "kind": "word",
+     "gloss": "cook",
+     "epsd2": "cook (cook)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 15,
+     "form": "he₂-na-ab-šum₂-mu",
+     "kind": "word",
+     "gloss": "to give",
+     "epsd2": "give (to give)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 16,
+     "form": "a-ma-ru-kam",
+     "kind": "word",
+     "gloss": "urgency",
+     "epsd2": "flood (flood)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 17,
+     "form": "na-mi-gur-re",
+     "kind": "word",
+     "gloss": "to refuse",
+     "epsd2": "turn (to turn, return, come back)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 18,
+     "form": "du₁₁-ga",
+     "kind": "word",
+     "gloss": "Duga",
+     "epsd2": "speak (to speak, talk, say)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 19,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 20,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 21,
+     "form": "lu₂-{d}nin-gir₂-su",
+     "kind": "name",
+     "gloss": "Lu-Ningirsu",
+     "epsd2": "LuNinŋirsukak",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 22,
+     "form": "sipa",
+     "kind": "word",
+     "gloss": "shepherd",
+     "epsd2": "shepherd (shepherd)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 23,
+     "form": "na-gab₂-tum",
+     "kind": "word",
+     "gloss": "stockyard",
+     "epsd2": "stockyard? (stockyard?, a place for fattening livestock?)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 14,
+   "total": 23
+  },
+  {
+   "id": "B0317-14",
+   "pid": "P136076",
+   "designation": "UCP 9-2-2 072 = TCS 1 271 = HMA 9-02700",
+   "place": "Umma",
+   "genre": "Letter",
+   "date": "0000 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P136076",
+   "cdli": "https://cdli.earth/P136076",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "ur-{d}šara₂-ra"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       2,
+       "u₃-na-a-du₁₁"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       3,
+       "lu₂"
+      ],
+      [
+       4,
+       "kin-gi₄-a"
+      ]
+     ]
+    },
+    {
+     "label": "o 4",
+     "words": [
+      [
+       5,
+       "a-kal-la"
+      ],
+      [
+       6,
+       "nu-banda₃"
+      ]
+     ]
+    },
+    {
+     "label": "o 5",
+     "words": [
+      [
+       7,
+       "1(geš₂)"
+      ],
+      [
+       8,
+       "{geš}il₂"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       9,
+       "he₂-na-ab-šum₂-mu"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       10,
+       "na-mi-gur-re"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 1",
+     "words": [
+      [
+       11,
+       "lu₂-kal-la"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 2",
+     "words": [
+      [
+       12,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 3",
+     "words": [
+      [
+       13,
+       "dumu"
+      ],
+      [
+       14,
+       "ur-e₁₁-e"
+      ],
+      [
+       15,
+       "šuš₃"
+      ]
+     ]
+    }
+   ],
+   "translation": "Speak to Ur-Šara: let him give 60 wooden carrying baskets to the messenger of Akala, the overseer. He must not refuse. Seal: Lukala, scribe, son of Ur-e'e, cattle manager.",
+   "words": [
+    {
+     "n": 1,
+     "form": "ur-{d}šara₂-ra",
+     "kind": "name",
+     "gloss": "Ur-Šara",
+     "epsd2": "Uršara",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "u₃-na-a-du₁₁",
+     "kind": "word",
+     "gloss": "to speak",
+     "epsd2": "speak (to speak, talk, say)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "lu₂",
+     "kind": "word",
+     "gloss": "man",
+     "epsd2": "person (person)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 4,
+     "form": "kin-gi₄-a",
+     "kind": "word",
+     "gloss": "message",
+     "epsd2": "messenger (messenger)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 5,
+     "form": "a-kal-la",
+     "kind": "name",
+     "gloss": "Akala",
+     "epsd2": "Ayakala",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "nu-banda₃",
+     "kind": "word",
+     "gloss": "overseer",
+     "epsd2": "overseer (overseer, captain)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "1(geš₂)",
+     "kind": "number",
+     "gloss": "60",
+     "epsd2": "60",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "{geš}il₂",
+     "kind": "word",
+     "gloss": "carrying basket",
+     "epsd2": "lever (lever)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 9,
+     "form": "he₂-na-ab-šum₂-mu",
+     "kind": "word",
+     "gloss": "to give",
+     "epsd2": "give (to give)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "na-mi-gur-re",
+     "kind": "word",
+     "gloss": "to refuse",
+     "epsd2": "turn (to turn, return, come back)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 11,
+     "form": "lu₂-kal-la",
+     "kind": "name",
+     "gloss": "Lukala",
+     "epsd2": "Lukala",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 12,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 13,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 14,
+     "form": "ur-e₁₁-e",
+     "kind": "name",
+     "gloss": "Ur-e'e",
+     "epsd2": "Ureʾe",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 15,
+     "form": "šuš₃",
+     "kind": "word",
+     "gloss": "cattle manager",
+     "epsd2": "official (a high official)",
+     "ok": false,
+     "ok_first": false
+    }
+   ],
+   "matched": 10,
+   "total": 15
+  },
+  {
+   "id": "B0317-15",
+   "pid": "P142199",
+   "designation": "YOS 04 135 = TCS 1 040 = YBC 01293 = BC 016034",
+   "place": "Umma",
+   "genre": "Letter",
+   "date": "0000 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P142199",
+   "cdli": "https://cdli.earth/P142199",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "a-a-kal-la"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       2,
+       "u₃-na-a-du₁₁"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       3,
+       "5(diš)"
+      ],
+      [
+       4,
+       "udu"
+      ],
+      [
+       5,
+       "niga"
+      ]
+     ]
+    },
+    {
+     "label": "o 4",
+     "words": [
+      [
+       6,
+       "5(diš)"
+      ],
+      [
+       7,
+       "udu"
+      ],
+      [
+       8,
+       "u₂"
+      ]
+     ]
+    },
+    {
+     "label": "o 5",
+     "words": [
+      [
+       9,
+       "1(u)"
+      ],
+      [
+       10,
+       "i₃-geš"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       11,
+       "šu-ma-mi-tum"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       12,
+       "šu"
+      ],
+      [
+       13,
+       "he₂-na-ab-šum₂-mu"
+      ]
+     ]
+    }
+   ],
+   "translation": "Speak to Ayakala: let him hand over 5 fattened sheep, 5 grass-fed sheep, and 10 measures [?] of sesame oil to Šu-Mamitum.",
+   "words": [
+    {
+     "n": 1,
+     "form": "a-a-kal-la",
+     "kind": "name",
+     "gloss": "Ayakala",
+     "epsd2": "Ayakala",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "u₃-na-a-du₁₁",
+     "kind": "word",
+     "gloss": "to speak",
+     "epsd2": "speak (to speak, talk, say)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "5(diš)",
+     "kind": "number",
+     "gloss": "5",
+     "epsd2": "5",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "udu",
+     "kind": "word",
+     "gloss": "sheep",
+     "epsd2": "sheep (sheep)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "niga",
+     "kind": "word",
+     "gloss": "fattened",
+     "epsd2": "fattened ((to be) fattened)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "5(diš)",
+     "kind": "number",
+     "gloss": "5",
+     "epsd2": "5",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "udu",
+     "kind": "word",
+     "gloss": "sheep",
+     "epsd2": "sheep (sheep)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "u₂",
+     "kind": "word",
+     "gloss": "grass",
+     "epsd2": "grass (grass, herb)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 9,
+     "form": "1(u)",
+     "kind": "number",
+     "gloss": "10",
+     "epsd2": "10",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "i₃-geš",
+     "kind": "word",
+     "gloss": "sesame oil",
+     "epsd2": "oil (sesame oil)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "šu-ma-mi-tum",
+     "kind": "name",
+     "gloss": "Šu-Mamitum",
+     "epsd2": "ŠuMamitum",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 12,
+     "form": "šu",
+     "kind": "word",
+     "gloss": "hand",
+     "epsd2": "hand (hand)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 13,
+     "form": "he₂-na-ab-šum₂-mu",
+     "kind": "word",
+     "gloss": "to give",
+     "epsd2": "give (to give)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 13,
+   "total": 13
+  },
+  {
+   "id": "B0317-16",
+   "pid": "P145736",
+   "designation": "TCS 1 236 = BM 107681",
+   "place": "Umma",
+   "genre": "Letter",
+   "date": "0000 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P145736",
+   "cdli": "https://cdli.earth/P145736",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "ur-{d}li₉-si₄-ra"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       2,
+       "u₃-na-a-du₁₁"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       3,
+       "e₂"
+      ],
+      [
+       4,
+       "ku₃-{d}šara₂-ka"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       5,
+       "lugal-e"
+      ],
+      [
+       6,
+       "šu"
+      ],
+      [
+       7,
+       "in-na-ba"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       8,
+       "šu"
+      ],
+      [
+       9,
+       "he₂-ba-re"
+      ]
+     ]
+    }
+   ],
+   "translation": "Speak to Ur-Lisi: regarding the household of Ku-Šara, the king has released it to him; let him release it.",
+   "words": [
+    {
+     "n": 1,
+     "form": "ur-{d}li₉-si₄-ra",
+     "kind": "name",
+     "gloss": "Ur-Lisi",
+     "epsd2": "Urlisin",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "u₃-na-a-du₁₁",
+     "kind": "word",
+     "gloss": "to speak",
+     "epsd2": "speak (to speak, talk, say)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "e₂",
+     "kind": "word",
+     "gloss": "house",
+     "epsd2": "house (house)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "ku₃-{d}šara₂-ka",
+     "kind": "name",
+     "gloss": "Ku-Šara",
+     "epsd2": "KugŠara",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "lugal-e",
+     "kind": "word",
+     "gloss": "king",
+     "epsd2": "king (king)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "šu",
+     "kind": "word",
+     "gloss": "hand",
+     "epsd2": "hand (hand)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "in-na-ba",
+     "kind": "word",
+     "gloss": "to release",
+     "epsd2": "allot (to allot)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 8,
+     "form": "šu",
+     "kind": "word",
+     "gloss": "hand",
+     "epsd2": "hand (hand)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 9,
+     "form": "he₂-ba-re",
+     "kind": "word",
+     "gloss": "to release",
+     "epsd2": "cvve ((compound verb verbal element))",
+     "ok": false,
+     "ok_first": false
+    }
+   ],
+   "matched": 7,
+   "total": 9
+  },
+  {
+   "id": "B0317-17",
+   "pid": "P142182",
+   "designation": "YOS 04 118 = TCS 1 306 = YBC 00754 = BC 015495",
+   "place": "Umma",
+   "genre": "Letter",
+   "date": "0000 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P142182",
+   "cdli": "https://cdli.earth/P142182",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "šeš-kal-la"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       2,
+       "u₃-na-a-dug₄"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       3,
+       "lu₂-{d}nanna-ra"
+      ]
+     ]
+    },
+    {
+     "label": "o 4",
+     "words": [
+      [
+       4,
+       "en₃"
+      ],
+      [
+       5,
+       "u₃-na-tar"
+      ]
+     ]
+    },
+    {
+     "label": "o 6",
+     "words": [
+      [
+       6,
+       "še-ba"
+      ],
+      [
+       7,
+       "ur-lugal"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       8,
+       "guru₇-a"
+      ],
+      [
+       9,
+       "a-na"
+      ],
+      [
+       10,
+       "mu-un-tak₄-a"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       11,
+       "ha-mu-na-ab-šum₂-mu"
+      ]
+     ]
+    }
+   ],
+   "translation": "Speak to Šeškala: once he has inquired of Lu-Nanna, let him give him whatever of Ur-lugal's barley ration remains in the granary.",
+   "words": [
+    {
+     "n": 1,
+     "form": "šeš-kal-la",
+     "kind": "name",
+     "gloss": "Šeškala",
+     "epsd2": "Šeškala",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "u₃-na-a-dug₄",
+     "kind": "word",
+     "gloss": "to speak",
+     "epsd2": "speak (to speak, talk, say)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "lu₂-{d}nanna-ra",
+     "kind": "name",
+     "gloss": "Lu-Nanna",
+     "epsd2": "Lunanna",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "en₃",
+     "kind": "word",
+     "gloss": "inquiry",
+     "epsd2": "cvne ((compound verb nominal element))",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 5,
+     "form": "u₃-na-tar",
+     "kind": "word",
+     "gloss": "to ask",
+     "epsd2": "cut (to cut)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 6,
+     "form": "še-ba",
+     "kind": "word",
+     "gloss": "barley ration",
+     "epsd2": "ration (grain-ration)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "ur-lugal",
+     "kind": "name",
+     "gloss": "Ur-lugal",
+     "epsd2": "Urlugal",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "guru₇-a",
+     "kind": "word",
+     "gloss": "granary",
+     "epsd2": "store (grain store)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 9,
+     "form": "a-na",
+     "kind": "word",
+     "gloss": "whatever",
+     "epsd2": "what? (what?)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 10,
+     "form": "mu-un-tak₄-a",
+     "kind": "word",
+     "gloss": "to leave",
+     "epsd2": "abandon (to set aside, leave behind, abandon, reject)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "ha-mu-na-ab-šum₂-mu",
+     "kind": "word",
+     "gloss": "to give",
+     "epsd2": "give (to give)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 7,
+   "total": 11
+  },
+  {
+   "id": "B0317-18",
+   "pid": "P132141",
+   "designation": "Aegyptus 10, p. 283 no. 57 = TCS 356 = TCS 1 104",
+   "place": "Umma",
+   "genre": "Letter",
+   "date": "0000 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P132141",
+   "cdli": "https://cdli.earth/P132141",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "lu₂-he₂-gal₂"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       2,
+       "u₃-na-a-du₁₁"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       3,
+       "7(diš)"
+      ],
+      [
+       4,
+       "geš"
+      ],
+      [
+       5,
+       "sumun"
+      ]
+     ]
+    },
+    {
+     "label": "o 4",
+     "words": [
+      [
+       6,
+       "ur-{d}šara₂-ra"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       7,
+       "he₂-na-ab-šum₂-mu"
+      ]
+     ]
+    }
+   ],
+   "translation": "Speak to Lu-hegal: let him give 7 pieces of old timber to Ur-Šara.",
+   "words": [
+    {
+     "n": 1,
+     "form": "lu₂-he₂-gal₂",
+     "kind": "name",
+     "gloss": "Lu-hegal",
+     "epsd2": "Luheŋalak",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "u₃-na-a-du₁₁",
+     "kind": "word",
+     "gloss": "to speak",
+     "epsd2": "speak (to speak, talk, say)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "7(diš)",
+     "kind": "number",
+     "gloss": "7",
+     "epsd2": "7",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "geš",
+     "kind": "word",
+     "gloss": "wood",
+     "epsd2": "tree (tree)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 5,
+     "form": "sumun",
+     "kind": "word",
+     "gloss": "old",
+     "epsd2": "old ((to be) old)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "ur-{d}šara₂-ra",
+     "kind": "name",
+     "gloss": "Ur-Šara",
+     "epsd2": "Uršara",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "he₂-na-ab-šum₂-mu",
+     "kind": "word",
+     "gloss": "to give",
+     "epsd2": "give (to give)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 6,
+   "total": 7
+  },
+  {
+   "id": "B0317-19",
+   "pid": "P125152",
+   "designation": "OrSP 47-49 262 = TCS 1 127 = VAT 07364",
+   "place": "Umma",
+   "genre": "Letter",
+   "date": "SH46 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P125152",
+   "cdli": "https://cdli.earth/P125152",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "lu₂-{d}sukkal-an-ka"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       2,
+       "u₃-na-a-du₁₁"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       3,
+       "1(geš₂)"
+      ],
+      [
+       4,
+       "sa"
+      ],
+      [
+       5,
+       "gi"
+      ]
+     ]
+    },
+    {
+     "label": "o 4",
+     "words": [
+      [
+       6,
+       "dingir-ba-ni"
+      ]
+     ]
+    },
+    {
+     "label": "o 5",
+     "words": [
+      [
+       7,
+       "he₂-na-ab-šum₂-mu"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       8,
+       "ša₃"
+      ],
+      [
+       9,
+       "bala-a"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       10,
+       "mu"
+      ],
+      [
+       11,
+       "ki-maš{ki}"
+      ],
+      [
+       12,
+       "ba-hul"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 1",
+     "words": [
+      [
+       13,
+       "ur-{d}šul-pa-e₃"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 2",
+     "words": [
+      [
+       14,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 3",
+     "words": [
+      [
+       15,
+       "dumu"
+      ],
+      [
+       16,
+       "lugal-ku₃-ga-ni"
+      ]
+     ]
+    }
+   ],
+   "translation": "Speak to Lu-Sukkalanka: let him give 60 bundles of reeds to Dingir-bani, during the bala rotation. Year Kimaš was destroyed. Seal: Ur-Šulpa'e, scribe, son of Lugal-kugani.",
+   "words": [
+    {
+     "n": 1,
+     "form": "lu₂-{d}sukkal-an-ka",
+     "kind": "name",
+     "gloss": "Lu-Sukkalanka",
+     "epsd2": "Lu₂.sukkal.an",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "u₃-na-a-du₁₁",
+     "kind": "word",
+     "gloss": "to speak",
+     "epsd2": "speak (to speak, talk, say)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "1(geš₂)",
+     "kind": "number",
+     "gloss": "60",
+     "epsd2": "60",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "sa",
+     "kind": "word",
+     "gloss": "bundle",
+     "epsd2": "bundle (reed-bundle)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "gi",
+     "kind": "word",
+     "gloss": "reed",
+     "epsd2": "reed (reed, cane)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "dingir-ba-ni",
+     "kind": "name",
+     "gloss": "Dingir-bani",
+     "epsd2": "Ilumbani",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 7,
+     "form": "he₂-na-ab-šum₂-mu",
+     "kind": "word",
+     "gloss": "to give",
+     "epsd2": "give (to give)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "ša₃",
+     "kind": "word",
+     "gloss": "heart",
+     "epsd2": "heart (heart)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 9,
+     "form": "bala-a",
+     "kind": "word",
+     "gloss": "rotation",
+     "epsd2": "turn (to turn, rotate, turn over)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 10,
+     "form": "mu",
+     "kind": "word",
+     "gloss": "year",
+     "epsd2": "year (year)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "ki-maš{ki}",
+     "kind": "name",
+     "gloss": "Kimaš",
+     "epsd2": "Kimaš",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 12,
+     "form": "ba-hul",
+     "kind": "word",
+     "gloss": "to destroy",
+     "epsd2": "bad ((to be) bad, evil)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 13,
+     "form": "ur-{d}šul-pa-e₃",
+     "kind": "name",
+     "gloss": "Ur-Šulpa'e",
+     "epsd2": "Uršulpaeak",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 14,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 15,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 16,
+     "form": "lugal-ku₃-ga-ni",
+     "kind": "name",
+     "gloss": "Lugal-kugani",
+     "epsd2": "Lugalkugani",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 13,
+   "total": 16
+  },
+  {
+   "id": "B0317-20",
+   "pid": "P100405",
+   "designation": "Aleppo 073 = ANM 4187",
+   "place": "Umma",
+   "genre": "Letter",
+   "date": "0000 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P100405",
+   "cdli": "https://cdli.earth/P100405",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "2(u)"
+      ],
+      [
+       2,
+       "sa"
+      ],
+      [
+       3,
+       "gi"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       4,
+       "he₂-na-ab-šum₂-mu"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 1",
+     "words": [
+      [
+       5,
+       "a-kal-la"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 2",
+     "words": [
+      [
+       6,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 3",
+     "words": [
+      [
+       7,
+       "dumu"
+      ],
+      [
+       8,
+       "ur-nigar{gar}"
+      ],
+      [
+       9,
+       "šuš₃"
+      ]
+     ]
+    }
+   ],
+   "translation": "Let him give him 20 bundles of reeds. Seal: Akala, scribe, son of Ur-nigar, cattle manager.",
+   "words": [
+    {
+     "n": 1,
+     "form": "2(u)",
+     "kind": "number",
+     "gloss": "20",
+     "epsd2": "20",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "sa",
+     "kind": "word",
+     "gloss": "bundle",
+     "epsd2": "bundle (reed-bundle)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "gi",
+     "kind": "word",
+     "gloss": "reed",
+     "epsd2": "reed (reed, cane)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "he₂-na-ab-šum₂-mu",
+     "kind": "word",
+     "gloss": "to give",
+     "epsd2": "give (to give)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "a-kal-la",
+     "kind": "name",
+     "gloss": "Akala",
+     "epsd2": "Ayakala",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "ur-nigar{gar}",
+     "kind": "name",
+     "gloss": "Ur-nigar",
+     "epsd2": "Urniŋarak",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 9,
+     "form": "šuš₃",
+     "kind": "word",
+     "gloss": "cattle manager",
+     "epsd2": "official (a high official)",
+     "ok": false,
+     "ok_first": false
+    }
+   ],
+   "matched": 8,
+   "total": 9
+  },
+  {
+   "id": "B0317-21",
+   "pid": "P145681",
+   "designation": "TCS 1 133 = HTS 115",
+   "place": "Umma",
+   "genre": "Letter",
+   "date": "0000 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P145681",
+   "cdli": "https://cdli.earth/P145681",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "lu₂-{d}šul-gi-ra-ra"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       2,
+       "u₃-na-a-du₁₁"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       3,
+       "7(aš)"
+      ],
+      [
+       4,
+       "še"
+      ],
+      [
+       5,
+       "gur"
+      ]
+     ]
+    },
+    {
+     "label": "o 4",
+     "words": [
+      [
+       6,
+       "ša₃"
+      ],
+      [
+       7,
+       "gu₂"
+      ],
+      [
+       8,
+       "edin-na-ka"
+      ]
+     ]
+    },
+    {
+     "label": "o 5",
+     "words": [
+      [
+       9,
+       "lu₂"
+      ],
+      [
+       10,
+       "lu₂-{d}šara₂-ra"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       11,
+       "he₂-na-ab-šum₂-mu"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       12,
+       "a-ma-ru-kam"
+      ]
+     ]
+    }
+   ],
+   "translation": "Speak to Lu-Šulgira: let him give 7 gur of barley in Gu-edina to the agent of Lu-Šara. It is urgent!",
+   "words": [
+    {
+     "n": 1,
+     "form": "lu₂-{d}šul-gi-ra-ra",
+     "kind": "name",
+     "gloss": "Lu-Šulgira",
+     "epsd2": "Lušulgirak",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "u₃-na-a-du₁₁",
+     "kind": "word",
+     "gloss": "to speak",
+     "epsd2": "speak (to speak, talk, say)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "7(aš)",
+     "kind": "number",
+     "gloss": "7",
+     "epsd2": "7",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "še",
+     "kind": "word",
+     "gloss": "barley",
+     "epsd2": "barley (barley)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "gur",
+     "kind": "word",
+     "gloss": "gur",
+     "epsd2": "unit (unit of capacity)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 6,
+     "form": "ša₃",
+     "kind": "word",
+     "gloss": "heart",
+     "epsd2": "heart (heart)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "gu₂",
+     "kind": "word",
+     "gloss": "edge",
+     "epsd2": "neck (neck)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 8,
+     "form": "edin-na-ka",
+     "kind": "name",
+     "gloss": "steppe",
+     "epsd2": "Edin.na",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 9,
+     "form": "lu₂",
+     "kind": "word",
+     "gloss": "man",
+     "epsd2": "person (person)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 10,
+     "form": "lu₂-{d}šara₂-ra",
+     "kind": "name",
+     "gloss": "Lu-Šara",
+     "epsd2": "Lušara",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "he₂-na-ab-šum₂-mu",
+     "kind": "word",
+     "gloss": "to give",
+     "epsd2": "give (to give)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 12,
+     "form": "a-ma-ru-kam",
+     "kind": "word",
+     "gloss": "urgency",
+     "epsd2": "flood (flood)",
+     "ok": false,
+     "ok_first": false
+    }
+   ],
+   "matched": 7,
+   "total": 12
+  },
+  {
+   "id": "B0317-22",
+   "pid": "P145639",
+   "designation": "TCS 1 046 = MAH 16475",
+   "place": "uncertain",
+   "genre": "Letter",
+   "date": "0000 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P145639",
+   "cdli": "https://cdli.earth/P145639",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "ba-lu₅-lu₅"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       2,
+       "u₃-na-a-du₁₁"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       3,
+       "dam"
+      ],
+      [
+       4,
+       "gu-za-ni-ra"
+      ]
+     ]
+    },
+    {
+     "label": "o 4",
+     "words": [
+      [
+       5,
+       "šu"
+      ],
+      [
+       6,
+       "ha-bar-re"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       7,
+       "na-mi-gur-re"
+      ]
+     ]
+    }
+   ],
+   "translation": "Speak to Balulu: let him release the wife of Guzani. He must not refuse.",
+   "words": [
+    {
+     "n": 1,
+     "form": "ba-lu₅-lu₅",
+     "kind": "name",
+     "gloss": "Balulu",
+     "epsd2": "Balulu",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "u₃-na-a-du₁₁",
+     "kind": "word",
+     "gloss": "to speak",
+     "epsd2": "speak (to speak, talk, say)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "dam",
+     "kind": "word",
+     "gloss": "wife",
+     "epsd2": "spouse (spouse)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 4,
+     "form": "gu-za-ni-ra",
+     "kind": "name",
+     "gloss": "Guzani",
+     "epsd2": "Guzani",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "šu",
+     "kind": "word",
+     "gloss": "hand",
+     "epsd2": "hand (hand)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "ha-bar-re",
+     "kind": "word",
+     "gloss": "to release",
+     "epsd2": "cvve ((compound verb verbal element))",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 7,
+     "form": "na-mi-gur-re",
+     "kind": "word",
+     "gloss": "to refuse",
+     "epsd2": "turn (to turn, return, come back)",
+     "ok": false,
+     "ok_first": false
+    }
+   ],
+   "matched": 4,
+   "total": 7
+  },
+  {
+   "id": "B0317-23",
+   "pid": "P129738",
+   "designation": "SET 331 = TCS 1 309 = RC 1525",
+   "place": "unknown",
+   "genre": "Letter",
+   "date": "0000 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P129738",
+   "cdli": "https://cdli.earth/P129738",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "šu-na-mu-gi₄"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       2,
+       "u₃-na-a-du₁₁"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       3,
+       "1(geš₂)"
+      ],
+      [
+       4,
+       "3(u)"
+      ],
+      [
+       5,
+       "ziz₂"
+      ],
+      [
+       6,
+       "gur"
+      ],
+      [
+       7,
+       "lugal"
+      ]
+     ]
+    },
+    {
+     "label": "o 4",
+     "words": [
+      [
+       8,
+       "giri₃-na"
+      ],
+      [
+       9,
+       "ha-ma-ni-in-tum₃"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       10,
+       "geštin"
+      ],
+      [
+       11,
+       "nag"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       12,
+       "gu₂-tur-tur"
+      ]
+     ]
+    }
+   ],
+   "translation": "Speak to Šu-namugi: let him bring me 90 royal gur of emmer under his own responsibility. Also drinking wine and lentils [?].",
+   "words": [
+    {
+     "n": 1,
+     "form": "šu-na-mu-gi₄",
+     "kind": "name",
+     "gloss": "Šu-namugi",
+     "epsd2": "Šunamugi",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "u₃-na-a-du₁₁",
+     "kind": "word",
+     "gloss": "to speak",
+     "epsd2": "speak (to speak, talk, say)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "1(geš₂)",
+     "kind": "number",
+     "gloss": "60",
+     "epsd2": "60",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "3(u)",
+     "kind": "number",
+     "gloss": "30",
+     "epsd2": "30",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "ziz₂",
+     "kind": "word",
+     "gloss": "emmer",
+     "epsd2": "emmer (emmer wheat)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "gur",
+     "kind": "word",
+     "gloss": "gur",
+     "epsd2": "unit (unit of capacity)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 7,
+     "form": "lugal",
+     "kind": "word",
+     "gloss": "king",
+     "epsd2": "king (king)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "giri₃-na",
+     "kind": "word",
+     "gloss": "responsibility",
+     "epsd2": "foot (foot)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 9,
+     "form": "ha-ma-ni-in-tum₃",
+     "kind": "word",
+     "gloss": "to bring",
+     "epsd2": "carry (to carry, imperfect stem of de ⟦bring⟧)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "geštin",
+     "kind": "word",
+     "gloss": "wine",
+     "epsd2": "vine (vine, grapevine)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 11,
+     "form": "nag",
+     "kind": "word",
+     "gloss": "to drink",
+     "epsd2": "drink (to drink)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 12,
+     "form": "gu₂-tur-tur",
+     "kind": "word",
+     "gloss": "lentils",
+     "epsd2": "lentil? (lentil?)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 9,
+   "total": 12
+  },
+  {
+   "id": "B0317-24",
+   "pid": "P142200",
+   "designation": "YOS 04 136 = TCS 1 137 = YBC 00694 = BC 015435",
+   "place": "unknown",
+   "genre": "Letter",
+   "date": "0000 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P142200",
+   "cdli": "https://cdli.earth/P142200",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "lugal-a₂-zi-da"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       2,
+       "u₃-na-a-du₁₁"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       3,
+       "dumu"
+      ],
+      [
+       4,
+       "ur-{d}šul-pa-e₃"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       5,
+       "šu"
+      ],
+      [
+       6,
+       "he₂-ba-re"
+      ]
+     ]
+    }
+   ],
+   "translation": "Speak to Lugal-azida: let him release the child of Ur-Šulpa'e.",
+   "words": [
+    {
+     "n": 1,
+     "form": "lugal-a₂-zi-da",
+     "kind": "name",
+     "gloss": "Lugal-azida",
+     "epsd2": "Lugalazida",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "u₃-na-a-du₁₁",
+     "kind": "word",
+     "gloss": "to speak",
+     "epsd2": "speak (to speak, talk, say)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "ur-{d}šul-pa-e₃",
+     "kind": "name",
+     "gloss": "Ur-Šulpa'e",
+     "epsd2": "Uršulpaeak",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "šu",
+     "kind": "word",
+     "gloss": "hand",
+     "epsd2": "hand (hand)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "he₂-ba-re",
+     "kind": "word",
+     "gloss": "to release",
+     "epsd2": "cvve ((compound verb verbal element))",
+     "ok": false,
+     "ok_first": false
+    }
+   ],
+   "matched": 5,
+   "total": 6
+  },
+  {
+   "id": "B0317-25",
+   "pid": "P202360",
+   "designation": "Nisaba 09 268 = BM 108210",
+   "place": "unknown",
+   "genre": "Letter",
+   "date": "0000 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P202360",
+   "cdli": "https://cdli.earth/P202360",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "ensi₂-ra"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       2,
+       "u₃-na-a-du₁₁"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       3,
+       "inim"
+      ],
+      [
+       4,
+       "lugal-ad-da-ri-ka"
+      ]
+     ]
+    },
+    {
+     "label": "o 4",
+     "words": [
+      [
+       5,
+       "en₈"
+      ],
+      [
+       6,
+       "he₂-be₂"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       7,
+       "a-ba"
+      ],
+      [
+       8,
+       "šeš-mu-gin₇"
+      ]
+     ]
+    }
+   ],
+   "translation": "Speak to the governor: let him look into [?] the matter of Lugal-addari. Who is like my brother?",
+   "words": [
+    {
+     "n": 1,
+     "form": "ensi₂-ra",
+     "kind": "word",
+     "gloss": "governor",
+     "epsd2": "ruler (governor)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "u₃-na-a-du₁₁",
+     "kind": "word",
+     "gloss": "to speak",
+     "epsd2": "speak (to speak, talk, say)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "inim",
+     "kind": "word",
+     "gloss": "word",
+     "epsd2": "word (word)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "lugal-ad-da-ri-ka",
+     "kind": "name",
+     "gloss": "Lugal-addari",
+     "epsd2": "Lugal.ad.da.ri",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "en₈",
+     "kind": "word",
+     "gloss": "inquiry",
+     "epsd2": "cvne ((compound verb nominal element))",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 6,
+     "form": "he₂-be₂",
+     "kind": "word",
+     "gloss": "to speak",
+     "epsd2": "speak (to speak, perfect plural and imperfect stem of dug⟦to speak⟧)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "a-ba",
+     "kind": "word",
+     "gloss": "who",
+     "epsd2": "who? (who?, which?)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "šeš-mu-gin₇",
+     "kind": "word",
+     "gloss": "brother",
+     "epsd2": "brother (brother)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 7,
+   "total": 8
+  }
+ ]
+}
