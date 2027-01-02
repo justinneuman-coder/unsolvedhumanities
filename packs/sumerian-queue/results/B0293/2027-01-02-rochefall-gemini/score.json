@@ -1,0 +1,5511 @@
+{
+ "model": "Gemini",
+ "model_id": "",
+ "agent": "Antigravity",
+ "operator": "rochefall",
+ "date": "2027-01-02",
+ "settings": "extra-high reasoning effort",
+ "notes": "Batch B0293 drafted without external lookup per AGENT.md.",
+ "coverage": "complete",
+ "batch": "B0293",
+ "run": "2027-01-02-rochefall-gemini",
+ "label": "Unverified. Not yet reviewed by an Assyriologist.",
+ "highlights": [
+  {
+   "id": "B0293-08",
+   "what": "Records the death of a half-rate slave (either named Lugal-azida, child of Dada, or belonging to him) so that the overseer Lilla can deduct his labor from the roster starting in the month of Šu-numun.",
+   "why": "An enslaved person's death is treated purely as a bookkeeping adjustment, reducing an overseer's labor quota by half a full worker from a specific month onward. The record leaves out how the man lived, why his output was assessed at half rate, and what caused his death.",
+   "quote": "Deceased: the half-rate slave Lugal-azida, child of Dada [?], from the month of Šu-numun, year the boat of Enki was caulked."
+  },
+  {
+   "id": "B0293-18",
+   "what": "Logs the issue of a male goat for a formal oath-swearing by cowherds, farmers, and overseers of oxen under the supervision of the chief accountant Ur-Šara.",
+   "why": "Ur III audits and disputes over herds or harvests could require agricultural personnel to take a solemn oath invoking divine sanctions, accompanied by a goat offering. While the tablet names the official and the animal, it leaves out what loss or accusation forced these workers to swear under oath.",
+   "quote": "1 male goat for the oath-swearing of the cowherds, farmers, and overseers of oxen, from Nig-ulpa'e, via Ur-Šara, the chief accountant."
+  },
+  {
+   "id": "B0293-06",
+   "what": "Records a daily roll-call inspection of 47 female weavers hauling fresh fodder reeds from Endudu to the Emaš compound under the overseer Ikala.",
+   "why": "State-employed female weavers were periodically pulled off textile work for heavy transport labor and counted day by day by male inspectors. None of the 47 women is named—only their headcount and the men who supervised and checked their work survive.",
+   "quote": "47 female weavers carrying fresh reeds from Endudu to Emaš, under the overseer Ikala. Inspection on the 22nd day, via Adda."
+  },
+  {
+   "id": "B0293-25",
+   "what": "Receipts the transfer of a single small, worn millstone that had been delivered as an offering for the god Šara.",
+   "why": "Temples tracked even humble, secondhand household tools donated to the city god with the same sealed accounting as grain or silver. The unnamed person who gave the worn millstone—and whatever vow or need lay behind the gift—is missing from the record.",
+   "quote": "Šeš-saga received 1 small, old ablil [?] millstone, a delivery for Šara, from En-ua."
+  }
+ ],
+ "tablets": 25,
+ "missing": 0,
+ "drafts": 25,
+ "words": 330,
+ "matched": 289,
+ "match_rate": 0.876,
+ "matched_first": 289,
+ "first_rate": 0.876,
+ "by_kind": {
+  "number": {
+   "matched": 28,
+   "total": 28,
+   "rate": 1.0
+  },
+  "name": {
+   "matched": 90,
+   "total": 94,
+   "rate": 0.957
+  },
+  "word": {
+   "matched": 171,
+   "total": 208,
+   "rate": 0.822
+  }
+ },
+ "rows": [
+  {
+   "id": "B0293-01",
+   "pid": "P208312",
+   "designation": "PPAC 5 0583 = BM 026915",
+   "place": "Umma",
+   "genre": "Administrative",
+   "date": "0000 - 01 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P208312",
+   "cdli": "https://cdli.earth/P208312",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "5(diš)"
+      ],
+      [
+       2,
+       "sila₃"
+      ],
+      [
+       3,
+       "i₃-geš"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       4,
+       "a-hu-ma"
+      ],
+      [
+       5,
+       "ra₂-gaba"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       6,
+       "šu"
+      ],
+      [
+       7,
+       "ba-ti"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       8,
+       "iti"
+      ],
+      [
+       9,
+       "še-sag₁₁-ku₅"
+      ]
+     ]
+    }
+   ],
+   "translation": "Ahuma, the mounted courier, received 5 sila of sesame oil. Month of Še-sagku.",
+   "words": [
+    {
+     "n": 1,
+     "form": "5(diš)",
+     "kind": "number",
+     "gloss": "5",
+     "epsd2": "5",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "sila₃",
+     "kind": "word",
+     "gloss": "sila (capacity unit)",
+     "epsd2": "unit (a unit of capacity)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "i₃-geš",
+     "kind": "word",
+     "gloss": "sesame oil",
+     "epsd2": "oil (sesame oil)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "a-hu-ma",
+     "kind": "name",
+     "gloss": "Ahuma",
+     "epsd2": "Ahuma",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "ra₂-gaba",
+     "kind": "word",
+     "gloss": "mounted courier",
+     "epsd2": "rider (rider, messenger)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 6,
+     "form": "šu",
+     "kind": "word",
+     "gloss": "hand",
+     "epsd2": "hand (hand)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "ba-ti",
+     "kind": "word",
+     "gloss": "to receive",
+     "epsd2": "near ((to be) near to)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 8,
+     "form": "iti",
+     "kind": "word",
+     "gloss": "month",
+     "epsd2": "moon (month)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 9,
+     "form": "še-sag₁₁-ku₅",
+     "kind": "name",
+     "gloss": "Še-sagku",
+     "epsd2": "Ezemšesagkud",
+     "ok": false,
+     "ok_first": false
+    }
+   ],
+   "matched": 6,
+   "total": 9
+  },
+  {
+   "id": "B0293-02",
+   "pid": "P112819",
+   "designation": "MCS 6, p. 21 AO 19744 = AAS 144",
+   "place": "Umma",
+   "genre": "Administrative",
+   "date": "0000 - 12 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P112819",
+   "cdli": "https://cdli.earth/P112819",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "1(diš)"
+      ],
+      [
+       2,
+       "saman₄"
+      ],
+      [
+       3,
+       "{kuš}du₁₀-gan"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       4,
+       "1(diš)"
+      ],
+      [
+       5,
+       "{kuš}du₁₀-gan"
+      ],
+      [
+       6,
+       "gada"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       7,
+       "ki"
+      ],
+      [
+       8,
+       "šagina-še₃"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       9,
+       "giri₃"
+      ],
+      [
+       10,
+       "ur-{d}da-ni"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       11,
+       "iti"
+      ],
+      [
+       12,
+       "{d}dumu-zi"
+      ]
+     ]
+    }
+   ],
+   "translation": "1 cord [?] for a leather bag and 1 leather bag for linen, sent to the general, conveyed by Ur-Dani. Month of Dumuzi.",
+   "words": [
+    {
+     "n": 1,
+     "form": "1(diš)",
+     "kind": "number",
+     "gloss": "1",
+     "epsd2": "1",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "saman₄",
+     "kind": "word",
+     "gloss": "tethering rope",
+     "epsd2": "flask (a flask)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 3,
+     "form": "{kuš}du₁₀-gan",
+     "kind": "word",
+     "gloss": "leather bag",
+     "epsd2": "bag (leather bag)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "1(diš)",
+     "kind": "number",
+     "gloss": "1",
+     "epsd2": "1",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "{kuš}du₁₀-gan",
+     "kind": "word",
+     "gloss": "leather bag",
+     "epsd2": "bag (leather bag)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "gada",
+     "kind": "word",
+     "gloss": "linen",
+     "epsd2": "flax (flax)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 7,
+     "form": "ki",
+     "kind": "word",
+     "gloss": "place",
+     "epsd2": "place (place)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "šagina-še₃",
+     "kind": "word",
+     "gloss": "general",
+     "epsd2": "general (general, governor-general)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 9,
+     "form": "giri₃",
+     "kind": "word",
+     "gloss": "via",
+     "epsd2": "foot (via, by means of, under the authority of someone)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "ur-{d}da-ni",
+     "kind": "name",
+     "gloss": "Ur-Dani",
+     "epsd2": "Ur.da.ni",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "iti",
+     "kind": "word",
+     "gloss": "month",
+     "epsd2": "moon (month)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 12,
+     "form": "{d}dumu-zi",
+     "kind": "name",
+     "gloss": "Dumuzi",
+     "epsd2": "Dumuzid",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 10,
+   "total": 12
+  },
+  {
+   "id": "B0293-03",
+   "pid": "P106775",
+   "designation": "BIN 5 341 = NBC 01605 = BC 004577",
+   "place": "Umma",
+   "genre": "Administrative",
+   "date": "0000 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P106775",
+   "cdli": "https://cdli.earth/P106775",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "ama-gi-na"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       2,
+       "dumu"
+      ],
+      [
+       3,
+       "lugal-nig₂-lagar-e"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       4,
+       "lagar₃"
+      ],
+      [
+       5,
+       "gal"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       6,
+       "{d}šara₂"
+      ],
+      [
+       7,
+       "a-pi₄-sal₄{ki}-še₃"
+      ]
+     ]
+    }
+   ],
+   "translation": "Ama-gina, child of Lugal-nig-lagare, for the chief lagar-priest [?] of Šara of Apisala.",
+   "words": [
+    {
+     "n": 1,
+     "form": "ama-gi-na",
+     "kind": "name",
+     "gloss": "Ama-gina",
+     "epsd2": "Ama.gi.na",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "lugal-nig₂-lagar-e",
+     "kind": "name",
+     "gloss": "Lugal-nig-lagare",
+     "epsd2": "Lugalniŋlagare",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "lagar₃",
+     "kind": "word",
+     "gloss": "lagar-priest",
+     "epsd2": "priest (a priest)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "gal",
+     "kind": "word",
+     "gloss": "great",
+     "epsd2": "big ((to be) big, great)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "{d}šara₂",
+     "kind": "name",
+     "gloss": "Šara",
+     "epsd2": "Šara",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "a-pi₄-sal₄{ki}-še₃",
+     "kind": "name",
+     "gloss": "Apisala",
+     "epsd2": "Apisal",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 7,
+   "total": 7
+  },
+  {
+   "id": "B0293-04",
+   "pid": "P144967",
+   "designation": "SAT 3 1767 = YBC 00809 = BC 015550",
+   "place": "Umma",
+   "genre": "Administrative",
+   "date": "SS06 - 07 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P144967",
+   "cdli": "https://cdli.earth/P144967",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "1(diš)"
+      ],
+      [
+       2,
+       "sila₄"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       3,
+       "siskur₂"
+      ],
+      [
+       4,
+       "giri₃"
+      ],
+      [
+       5,
+       "ru-ba-ti"
+      ],
+      [
+       6,
+       "a-igi-du₈"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       7,
+       "ša₃"
+      ],
+      [
+       8,
+       "zabala{ki}"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       9,
+       "ki"
+      ],
+      [
+       10,
+       "lu₂-dingir-ra-ta"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       11,
+       "kišib₃"
+      ],
+      [
+       12,
+       "lu₂-kal-la"
+      ]
+     ]
+    },
+    {
+     "label": "r 3",
+     "words": [
+      [
+       13,
+       "iti"
+      ],
+      [
+       14,
+       "min-eš₃"
+      ]
+     ]
+    },
+    {
+     "label": "r 4",
+     "words": [
+      [
+       15,
+       "mu"
+      ],
+      [
+       16,
+       "{d}šu-{d}suen"
+      ],
+      [
+       17,
+       "lugal-e"
+      ],
+      [
+       18,
+       "na-ru₂-a"
+      ],
+      [
+       19,
+       "mah"
+      ],
+      [
+       20,
+       "mu-ne-du₃"
+      ]
+     ]
+    }
+   ],
+   "translation": "1 lamb for an offering in Zabala, conveyed by Rubati, the irrigation worker, from Lu-dingira, under the seal of Lu-kala. Month of Mineš, year King Šu-Suen erected the great stele for them.",
+   "words": [
+    {
+     "n": 1,
+     "form": "1(diš)",
+     "kind": "number",
+     "gloss": "1",
+     "epsd2": "1",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "sila₄",
+     "kind": "word",
+     "gloss": "lamb",
+     "epsd2": "lamb (lamb)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "siskur₂",
+     "kind": "word",
+     "gloss": "offering",
+     "epsd2": "prayer (prayer, blessing)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 4,
+     "form": "giri₃",
+     "kind": "word",
+     "gloss": "via",
+     "epsd2": "foot (via, by means of, under the authority of someone)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "ru-ba-ti",
+     "kind": "name",
+     "gloss": "Rubati",
+     "epsd2": "Ru.ba.ti",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "a-igi-du₈",
+     "kind": "word",
+     "gloss": "irrigation worker",
+     "epsd2": "worker (a canal worker)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "ša₃",
+     "kind": "word",
+     "gloss": "interior",
+     "epsd2": "heart (heart)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 8,
+     "form": "zabala{ki}",
+     "kind": "name",
+     "gloss": "Zabala",
+     "epsd2": "Zabala",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 9,
+     "form": "ki",
+     "kind": "word",
+     "gloss": "place",
+     "epsd2": "place (place)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "lu₂-dingir-ra-ta",
+     "kind": "name",
+     "gloss": "Lu-dingira",
+     "epsd2": "Ludiŋirak",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "kišib₃",
+     "kind": "word",
+     "gloss": "seal",
+     "epsd2": "seal (cylinder seal)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 12,
+     "form": "lu₂-kal-la",
+     "kind": "name",
+     "gloss": "Lu-kala",
+     "epsd2": "Lukala",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 13,
+     "form": "iti",
+     "kind": "word",
+     "gloss": "month",
+     "epsd2": "moon (month)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 14,
+     "form": "min-eš₃",
+     "kind": "name",
+     "gloss": "Mineš",
+     "epsd2": "Mineš",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 15,
+     "form": "mu",
+     "kind": "word",
+     "gloss": "year",
+     "epsd2": "year (year)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 16,
+     "form": "{d}šu-{d}suen",
+     "kind": "name",
+     "gloss": "Šu-Suen",
+     "epsd2": "Šusuen",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 17,
+     "form": "lugal-e",
+     "kind": "word",
+     "gloss": "king",
+     "epsd2": "king (king)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 18,
+     "form": "na-ru₂-a",
+     "kind": "word",
+     "gloss": "stele",
+     "epsd2": "stele (stele)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 19,
+     "form": "mah",
+     "kind": "word",
+     "gloss": "great",
+     "epsd2": "great ((to be) great)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 20,
+     "form": "mu-ne-du₃",
+     "kind": "word",
+     "gloss": "to build",
+     "epsd2": "build (to build, make)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 18,
+   "total": 20
+  },
+  {
+   "id": "B0293-05",
+   "pid": "P210353",
+   "designation": "BPOA 6 0572 = YBC 14280 = BC 027697",
+   "place": "Umma",
+   "genre": "Administrative",
+   "date": "AS09 - 12 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P210353",
+   "cdli": "https://cdli.earth/P210353",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "5(diš)"
+      ],
+      [
+       2,
+       "gin₂"
+      ],
+      [
+       3,
+       "la₂"
+      ],
+      [
+       4,
+       "2(u)"
+      ],
+      [
+       5,
+       "5(diš)"
+      ],
+      [
+       6,
+       "še"
+      ],
+      [
+       7,
+       "ku₃-babbar"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       8,
+       "ki"
+      ],
+      [
+       9,
+       "lu₂-dingir-ra-ta"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       10,
+       "gaba-ri"
+      ],
+      [
+       11,
+       "kišib₃"
+      ],
+      [
+       12,
+       "lu₂-kal-la"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       13,
+       "iti"
+      ],
+      [
+       14,
+       "{d}dumu-zi"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       15,
+       "mu"
+      ],
+      [
+       16,
+       "en"
+      ],
+      [
+       17,
+       "ga-eš{ki}"
+      ],
+      [
+       18,
+       "ba-hun"
+      ]
+     ]
+    }
+   ],
+   "translation": "5 shekels minus 25 barleycorns of silver from Lu-dingira; copy of the sealed tablet of Lu-kala. Month of Dumuzi, year the high priest of Gaeš was installed.",
+   "words": [
+    {
+     "n": 1,
+     "form": "5(diš)",
+     "kind": "number",
+     "gloss": "5",
+     "epsd2": "5",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "gin₂",
+     "kind": "word",
+     "gloss": "shekel",
+     "epsd2": "unit (a unit of weight, shekel)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "la₂",
+     "kind": "word",
+     "gloss": "minus",
+     "epsd2": "small (less (= minus sign))",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "2(u)",
+     "kind": "number",
+     "gloss": "20",
+     "epsd2": "20",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "5(diš)",
+     "kind": "number",
+     "gloss": "5",
+     "epsd2": "5",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "še",
+     "kind": "word",
+     "gloss": "barleycorn (weight unit)",
+     "epsd2": "barley (barley)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 7,
+     "form": "ku₃-babbar",
+     "kind": "word",
+     "gloss": "silver",
+     "epsd2": "silver (silver)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "ki",
+     "kind": "word",
+     "gloss": "place",
+     "epsd2": "place (place)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 9,
+     "form": "lu₂-dingir-ra-ta",
+     "kind": "name",
+     "gloss": "Lu-dingira",
+     "epsd2": "Ludiŋirak",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "gaba-ri",
+     "kind": "word",
+     "gloss": "copy",
+     "epsd2": "copy (copy)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "kišib₃",
+     "kind": "word",
+     "gloss": "seal",
+     "epsd2": "seal (cylinder seal)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 12,
+     "form": "lu₂-kal-la",
+     "kind": "name",
+     "gloss": "Lu-kala",
+     "epsd2": "Lukala",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 13,
+     "form": "iti",
+     "kind": "word",
+     "gloss": "month",
+     "epsd2": "moon (month)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 14,
+     "form": "{d}dumu-zi",
+     "kind": "name",
+     "gloss": "Dumuzi",
+     "epsd2": "Dumuzid",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 15,
+     "form": "mu",
+     "kind": "word",
+     "gloss": "year",
+     "epsd2": "year (year)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 16,
+     "form": "en",
+     "kind": "word",
+     "gloss": "high priest",
+     "epsd2": "priest (a priest, priestess)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 17,
+     "form": "ga-eš{ki}",
+     "kind": "name",
+     "gloss": "Gaeš",
+     "epsd2": "Gaeš",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 18,
+     "form": "ba-hun",
+     "kind": "word",
+     "gloss": "to install",
+     "epsd2": "hire (to hire, rent)",
+     "ok": false,
+     "ok_first": false
+    }
+   ],
+   "matched": 16,
+   "total": 18
+  },
+  {
+   "id": "B0293-06",
+   "pid": "P130483",
+   "designation": "STU 57",
+   "place": "Umma",
+   "genre": "Administrative",
+   "date": "IS01 - 10 - 22",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P130483",
+   "cdli": "https://cdli.earth/P130483",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "4(u)"
+      ],
+      [
+       2,
+       "7(diš)"
+      ],
+      [
+       3,
+       "geme₂"
+      ],
+      [
+       4,
+       "uš-bar"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       5,
+       "gi-zi"
+      ],
+      [
+       6,
+       "ga₆-ga₂"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       7,
+       "en-du₈-du-ta"
+      ]
+     ]
+    },
+    {
+     "label": "o 4",
+     "words": [
+      [
+       8,
+       "e₂-maš-še₃"
+      ]
+     ]
+    },
+    {
+     "label": "o 5",
+     "words": [
+      [
+       9,
+       "ugula"
+      ],
+      [
+       10,
+       "i₃-kal-la"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       11,
+       "gurum₂-ak"
+      ],
+      [
+       12,
+       "u₄"
+      ],
+      [
+       13,
+       "2(u)"
+      ],
+      [
+       14,
+       "2(diš)-kam"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       15,
+       "giri₃"
+      ],
+      [
+       16,
+       "ad-da"
+      ]
+     ]
+    },
+    {
+     "label": "r 3",
+     "words": [
+      [
+       17,
+       "iti"
+      ],
+      [
+       18,
+       "ezem-{d}šul-gi"
+      ]
+     ]
+    },
+    {
+     "label": "r 4",
+     "words": [
+      [
+       19,
+       "mu"
+      ],
+      [
+       20,
+       "{d}i-bi₂-{d}suen"
+      ],
+      [
+       21,
+       "lugal"
+      ]
+     ]
+    }
+   ],
+   "translation": "47 female weavers carrying fresh reeds from Endudu to Emaš, under the overseer Ikala. Inspection on the 22nd day, via Adda. Month of Ezem-Šulgi, year Ibbi-Suen became king.",
+   "words": [
+    {
+     "n": 1,
+     "form": "4(u)",
+     "kind": "number",
+     "gloss": "40",
+     "epsd2": "40",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "7(diš)",
+     "kind": "number",
+     "gloss": "7",
+     "epsd2": "7",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "geme₂",
+     "kind": "word",
+     "gloss": "female worker",
+     "epsd2": "worker (female worker)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "uš-bar",
+     "kind": "word",
+     "gloss": "weaver",
+     "epsd2": "weaver (weaver)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "gi-zi",
+     "kind": "word",
+     "gloss": "fresh reed",
+     "epsd2": "reed (fresh reed)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "ga₆-ga₂",
+     "kind": "word",
+     "gloss": "to carry",
+     "epsd2": "carry (to carry)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "en-du₈-du-ta",
+     "kind": "name",
+     "gloss": "Endudu",
+     "epsd2": "En.du₈.du",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "e₂-maš-še₃",
+     "kind": "word",
+     "gloss": "Emaš",
+     "epsd2": "sheepfold (sheepfold)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 9,
+     "form": "ugula",
+     "kind": "word",
+     "gloss": "overseer",
+     "epsd2": "overseer (overseer, foreman, supervisor)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "i₃-kal-la",
+     "kind": "name",
+     "gloss": "Ikala",
+     "epsd2": "Ikala",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "gurum₂-ak",
+     "kind": "word",
+     "gloss": "inspection",
+     "epsd2": "inspection (inspection, check)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 12,
+     "form": "u₄",
+     "kind": "word",
+     "gloss": "day",
+     "epsd2": "sun (day)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 13,
+     "form": "2(u)",
+     "kind": "number",
+     "gloss": "20",
+     "epsd2": "20",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 14,
+     "form": "2(diš)-kam",
+     "kind": "number",
+     "gloss": "2nd",
+     "epsd2": "2",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 15,
+     "form": "giri₃",
+     "kind": "word",
+     "gloss": "via",
+     "epsd2": "foot (via, by means of, under the authority of someone)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 16,
+     "form": "ad-da",
+     "kind": "name",
+     "gloss": "Adda",
+     "epsd2": "Adda",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 17,
+     "form": "iti",
+     "kind": "word",
+     "gloss": "month",
+     "epsd2": "moon (month)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 18,
+     "form": "ezem-{d}šul-gi",
+     "kind": "name",
+     "gloss": "Ezem-Šulgi",
+     "epsd2": "Ezemšulgirak",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 19,
+     "form": "mu",
+     "kind": "word",
+     "gloss": "year",
+     "epsd2": "year (year)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 20,
+     "form": "{d}i-bi₂-{d}suen",
+     "kind": "name",
+     "gloss": "Ibbi-Suen",
+     "epsd2": "Ibbisuen",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 21,
+     "form": "lugal",
+     "kind": "word",
+     "gloss": "king",
+     "epsd2": "king (king)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 20,
+   "total": 21
+  },
+  {
+   "id": "B0293-07",
+   "pid": "P517002",
+   "designation": "CDLI Seals 013954 (composite)",
+   "place": "Umma",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P517002",
+   "cdli": "https://cdli.earth/P517002",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "su₁₁-ka₃-li₂"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "dub-sar"
+      ],
+      [
+       3,
+       "muhaldim"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       4,
+       "dumu"
+      ],
+      [
+       5,
+       "bi₂-du₁₁-ga"
+      ]
+     ]
+    }
+   ],
+   "translation": "Sukkali, scribe of the cooks, child of Biduga.",
+   "words": [
+    {
+     "n": 1,
+     "form": "su₁₁-ka₃-li₂",
+     "kind": "name",
+     "gloss": "Sukkali",
+     "epsd2": "Su₁₁.ka₃.li₂",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "muhaldim",
+     "kind": "word",
+     "gloss": "cook",
+     "epsd2": "cook (cook)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "bi₂-du₁₁-ga",
+     "kind": "word",
+     "gloss": "Biduga",
+     "epsd2": "speak (to speak, talk, say)",
+     "ok": false,
+     "ok_first": false
+    }
+   ],
+   "matched": 4,
+   "total": 5
+  },
+  {
+   "id": "B0293-08",
+   "pid": "P291691",
+   "designation": "BPOA 7 1832 = NBC 02860 = BC 005833",
+   "place": "Umma",
+   "genre": "Administrative",
+   "date": "SS02 - 06 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P291691",
+   "cdli": "https://cdli.earth/P291691",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "uš₂"
+      ],
+      [
+       2,
+       "1/2(diš)"
+      ],
+      [
+       3,
+       "ARAD₂"
+      ],
+      [
+       4,
+       "lugal-a₂-zi-da"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       5,
+       "dumu"
+      ],
+      [
+       6,
+       "da-da"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       7,
+       "iti"
+      ],
+      [
+       8,
+       "šu-numun"
+      ]
+     ]
+    },
+    {
+     "label": "o 4",
+     "words": [
+      [
+       9,
+       "mu"
+      ],
+      [
+       10,
+       "ma₂"
+      ],
+      [
+       11,
+       "{d}en-ki"
+      ],
+      [
+       12,
+       "ba-ab-du₈-ta"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       13,
+       "ugula"
+      ],
+      [
+       14,
+       "lil-la"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       15,
+       "kišib₃"
+      ],
+      [
+       16,
+       "ur-{d}šara₂"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 1",
+     "words": [
+      [
+       17,
+       "ur-{d}šara₂"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 2",
+     "words": [
+      [
+       18,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 3",
+     "words": [
+      [
+       19,
+       "dumu"
+      ],
+      [
+       20,
+       "šeš-kal-la"
+      ]
+     ]
+    }
+   ],
+   "translation": "Deceased: the half-rate slave Lugal-azida, child of Dada [?], from the month of Šu-numun, year the boat of Enki was caulked. Overseer: Lilla; under the seal of Ur-Šara. Seal: Ur-Šara, scribe, child of Šeš-kala.",
+   "words": [
+    {
+     "n": 1,
+     "form": "uš₂",
+     "kind": "word",
+     "gloss": "dead",
+     "epsd2": "die (to die)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 2,
+     "form": "1/2(diš)",
+     "kind": "number",
+     "gloss": "1/2",
+     "epsd2": "0.5",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "ARAD₂",
+     "kind": "word",
+     "gloss": "slave",
+     "epsd2": "slave (slave, servant)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "lugal-a₂-zi-da",
+     "kind": "name",
+     "gloss": "Lugal-azida",
+     "epsd2": "Lugalazida",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "da-da",
+     "kind": "name",
+     "gloss": "Dada",
+     "epsd2": "Dada",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "iti",
+     "kind": "word",
+     "gloss": "month",
+     "epsd2": "moon (month)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "šu-numun",
+     "kind": "word",
+     "gloss": "Šu-numun",
+     "epsd2": "seed (seed)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 9,
+     "form": "mu",
+     "kind": "word",
+     "gloss": "year",
+     "epsd2": "year (year)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "ma₂",
+     "kind": "word",
+     "gloss": "boat",
+     "epsd2": "ship (ship, boat)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "{d}en-ki",
+     "kind": "name",
+     "gloss": "Enki",
+     "epsd2": "Enkik",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 12,
+     "form": "ba-ab-du₈-ta",
+     "kind": "word",
+     "gloss": "to caulk",
+     "epsd2": "spread (to caulk)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 13,
+     "form": "ugula",
+     "kind": "word",
+     "gloss": "overseer",
+     "epsd2": "overseer (overseer, foreman, supervisor)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 14,
+     "form": "lil-la",
+     "kind": "name",
+     "gloss": "Lilla",
+     "epsd2": "Lil.la",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 15,
+     "form": "kišib₃",
+     "kind": "word",
+     "gloss": "seal",
+     "epsd2": "seal (cylinder seal)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 16,
+     "form": "ur-{d}šara₂",
+     "kind": "name",
+     "gloss": "Ur-Šara",
+     "epsd2": "Uršara",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 17,
+     "form": "ur-{d}šara₂",
+     "kind": "name",
+     "gloss": "Ur-Šara",
+     "epsd2": "Uršara",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 18,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 19,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 20,
+     "form": "šeš-kal-la",
+     "kind": "name",
+     "gloss": "Šeš-kala",
+     "epsd2": "Šeškala",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 18,
+   "total": 20
+  },
+  {
+   "id": "B0293-09",
+   "pid": "P458360",
+   "designation": "CDLI Seals 005650 (composite)",
+   "place": "Umma",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P458360",
+   "cdli": "https://cdli.earth/P458360",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "{d}šara₂-he₂-gal₂"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       3,
+       "dumu"
+      ],
+      [
+       4,
+       "lugal-ku₃-ga-ni"
+      ]
+     ]
+    }
+   ],
+   "translation": "Šara-hegal, scribe, child of Lugal-kugani.",
+   "words": [
+    {
+     "n": 1,
+     "form": "{d}šara₂-he₂-gal₂",
+     "kind": "name",
+     "gloss": "Šara-hegal",
+     "epsd2": "Šaraheŋal",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "lugal-ku₃-ga-ni",
+     "kind": "name",
+     "gloss": "Lugal-kugani",
+     "epsd2": "Lugalkugani",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 4,
+   "total": 4
+  },
+  {
+   "id": "B0293-10",
+   "pid": "P456818",
+   "designation": "CDLI Seals 004108 (composite)",
+   "place": "Umma",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P456818",
+   "cdli": "https://cdli.earth/P456818",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "šeš-kal-la"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       3,
+       "dumu"
+      ],
+      [
+       4,
+       "lu₂-sa₆-ga"
+      ]
+     ]
+    }
+   ],
+   "translation": "Šeš-kala, scribe, child of Lu-saga.",
+   "words": [
+    {
+     "n": 1,
+     "form": "šeš-kal-la",
+     "kind": "name",
+     "gloss": "Šeš-kala",
+     "epsd2": "Šeškala",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "lu₂-sa₆-ga",
+     "kind": "name",
+     "gloss": "Lu-saga",
+     "epsd2": "Lusaga",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 4,
+   "total": 4
+  },
+  {
+   "id": "B0293-11",
+   "pid": "P454960",
+   "designation": "CDLI Seals 002250 (composite)",
+   "place": "Umma",
+   "genre": "Administrative",
+   "date": "Šū-Suen.07.00.00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P454960",
+   "cdli": "https://cdli.earth/P454960",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "e₂-gal-e-si"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       3,
+       "dumu"
+      ],
+      [
+       4,
+       "lu₂-{d}šara₂"
+      ]
+     ]
+    },
+    {
+     "label": "a 4",
+     "words": [
+      [
+       5,
+       "sa₁₂-du₅-ka"
+      ]
+     ]
+    }
+   ],
+   "translation": "Egale-si, scribe, child of Lu-Šara, the land registrar.",
+   "words": [
+    {
+     "n": 1,
+     "form": "e₂-gal-e-si",
+     "kind": "name",
+     "gloss": "Egale-si",
+     "epsd2": "E₂.gal.e.si",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "lu₂-{d}šara₂",
+     "kind": "name",
+     "gloss": "Lu-Šara",
+     "epsd2": "Lušara",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "sa₁₂-du₅-ka",
+     "kind": "word",
+     "gloss": "land registrar",
+     "epsd2": "recorder (land recorder)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 5,
+   "total": 5
+  },
+  {
+   "id": "B0293-12",
+   "pid": "P455541",
+   "designation": "CDLI Seals 002831 (composite)",
+   "place": "Umma",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P455541",
+   "cdli": "https://cdli.earth/P455541",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "lu₂-du₁₀-ga"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       3,
+       "dumu"
+      ],
+      [
+       4,
+       "ur-{d}utu"
+      ]
+     ]
+    }
+   ],
+   "translation": "Lu-duga, scribe, child of Ur-Utu.",
+   "words": [
+    {
+     "n": 1,
+     "form": "lu₂-du₁₀-ga",
+     "kind": "name",
+     "gloss": "Lu-duga",
+     "epsd2": "Luduga",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "ur-{d}utu",
+     "kind": "name",
+     "gloss": "Ur-Utu",
+     "epsd2": "Urutu",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 4,
+   "total": 4
+  },
+  {
+   "id": "B0293-13",
+   "pid": "P292414",
+   "designation": "BPOA 6 1215 = NBC 00649 = BC 003620",
+   "place": "Umma",
+   "genre": "Administrative",
+   "date": "SH45//AS02+ - 12 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P292414",
+   "cdli": "https://cdli.earth/P292414",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "2(diš)"
+      ],
+      [
+       2,
+       "ab₂"
+      ],
+      [
+       3,
+       "mah₂"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       4,
+       "1(u)"
+      ],
+      [
+       5,
+       "la₂"
+      ],
+      [
+       6,
+       "1(diš)"
+      ],
+      [
+       7,
+       "gu₄"
+      ],
+      [
+       8,
+       "geš"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       9,
+       "2(diš)"
+      ],
+      [
+       10,
+       "ab₂"
+      ],
+      [
+       11,
+       "šu-gi₄"
+      ]
+     ]
+    },
+    {
+     "label": "o 4",
+     "words": [
+      [
+       12,
+       "1(diš)"
+      ],
+      [
+       13,
+       "gu₄"
+      ],
+      [
+       14,
+       "šu-gi₄"
+      ]
+     ]
+    },
+    {
+     "label": "o 5",
+     "words": [
+      [
+       15,
+       "gu₄"
+      ],
+      [
+       16,
+       "na-ga-ab-tum-ma"
+      ]
+     ]
+    },
+    {
+     "label": "o 6",
+     "words": [
+      [
+       17,
+       "ki"
+      ],
+      [
+       18,
+       "na-ra-am-i₃-li₂-ta"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       19,
+       "{geš}apin"
+      ],
+      [
+       20,
+       "{d}šul-gi-a-bi₂-še₃"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       21,
+       "ki"
+      ],
+      [
+       22,
+       "ensi₂"
+      ],
+      [
+       23,
+       "umma{ki}-ka-ta"
+      ]
+     ]
+    },
+    {
+     "label": "r 3",
+     "words": [
+      [
+       24,
+       "ur-{d}hendur-sag"
+      ],
+      [
+       25,
+       "i₃-dab₅"
+      ]
+     ]
+    },
+    {
+     "label": "r 4",
+     "words": [
+      [
+       26,
+       "iti"
+      ],
+      [
+       27,
+       "{d}dumu-zi"
+      ]
+     ]
+    },
+    {
+     "label": "r 5",
+     "words": [
+      [
+       28,
+       "mu"
+      ],
+      [
+       29,
+       "ur-bi₂-lum{ki}"
+      ],
+      [
+       30,
+       "ba-hul"
+      ]
+     ]
+    }
+   ],
+   "translation": "2 mature cows, 9 adult oxen, 2 old cows, and 1 old ox—cattle of the stockyard from Naram-ili—for the plow-team of Šulgi-abi, from the governor of Umma; Ur-Hendursag took charge of them. Month of Dumuzi, year Urbilum was destroyed.",
+   "words": [
+    {
+     "n": 1,
+     "form": "2(diš)",
+     "kind": "number",
+     "gloss": "2",
+     "epsd2": "2",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "ab₂",
+     "kind": "word",
+     "gloss": "cow",
+     "epsd2": "cow (cow)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "mah₂",
+     "kind": "word",
+     "gloss": "mature",
+     "epsd2": "mature ((to be) mature, milk producing (of cows))",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "1(u)",
+     "kind": "number",
+     "gloss": "10",
+     "epsd2": "10",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "la₂",
+     "kind": "word",
+     "gloss": "minus",
+     "epsd2": "small (less (= minus sign))",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "1(diš)",
+     "kind": "number",
+     "gloss": "1",
+     "epsd2": "1",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "gu₄",
+     "kind": "word",
+     "gloss": "ox",
+     "epsd2": "ox (bull, ox)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "geš",
+     "kind": "word",
+     "gloss": "adult",
+     "epsd2": "tree (tree)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 9,
+     "form": "2(diš)",
+     "kind": "number",
+     "gloss": "2",
+     "epsd2": "2",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "ab₂",
+     "kind": "word",
+     "gloss": "cow",
+     "epsd2": "cow (cow)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "šu-gi₄",
+     "kind": "word",
+     "gloss": "old",
+     "epsd2": "senior (senior, elder, old person)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 12,
+     "form": "1(diš)",
+     "kind": "number",
+     "gloss": "1",
+     "epsd2": "1",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 13,
+     "form": "gu₄",
+     "kind": "word",
+     "gloss": "ox",
+     "epsd2": "ox (bull, ox)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 14,
+     "form": "šu-gi₄",
+     "kind": "word",
+     "gloss": "old",
+     "epsd2": "senior (senior, elder, old person)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 15,
+     "form": "gu₄",
+     "kind": "word",
+     "gloss": "ox",
+     "epsd2": "ox (bull, ox)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 16,
+     "form": "na-ga-ab-tum-ma",
+     "kind": "word",
+     "gloss": "stockyard",
+     "epsd2": "stockyard? (stockyard?, a place for fattening livestock?)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 17,
+     "form": "ki",
+     "kind": "word",
+     "gloss": "place",
+     "epsd2": "place (place)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 18,
+     "form": "na-ra-am-i₃-li₂-ta",
+     "kind": "name",
+     "gloss": "Naram-ili",
+     "epsd2": "Naramili",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 19,
+     "form": "{geš}apin",
+     "kind": "word",
+     "gloss": "plow",
+     "epsd2": "plow ((seed) plow)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 20,
+     "form": "{d}šul-gi-a-bi₂-še₃",
+     "kind": "name",
+     "gloss": "Šulgi-abi",
+     "epsd2": "Šulgiʾabi",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 21,
+     "form": "ki",
+     "kind": "word",
+     "gloss": "place",
+     "epsd2": "place (place)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 22,
+     "form": "ensi₂",
+     "kind": "word",
+     "gloss": "governor",
+     "epsd2": "ruler (governor)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 23,
+     "form": "umma{ki}-ka-ta",
+     "kind": "name",
+     "gloss": "Umma",
+     "epsd2": "Umma",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 24,
+     "form": "ur-{d}hendur-sag",
+     "kind": "name",
+     "gloss": "Ur-Hendursag",
+     "epsd2": "UrHendursaŋak",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 25,
+     "form": "i₃-dab₅",
+     "kind": "word",
+     "gloss": "to take charge of",
+     "epsd2": "seize (to seize, take, hold)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 26,
+     "form": "iti",
+     "kind": "word",
+     "gloss": "month",
+     "epsd2": "moon (month)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 27,
+     "form": "{d}dumu-zi",
+     "kind": "name",
+     "gloss": "Dumuzi",
+     "epsd2": "Dumuzid",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 28,
+     "form": "mu",
+     "kind": "word",
+     "gloss": "year",
+     "epsd2": "year (year)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 29,
+     "form": "ur-bi₂-lum{ki}",
+     "kind": "name",
+     "gloss": "Urbilum",
+     "epsd2": "Urbilum",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 30,
+     "form": "ba-hul",
+     "kind": "word",
+     "gloss": "to destroy",
+     "epsd2": "bad ((to be) bad, evil)",
+     "ok": false,
+     "ok_first": false
+    }
+   ],
+   "matched": 28,
+   "total": 30
+  },
+  {
+   "id": "B0293-14",
+   "pid": "P128204",
+   "designation": "Rochester 099 = Crozer 028",
+   "place": "Umma",
+   "genre": "Administrative",
+   "date": "SH28//AS08+ - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P128204",
+   "cdli": "https://cdli.earth/P128204",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "2(aš)"
+      ],
+      [
+       2,
+       "gun₂"
+      ],
+      [
+       3,
+       "4(u)"
+      ],
+      [
+       4,
+       "ma-na"
+      ],
+      [
+       5,
+       "siki"
+      ],
+      [
+       6,
+       "ud₅"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       7,
+       "ki"
+      ],
+      [
+       8,
+       "ukken-ne₂-ka"
+      ],
+      [
+       9,
+       "gal₂-la-am₃"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       10,
+       "mu"
+      ],
+      [
+       11,
+       "en"
+      ],
+      [
+       12,
+       "eridu{ki}"
+      ],
+      [
+       13,
+       "ba-a-hun"
+      ]
+     ]
+    }
+   ],
+   "translation": "2 talents and 40 minas of goat hair are on hand with Ukkene. Year the high priest of Eridu was installed.",
+   "words": [
+    {
+     "n": 1,
+     "form": "2(aš)",
+     "kind": "number",
+     "gloss": "2",
+     "epsd2": "2",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "gun₂",
+     "kind": "word",
+     "gloss": "talent",
+     "epsd2": "load (a unit of weight, talent)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "4(u)",
+     "kind": "number",
+     "gloss": "40",
+     "epsd2": "40",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "ma-na",
+     "kind": "word",
+     "gloss": "mina",
+     "epsd2": "unit (a unit of weight, mina)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "siki",
+     "kind": "word",
+     "gloss": "wool",
+     "epsd2": "hair (wool, fleece)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "ud₅",
+     "kind": "word",
+     "gloss": "nanny goat",
+     "epsd2": "goat ((female) goat)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "ki",
+     "kind": "word",
+     "gloss": "place",
+     "epsd2": "place (place)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "ukken-ne₂-ka",
+     "kind": "name",
+     "gloss": "Ukkene",
+     "epsd2": "Unkine",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 9,
+     "form": "gal₂-la-am₃",
+     "kind": "word",
+     "gloss": "to be present",
+     "epsd2": "be (⟦be⟧ to be (there, at hand, available))",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 10,
+     "form": "mu",
+     "kind": "word",
+     "gloss": "year",
+     "epsd2": "year (year)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "en",
+     "kind": "word",
+     "gloss": "high priest",
+     "epsd2": "priest (a priest, priestess)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 12,
+     "form": "eridu{ki}",
+     "kind": "name",
+     "gloss": "Eridu",
+     "epsd2": "Eridug",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 13,
+     "form": "ba-a-hun",
+     "kind": "word",
+     "gloss": "to install",
+     "epsd2": "hire (to hire, rent)",
+     "ok": false,
+     "ok_first": false
+    }
+   ],
+   "matched": 10,
+   "total": 13
+  },
+  {
+   "id": "B0293-15",
+   "pid": "P458302",
+   "designation": "CDLI Seals 005592 (composite)",
+   "place": "Umma",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P458302",
+   "cdli": "https://cdli.earth/P458302",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "{d}iškur-illat"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       3,
+       "dumu"
+      ],
+      [
+       4,
+       "a-bi₂-a"
+      ],
+      [
+       5,
+       "ARAD₂-zu"
+      ]
+     ]
+    }
+   ],
+   "translation": "Iškur-illat, scribe, child of Abiya, your servant.",
+   "words": [
+    {
+     "n": 1,
+     "form": "{d}iškur-illat",
+     "kind": "name",
+     "gloss": "Iškur-illat",
+     "epsd2": "Adadillat",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 2,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "a-bi₂-a",
+     "kind": "name",
+     "gloss": "Abiya",
+     "epsd2": "Abiya",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "ARAD₂-zu",
+     "kind": "word",
+     "gloss": "servant",
+     "epsd2": "slave (slave, servant)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 4,
+   "total": 5
+  },
+  {
+   "id": "B0293-16",
+   "pid": "P379584",
+   "designation": "PPAC 5 1281 = BM 088615",
+   "place": "Umma",
+   "genre": "Administrative",
+   "date": "IS01 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P379584",
+   "cdli": "https://cdli.earth/P379584",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "3(diš)"
+      ],
+      [
+       2,
+       "sila₃"
+      ],
+      [
+       3,
+       "zi₃"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       4,
+       "3(diš)"
+      ],
+      [
+       5,
+       "sila₃"
+      ],
+      [
+       6,
+       "eša"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       7,
+       "ki"
+      ],
+      [
+       8,
+       "lu₂-du₁₀-ga-ta"
+      ]
+     ]
+    },
+    {
+     "label": "o 4",
+     "words": [
+      [
+       9,
+       "kišib₃"
+      ],
+      [
+       10,
+       "ur-{d}nun-gal"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       11,
+       "mu"
+      ],
+      [
+       12,
+       "{d}i-bi₂-{d}suen"
+      ],
+      [
+       13,
+       "lugal"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 1",
+     "words": [
+      [
+       14,
+       "ur-{d}nun-gal"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 2",
+     "words": [
+      [
+       15,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 3",
+     "words": [
+      [
+       16,
+       "dumu"
+      ],
+      [
+       17,
+       "da-da-ga"
+      ]
+     ]
+    }
+   ],
+   "translation": "3 sila of flour and 3 sila of fine flour from Lu-duga, under the seal of Ur-Nungal. Year Ibbi-Suen became king. Seal: Ur-Nungal, scribe, child of Dadaga.",
+   "words": [
+    {
+     "n": 1,
+     "form": "3(diš)",
+     "kind": "number",
+     "gloss": "3",
+     "epsd2": "3",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "sila₃",
+     "kind": "word",
+     "gloss": "sila (capacity unit)",
+     "epsd2": "unit (a unit of capacity)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "zi₃",
+     "kind": "word",
+     "gloss": "flour",
+     "epsd2": "flour (flour)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "3(diš)",
+     "kind": "number",
+     "gloss": "3",
+     "epsd2": "3",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "sila₃",
+     "kind": "word",
+     "gloss": "sila (capacity unit)",
+     "epsd2": "unit (a unit of capacity)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "eša",
+     "kind": "word",
+     "gloss": "fine flour",
+     "epsd2": "flour (a fine flour)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "ki",
+     "kind": "word",
+     "gloss": "place",
+     "epsd2": "place (place)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "lu₂-du₁₀-ga-ta",
+     "kind": "name",
+     "gloss": "Lu-duga",
+     "epsd2": "Luduga",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 9,
+     "form": "kišib₃",
+     "kind": "word",
+     "gloss": "seal",
+     "epsd2": "seal (cylinder seal)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "ur-{d}nun-gal",
+     "kind": "name",
+     "gloss": "Ur-Nungal",
+     "epsd2": "Urnungal",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "mu",
+     "kind": "word",
+     "gloss": "year",
+     "epsd2": "year (year)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 12,
+     "form": "{d}i-bi₂-{d}suen",
+     "kind": "name",
+     "gloss": "Ibbi-Suen",
+     "epsd2": "Ibbisuen",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 13,
+     "form": "lugal",
+     "kind": "word",
+     "gloss": "king",
+     "epsd2": "king (king)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 14,
+     "form": "ur-{d}nun-gal",
+     "kind": "name",
+     "gloss": "Ur-Nungal",
+     "epsd2": "Urnungal",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 15,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 16,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 17,
+     "form": "da-da-ga",
+     "kind": "name",
+     "gloss": "Dadaga",
+     "epsd2": "Dadaga",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 17,
+   "total": 17
+  },
+  {
+   "id": "B0293-17",
+   "pid": "P290238",
+   "designation": "NBC 04161 = BC 007137",
+   "place": "Umma",
+   "genre": "Administrative",
+   "date": "SS04 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P290238",
+   "cdli": "https://cdli.earth/P290238",
+   "lines": [
+    {
+     "label": "1",
+     "words": [
+      [
+       1,
+       "ku₃-ga-ni"
+      ]
+     ]
+    },
+    {
+     "label": "2",
+     "words": [
+      [
+       2,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "3",
+     "words": [
+      [
+       3,
+       "dumu"
+      ],
+      [
+       4,
+       "ur-sa₆-ga"
+      ]
+     ]
+    }
+   ],
+   "translation": "Kugani, scribe, child of Ur-saga.",
+   "words": [
+    {
+     "n": 1,
+     "form": "ku₃-ga-ni",
+     "kind": "name",
+     "gloss": "Kugani",
+     "epsd2": "Kugani",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "ur-sa₆-ga",
+     "kind": "name",
+     "gloss": "Ur-saga",
+     "epsd2": "Ursaga",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 4,
+   "total": 4
+  },
+  {
+   "id": "B0293-18",
+   "pid": "P208641",
+   "designation": "Nisaba 09 163 = BM 108093",
+   "place": "Umma",
+   "genre": "Administrative",
+   "date": "SH47 - 06 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P208641",
+   "cdli": "https://cdli.earth/P208641",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "1(diš)"
+      ],
+      [
+       2,
+       "maš₂"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       3,
+       "nam-erim₂"
+      ],
+      [
+       4,
+       "ku₅-ra₂"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       5,
+       "unu₃"
+      ],
+      [
+       6,
+       "engar"
+      ],
+      [
+       7,
+       "u₃"
+      ],
+      [
+       8,
+       "nu-banda₃"
+      ],
+      [
+       9,
+       "gu₄-ke₄-ne"
+      ]
+     ]
+    },
+    {
+     "label": "o 4",
+     "words": [
+      [
+       10,
+       "ki"
+      ],
+      [
+       11,
+       "nig₂-ul-pa-e₃-ta"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       12,
+       "giri₃"
+      ],
+      [
+       13,
+       "ur-{d}šara₂"
+      ],
+      [
+       14,
+       "ša₁₃-dub-ba"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       15,
+       "iti"
+      ],
+      [
+       16,
+       "šu-numun"
+      ]
+     ]
+    },
+    {
+     "label": "r 3",
+     "words": [
+      [
+       17,
+       "mu"
+      ],
+      [
+       18,
+       "us₂-sa"
+      ],
+      [
+       19,
+       "ki-maš{ki}"
+      ],
+      [
+       20,
+       "ba-hul"
+      ]
+     ]
+    }
+   ],
+   "translation": "1 male goat for the oath-swearing of the cowherds, farmers, and overseers of oxen, from Nig-ulpa'e, via Ur-Šara, the chief accountant. Month of Šu-numun, year after Kimaš was destroyed.",
+   "words": [
+    {
+     "n": 1,
+     "form": "1(diš)",
+     "kind": "number",
+     "gloss": "1",
+     "epsd2": "1",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "maš₂",
+     "kind": "word",
+     "gloss": "male goat",
+     "epsd2": "goat (goat)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "nam-erim₂",
+     "kind": "word",
+     "gloss": "oath",
+     "epsd2": "oath (oath)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "ku₅-ra₂",
+     "kind": "word",
+     "gloss": "to swear",
+     "epsd2": "cut (to separate, cut off)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 5,
+     "form": "unu₃",
+     "kind": "word",
+     "gloss": "cowherd",
+     "epsd2": "cowherd (cowherd, cattle herder)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "engar",
+     "kind": "word",
+     "gloss": "farmer",
+     "epsd2": "farmer (farmer)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "u₃",
+     "kind": "word",
+     "gloss": "and",
+     "epsd2": "and (and)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 8,
+     "form": "nu-banda₃",
+     "kind": "word",
+     "gloss": "overseer",
+     "epsd2": "overseer (overseer, captain)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 9,
+     "form": "gu₄-ke₄-ne",
+     "kind": "word",
+     "gloss": "ox",
+     "epsd2": "ox (bull, ox)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "ki",
+     "kind": "word",
+     "gloss": "place",
+     "epsd2": "place (place)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "nig₂-ul-pa-e₃-ta",
+     "kind": "name",
+     "gloss": "Nig-ulpa'e",
+     "epsd2": "Nig₂.ul.pa.e₃",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 12,
+     "form": "giri₃",
+     "kind": "word",
+     "gloss": "via",
+     "epsd2": "foot (via, by means of, under the authority of someone)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 13,
+     "form": "ur-{d}šara₂",
+     "kind": "name",
+     "gloss": "Ur-Šara",
+     "epsd2": "Uršara",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 14,
+     "form": "ša₁₃-dub-ba",
+     "kind": "word",
+     "gloss": "chief accountant",
+     "epsd2": "archivist (archivist)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 15,
+     "form": "iti",
+     "kind": "word",
+     "gloss": "month",
+     "epsd2": "moon (month)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 16,
+     "form": "šu-numun",
+     "kind": "word",
+     "gloss": "Šu-numun",
+     "epsd2": "seed (seed)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 17,
+     "form": "mu",
+     "kind": "word",
+     "gloss": "year",
+     "epsd2": "year (year)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 18,
+     "form": "us₂-sa",
+     "kind": "word",
+     "gloss": "following",
+     "epsd2": "follow (to accompany, follow)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 19,
+     "form": "ki-maš{ki}",
+     "kind": "name",
+     "gloss": "Kimaš",
+     "epsd2": "Kimaš",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 20,
+     "form": "ba-hul",
+     "kind": "word",
+     "gloss": "to destroy",
+     "epsd2": "bad ((to be) bad, evil)",
+     "ok": false,
+     "ok_first": false
+    }
+   ],
+   "matched": 15,
+   "total": 20
+  },
+  {
+   "id": "B0293-19",
+   "pid": "P362523",
+   "designation": "PUL Ex 1076",
+   "place": "Umma",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P362523",
+   "cdli": "https://cdli.earth/P362523",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "1(aš)"
+      ],
+      [
+       2,
+       "še"
+      ],
+      [
+       3,
+       "gur"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       4,
+       "ki"
+      ],
+      [
+       5,
+       "i₃-kal-la"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       6,
+       "nam-lugal-ni-du₁₀"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       7,
+       "šu"
+      ],
+      [
+       8,
+       "ba-ti"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       9,
+       "iti"
+      ],
+      [
+       10,
+       "dal"
+      ]
+     ]
+    },
+    {
+     "label": "r 3",
+     "words": [
+      [
+       11,
+       "mu"
+      ],
+      [
+       12,
+       "{d}i-bi₂-{d}suen"
+      ],
+      [
+       13,
+       "lugal"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 1",
+     "words": [
+      [
+       14,
+       "nam-lugal-ni-du₁₀"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 2",
+     "words": [
+      [
+       15,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 3",
+     "words": [
+      [
+       16,
+       "dumu"
+      ],
+      [
+       17,
+       "ur-dun"
+      ],
+      [
+       18,
+       "ugula"
+      ]
+     ]
+    }
+   ],
+   "translation": "Namlugal-nidu received 1 gur of barley from Ikala. Month of Dal, year Ibbi-Suen became king. Seal: Namlugal-nidu, scribe, child of Ur-dun, the overseer.",
+   "words": [
+    {
+     "n": 1,
+     "form": "1(aš)",
+     "kind": "number",
+     "gloss": "1",
+     "epsd2": "1",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "še",
+     "kind": "word",
+     "gloss": "barley",
+     "epsd2": "barley (barley)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "gur",
+     "kind": "word",
+     "gloss": "gur (capacity unit)",
+     "epsd2": "unit (unit of capacity)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "ki",
+     "kind": "word",
+     "gloss": "place",
+     "epsd2": "place (place)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "i₃-kal-la",
+     "kind": "name",
+     "gloss": "Ikala",
+     "epsd2": "Ikala",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "nam-lugal-ni-du₁₀",
+     "kind": "name",
+     "gloss": "Namlugal-nidu",
+     "epsd2": "Namlugalnidug",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "šu",
+     "kind": "word",
+     "gloss": "hand",
+     "epsd2": "hand (hand)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "ba-ti",
+     "kind": "word",
+     "gloss": "to receive",
+     "epsd2": "near ((to be) near to)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 9,
+     "form": "iti",
+     "kind": "word",
+     "gloss": "month",
+     "epsd2": "moon (month)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "dal",
+     "kind": "name",
+     "gloss": "Dal",
+     "epsd2": "Dal",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "mu",
+     "kind": "word",
+     "gloss": "year",
+     "epsd2": "year (year)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 12,
+     "form": "{d}i-bi₂-{d}suen",
+     "kind": "name",
+     "gloss": "Ibbi-Suen",
+     "epsd2": "Ibbisuen",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 13,
+     "form": "lugal",
+     "kind": "word",
+     "gloss": "king",
+     "epsd2": "king (king)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 14,
+     "form": "nam-lugal-ni-du₁₀",
+     "kind": "name",
+     "gloss": "Namlugal-nidu",
+     "epsd2": "Namlugalnidug",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 15,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 16,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 17,
+     "form": "ur-dun",
+     "kind": "name",
+     "gloss": "Ur-dun",
+     "epsd2": "Ur.DUN",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 18,
+     "form": "ugula",
+     "kind": "word",
+     "gloss": "overseer",
+     "epsd2": "overseer (overseer, foreman, supervisor)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 17,
+   "total": 18
+  },
+  {
+   "id": "B0293-20",
+   "pid": "P126827",
+   "designation": "Princeton 1 138 = PTS 0549",
+   "place": "Umma",
+   "genre": "Administrative",
+   "date": "AS06+ - 06 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P126827",
+   "cdli": "https://cdli.earth/P126827",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "2(u)"
+      ],
+      [
+       2,
+       "la₂"
+      ],
+      [
+       3,
+       "1(diš)"
+      ],
+      [
+       4,
+       "kuš"
+      ],
+      [
+       5,
+       "hi-a"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       6,
+       "šu-du₇-a"
+      ],
+      [
+       7,
+       "gu₄"
+      ],
+      [
+       8,
+       "diri"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       9,
+       "ki"
+      ],
+      [
+       10,
+       "a-kal-la"
+      ],
+      [
+       11,
+       "ašgab-ta"
+      ]
+     ]
+    },
+    {
+     "label": "o 4",
+     "words": [
+      [
+       12,
+       "lugal-e₂-mah-e"
+      ]
+     ]
+    },
+    {
+     "label": "o 5",
+     "words": [
+      [
+       13,
+       "šu"
+      ],
+      [
+       14,
+       "ba-ti"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       15,
+       "iti"
+      ],
+      [
+       16,
+       "šu-numun"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       17,
+       "mu"
+      ],
+      [
+       18,
+       "ša₃-aš-ru-um{ki}"
+      ],
+      [
+       19,
+       "ba-hul"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 1",
+     "words": [
+      [
+       20,
+       "lugal-e₂-mah-e"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 2",
+     "words": [
+      [
+       21,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 3",
+     "words": [
+      [
+       22,
+       "dumu"
+      ],
+      [
+       23,
+       "inim-{d}šara₂"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 4",
+     "words": [
+      [
+       24,
+       "sa₁₂-du₅-ka"
+      ]
+     ]
+    }
+   ],
+   "translation": "Lugal-emahe received 19 assorted hides, equipment for the extra oxen, from Akala, the leatherworker. Month of Šu-numun, year Šašrum was destroyed. Seal: Lugal-emahe, scribe, child of Inim-Šara, the land registrar.",
+   "words": [
+    {
+     "n": 1,
+     "form": "2(u)",
+     "kind": "number",
+     "gloss": "20",
+     "epsd2": "20",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "la₂",
+     "kind": "word",
+     "gloss": "minus",
+     "epsd2": "small (less (= minus sign))",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "1(diš)",
+     "kind": "number",
+     "gloss": "1",
+     "epsd2": "1",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "kuš",
+     "kind": "word",
+     "gloss": "hide",
+     "epsd2": "skin (skin, hide)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "hi-a",
+     "kind": "word",
+     "gloss": "assorted",
+     "epsd2": "mix (to mix (up))",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 6,
+     "form": "šu-du₇-a",
+     "kind": "word",
+     "gloss": "equipment",
+     "epsd2": "equipped (fully equipped, in full working order)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 7,
+     "form": "gu₄",
+     "kind": "word",
+     "gloss": "ox",
+     "epsd2": "ox (bull, ox)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "diri",
+     "kind": "word",
+     "gloss": "extra",
+     "epsd2": "exceed (to exceed, to be more than, surpass)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 9,
+     "form": "ki",
+     "kind": "word",
+     "gloss": "place",
+     "epsd2": "place (place)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "a-kal-la",
+     "kind": "name",
+     "gloss": "Akala",
+     "epsd2": "Ayakala",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "ašgab-ta",
+     "kind": "word",
+     "gloss": "leatherworker",
+     "epsd2": "leatherworker (leatherworker)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 12,
+     "form": "lugal-e₂-mah-e",
+     "kind": "name",
+     "gloss": "Lugal-emahe",
+     "epsd2": "Lugalemahe",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 13,
+     "form": "šu",
+     "kind": "word",
+     "gloss": "hand",
+     "epsd2": "hand (hand)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 14,
+     "form": "ba-ti",
+     "kind": "word",
+     "gloss": "to receive",
+     "epsd2": "near ((to be) near to)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 15,
+     "form": "iti",
+     "kind": "word",
+     "gloss": "month",
+     "epsd2": "moon (month)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 16,
+     "form": "šu-numun",
+     "kind": "word",
+     "gloss": "Šu-numun",
+     "epsd2": "seed (seed)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 17,
+     "form": "mu",
+     "kind": "word",
+     "gloss": "year",
+     "epsd2": "year (year)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 18,
+     "form": "ša₃-aš-ru-um{ki}",
+     "kind": "name",
+     "gloss": "Šašrum",
+     "epsd2": "Ša₃.aš.ru.um",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 19,
+     "form": "ba-hul",
+     "kind": "word",
+     "gloss": "to destroy",
+     "epsd2": "bad ((to be) bad, evil)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 20,
+     "form": "lugal-e₂-mah-e",
+     "kind": "name",
+     "gloss": "Lugal-emahe",
+     "epsd2": "Lugalemahe",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 21,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 22,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 23,
+     "form": "inim-{d}šara₂",
+     "kind": "name",
+     "gloss": "Inim-Šara",
+     "epsd2": "Inimšara",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 24,
+     "form": "sa₁₂-du₅-ka",
+     "kind": "word",
+     "gloss": "land registrar",
+     "epsd2": "recorder (land recorder)",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 18,
+   "total": 24
+  },
+  {
+   "id": "B0293-21",
+   "pid": "P291355",
+   "designation": "BPOA 7 1867 = NBC 02901 = BC 005874",
+   "place": "Umma",
+   "genre": "Administrative",
+   "date": "AS09 - 11 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P291355",
+   "cdli": "https://cdli.earth/P291355",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "1(diš)"
+      ],
+      [
+       2,
+       "udu-nita₂"
+      ],
+      [
+       3,
+       "kur-ra"
+      ],
+      [
+       4,
+       "ba-uš₂"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       5,
+       "ki"
+      ],
+      [
+       6,
+       "ur-ru-ta"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       7,
+       "kišib₃"
+      ],
+      [
+       8,
+       "lu₂-kal-la"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       9,
+       "iti"
+      ],
+      [
+       10,
+       "pa₄-u₂-e"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       11,
+       "mu"
+      ],
+      [
+       12,
+       "en"
+      ],
+      [
+       13,
+       "ga-eš{ki}"
+      ],
+      [
+       14,
+       "ba-hun"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 1",
+     "words": [
+      [
+       15,
+       "lu₂-kal-la"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 2",
+     "words": [
+      [
+       16,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 3",
+     "words": [
+      [
+       17,
+       "dumu"
+      ],
+      [
+       18,
+       "ur-e₁₁-e"
+      ],
+      [
+       19,
+       "šuš₃"
+      ]
+     ]
+    }
+   ],
+   "translation": "1 mountain ram died; from Urru, under the seal of Lu-kala. Month of Pa'ue, year the high priest of Gaeš was installed. Seal: Lu-kala, scribe, child of Ur-e'e, the cattle manager.",
+   "words": [
+    {
+     "n": 1,
+     "form": "1(diš)",
+     "kind": "number",
+     "gloss": "1",
+     "epsd2": "1",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "udu-nita₂",
+     "kind": "word",
+     "gloss": "ram",
+     "epsd2": "ram (ram)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "kur-ra",
+     "kind": "word",
+     "gloss": "mountain",
+     "epsd2": "mountain (mountain(s))",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "ba-uš₂",
+     "kind": "word",
+     "gloss": "to die",
+     "epsd2": "die (to die)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "ki",
+     "kind": "word",
+     "gloss": "place",
+     "epsd2": "place (place)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "ur-ru-ta",
+     "kind": "name",
+     "gloss": "Urru",
+     "epsd2": "Ur.ru",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "kišib₃",
+     "kind": "word",
+     "gloss": "seal",
+     "epsd2": "seal (cylinder seal)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "lu₂-kal-la",
+     "kind": "name",
+     "gloss": "Lu-kala",
+     "epsd2": "Lukala",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 9,
+     "form": "iti",
+     "kind": "word",
+     "gloss": "month",
+     "epsd2": "moon (month)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "pa₄-u₂-e",
+     "kind": "name",
+     "gloss": "Pa'ue",
+     "epsd2": "Paʾuʾe",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "mu",
+     "kind": "word",
+     "gloss": "year",
+     "epsd2": "year (year)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 12,
+     "form": "en",
+     "kind": "word",
+     "gloss": "high priest",
+     "epsd2": "priest (a priest, priestess)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 13,
+     "form": "ga-eš{ki}",
+     "kind": "name",
+     "gloss": "Gaeš",
+     "epsd2": "Gaeš",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 14,
+     "form": "ba-hun",
+     "kind": "word",
+     "gloss": "to install",
+     "epsd2": "hire (to hire, rent)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 15,
+     "form": "lu₂-kal-la",
+     "kind": "name",
+     "gloss": "Lu-kala",
+     "epsd2": "Lukala",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 16,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 17,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 18,
+     "form": "ur-e₁₁-e",
+     "kind": "name",
+     "gloss": "Ur-e'e",
+     "epsd2": "Ureʾe",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 19,
+     "form": "šuš₃",
+     "kind": "word",
+     "gloss": "cattle manager",
+     "epsd2": "official (a high official)",
+     "ok": false,
+     "ok_first": false
+    }
+   ],
+   "matched": 17,
+   "total": 19
+  },
+  {
+   "id": "B0293-22",
+   "pid": "P456798",
+   "designation": "CDLI Seals 004088 (composite)",
+   "place": "Umma",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P456798",
+   "cdli": "https://cdli.earth/P456798",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "šeš-a-ni"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "dumu"
+      ],
+      [
+       3,
+       "giri₁₇-zal"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       4,
+       "{d}šul-gi-ra-ka"
+      ]
+     ]
+    }
+   ],
+   "translation": "Šeš-ani, child of Girizal of Šulgi [?].",
+   "words": [
+    {
+     "n": 1,
+     "form": "šeš-a-ni",
+     "kind": "name",
+     "gloss": "Šeš-ani",
+     "epsd2": "Šešani",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "giri₁₇-zal",
+     "kind": "name",
+     "gloss": "Girizal",
+     "epsd2": "Kirizal",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "{d}šul-gi-ra-ka",
+     "kind": "name",
+     "gloss": "Šulgi",
+     "epsd2": "Šulgir",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 4,
+   "total": 4
+  },
+  {
+   "id": "B0293-23",
+   "pid": "P143331",
+   "designation": "SAT 2 0130 = YBC 00873 = BC 015614",
+   "place": "Umma",
+   "genre": "Administrative",
+   "date": "SH35 - 08 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P143331",
+   "cdli": "https://cdli.earth/P143331",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "4(aš)"
+      ],
+      [
+       2,
+       "še"
+      ],
+      [
+       3,
+       "gur"
+      ],
+      [
+       4,
+       "lugal"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       5,
+       "sa₂-du₁₁"
+      ],
+      [
+       6,
+       "{d}nanše"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       7,
+       "ki-su₇"
+      ],
+      [
+       8,
+       "a-ša₃"
+      ],
+      [
+       9,
+       "{geš}ma-nu-ta"
+      ]
+     ]
+    },
+    {
+     "label": "o 4",
+     "words": [
+      [
+       10,
+       "ki"
+      ],
+      [
+       11,
+       "ARAD₂-ta"
+      ]
+     ]
+    },
+    {
+     "label": "o 5",
+     "words": [
+      [
+       12,
+       "kišib₃"
+      ],
+      [
+       13,
+       "ha-ha-ša₄"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       14,
+       "iti"
+      ],
+      [
+       15,
+       "e₂-iti-6(diš)"
+      ]
+     ]
+    },
+    {
+     "label": "r 2",
+     "words": [
+      [
+       16,
+       "mu"
+      ],
+      [
+       17,
+       "us₂-sa"
+      ],
+      [
+       18,
+       "an-ša-an{ki}"
+      ],
+      [
+       19,
+       "ba-hul"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 1",
+     "words": [
+      [
+       20,
+       "lu₂-{d}šara₂"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 2",
+     "words": [
+      [
+       21,
+       "dumu"
+      ],
+      [
+       22,
+       "lugal-si-NE-e"
+      ]
+     ]
+    }
+   ],
+   "translation": "4 royal gur of barley, regular offerings for Nanše, from the threshing floor of the Manu field, from Arad, under the seal of Hahaša. Month of E-iti-6, year after Anšan was destroyed. Seal: Lu-Šara, child of Lugal-si-NE-e.",
+   "words": [
+    {
+     "n": 1,
+     "form": "4(aš)",
+     "kind": "number",
+     "gloss": "4",
+     "epsd2": "4",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "še",
+     "kind": "word",
+     "gloss": "barley",
+     "epsd2": "barley (barley)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "gur",
+     "kind": "word",
+     "gloss": "gur (capacity unit)",
+     "epsd2": "unit (unit of capacity)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "lugal",
+     "kind": "word",
+     "gloss": "royal",
+     "epsd2": "king (king)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 5,
+     "form": "sa₂-du₁₁",
+     "kind": "word",
+     "gloss": "regular offering",
+     "epsd2": "offerings (regular temple offerings)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "{d}nanše",
+     "kind": "name",
+     "gloss": "Nanše",
+     "epsd2": "Nanše",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "ki-su₇",
+     "kind": "word",
+     "gloss": "threshing floor",
+     "epsd2": "locus (barren land)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 8,
+     "form": "a-ša₃",
+     "kind": "word",
+     "gloss": "field",
+     "epsd2": "field (field)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 9,
+     "form": "{geš}ma-nu-ta",
+     "kind": "word",
+     "gloss": "Manu",
+     "epsd2": "wood (a wood, perhaps willow)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 10,
+     "form": "ki",
+     "kind": "word",
+     "gloss": "place",
+     "epsd2": "place (place)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "ARAD₂-ta",
+     "kind": "name",
+     "gloss": "Arad",
+     "epsd2": "Arad",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 12,
+     "form": "kišib₃",
+     "kind": "word",
+     "gloss": "seal",
+     "epsd2": "seal (cylinder seal)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 13,
+     "form": "ha-ha-ša₄",
+     "kind": "name",
+     "gloss": "Hahaša",
+     "epsd2": "Ha.ha.ša₄",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 14,
+     "form": "iti",
+     "kind": "word",
+     "gloss": "month",
+     "epsd2": "moon (month)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 15,
+     "form": "e₂-iti-6(diš)",
+     "kind": "name",
+     "gloss": "E-iti-6",
+     "epsd2": "Eʾitudaš",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 16,
+     "form": "mu",
+     "kind": "word",
+     "gloss": "year",
+     "epsd2": "year (year)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 17,
+     "form": "us₂-sa",
+     "kind": "word",
+     "gloss": "following",
+     "epsd2": "follow (to accompany, follow)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 18,
+     "form": "an-ša-an{ki}",
+     "kind": "name",
+     "gloss": "Anšan",
+     "epsd2": "Anšan",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 19,
+     "form": "ba-hul",
+     "kind": "word",
+     "gloss": "to destroy",
+     "epsd2": "bad ((to be) bad, evil)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 20,
+     "form": "lu₂-{d}šara₂",
+     "kind": "name",
+     "gloss": "Lu-Šara",
+     "epsd2": "Lušara",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 21,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 22,
+     "form": "lugal-si-NE-e",
+     "kind": "name",
+     "gloss": "Lugal-si-NE-e",
+     "epsd2": "Lugal.si.NE.e",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 17,
+   "total": 22
+  },
+  {
+   "id": "B0293-24",
+   "pid": "P457349",
+   "designation": "CDLI Seals 004639 (composite)",
+   "place": "Umma",
+   "genre": "Administrative",
+   "date": null,
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P457349",
+   "cdli": "https://cdli.earth/P457349",
+   "lines": [
+    {
+     "label": "a 1",
+     "words": [
+      [
+       1,
+       "ur-nigar{gar}"
+      ]
+     ]
+    },
+    {
+     "label": "a 2",
+     "words": [
+      [
+       2,
+       "dumu"
+      ],
+      [
+       3,
+       "lugal-{geš}gigir-re"
+      ]
+     ]
+    },
+    {
+     "label": "a 3",
+     "words": [
+      [
+       4,
+       "en"
+      ],
+      [
+       5,
+       "dub-la₂"
+      ]
+     ]
+    }
+   ],
+   "translation": "Ur-nigar, child of Lugal-gigire, high priest of the Dubla shrine [?].",
+   "words": [
+    {
+     "n": 1,
+     "form": "ur-nigar{gar}",
+     "kind": "name",
+     "gloss": "Ur-nigar",
+     "epsd2": "Urniŋarak",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "lugal-{geš}gigir-re",
+     "kind": "name",
+     "gloss": "Lugal-gigire",
+     "epsd2": "Lugal.gigir.re",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "en",
+     "kind": "word",
+     "gloss": "high priest",
+     "epsd2": "priest (a priest, priestess)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "dub-la₂",
+     "kind": "word",
+     "gloss": "foundation platform",
+     "epsd2": "tower (gate tower)",
+     "ok": false,
+     "ok_first": false
+    }
+   ],
+   "matched": 4,
+   "total": 5
+  },
+  {
+   "id": "B0293-25",
+   "pid": "P135508",
+   "designation": "Torino 2 662 = MAT 662",
+   "place": "Umma",
+   "genre": "Administrative",
+   "date": "SH47 - 00 - 00",
+   "oracc": "https://oracc.museum.upenn.edu/epsd2/admin/ur3/P135508",
+   "cdli": "https://cdli.earth/P135508",
+   "lines": [
+    {
+     "label": "o 1",
+     "words": [
+      [
+       1,
+       "1(diš)"
+      ],
+      [
+       2,
+       "{na₄}kin₂"
+      ],
+      [
+       3,
+       "ab-lil₂"
+      ]
+     ]
+    },
+    {
+     "label": "o 2",
+     "words": [
+      [
+       4,
+       "šu-gi₄"
+      ],
+      [
+       5,
+       "tur"
+      ]
+     ]
+    },
+    {
+     "label": "o 3",
+     "words": [
+      [
+       6,
+       "mu-kuₓ(DU)"
+      ],
+      [
+       7,
+       "{d}šara₂"
+      ]
+     ]
+    },
+    {
+     "label": "o 4",
+     "words": [
+      [
+       8,
+       "ki"
+      ],
+      [
+       9,
+       "en-u₂-a-ta"
+      ]
+     ]
+    },
+    {
+     "label": "o 5",
+     "words": [
+      [
+       10,
+       "šeš-sag₁₀"
+      ],
+      [
+       11,
+       "šu"
+      ],
+      [
+       12,
+       "ba-ti"
+      ]
+     ]
+    },
+    {
+     "label": "r 1",
+     "words": [
+      [
+       13,
+       "mu"
+      ],
+      [
+       14,
+       "us₂-sa"
+      ],
+      [
+       15,
+       "ki-maš{ki}"
+      ],
+      [
+       16,
+       "ba-hul"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 1",
+     "words": [
+      [
+       17,
+       "šeš-sa₆-ga"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 2",
+     "words": [
+      [
+       18,
+       "dub-sar"
+      ]
+     ]
+    },
+    {
+     "label": "seal 1 3",
+     "words": [
+      [
+       19,
+       "dumu"
+      ],
+      [
+       20,
+       "lugal-gu₃-de₂-a"
+      ]
+     ]
+    }
+   ],
+   "translation": "Šeš-saga received 1 small, old ablil [?] millstone, a delivery for Šara, from En-ua. Year after Kimaš was destroyed. Seal: Šeš-saga, scribe, child of Lugal-gudea.",
+   "words": [
+    {
+     "n": 1,
+     "form": "1(diš)",
+     "kind": "number",
+     "gloss": "1",
+     "epsd2": "1",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 2,
+     "form": "{na₄}kin₂",
+     "kind": "word",
+     "gloss": "millstone",
+     "epsd2": "millstone (a small millstone)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 3,
+     "form": "ab-lil₂",
+     "kind": "word",
+     "gloss": "ablil (uncertain millstone term)",
+     "epsd2": "~millstone (material for millstones)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 4,
+     "form": "šu-gi₄",
+     "kind": "word",
+     "gloss": "old",
+     "epsd2": "senior (senior, elder, old person)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 5,
+     "form": "tur",
+     "kind": "word",
+     "gloss": "small",
+     "epsd2": "small ((to be) small)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 6,
+     "form": "mu-kuₓ(DU)",
+     "kind": "word",
+     "gloss": "delivery",
+     "epsd2": "delivery (delivery)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 7,
+     "form": "{d}šara₂",
+     "kind": "name",
+     "gloss": "Šara",
+     "epsd2": "Šara",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 8,
+     "form": "ki",
+     "kind": "word",
+     "gloss": "place",
+     "epsd2": "place (place)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 9,
+     "form": "en-u₂-a-ta",
+     "kind": "name",
+     "gloss": "En-ua",
+     "epsd2": "Enuʾa",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 10,
+     "form": "šeš-sag₁₀",
+     "kind": "name",
+     "gloss": "Šeš-saga",
+     "epsd2": "Šeš.sag₁₀",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 11,
+     "form": "šu",
+     "kind": "word",
+     "gloss": "hand",
+     "epsd2": "hand (hand)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 12,
+     "form": "ba-ti",
+     "kind": "word",
+     "gloss": "to receive",
+     "epsd2": "near ((to be) near to)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 13,
+     "form": "mu",
+     "kind": "word",
+     "gloss": "year",
+     "epsd2": "year (year)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 14,
+     "form": "us₂-sa",
+     "kind": "word",
+     "gloss": "following",
+     "epsd2": "follow (to accompany, follow)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 15,
+     "form": "ki-maš{ki}",
+     "kind": "name",
+     "gloss": "Kimaš",
+     "epsd2": "Kimaš",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 16,
+     "form": "ba-hul",
+     "kind": "word",
+     "gloss": "to destroy",
+     "epsd2": "bad ((to be) bad, evil)",
+     "ok": false,
+     "ok_first": false
+    },
+    {
+     "n": 17,
+     "form": "šeš-sa₆-ga",
+     "kind": "name",
+     "gloss": "Šeš-saga",
+     "epsd2": "Šešsaga",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 18,
+     "form": "dub-sar",
+     "kind": "word",
+     "gloss": "scribe",
+     "epsd2": "scribe (scribe)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 19,
+     "form": "dumu",
+     "kind": "word",
+     "gloss": "child",
+     "epsd2": "child (child, son, daughter)",
+     "ok": true,
+     "ok_first": true
+    },
+    {
+     "n": 20,
+     "form": "lugal-gu₃-de₂-a",
+     "kind": "name",
+     "gloss": "Lugal-gudea",
+     "epsd2": "Lugal.gu₃.de₂",
+     "ok": true,
+     "ok_first": true
+    }
+   ],
+   "matched": 18,
+   "total": 20
+  }
+ ]
+}
